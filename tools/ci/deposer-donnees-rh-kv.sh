@@ -39,8 +39,8 @@ for LIGNE in $(printf '%s\n' "$LISTE" | tr ' ' '|'); do
   fi
   # KV est « finalement cohérent » : juste après l'écriture, une lecture peut encore rendre l'ANCIENNE copie (mesuré le 29.11.2026,
   # run 46321419504 : relu 08cb0e6e…, attendu 3f88c28a… = l'empreinte exacte du fichier fusionné, écriture réussie). On relit donc
-  # plusieurs fois (7 × 10 s par défaut) et on ne déclare l'échec que si la copie reste différente jusqu'au bout.
-  ESSAIS=${KV_RELIRE_ESSAIS:-7}; PAUSE=${KV_RELIRE_PAUSE:-10}; RELU_H=""; N=0
+  # plusieurs fois (12 × 10 s par défaut) et on ne déclare l'échec que si la copie reste différente jusqu'au bout.
+  ESSAIS=${KV_RELIRE_ESSAIS:-12}; PAUSE=${KV_RELIRE_PAUSE:-10}; RELU_H=""; N=0
   while [ "$N" -lt "$ESSAIS" ]; do
     N=$((N + 1))
     if wrangler kv key get --namespace-id="$NS" "$CLE" > /tmp/relu 2>/tmp/relu.err; then

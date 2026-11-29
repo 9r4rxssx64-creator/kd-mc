@@ -52,6 +52,11 @@ try {
     noter(ch.status < 500 && ch.j && ((ch.status === 404 && ch.j.reason === 'introuvable') || (ch.status === 200 && ch.j.ok === true)), 'H. arbre_champ (correction de date) sur une fiche inconnue : « introuvable » clair, jamais un 5xx', 'HTTP ' + ch.status + (ch.j && ch.j.reason ? ' · ' + ch.j.reason : ''));
     const inf = await appel('/__admin/proposer', { method: 'POST', headers: H, corps: { action: 'arbre_info', personne: 'Zzzzzz Qqqqq', texte: 'telephone fictif 0600000000' } });
     noter(inf.status < 500 && inf.j && ((inf.status === 404 && inf.j.reason === 'introuvable') || (inf.status === 200 && inf.j.ok === true)), 'I. arbre_info (numéro fictif) sur une fiche inconnue : « introuvable » clair, jamais un 5xx', 'HTTP ' + inf.status + (inf.j && inf.j.reason ? ' · ' + inf.j.reason : ''));
+    /* J (Kevin 29.11 « Oui fiches de test », pc-connecteurs 3458) : la carte « lien père » (arbre_lien) sur DEUX fiches de TEST inventées (« Zztest Aubepin » père de « Zztest Mirabelle »,
+       créées puis effacées par arbre-cloud) : une proposition signée, JAMAIS exécutée. Fiches absentes (effacées) = « introuvable » clair : noté, pas un échec. */
+    const lp = await appel('/__admin/proposer', { method: 'POST', headers: H, corps: { action: 'arbre_lien', personne: 'Zztest Mirabelle', personne2: 'Zztest Aubepin', lien: 'pere' } });
+    const lpOk = lp.status === 200 && lp.j && lp.j.ok === true && /^v1\./.test(String(lp.j.proposition && lp.j.proposition.jeton));
+    noter(lp.status < 500 && lp.j && (lpOk || (lp.status === 404 && lp.j.reason === 'introuvable')), 'J. arbre_lien (père) sur 2 fiches de test inventées : carte signée (ou « introuvable » si les fiches sont effacées), jamais un 5xx', 'HTTP ' + lp.status + (lpOk ? ' · CARTE signée · résumé ' + String((lp.j.proposition && (lp.j.proposition.resume || lp.j.proposition.summary)) || '').slice(0, 110) : (lp.j && lp.j.reason ? ' · ' + lp.j.reason : '')));
     /* G. compte de TEST créé exprès (Kevin 27.11 : « crée un autre compte pour ton test et efface-le ensuite ») : une carte « Écrire à » vers un VRAI compte, jamais confirmée ;
        le compte (« Parcours Robot… », préfixe de test connu) est supprimé dans tous les cas, puis RELU pour prouver qu'il n'existe plus. */
     let uidTest = '';

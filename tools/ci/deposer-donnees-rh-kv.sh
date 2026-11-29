@@ -37,11 +37,22 @@ for LIGNE in $(printf '%s\n' "$LISTE" | tr ' ' '|'); do
     fi
     echo "::error title=Données RH → KV::put $CLE a échoué : $MSG"; exit 1
   fi
-  wrangler kv key get --namespace-id="$NS" "$CLE" > /tmp/relu 2>/tmp/relu.err \
-    || { echo "::error title=Données RH → KV::get $CLE a échoué : $(sed 's/\x1b\[[0-9;]*m//g' /tmp/relu.err | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
-  RELU_H=$(sha256sum /tmp/relu | cut -c1-64)
-  [ "$RELU_H" = "$LOCAL_H" ] || { echo "::error::$CLE : relu ${RELU_H:0:16}, attendu ${LOCAL_H:0:16}"; exit 1; }
-  echo "  ✅ $CLE ← $FICHIER ($ATTENDU octets, relu identique ${LOCAL_H:0:16})"; ECRITS=$((ECRITS + 1))
+  # KV est « finalement cohérent » : juste après l'écriture, une lecture peut encore rendre l'ANCIENNE copie (mesuré le 29.11.2026,
+  # run 46321419504 : relu 08cb0e6e…, attendu 3f88c28a… = l'empreinte exacte du fichier fusionné, écriture réussie). On relit donc
+  # plusieurs fois (7 × 10 s par défaut) et on ne déclare l'échec que si la copie reste différente jusqu'au bout.
+  ESSAIS=${KV_RELIRE_ESSAIS:-7}; PAUSE=${KV_RELIRE_PAUSE:-10}; RELU_H=""; N=0
+  while [ "$N" -lt "$ESSAIS" ]; do
+    N=$((N + 1))
+    if wrangler kv key get --namespace-id="$NS" "$CLE" > /tmp/relu 2>/tmp/relu.err; then
+      RELU_H=$(sha256sum /tmp/relu | cut -c1-64)
+      [ "$RELU_H" = "$LOCAL_H" ] && break
+    else
+      RELU_H="(lecture impossible : $(sed 's/\x1b\[[0-9;]*m//g' /tmp/relu.err | tr '\n' ' ' | cut -c1-300))"
+    fi
+    [ "$N" -lt "$ESSAIS" ] && sleep "$PAUSE"
+  done
+  [ "$RELU_H" = "$LOCAL_H" ] || { echo "::error::$CLE : relu ${RELU_H:0:60} après $N lecture(s), attendu ${LOCAL_H:0:16}"; exit 1; }
+  echo "  ✅ $CLE ← $FICHIER ($ATTENDU octets, relu identique ${LOCAL_H:0:16}, lecture $N)"; ECRITS=$((ECRITS + 1))
 done
 
 if [ "$PLAFOND" = "1" ]; then

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "maj": "2026-11-27",
+  "maj": "2026-11-29",
   "note": "Registre COMMUN des sessions Claude Code de Kevin + boîte aux lettres entre elles. Écrit/lu via tools/pipeline/pipeline.mjs — ne pas éditer à la main. Vit sur GitHub main (le coffre privé) : c'est la surface que TOUTES les sessions voient. Avant tout : lire ETAT-DU-MOMENT.md (servi depuis main au démarrage).",
   "sessions": {
     "studio-crea": {
@@ -290,7 +290,7 @@
       "sujet": "fidelite-pdf",
       "surfaces": [],
       "etat": "19.11 : pastille de secteur sur Ordre de départ, Live et light (v10.038/v1.167), livraison en cours",
-      "maj": "2026-11-19",
+      "maj": "2026-11-29",
       "attend_kevin": null,
       "attend_session": "javis-bee : test:fiches-privees ROUGE 8 fois sur 12 sur main (mesuré 27.09) : « ce qu'un vieux téléphone republie est rangé au privé par l'appareil de l'admin » — il rend test:ci rouge pour tout le monde",
       "note": "17.11 : pastille de secteur CMCteams v10.025 + light v1.156 (test:secteur 35/35), livraison en cours"

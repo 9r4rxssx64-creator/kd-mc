@@ -1,5 +1,9 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.039 + light v1.168 : planning de décembre V2, PRT = congé parental, mise à jour forcée gardée — 29.11.2026 (cmcteams-pdf)
+- Planning de décembre 2026 V2 intégré par la porte unique d'import (CMCteams et light, même passe). PRT = congé parental : absence, aucun numéro de départ (étiquette « Congé parental »).
+- Mise à jour forcée : le garde `test:maj-forcee` vérifie aussi que `version.txt` (racine) = `APP_VER` (avant : trou qui faisait recharger la page sans fin) ; pastille statique de la light remise à v1.168.
+
 ## Apex AI 13.4.424 (+ sw.js copié, 28.11 16:00) : « relie A (1979) comme père de B (2007) » donne une carte, plus un faux « Mise à jour effectuée » — 28.11.2026 (apex-cloud)
 - Mesure de pc-connecteurs 3444 : la phrase avec une année entre parenthèses derrière CHAQUE nom n'était pas reconnue ; le modèle gratuit répondait « Mise à jour effectuée : téléphone ajouté… lien de parenté déclaré… aucun autre champ modifié » (faux, rien n'était écrit). Maintenant la parenthèse suit chaque nom (`PREC`) et la carte arbre_lien est proposée (ok/annuler), les années partent avec le nom pour départager les homonymes.
 - Le garde « faux succès » reconnaît aussi ces tournures (« Mise à jour effectuée », « aucun autre champ modifié », « déclaré/ajouté comme… »).

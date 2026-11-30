@@ -1,5 +1,8 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Apex AI 13.4.425 : nettoyage Sonar S3923 (liste des comptes CMCteams) — 30.11.2026 (apex-cloud)
+- SonarCloud (cloud-installer 3500) : une condition rendait la même valeur dans les deux cas (`e instanceof Error ? '' : ''`) dans `services/admin/comptes-cmcteams.ts`. Retirée ; la réponse « réseau indisponible » est identique (test comptes-cmcteams : 9 ✅). Aucune réponse du chat ne change.
+
 ## CMCteams v10.039 + light v1.168 : planning de décembre V2, PRT = congé parental, mise à jour forcée gardée — 29.11.2026 (cmcteams-pdf)
 - Planning de décembre 2026 V2 intégré par la porte unique d'import (CMCteams et light, même passe). PRT = congé parental : absence, aucun numéro de départ (étiquette « Congé parental »).
 - Mise à jour forcée : le garde `test:maj-forcee` vérifie aussi que `version.txt` (racine) = `APP_VER` (avant : trou qui faisait recharger la page sans fin) ; pastille statique de la light remise à v1.168.

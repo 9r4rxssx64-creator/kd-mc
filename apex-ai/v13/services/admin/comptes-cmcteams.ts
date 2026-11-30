@@ -50,8 +50,8 @@ export async function chargerComptes(f: typeof fetch = fetch): Promise<ResultatC
     if (!rep.ok) return { ok: false, raison: `le domaine répond ${rep.status}` };
     const liste = lireReponsePorte(await rep.json().catch(() => null));
     return liste ? { ok: true, liste } : { ok: false, raison: 'réponse du domaine illisible' };
-  } catch (e) {
-    return { ok: false, raison: 'réseau indisponible' + (e instanceof Error ? '' : '') };
+  } catch {
+    return { ok: false, raison: 'réseau indisponible' };
   }
 }
 

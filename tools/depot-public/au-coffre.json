@@ -289,6 +289,7 @@
   "tests/verify-cmc-zones-tactiles.mjs",
   "tests/verify-cmcteams-invite.mjs",
   "tests/verify-codes-comptes-ecran.mjs",
+  "tests/verify-codes-decoder-convention.mjs",
   "tests/verify-coffre-sobre.mjs",
   "tests/verify-comptes-inventaire.mjs",
   "tests/verify-connexion-tout-le-monde.mjs",

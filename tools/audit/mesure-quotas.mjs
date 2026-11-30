@@ -7,6 +7,7 @@
  * Usage : CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… node tools/audit/mesure-quotas.mjs [jours=2]
  * Rapport : stdout + annotations GitHub + résumé du job. Le jeu de données Workers AI peut manquer au jeton : le dire, jamais deviner. */
 import { appendFileSync, readFileSync } from 'node:fs';
+const parCle = (a, b) => a[0].localeCompare(b[0]);   /* tri des couples [jour, valeur] par jour (Sonar S2871) */
 
 const PLAFONDS = JSON.parse(readFileSync(new URL('../quotas/plafonds.json', import.meta.url), 'utf8'));
 export const P = PLAFONDS.cloudflare;
@@ -82,7 +83,7 @@ export function texteDO(d) {
   if (!d.ok) return `\n⚠️ Durable Objects : non mesurés (« ${d.erreur} »).`;
   if (!d.n) return '\nDurable Objects (serveur temps réel) : aucune activité mesurée sur la période.';
   const out = ['\nDurable Objects — serveur temps réel, facturé à la durée d\'éveil dans l\'offre payante (' + d.n + ' jours mesurés) :'];
-  for (const [j, x] of Object.entries(d.jours).sort().slice(-10)) out.push(`  ${j} : éveillé ${(x.sec / 3600).toFixed(1)} h cumulées · ${x.appels} appels`);
+  for (const [j, x] of Object.entries(d.jours).sort(parCle).slice(-10)) out.push(`  ${j} : éveillé ${(x.sec / 3600).toFixed(1)} h cumulées · ${x.appels} appels`);
   out.push(`  total : ${(d.sec / 3600).toFixed(0)} h d'éveil = ${Math.round(d.goSec)} Go-seconde (compris : ${DO_INCLUS.goSec}) · ${d.appels} appels (compris : ${DO_INCLUS.appels}) — par programme : ` + Object.entries(d.scripts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => k + ' ' + v).join(' · '));
   out.push(`  ${d.cout > 0 ? '🔴' : '✅'} dépassement ESTIMÉ sur la période : ${d.cout.toFixed(2)} $ hors TVA — avec l'abonnement de 5 $ : ${(5 + d.cout).toFixed(2)} $ hors TVA, ${((5 + d.cout) * 1.2).toFixed(2)} $ avec 20 % de TVA`);
   return out.join('\n');
@@ -106,8 +107,8 @@ export function texteIAMois(r) {
   const court = (m) => String(m).replace(/^@cf\//, '');
   const out = ['\nWorkers AI sur 31 jours — 10 000 neurones gratuits par jour, puis 0,011 $ les 1 000 (offre payante) :'];
   /* 20.11 : les 3 derniers jours sont toujours détaillés par modèle, même petits — sinon impossible de dire QUEL programme a consommé (compteur du plafond vide alors que Cloudflare comptait 119 neurones). */
-  const recents = new Set(Object.keys(r.jours).sort().slice(-3));
-  for (const [j, e] of Object.entries(r.jours).sort()) if (recents.has(j) || e.total > P.workers_ai_neurones_par_jour * ORANGE) out.push(`  ${etat(e.total, P.workers_ai_neurones_par_jour)} ${j} : ${Math.round(e.total)} neurones — ` + Object.entries(e.parModele).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => court(k) + ' ' + Math.round(v)).join(' · '));
+  const recents = new Set(Object.keys(r.jours).sort((a, b) => a.localeCompare(b)).slice(-3));
+  for (const [j, e] of Object.entries(r.jours).sort(parCle)) if (recents.has(j) || e.total > P.workers_ai_neurones_par_jour * ORANGE) out.push(`  ${etat(e.total, P.workers_ai_neurones_par_jour)} ${j} : ${Math.round(e.total)} neurones — ` + Object.entries(e.parModele).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => court(k) + ' ' + Math.round(v)).join(' · '));
   out.push('  par modèle (31 jours) : ' + Object.entries(r.modeles).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => court(k) + ' ' + Math.round(v)).join(' · '));
   out.push(`  ${r.factures > 0 ? '🔴' : '✅'} total ${Math.round(r.total)} neurones · au-delà du gratuit : ${Math.round(r.factures)} → ≈ ${r.cout.toFixed(2)} $ hors TVA`);
   return out.join('\n');
@@ -148,7 +149,7 @@ export function texteDetail(rq, wk, abo) {
     for (const e of rq.top) out.push(`${String(e.lues).padStart(11)} ${String(e.fois).padStart(6)} ${String(e.parFois).padStart(11)}  ${e.base.padEnd(14)} ${e.requete.slice(0, 150)}`); }
   if (!wk.ok) out.push(`\n⚠️ Appels des Workers : non mesurés (« ${wk.erreur} »).`);
   else { out.push('\nAppels des Workers par jour (plafond gratuit ' + P.workers_requetes_par_jour + ') :');
-    for (const [j, e] of Object.entries(wk.jours).sort()) out.push(`  ${etat(e.total, P.workers_requetes_par_jour)} ${j} : ${e.total} — ` + Object.entries(e.parScript).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => k + ' ' + v).join(' · ')); }
+    for (const [j, e] of Object.entries(wk.jours).sort(parCle)) out.push(`  ${etat(e.total, P.workers_requetes_par_jour)} ${j} : ${e.total} — ` + Object.entries(e.parScript).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => k + ' ' + v).join(' · ')); }
   out.push('\nAbonnements du compte : ' + (abo.ok ? (abo.liste.length ? abo.liste.join(' · ') : 'aucun abonnement payant listé') : 'non lisibles avec ce jeton (« ' + abo.erreur + ' ») — la facture se lit dans le tableau de bord Cloudflare'));
   return out.join('\n');
 }
@@ -184,10 +185,10 @@ export function texte(d1, ia) {
     out.push('jour        base                lues        écrites   requêtes lecture');
     for (const b of d1.bases) out.push(`${b.jour}  ${b.base.padEnd(18)} ${String(b.lues).padStart(10)}  ${String(b.ecrites).padStart(9)}   ${String(b.reqLues).padStart(8)}${b.reqLues ? '  (≈ ' + Math.round(b.lues / b.reqLues) + ' lignes lues par requête)' : ''}`);
     out.push('');
-    for (const [j, t] of Object.entries(d1.jours).sort()) out.push(`${etat(t.lues, P.d1_lignes_lues_par_jour)} ${j} : ${t.lues} lignes lues (${Math.round(t.lues / P.d1_lignes_lues_par_jour * 100)} % de 5 M) · ${etat(t.ecrites, P.d1_lignes_ecrites_par_jour)} ${t.ecrites} écrites (${Math.round(t.ecrites / P.d1_lignes_ecrites_par_jour * 100)} % de 100 k)`);
+    for (const [j, t] of Object.entries(d1.jours).sort(parCle)) out.push(`${etat(t.lues, P.d1_lignes_lues_par_jour)} ${j} : ${t.lues} lignes lues (${Math.round(t.lues / P.d1_lignes_lues_par_jour * 100)} % de 5 M) · ${etat(t.ecrites, P.d1_lignes_ecrites_par_jour)} ${t.ecrites} écrites (${Math.round(t.ecrites / P.d1_lignes_ecrites_par_jour * 100)} % de 100 k)`);
   }
   if (!ia.ok) out.push(`\n⚠️ Workers AI : ${ia.droit ? 'jeu de données refusé ou inconnu pour ce jeton' : 'lecture impossible'} (« ${ia.erreur} ») — neurones non mesurés.`);
-  else { out.push('\nWorkers AI — plafond gratuit ' + P.workers_ai_neurones_par_jour + ' neurones/jour :'); for (const [j, n] of Object.entries(ia.jours).sort()) out.push(`  ${etat(n, P.workers_ai_neurones_par_jour)} ${j} : ${Math.round(n)} neurones (${Math.round(n / P.workers_ai_neurones_par_jour * 100)} %)`); }
+  else { out.push('\nWorkers AI — plafond gratuit ' + P.workers_ai_neurones_par_jour + ' neurones/jour :'); for (const [j, n] of Object.entries(ia.jours).sort(parCle)) out.push(`  ${etat(n, P.workers_ai_neurones_par_jour)} ${j} : ${Math.round(n)} neurones (${Math.round(n / P.workers_ai_neurones_par_jour * 100)} %)`); }
   return out.join('\n');
 }
 
@@ -218,9 +219,9 @@ if (process.argv[1] && /(^|[\\/])mesure-quotas\.mjs$/.test(process.argv[1]) && !
   const wkMois = resumerWorkers(await gql(requeteWorkers(COMPTE, iso(new Date(new Date(debutMois).setUTCHours(0, 0, 0, 0))), iso(fin))).catch((e) => ({ errors: [{ message: String(e.message || e) }] })));
   let tQui = '';
   if (wkMois.ok && iaMois.ok) { const l = ['\nLes jours où Workers AI a dépassé le gratuit — appels par Worker ce jour-là :'];
-    for (const [j, e] of Object.entries(iaMois.jours).sort()) if (e.total > P.workers_ai_neurones_par_jour) { const w = wkMois.jours[j]; l.push(`  ${j} (${Math.round(e.total)} neurones) : ` + (w ? Object.entries(w.parScript).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k, v]) => k + ' ' + v).join(' · ') : 'appels non disponibles')); }
+    for (const [j, e] of Object.entries(iaMois.jours).sort(parCle)) if (e.total > P.workers_ai_neurones_par_jour) { const w = wkMois.jours[j]; l.push(`  ${j} (${Math.round(e.total)} neurones) : ` + (w ? Object.entries(w.parScript).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k, v]) => k + ' ' + v).join(' · ') : 'appels non disponibles')); }
     tQui = l.join('\n'); }
-  const t2 = texteDetail(rq, wk, abo) + '\n' + texteR2(r2) + '\n' + texteDO(dob) + '\n' + texteIAMois(iaMois) + '\n' + tQui; console.log(t2);
+  const t2 = texteDetail(rq, wk, abo) + '\n' + texteR2(r2) + '\n' + texteDO(dob) + '\n' + texteIAMois(iaMois) + '\n' + tQui; console.log(t2.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''));   /* texte lu sur une API : aucun caractère de contrôle ne sort au journal */
   if (tQui) console.log(`::notice title=Qui appelait l IA::${tQui.replace(/\n/g, '%0A').slice(0, 3800)}`);
   console.log(`::notice title=Mesure Workers AI (31 jours)::${texteIAMois(iaMois).replace(/\n/g, '%0A').slice(0, 3800)}`);
   console.log(`::notice title=Mesure Durable Objects::${texteDO(dob).replace(/\n/g, '%0A').slice(0, 3800)}`);

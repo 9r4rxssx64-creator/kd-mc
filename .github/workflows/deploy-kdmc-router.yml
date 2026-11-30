@@ -524,7 +524,7 @@ jobs:
             # le déploiement rougissait sans défaut. On n'ouvre pas le domaine à un réseau de plus : dans ce cas, la balise se vérifie sur le PORTAIL,
             # toujours ouvert, et la porte de Lingua est comptée pour ce qu'elle est (le domaine bien fermé aux inconnus).
             if [ "$P" -lt 1 ] && grep -qi '^x-kdmc-porte:' /tmp/lingua-entetes.txt; then
-              P=$(curl -sS -m 20 -L -H 'sec-fetch-dest: document' -H 'accept: text/html' "https://kd-mc.com/" | grep -c '/__boite/bouton.js' || true)
+              P=$(curl -sS --proto '=https' --tlsv1.2 -m 20 -L -H 'sec-fetch-dest: document' -H 'accept: text/html' "https://kd-mc.com/" | grep -c '/__boite/bouton.js' || true)
               PAGE="kd-mc.com (Lingua a répondu par sa porte de connexion : ce runner n'est pas sur le réseau des sondes)"
             else PAGE="lingua.kd-mc.com"; fi
             if [ "$B" = "200" ] && grep -q kdmcBoite /tmp/bouton.js && [ "$P" -ge 1 ]; then ok=1; break; fi

@@ -5057,7 +5057,7 @@ export function comptesCmcteams(fiches) {
   for (const a of Array.isArray(fiches) ? fiches : []) {
     if (!a || !a.uid || a.uid === CANON_UID) continue;
     const m = String((a.fiche && a.fiche.matricule) || '').toUpperCase(), matricule = /^U\d{3,6}$/.test(m) ? m : '';
-    const apps = [...new Set(Object.keys(a.apps || {}).map((h) => HOTES_CMC[String(h).toLowerCase()]).filter(Boolean))].sort();
+    const apps = [...new Set(Object.keys(a.apps || {}).map((h) => HOTES_CMC[String(h).toLowerCase()]).filter(Boolean))].sort((x, y) => x.localeCompare(y));
     if (!apps.length && !matricule) continue;
     let vu = 0; for (const h of Object.keys(a.apps || {})) if (HOTES_CMC[String(h).toLowerCase()]) vu = Math.max(vu, Number(a.apps[h] && a.apps[h].last) || 0);
     comptes.push({ uid: String(a.uid).slice(0, 64), nom: String(a.name || '').slice(0, 80), matricule, apps, vu });

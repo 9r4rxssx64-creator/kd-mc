@@ -77,7 +77,7 @@ ok(cle1 === 'lea-martin' && cleDe('Léa Martin') === cle1 && cleDe('martin-LÉA'
 ok(cleDe('Léa') === '' && cleDe('') === '' && cleDe(null) === '', '1b. un prénom seul n\'identifie personne : pas de fil');
 ok(cleDe('Jean Pierre Dupont') === 'dupont-jean-pierre' && cleDe('A B C D E F G H I') === '', '1c. prénoms composés gardés, noms démesurés refusés');
 ok(cleDe('Léa Martin') !== cleDe('Léo Roux'), '1d. deux personnes, deux fils');
-ok(nettoyer('  bonjour\u0000‮  \n\n\n\nsalut ') === 'bonjour\n\nsalut' && nettoyer('x'.repeat(900)).length === LIMITES.texteMax, '1e. texte nettoyé (contrôles, inversion de sens, lignes vides) et plafonné');
+ok(nettoyer('  bonjour\u0000\u202e  \n\n\n\nsalut ') === 'bonjour\n\nsalut' && nettoyer('x'.repeat(900)).length === LIMITES.texteMax, '1e. texte nettoyé (contrôles, inversion de sens, lignes vides) et plafonné');
 
 /* 2. qui a le droit */
 ok((await appel('', '/mon'))._st === 401, '2a. sans compte : 401');

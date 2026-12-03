@@ -1,5 +1,8 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams light v1.169 : les groupes d'horaires aménagés restent « spéciaux » à la reconstruction des tableaux — 3.12.2026 (cmcteams-pdf)
+- La light reconstruisait ses tableaux d'équipe depuis les données en direct et oubliait `kind:"abs"` des groupes d'horaires aménagés déjà validés dans `boards-gen.js` : le groupe comptait comme une équipe normale (ordre de départ, séries). Corrigé dans `buildBoardsFromState`. Gardes `test:light-amenage-special` (+ sabotage) dans `test:ci`. CMCteams ne change pas (v10.039).
+
 ## Apex AI 13.4.425 : nettoyage Sonar S3923 (liste des comptes CMCteams) — 30.11.2026 (apex-cloud)
 - SonarCloud (cloud-installer 3500) : une condition rendait la même valeur dans les deux cas (`e instanceof Error ? '' : ''`) dans `services/admin/comptes-cmcteams.ts`. Retirée ; la réponse « réseau indisponible » est identique (test comptes-cmcteams : 9 ✅). Aucune réponse du chat ne change.
 

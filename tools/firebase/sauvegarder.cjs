@@ -23,6 +23,37 @@ function verifier(nom, texte) {
   return '';
 }
 
+/* Les COPIES DE SAUVEGARDE de l'arbre (tiroir « sauvegardes » : clés o-AAAA-MM-JJT… et j-AAAA-MM-JJ) ne se sauvegardent pas elles-mêmes (3.12.2026, alerte coût Firebase : la sauvegarde
+   quotidienne relisait /arbre en entier = 499 Mo par jour dont ≈ 290 Mo de copies de copies). On lit /arbre enfant par enfant (shallow d'abord) et on saute le tiroir dont TOUTES les clés
+   sont des copies. Le fichier écrit reste « arbre-<jour>.json » (même forme : un objet par enfant), moins ce tiroir. */
+const EST_COPIE = /^[oj]-\d{4}-\d{2}-\d{2}/;
+const echec = (e) => ({ ok: false, status: 'réseau ' + e.message, text: async () => '' });
+async function lireBranche(fetchFn, q, nom) {
+  if (nom !== 'arbre') return fetchFn(q('/' + nom)).catch(echec);
+  const liste = await fetchFn(q('/arbre', '&shallow=true')).catch(echec);
+  if (!liste.ok) return liste;
+  const enfants = Object.keys((await liste.json()) || {});
+  const lus = await Promise.all(enfants.map(async (enfant) => {
+    const cles = await fetchFn(q('/arbre/' + enfant, '&shallow=true')).catch(echec);
+    if (cles.ok) {
+      const k = Object.keys((await cles.json()) || {});
+      if (k.length && k.every((x) => EST_COPIE.test(x))) { return { enfant, omis: k.length }; }
+    }
+    const r = await fetchFn(q('/arbre/' + enfant)).catch(echec);
+    if (!r.ok) { return { enfant, refus: r }; }
+    return { enfant, valeur: JSON.parse((await r.text()) || 'null') };
+  }));
+  const refuse = lus.find((x) => x.refus);
+  if (refuse) { return refuse.refus; }
+  const objet = {};
+  let omis = 0;
+  for (const x of lus) {
+    if (x.omis) { omis += x.omis; } else { objet[x.enfant] = x.valeur; }
+  }
+  const texte = JSON.stringify(objet);
+  return { ok: true, status: 200, copiesOmises: omis, text: async () => texte };
+}
+
 async function sauvegarder({ fetchFn = fetch, token, dossier = 'backups', jour = new Date().toISOString().slice(0, 10) }) {
   const q = (chemin, extra = '') => DB + chemin + '.json?access_token=' + encodeURIComponent(token) + extra;
   const r0 = await fetchFn(q('/', '&shallow=true'));
@@ -30,14 +61,14 @@ async function sauvegarder({ fetchFn = fetch, token, dossier = 'backups', jour =
   const racine = Object.keys((await r0.json()) || {});
   for (const e of ESSENTIELLES) if (!racine.includes(e)) racine.push(e);   // absente de la liste = on le dira en rouge
   fs.mkdirSync(dossier, { recursive: true });
-  const res = [];
-  for (const nom of racine.sort()) {
-    const r = await fetchFn(q('/' + nom)).catch((e) => ({ ok: false, status: 'réseau ' + e.message, text: async () => '' }));
+  const ordre = [...racine].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));   // ordre des octets, comme avant
+  const res = await Promise.all(ordre.map(async (nom) => {
+    const r = await lireBranche(fetchFn, q, nom);
     const texte = await r.text();
     const defaut = !r.ok ? 'HTTP ' + r.status : verifier(nom, texte);
     if (!defaut) fs.writeFileSync(path.join(dossier, nom + '-' + jour + '.json'), texte);
-    res.push({ nom, octets: Buffer.byteLength(texte, 'utf8'), defaut, vide: !defaut && texte.trim() === 'null' });
-  }
+    return { nom, octets: Buffer.byteLength(texte, 'utf8'), defaut, vide: !defaut && texte.trim() === 'null' };
+  }));
   return res;
 }
 

@@ -1,3 +1,9 @@
+---
+paths:
+  - "arbre/**"
+  - "tools/arbre/**"
+  - "tests/verify-arbre-*.mjs"
+---
 # Arbre : toute sa famille, un affichage sans effort, des textes justes, rien de perdu (Kevin 21.10.2026, absolue, toutes les branches)
 - Vue de départ de chacun = SA famille par les liens (`ma:<id>`), pas une liste de noms ; « Combiner » n'ajoute que ce qui apporte du monde. Ne pas revenir à une vue par noms de famille comme départ.
 - Pavé tactile : pincer (Ctrl + molette) = zoom doux, deux doigts = déplacer ; une molette ne zoome qu'avec un cran de souris. Flèches, + / − / 0, mini-carte. Garde : `tools/arbre/verify-deplacement.mjs`.

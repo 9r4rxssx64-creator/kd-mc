@@ -21,9 +21,8 @@ import fs from 'node:fs';
 
 const INDEX = 'CLAUDE.md';
 const HISTOIRE = 'CLAUDE-HISTOIRE.md';
-/* Cliquet : l'index pesait 65 939 octets au découpage. On tolère la croissance
-   normale (nouvelles règles) mais pas un retour au monolithe. */
-const PLAFOND_INDEX = 120_000;
+/* Cliquet : l index pesait 107 474 octets avec les citations (mesuré le 8.12.2026 : 146 k tokens de fichiers mémoire, sessions bloquées par Autocompact is thrashing). Titres seuls : 34 275 octets. */
+const PLAFOND_INDEX = 45_000;
 /* Plancher : le récit contenait 180 règles / 581 190 octets. On refuse toute troncature. */
 const PLANCHER_REGLES = 180;
 const PLANCHER_RECIT = 550_000;

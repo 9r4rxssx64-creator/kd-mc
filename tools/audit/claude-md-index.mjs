@@ -74,18 +74,14 @@ out.push('---');
 out.push('');
 out.push(`## 📜 Les ${sections.length} règles — le texte de Kevin, une par une`);
 out.push('');
-out.push(`> Chaque entrée porte **le titre exact** de la règle et **la phrase de Kevin** qui l'a créée.`);
-out.push(`> Le détail (le pourquoi, les mesures, les incidents, les tableaux) est dans`);
-out.push(`> **[CLAUDE-HISTOIRE.md](CLAUDE-HISTOIRE.md)** — même ordre, mêmes titres, rien n'a été supprimé.`);
+out.push(`> Liste des **titres exacts** des règles (une ligne chacune). Le texte de Kevin, le pourquoi, les mesures`);
+out.push(`> et les incidents sont dans **[CLAUDE-HISTOIRE.md](CLAUDE-HISTOIRE.md)** : même ordre, mêmes titres,`);
+out.push(`> rien n'a été supprimé. **Lis le récit à la demande** (cherche le titre, lis par morceaux), jamais en entier.`);
 out.push('> Régénéré par `npm run claude-md:index`. **Ne pas éditer à la main** :');
 out.push('> une nouvelle règle s\'écrit dans `CLAUDE-HISTOIRE.md`, puis on relance la commande.');
 out.push('');
-for (const s of sections) {
-  out.push(`### ${s.titre}`);
-  if (s.essentiel) out.push(`${s.essentiel}`);
-  out.push(`↳ [récit](CLAUDE-HISTOIRE.md#${s.ancre})`);
-  out.push('');
-}
+for (const s of sections) out.push(`- ${s.titre}`);
+out.push('');
 out.push('---');
 out.push('');
 out.push('*Index régénéré automatiquement — source de vérité : `CLAUDE-HISTOIRE.md`.*');

@@ -67,7 +67,7 @@ for (const E of ECRANS) {
   for (let k = 0; k < 12 && !(await p.locator('#enc').count()); k++) { if (await p.locator('#sais').count()) await clic('#sais'); else await clic('#s'); }
   v(await p.locator('#enc').count() === 1, `${E.nom} : retrouver les visages terminé`);
   v((await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('moncarnet.v1')).retrouver || {}).length)) >= 2, `${E.nom} : prochaine date gardée par photo`);
-  await p.goto(URL0); await clic('#prog'); await etat('ce que voit l’aidant'); await p.goto(URL0);
+  await p.goto(URL0); v(await p.locator('#prog').count() === 0, `${E.nom} : l’accueil reste simple (progrès rangés dans les réglages)`); await clic('#aide-btn'); await clic('#vu summary'); v(await p.isVisible('#vu .carte, #vu p'), `${E.nom} : réglages › « Ce que … voit » s’ouvre`); await etat('ce que voit l’aidant'); await p.goto(URL0);
   v(!erreurs.length, `${E.nom} : 0 erreur JavaScript (${erreurs.slice(0, 2)})`);
   await p.screenshot({ path: `/tmp/claude-0/s/931687426426/scratchpad/maman-${E.w}.png` });
   await p.close();

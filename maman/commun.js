@@ -5,10 +5,10 @@
   'use strict';
   var X = null;                       /* outils fournis par app.js : vue, esc, accueil, parler */
   var ETAT = { moi: null, moiQuand: 0, rdv: null, rdvQuand: 0, ecran: '', minuteur: 0, annonce: {} };
-  var NOMS = { note: 'Notes', rdv: 'Rendez-vous', anniv: 'Anniversaires', musique: 'Musique', contact: 'Contacts', vocal: 'Vocaux', doc: 'Documents' };
-  var ICONES = { note: '📝', rdv: '📅', anniv: '🎂', musique: '🎵', contact: '📞', vocal: '🎙️', doc: '📁' };
+  var NOMS = { message: 'Messages', note: 'Notes', rdv: 'Rendez-vous', anniv: 'Anniversaires', musique: 'Musique', contact: 'Contacts', vocal: 'Vocaux', doc: 'Documents' };
+  var ICONES = { message: '💌', note: '📝', rdv: '📅', anniv: '🎂', musique: '🎵', contact: '📞', vocal: '🎙️', doc: '📁' };
   var ARBRE = 'https://arbre.kd-mc.com/';
-  var RAISONS = { non_connecte: 'Connectez-vous d’abord au domaine.', code_requis: 'Entrez votre code du domaine d’abord.', pas_membre: 'Cet espace est réservé à la famille.', trop_gros: 'Fichier trop gros (8 Mo au plus).', format: 'Ce type de fichier n’est pas accepté (photo, PDF ou son).', plein: 'L’espace est plein.', vide: 'Il n’y a rien à enregistrer.', date: 'Choisissez une date.', reseau: 'Pas de connexion internet.', trop_long: 'Texte trop long.', nom_complet: 'Écrivez le prénom ET le nom.', trop_de_membres: 'Il y a déjà 12 personnes.', admin_requis: 'Réservé à l’administrateur.', pas_auteur: 'Seule la personne qui l’a ajouté peut le changer ou le retirer.', nom: 'Écrivez le nom.', tel: 'Écrivez un numéro de téléphone (chiffres).' };
+  var RAISONS = { non_connecte: 'Connectez-vous d’abord au domaine.', code_requis: 'Entrez votre code du domaine d’abord.', pas_membre: 'Cet espace est réservé à la famille.', trop_gros: 'Fichier trop gros (8 Mo au plus).', format: 'Ce type de fichier n’est pas accepté (photo, PDF ou son).', plein: 'L’espace est plein.', vide: 'Il n’y a rien à enregistrer.', date: 'Choisissez une date.', reseau: 'Pas de connexion internet.', trop_long: 'Texte trop long.', nom_complet: 'Écrivez le prénom ET le nom.', trop_de_membres: 'Il y a déjà 12 personnes.', admin_requis: 'Réservé à l’administrateur.', pas_auteur: 'Seule la personne qui l’a ajouté peut le changer ou le retirer.', nom: 'Écrivez le nom.', tel: 'Écrivez un numéro de téléphone (chiffres).', destinataire: 'Choisissez à qui écrire.', soi_meme: 'Choisissez une autre personne.', service: 'La recherche ne répond pas. Réessayez dans un instant.', site: 'Ce lien n’est pas reconnu : écrivez le titre vous-même.', lien: 'Le lien doit commencer par https://' };
 
   function lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function entetes(extra) {
@@ -79,8 +79,13 @@
     if (!el) return;
     moi().then(function (r) {
       if (!r || !r.membre || !document.body.contains(el)) return;
-      el.innerHTML = '<button class="btn commun" id="commun-ouvrir">👪 En commun</button><div id="commun-anniv"></div><div id="commun-proche"></div>';
+      el.innerHTML = '<h2>💛 Ma famille</h2><div class="tuiles c-accueil"><button class="tuile t-message" id="commun-messages"><span class="ico">💌</span>Messages<span class="c-pastille" id="commun-nonlus" hidden></span></button><button class="tuile t-musique" id="commun-musique"><span class="ico">🎵</span>Ma musique</button><button class="tuile t-photo" id="commun-photos"><span class="ico">🖼️</span>Mes photos</button><button class="tuile t-commun" id="commun-ouvrir"><span class="ico">👪</span>En famille</button></div><div id="commun-anniv"></div><div id="commun-proche"></div>';
       $('#commun-ouvrir').onclick = function () { ouvrir(); };
+      var mus = document.getElementById('mus'); if (mus) mus.style.display = 'none';   /* « Ma musique » est déjà une tuile : pas de doublon */
+      $('#commun-messages').onclick = function () { ETAT.depuisAccueil = true; liste('message'); };
+      $('#commun-musique').onclick = function () { ETAT.depuisAccueil = true; liste('musique'); };
+      $('#commun-photos').onclick = function () { ETAT.depuisAccueil = true; liste('doc'); };
+      nonLus();
       annivProches().then(function (l) {
         var z = document.getElementById('commun-anniv'); var a = rappelsAnniv(l); if (!z || !a.length) return;
         z.innerHTML = a.map(function (x) { return '<div class="carte rappel">🎂 <b>' + esc(quandAnniv(x)) + '</b> : anniversaire de ' + esc(x.nom || '') + '</div>'; }).join('');
@@ -100,6 +105,13 @@
       });
     });
   }
+  function nonLus() {   /* pastille « messages pas encore lus » : une lecture à l'ouverture de l'accueil, annoncée à voix haute une fois */
+    appel('nonlus').then(function (r) {
+      var z = document.getElementById('commun-nonlus'); if (!z || !r || !r.ok) return;
+      z.hidden = !r.n; z.textContent = r.n > 9 ? '9+' : String(r.n || '');
+      if (r.n && ETAT.annonce.nonlus !== r.n) { ETAT.annonce.nonlus = r.n; X.parler(r.n === 1 ? 'Vous avez un nouveau message.' : 'Vous avez ' + r.n + ' nouveaux messages.'); }
+    });
+  }
   function annoncer(p) {   /* une fois par rendez-vous, dans le quart d'heure qui précède */
     var reste = p.quand - Date.now();
     if (reste > 0 && reste <= 15 * 60 * 1000 && !ETAT.annonce[p.id]) { ETAT.annonce[p.id] = 1; X.parler('Rendez-vous dans ' + Math.max(1, Math.round(reste / 60000)) + ' minutes : ' + (p.titre || '')); }
@@ -108,7 +120,7 @@
   /* ---------- l'espace ---------- */
   function cadre(titre, corps) {
     X.vue('<div class="haut"><button class="btn doux retour" id="c-retour">← Retour</button><h1>' + esc(titre) + '</h1></div>' + corps + '<p class="petit" id="c-msg" role="status"></p>');
-    $('#c-retour').onclick = function () { arreter(); if (ETAT.ecran === 'accueil') { ETAT.ecran = ''; X.accueil(); } else ouvrir(); };
+    $('#c-retour').onclick = function () { arreter(); if (ETAT.ecran === 'accueil' || ETAT.depuisAccueil) { ETAT.ecran = ''; ETAT.depuisAccueil = false; X.accueil(); } else ouvrir(); };
   }
   function message(t) { var m = $('#c-msg'); if (m) m.textContent = t || ''; }
   function arreter() { if (ETAT.minuteur) { clearInterval(ETAT.minuteur); ETAT.minuteur = 0; } }
@@ -119,10 +131,10 @@
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && ETAT.recharger && !document.querySelector('[data-saisie]')) ETAT.recharger(true); });
 
   function ouvrir() {
-    arreter(); ETAT.ecran = 'accueil'; ETAT.recharger = null;
-    cadre('En commun', '<div class="tuiles">' + ['note', 'rdv', 'anniv', 'musique', 'contact', 'vocal', 'doc'].map(function (t) {
-      return '<button class="tuile" data-t="' + t + '"><span class="ico">' + ICONES[t] + '</span>' + NOMS[t] + '</button>';
-    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<button class="btn doux" id="c-membres">👥 Qui a accès</button>' : ''));
+    arreter(); ETAT.ecran = 'accueil'; ETAT.depuisAccueil = false; ETAT.recharger = null;
+    cadre('En famille', '<div class="tuiles">' + ['message', 'musique', 'doc', 'note', 'rdv', 'anniv', 'contact', 'vocal'].map(function (t) {
+      return '<button class="tuile t-' + t + '" data-t="' + t + '"><span class="ico">' + ICONES[t] + '</span>' + NOMS[t] + '</button>';
+    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<details class="c-plus"><summary>⚙️ Qui a accès</summary><button class="btn doux" id="c-membres">👥 Voir et changer</button></details>' : ''));
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { liste(b.getAttribute('data-t')); }; });
     if ($('#c-membres')) $('#c-membres').onclick = function () { membres(); };
   }
@@ -160,6 +172,7 @@
   }
 
   function liste(type, silencieux) {
+    if (type === 'message') return messages(silencieux);
     ETAT.ecran = type; ETAT.recharger = function (s) { if (ETAT.ecran === type) liste(type, s); };
     if (!silencieux) cadre(NOMS[type], '<p>Un instant…</p>');
     appel('liste?type=' + type).then(function (r) {
@@ -198,18 +211,26 @@
     if (type === 'anniv') return items.slice().sort(function (a, b) { return joursAvant(a.jour, a.mois) - joursAvant(b.jour, b.mois); }).map(function (x) {
       return '<div class="carte"><b>🎂 ' + esc(x.nom || '') + '</b><p>' + x.jour + ' ' + MOIS[(x.mois || 1) - 1] + (x.annee ? ' ' + x.annee : '') + '</p><p class="petit">' + esc(quandAnniv(x)) + ' · rappel ' + (x.rappel ? x.rappel + ' jour' + (x.rappel > 1 ? 's' : '') + ' avant' : 'le jour même') + '</p>' + actions(x) + '</div>';
     }).join('');
-    if (type === 'musique') return items.map(function (x) {
-      var l = lienSur(x.lien), q = (x.titre || '') + ' ' + (x.artiste || '');
-      return '<div class="carte"><b>🎵 ' + esc(x.titre || 'Musique') + '</b>' + (x.artiste ? '<p>' + esc(x.artiste) + '</p>' : '') + signe(x) +
-        (l ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(l) + '">▶️ Écouter</a>' : '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(spotify(q)) + '">🔎 Chercher sur Spotify</a>') + actions(x) + '</div>';
-    }).join('');
+    if (type === 'musique') {
+      var ls = {}; items.forEach(function (x) { if (x.liste) ls[x.liste] = 1; });
+      var fl = ls[ETAT.filtreListe] ? ETAT.filtreListe : '';
+      var puces = Object.keys(ls).length ? '<div class="c-puces"><button class="c-puce' + (fl ? '' : ' choisie') + '" data-liste="">🎶 Tout</button>' + Object.keys(ls).sort().map(function (n) { return '<button class="c-puce' + (n === fl ? ' choisie' : '') + '" data-liste="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' : '';
+      return puces + items.filter(function (x) { return !fl || x.liste === fl; }).map(function (x) {
+        var l = lienSur(x.lien), img = lienSur(x.image), q = (x.titre || '') + ' ' + (x.artiste || ''), jouable = !!lecteurSrc(x);
+        return '<div class="carte c-musique"><div class="c-tete">' + (img ? '<img class="c-pochette" alt="" src="' + esc(img) + '">' : '<span class="c-pochette vide">🎵</span>') + '<div><b>' + esc(x.titre || 'Musique') + '</b>' + (x.artiste ? '<p>' + esc(x.artiste) + '</p>' : '') +
+          (x.liste ? '<span class="c-etiq">🎶 ' + esc(x.liste) + '</span>' : '') + (x.album ? '<span class="c-etiq">📸 ' + esc(x.album) + '</span>' : '') + '</div></div>' + signe(x) +
+          (jouable ? '<button class="btn gros" data-a="jouer" data-id="' + x.id + '">▶️ Écouter</button><div id="c-son-' + x.id + '"></div>' : '') +
+          (l ? '<a class="btn doux" target="_blank" rel="noopener noreferrer" href="' + esc(l) + '">↗️ Ouvrir dans son application</a>' : (jouable ? '' : '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(spotify(q)) + '">🔎 Chercher sur Spotify</a>')) + actions(x) + '</div>';
+      }).join('');
+    }
     if (type === 'contact') return items.map(function (x) {
       return '<div class="carte"><b>' + esc(x.nom || '') + '</b><p class="petit">' + esc(x.tel || '') + (x.texte ? ' · ' + esc(x.texte) : '') + '</p><a class="btn" href="' + esc(telLien(x.tel)) + '">📞 Appeler</a>' + actions(x) + '</div>';
     }).join('');
     if (type === 'vocal') return items.map(function (x) { return '<div class="carte"><b>' + esc(x.titre || 'Vocal') + '</b>' + signe(x) + '<button class="btn" data-a="ecouter" data-id="' + x.id + '">▶️ Écouter</button><div id="c-son-' + x.id + '"></div>' + actions(x) + '</div>'; }).join('');
     var dossiers = {}; items.forEach(function (x) { (dossiers[x.dossier || 'Divers'] = dossiers[x.dossier || 'Divers'] || []).push(x); });
     return Object.keys(dossiers).sort().map(function (d) {
-      return '<details class="c-dossier" open><summary>📁 ' + esc(d) + ' (' + dossiers[d].length + ')</summary>' + dossiers[d].map(function (x) {
+      var images = dossiers[d].filter(function (x) { return /^image\//.test(x.mime || ''); }).length;
+      return '<details class="c-dossier" open><summary>📁 ' + esc(d) + ' (' + dossiers[d].length + ')</summary>' + (images ? '<button class="btn gros diapo" data-diapo="' + esc(d) + '">🎞️ Diaporama en musique (' + images + ' photo' + (images > 1 ? 's' : '') + ')</button>' : '') + dossiers[d].map(function (x) {
         return '<div class="carte"><b>' + (x.mime === 'application/pdf' ? '📄 ' : '🖼️ ') + esc(x.titre || 'Document') + '</b>' + signe(x) + '<button class="btn" data-a="voir" data-id="' + x.id + '">Ouvrir</button>' + actions(x) + '</div>';
       }).join('') + '</details>';
     }).join('');
@@ -220,6 +241,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-a]'), function (b) {
       b.onclick = function () { var x = parId[b.getAttribute('data-id')]; if (x) agir(b.getAttribute('data-a'), x, type); };
     });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-liste]'), function (b) { b.onclick = function () { ETAT.filtreListe = b.getAttribute('data-liste'); liste('musique'); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-diapo]'), function (b) { b.onclick = function () { diaporama(b.getAttribute('data-diapo'), items); }; });
   }
 
   /* ---------- actions ---------- */
@@ -229,6 +252,11 @@
       appel('retirer', { id: x.id }).then(function (r) { if (r.ok) liste(type); else message(raison(r)); });
     } else if (a === 'ecouter') {
       fichier(x.id).then(function (b) { var z = document.getElementById('c-son-' + x.id); if (!z) return; z.innerHTML = '<audio controls autoplay></audio>'; z.firstChild.src = URL.createObjectURL(b); }).catch(function () { message('Ce vocal ne s’ouvre pas.'); });
+    } else if (a === 'jouer') {
+      var z = document.getElementById('c-son-' + x.id); if (!z) return;
+      if (z.innerHTML) { z.innerHTML = ''; return; }
+      Array.prototype.forEach.call(document.querySelectorAll('[id^="c-son-"]'), function (e) { e.innerHTML = ''; });   /* une seule musique à la fois */
+      z.innerHTML = lecteur(x);
     } else if (a === 'voir') {
       ouvrirDoc(x);
     } else if (a === 'presenter') {
@@ -320,21 +348,120 @@
       '<label>Me le rappeler<select name="rappel"><option value="0">le jour même</option><option value="1" selected>la veille</option><option value="3">3 jours avant</option><option value="7">une semaine avant</option></select></label>',
       function (f) { return appel('ajouter', { type: 'anniv', nom: f.nom.value, jour: +f.jour.value, mois: +f.mois.value, annee: +f.annee.value || 0, rappel: +f.rappel.value }); }, 'anniv');
   }
-  function formMusique() {
-    form('Ajouter une musique', '<label>Titre<input name="titre" maxlength="120" required></label><label>Artiste (facultatif)<input name="artiste" maxlength="120"></label>' +
-      '<button class="btn doux" type="button" id="c-spotify">🔎 Chercher sur Spotify</button>' +
-      '<label>Lien (Spotify, YouTube, Deezer… : touchez « Partager › Copier le lien » puis collez ici)<input name="lien" type="url" inputmode="url" placeholder="https://open.spotify.com/…"></label>',
+  /* ---------- musique : chercher dans l'app (catalogue public gratuit), coller n'importe quel lien, écouter ici ---------- */
+  function lecteurSrc(x) {
+    if (x && x.deezer) return 'https://widget.deezer.com/widget/auto/track/' + Math.floor(+x.deezer);
+    var l = lienSur(x && x.lien), m;
+    if ((m = l.match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(track|album|playlist|episode)\/([A-Za-z0-9]{10,40})/))) return 'https://open.spotify.com/embed/' + m[1] + '/' + m[2];
+    if ((m = l.match(/^https:\/\/(?:www\.|m\.|music\.)?youtube\.com\/watch\?(?:[^#]*&)?v=([\w-]{11})/) || l.match(/^https:\/\/youtu\.be\/([\w-]{11})/))) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+    if ((m = l.match(/^https:\/\/(?:www\.)?deezer\.com\/(?:[a-z]{2}\/)?(track|album|playlist)\/(\d{1,13})/))) return 'https://widget.deezer.com/widget/auto/' + m[1] + '/' + m[2];
+    return '';
+  }
+  function lecteur(x) {
+    var s = lecteurSrc(x); if (!s) return '';
+    var h = /youtube/.test(s) ? 220 : /\/(album|playlist)\//.test(s) ? 360 : 152;
+    return '<iframe class="c-lecteur" title="Lecteur de musique" src="' + esc(s) + '" height="' + h + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+  function formMusique(items) {
+    var ls = {}; (items || []).forEach(function (x) { if (x.liste) ls[x.liste] = 1; });
+    form('Ajouter une musique',
+      '<div class="carte c-cherche"><label>🔎 Une chanson, un artiste<input id="c-q" type="search" enterkeyhint="search" maxlength="100" placeholder="Ex. Aznavour, La bohème" autocomplete="off"></label>' +
+      '<button class="btn gros" type="button" id="c-chercher">🔎 Chercher</button><div id="c-res"></div></div>' +
+      '<label>Ranger dans ma liste (facultatif)<input name="liste" list="c-listes" maxlength="60" placeholder="Ex. Pour danser, Pour me détendre"></label><datalist id="c-listes">' + Object.keys(ls).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>' +
+      '<label>Jouer avec l’album photos (facultatif)<select name="album" id="c-album"><option value="">— aucun —</option></select></label>' +
+      '<details class="c-plus"><summary>🔗 J’ai un lien (Spotify, YouTube, Deezer…)</summary><p class="petit">Dans l’application de musique : « Partager », puis « Copier le lien », puis collez ici.</p>' +
+      '<label>Lien<input name="lien" type="url" inputmode="url" placeholder="https://open.spotify.com/…"></label><button class="btn doux" type="button" id="c-lire-lien">✨ Trouver le titre tout seul</button>' +
+      '<label>Titre<input name="titre" maxlength="120"></label><label>Artiste (facultatif)<input name="artiste" maxlength="120"></label>' +
+      '<a class="btn doux" id="c-spotify" target="_blank" rel="noopener noreferrer" href="' + esc(spotify('')) + '">🟢 Ouvrir Spotify pour chercher</a></details>' +
+      '<input type="hidden" name="deezer"><input type="hidden" name="image">',
       function (f) {
         var l = f.lien.value.trim(); if (l && !lienSur(l)) return Promise.resolve({ ok: false, reason: 'lien' });
-        return appel('ajouter', { type: 'musique', titre: f.titre.value, artiste: f.artiste.value, lien: l });
+        return appel('ajouter', { type: 'musique', titre: f.titre.value, artiste: f.artiste.value, lien: l, liste: f.liste.value, album: f.album.value, deezer: +f.deezer.value || 0, image: f.image.value });
       }, 'musique');
-    RAISONS.lien = 'Le lien doit commencer par https://';
-    $('#c-spotify').onclick = function () { var f = $('#c-form'); window.open(spotify(f.titre.value + ' ' + f.artiste.value), '_blank', 'noopener'); };
+    appel('liste?type=doc').then(function (r) {   /* les albums = les dossiers de photos */
+      var sel = $('#c-album'); if (!sel || !r || !r.ok) return;
+      var ds = {}; r.items.forEach(function (x) { if (/^image\//.test(x.mime || '')) ds[x.dossier || 'Divers'] = 1; });
+      sel.innerHTML += Object.keys(ds).sort().map(function (d) { return '<option>' + esc(d) + '</option>'; }).join('');
+    });
+    var trouves = [];
+    function chercher() {
+      var q = $('#c-q').value.trim(), z = $('#c-res'); if (q.length < 2) { message('Écrivez au moins deux lettres.'); return; }
+      z.innerHTML = '<p>Je cherche…</p>'; message('');
+      appel('chercher?q=' + encodeURIComponent(q)).then(function (r) {
+        if (!r.ok) { z.innerHTML = ''; message(raison(r)); return; }
+        trouves = r.resultats || [];
+        z.innerHTML = trouves.length ? trouves.map(function (t, i) {
+          var img = lienSur(t.image);
+          return '<div class="carte c-musique"><div class="c-tete">' + (img ? '<img class="c-pochette" alt="" src="' + esc(img) + '">' : '<span class="c-pochette vide">🎵</span>') + '<div><b>' + esc(t.titre) + '</b><p>' + esc(t.artiste || '') + '</p></div></div>' +
+            '<div class="c-actions"><button class="btn doux" type="button" data-extrait="' + i + '">▶️ Écouter un peu</button><button class="btn" type="button" data-prendre="' + i + '">➕ Je la garde</button></div><div id="c-ext-' + i + '"></div></div>';
+        }).join('') : '<p class="petit">Rien trouvé. Essayez avec un autre mot.</p>';
+        Array.prototype.forEach.call(document.querySelectorAll('[data-extrait]'), function (b) {
+          b.onclick = function () { var i = +b.getAttribute('data-extrait'), e = $('#c-ext-' + i); if (!e) return; var plein = !!e.innerHTML; Array.prototype.forEach.call(document.querySelectorAll('[id^="c-ext-"]'), function (k) { k.innerHTML = ''; }); if (!plein) e.innerHTML = lecteur(trouves[i]); };
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-prendre]'), function (b) {
+          b.onclick = function () {
+            var t = trouves[+b.getAttribute('data-prendre')], f = $('#c-form'); if (!t || !f) return; b.disabled = true; message('J’ajoute…');
+            appel('ajouter', { type: 'musique', titre: t.titre, artiste: t.artiste, deezer: t.deezer, image: t.image || '', liste: f.liste.value, album: f.album.value }).then(function (r) {
+              if (r && r.ok) { X.parler('C’est ajouté : ' + t.titre); liste('musique'); } else { b.disabled = false; message(raison(r)); }
+            });
+          };
+        });
+      });
+    }
+    $('#c-chercher').onclick = chercher;
+    $('#c-q').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); chercher(); } };
+    $('#c-lire-lien').onclick = function () {
+      var f = $('#c-form'), l = f.lien.value.trim(); if (!lienSur(l)) { message(raison({ reason: 'lien' })); return; }
+      message('Je regarde le lien…');
+      appel('titre?lien=' + encodeURIComponent(l)).then(function (r) {
+        if (!r.ok) { message(raison(r)); return; }
+        if (r.titre && !f.titre.value) f.titre.value = r.titre; if (r.artiste && !f.artiste.value) f.artiste.value = r.artiste;
+        if (r.deezer) f.deezer.value = r.deezer; if (r.image) f.image.value = r.image;
+        message('Titre trouvé. Touchez « Enregistrer ».');
+      });
+    };
+    var ouvrirSpotify = $('#c-spotify');
+    ouvrirSpotify.onclick = function () { var f = $('#c-form'); ouvrirSpotify.href = spotify(($('#c-q').value || f.titre.value + ' ' + f.artiste.value).trim()); };
   }
   function formContact() {
     form('Nouveau contact', '<label>Prénom et nom<input name="nom" maxlength="120" required></label><label>Téléphone<input name="tel" type="tel" inputmode="tel" required></label>' +
       '<label>Note (facultatif)<input name="texte" maxlength="200" placeholder="Médecin, voisine…"></label>',
       function (f) { return appel('ajouter', { type: 'contact', nom: f.nom.value, tel: f.tel.value, texte: f.texte.value }); }, 'contact');
+    /* Prendre un contact du téléphone : sélecteur du téléphone s'il existe (Android), sinon fiche .vcf (iPhone : Contacts › Partager le contact › Enregistrer dans Fichiers). */
+    var f0 = $('#c-form'), aide = document.createElement('div');
+    var picker = !!(navigator.contacts && navigator.contacts.select);
+    aide.innerHTML = (picker ? '<button class="btn doux" type="button" id="c-tel-picker">📱 Prendre dans mes contacts</button>' : '') +
+      '<label class="btn doux" id="c-tel-vcf-l">📇 Choisir une fiche contact<input type="file" id="c-tel-vcf" accept=".vcf,text/vcard,text/x-vcard" hidden></label>';
+    f0.insertBefore(aide, f0.firstChild);
+    function remplir(nom, tel) {
+      if (nom) f0.nom.value = String(nom).slice(0, 120);
+      if (tel) f0.tel.value = String(tel).slice(0, 40);
+      message(nom || tel ? 'Contact repris. Vérifiez puis touchez « Enregistrer ».' : 'Aucun nom ni numéro dans ce contact.');
+    }
+    if (picker) $('#c-tel-picker').onclick = function () {
+      navigator.contacts.select(['name', 'tel'], { multiple: false }).then(function (l) {
+        var c = l && l[0]; if (!c) return;
+        remplir((c.name || [])[0], (c.tel || [])[0]);
+      }).catch(function () { message('Le téléphone n’a pas donné de contact.'); });
+    };
+    $('#c-tel-vcf').onchange = function () {
+      var fi = this.files && this.files[0]; if (!fi) return;
+      if (fi.size > 200000) { message('Ce fichier est trop gros pour une fiche contact.'); return; }
+      fi.text().then(function (t) { var c = lireVcard(t); remplir(c.nom, c.tel); }).catch(function () { message('Cette fiche ne se lit pas.'); });
+    };
+  }
+  /* Lit le premier contact d'une fiche vCard : nom (FN, sinon N) et premier téléphone (portable d'abord). */
+  function lireVcard(t) {
+    var lignes = String(t || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').split(/\r?\n/), nom = '', n = '', tels = [];
+    for (var i = 0; i < lignes.length; i++) {
+      var l = lignes[i], p = l.indexOf(':'); if (p < 0) continue;
+      var cle = l.slice(0, p).toUpperCase().replace(/^ITEM\d+\./, ''), val = l.slice(p + 1).trim();
+      if (/^END:VCARD/i.test(l) && (nom || n || tels.length)) break;
+      if (/^FN(;|$)/.test(cle)) nom = val.replace(/\\,/g, ',').replace(/\\;/g, ';');
+      else if (/^N(;|$)/.test(cle)) { var m = val.split(';'); n = [m[1], m[0]].filter(Boolean).join(' '); }
+      else if (/^TEL(;|$)/.test(cle)) { var v = val.replace(/^tel:/i, '').replace(/[^\d+ ().-]/g, '').trim(); if (v) tels[/CELL|MOBILE|IPHONE/.test(cle) ? 'unshift' : 'push'](v); }
+    }
+    return { nom: (nom || n).trim(), tel: tels[0] || '' };
   }
   function formDoc(items) {
     var ds = {}; (items || []).forEach(function (x) { ds[x.dossier || 'Divers'] = 1; });
@@ -372,6 +499,76 @@
   }
 
   /* Kevin et les membres, avec le numéro de leur compte (pour « Appeler » et pour remplir les réglages tout seuls) */
+  /* ---------- messages directs entre les membres (seules les deux personnes du message le voient) ---------- */
+  function messages(silencieux) {
+    ETAT.ecran = 'message'; ETAT.recharger = function (s) { if (ETAT.ecran === 'message') messages(s); };
+    if (!silencieux) cadre(NOMS.message, '<p>Un instant…</p>');
+    Promise.all([appel('liste?type=message'), famille()]).then(function (t) {
+      var r = t[0], f = t[1];
+      if (ETAT.ecran !== 'message') return;
+      if (silencieux && document.querySelector('[data-saisie]')) return;
+      if (!r || !r.ok) { cadre(NOMS.message, ''); message(raison(r)); return; }
+      var gens = f && f.ok ? f.personnes.filter(function (p) { return !p.moi; }) : [];
+      var nonLu = {}; r.items.forEach(function (x) { if (x.pourMoi && !x.lu) nonLu[x.de] = (nonLu[x.de] || 0) + 1; });
+      if (!gens.some(function (p) { return p.nom === ETAT.pour; })) ETAT.pour = (gens.filter(function (p) { return nonLu[p.nom]; })[0] || gens[0] || {}).nom || '';
+      var avec = ETAT.pour;
+      var fil = r.items.filter(function (x) { return x.mien ? x.pour === avec : x.de === avec; }).reverse();
+      var choix = '<div class="c-puces">' + gens.map(function (p) { return '<button class="c-puce' + (p.nom === avec ? ' choisie' : '') + '" data-avec="' + esc(p.nom) + '">' + esc(p.nom) + (nonLu[p.nom] ? ' <span class="c-pastille">' + nonLu[p.nom] + '</span>' : '') + '</button>'; }).join('') + '</div>';
+      var bulles = fil.length ? fil.map(function (x) {
+        return '<div class="c-bulle ' + (x.mien ? 'moi' : 'eux') + '"><p class="c-texte">' + esc(x.texte || '') + '</p><p class="petit">' + esc(quand(x.cree, true)) + (x.mien ? (x.lu ? ' · lu ✓✓' : ' · envoyé ✓') : '') + '</p>' +
+          '<div class="c-mini"><button class="btn doux" data-m="lire" data-id="' + x.id + '" aria-label="Écouter">🔊</button><button class="btn doux" data-m="retirer" data-id="' + x.id + '" aria-label="Retirer">🗑️</button></div></div>';
+      }).join('') : '<p class="petit c-vide">Pas encore de message avec ' + esc(avec || 'votre famille') + '. Écrivez le premier !</p>';
+      cadre(NOMS.message, (gens.length ? choix : '<p class="petit">Personne d’autre dans la famille pour l’instant.</p>') + '<div id="c-fil" class="c-fil">' + bulles + '</div>' +
+        (avec ? '<form id="c-ecrire" class="c-ecrire"><label>Message pour ' + esc(avec) + '<textarea name="texte" rows="3" maxlength="1000" placeholder="Bonjour…"></textarea></label><button class="btn gros" type="submit">💌 Envoyer à ' + esc(avec) + '</button></form>' : ''));
+      var parId = {}; r.items.forEach(function (x) { parId[x.id] = x; });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-avec]'), function (b) { b.onclick = function () { ETAT.pour = b.getAttribute('data-avec'); messages(true); }; });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-m]'), function (b) {
+        b.onclick = function () {
+          var x = parId[b.getAttribute('data-id')]; if (!x) return;
+          if (b.getAttribute('data-m') === 'lire') { X.parler((x.mien ? 'Vous avez écrit : ' : x.de + ' vous a écrit : ') + (x.texte || '')); return; }
+          if (!confirm('Retirer ce message ?')) return;
+          appel('retirer', { id: x.id }).then(function (a) { if (a.ok) messages(true); else message(raison(a)); });
+        };
+      });
+      var fe = $('#c-ecrire'), zone = fe && fe.texte;
+      if (zone) { zone.oninput = function () { if (zone.value) fe.setAttribute('data-saisie', '1'); else fe.removeAttribute('data-saisie'); }; }
+      if (fe) fe.onsubmit = function (e) {
+        e.preventDefault(); var b = fe.querySelector('[type=submit]'), t = zone.value.trim(); if (!t) { message(raison({ reason: 'vide' })); return; }
+        b.disabled = true; message('Envoi…');
+        appel('ajouter', { type: 'message', pour: avec, texte: t }).then(function (a) { if (a && a.ok) { fe.removeAttribute('data-saisie'); message('Envoyé ✓'); messages(true); } else { b.disabled = false; message(raison(a)); } });
+      };
+      var z = $('#c-fil'); if (z) z.scrollTop = z.scrollHeight;
+      /* ce qui m'était adressé est maintenant lu (l'auteur verra « lu ✓✓ ») ; les messages lus à voix haute s'ils sont nouveaux */
+      var neufs = fil.filter(function (x) { return x.pourMoi && !x.lu; });
+      if (neufs.length) X.parler(neufs.map(function (x) { return x.de + ' vous a écrit : ' + (x.texte || ''); }).join('. '));
+      neufs.forEach(function (x) { appel('lu', { id: x.id }); });
+      suivre(ETAT.recharger);
+    });
+  }
+
+  /* ---------- diaporama d'un album photos, avec la musique choisie pour cet album ---------- */
+  function diaporama(dossier, items) {
+    var photos = (items || []).filter(function (x) { return (x.dossier || 'Divers') === dossier && /^image\//.test(x.mime || ''); });
+    if (!photos.length) return;
+    message('Je prépare le diaporama…');
+    var fini = false, i = 0, urls = [], minuteur = 0;
+    Promise.all([Promise.all(photos.map(function (x) { return fichier(x.id).then(function (b) { return URL.createObjectURL(b); }).catch(function () { return ''; }); })), appel('liste?type=musique')]).then(function (t) {
+      urls = t[0].filter(Boolean); message('');
+      if (!urls.length) { message('Ces photos ne s’ouvrent pas.'); return; }
+      var mus = t[1] && t[1].ok ? t[1].items.filter(function (x) { return x.album === dossier && lecteurSrc(x); }) : [];
+      var d = plein('<img alt="" class="c-diapo" id="c-diapo-img" src="' + urls[0] + '"><p class="grand c-diapo-titre">' + esc(dossier) + '</p>' +
+        '<div class="c-diapo-boutons"><button class="btn doux" id="c-diapo-av" aria-label="Photo d’avant">◀</button><button class="btn doux" id="c-diapo-pause">⏸ Pause</button><button class="btn doux" id="c-diapo-ap" aria-label="Photo suivante">▶</button></div>' +
+        (mus.length ? '<div class="c-diapo-son">' + lecteur(mus[0]) + '</div>' : '<p class="petit">Pour de la musique ici : dans « Musique », choisissez cet album.</p>'));
+      var img = d.querySelector('#c-diapo-img');
+      function montrer(k) { i = (k + urls.length) % urls.length; img.classList.remove('entre'); void img.offsetWidth; img.src = urls[i]; img.classList.add('entre'); }
+      function lancer() { clearInterval(minuteur); minuteur = setInterval(function () { if (fini || !document.body.contains(d)) { clearInterval(minuteur); urls.forEach(function (u) { URL.revokeObjectURL(u); }); return; } montrer(i + 1); }, 7000); }
+      d.querySelector('#c-diapo-av').onclick = function () { montrer(i - 1); lancer(); };
+      d.querySelector('#c-diapo-ap').onclick = function () { montrer(i + 1); lancer(); };
+      d.querySelector('#c-diapo-pause').onclick = function () { if (minuteur) { clearInterval(minuteur); minuteur = 0; this.textContent = '▶ Reprendre'; } else { lancer(); this.textContent = '⏸ Pause'; } };
+      d.querySelector('.fermer').addEventListener('click', function () { fini = true; clearInterval(minuteur); });
+      lancer();
+    });
+  }
   function famille() {
     if (!surDomaine()) return Promise.resolve({ ok: false });
     if (ETAT.famille && Date.now() - ETAT.familleQuand < 5 * 60 * 1000) return Promise.resolve(ETAT.famille);
@@ -381,5 +578,5 @@
     });
   }
 
-  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, famille: famille };
+  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc };
 })();

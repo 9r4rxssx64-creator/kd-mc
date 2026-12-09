@@ -3,7 +3,8 @@
  * un nom déclaré sans code, un homonyme dans l'autre ordre, un compte en attente : refusés ; tout est CHIFFRÉ en base et dans le stockage ;
  * notes, rendez-vous, fichiers : ajouter / lire / modifier / retirer ; limites ; origine du domaine exigée ; coût borné.
  * 9.12 : anniversaires (rappel), musique (lien https), contacts (numéro propre), famille (téléphones des fiches), ligne « clair: » chiffrée à la lecture.
- * SABOTAGE=prouve|lien|chiffre|admin|clair|anniv|famille → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
+ * 9.12 (refonte) : messages directs à deux (même Kevin ne lit pas ceux des autres), musique (liste, album, Deezer), recherche et titre d'un lien (sites permis seulement).
+ * SABOTAGE=prouve|lien|chiffre|admin|clair|anniv|famille|message|messageLu|titre → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -22,6 +23,9 @@ if (SAB) {
   if (SAB === 'clair') code = code.replace("await faire(db, 'UPDATE carnet_items SET data = ? WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + x.id)), x.id);", '');
   if (SAB === 'anniv') code = code.replace("!cleAnniv(c.jour, c.mois) ? 'date' : ''", "''");
   if (SAB === 'famille') code = code.replace("      if (!x.uid) continue;\n", '');
+  if (SAB === 'message') code = code.replace("WHERE type = ? AND retire = 0 AND (auteur = ? OR pour = ?) ORDER BY", "WHERE type = ? AND retire = 0 AND (auteur = ? OR pour = ? OR 1) ORDER BY");
+  if (SAB === 'messageLu') code = code.replace("if (x.pour !== qui.auteur) return J({ ok: false, reason: 'pas_destinataire' }, 403); ", '');
+  if (SAB === 'titre') code = code.replace("if (!o) return J({ ok: false, reason: 'site' }, 400);", "if (!o) return J({ ok: true, titre: String(await (await f(lien)).text()).slice(0, 9) });");
   if (SAB === 'admin') code = code.replace("if (!qui.admin) return J({ ok: false, reason: 'admin_requis' }, 401);", '');
   if (code === avant) { console.log('SABOTAGE inconnu ou sans effet : ' + SAB); process.exit(2); }
   const f = join(mkdtempSync(join(tmpdir(), 'carnet-sab-')), 'carnet.js'); writeFileSync(f, code); chemin = pathToFileURL(f);
@@ -60,7 +64,17 @@ const gens = {
 };
 const vrais = { 'ana-testeur': 'u-ana', 'bea-essai': 'u-bea' };
 const tels = { kdmc_admin: '+377 06 11 22 33 44', 'u-ana': '06 00 00 00 01<script>' };
-const outils = { qui: async (r) => gens[r.headers.get('x-test')] || null, uidDe: async (nom) => vrais[cleDe(nom)] || '', telDe: async (uid) => tels[uid] || '', now: () => 1765270800000 };
+const appels = [];
+const fauxFetch = async (u) => {
+  appels.push(String(u));
+  const J = (o) => new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json' } });
+  if (String(u).startsWith('https://api.deezer.com/search')) return J({ data: [{ id: 3135556, title: 'Chanson <b>douce</b>', duration: 200, artist: { name: 'Artiste Test' }, album: { cover_medium: 'https://e-cdns-images.dzcdn.net/x.jpg' } }, { id: 0, title: 'sans id' }, { id: 7, title: 'Piège', album: { cover_medium: 'javascript:alert(1)' } }] });
+  if (String(u).startsWith('https://api.deezer.com/track/')) return J({ title: 'Morceau Deezer', artist: { name: 'A' }, album: { cover_medium: 'https://e-cdns-images.dzcdn.net/y.jpg' } });
+  if (String(u).startsWith('https://open.spotify.com/oembed')) return J({ title: 'Titre Spotify', thumbnail_url: 'https://i.scdn.co/image/z' });
+  if (String(u).startsWith('https://www.youtube.com/oembed')) return J({ title: 'Titre YouTube', author_name: 'Chaîne' });
+  return new Response('SECRET-INTERNE', { status: 200 });
+};
+const outils = { qui: async (r) => gens[r.headers.get('x-test')] || null, uidDe: async (nom) => vrais[cleDe(nom)] || '', telDe: async (uid) => tels[uid] || '', now: () => 1765270800000, fetch: fauxFetch };
 const O = 'https://carnet.kd-mc.com';
 async function ap(qui, chemin, { methode = 'GET', corps, origine = O, entetes = {} } = {}) {
   const h = Object.assign({ 'x-test': qui || '', origin: origine }, entetes);
@@ -166,6 +180,32 @@ ok(!s.prepare("SELECT data FROM carnet_items WHERE type = 'contact'").all().some
   ok(f.personnes.find((x) => x.nom === 'Ana TESTEUR').tel === '06 00 00 00 01', 'numéro d\'un membre nettoyé (rien d\'autre que chiffres)', f.personnes);
   ok(f.personnes.find((x) => x.nom === 'Béa Essai').moi === true && f.personnes.length === 3, 'famille : les membres reliés seulement, « moi » marqué', f.personnes); }
 ok((await ap('homo', 'famille')).st === 403 && (await ap('', 'famille')).st === 401, 'famille : fermée aux autres comptes et aux inconnus');
+
+console.log('6c. Messages directs, musique, recherche');
+{ const x = await post('ana', 'ajouter', { type: 'message', pour: 'Béa Essai', texte: 'Coucou Béa' }); ok(x.j.ok, 'Ana écrit à Béa', x.j); }
+{ const x = await post('ana', 'ajouter', { type: 'message', pour: 'Kevin', texte: 'Coucou Kevin' }); ok(x.j.ok, 'Ana écrit à Kevin'); }
+ok((await post('ana', 'ajouter', { type: 'message', pour: 'Ana TESTEUR', texte: 'moi' })).j.reason === 'soi_meme', 'pas de message à soi-même');
+ok((await post('ana', 'ajouter', { type: 'message', pour: 'Zed INCONNU', texte: 'x' })).j.reason === 'destinataire', 'pas de message à quelqu\'un hors du carnet');
+ok((await post('ana', 'ajouter', { type: 'message', pour: 'Kevin', texte: '  ' })).st === 400, 'message vide refusé');
+{ const l = (await ap('bea', 'liste?type=message')).j.items; ok(l.length === 1 && l[0].texte === 'Coucou Béa' && l[0].de === 'Ana TESTEUR' && l[0].pourMoi === true && l[0].lu === false, 'Béa ne voit QUE le message qui lui est adressé', l); }
+{ const l = (await ap('kev', 'liste?type=message')).j.items; ok(l.length === 1 && l[0].texte === 'Coucou Kevin', 'même Kevin ne lit pas le message d\'Ana à Béa', l); }
+ok((await ap('bea', 'nonlus')).j.n === 1 && (await ap('kev', 'nonlus')).j.n === 1 && (await ap('ana', 'nonlus')).j.n === 0, 'pastille : un message non lu chacun');
+{ const id = (await ap('bea', 'liste?type=message')).j.items[0].id;
+  ok((await post('ana', 'lu', { id })).st === 403, 'l\'auteur ne marque pas « lu » à la place du destinataire');
+  ok((await post('kev', 'lu', { id })).st === 404 && (await post('kev', 'retirer', { id })).st === 404, 'Kevin ne touche pas un message qui n\'est pas à lui');
+  ok((await post('bea', 'modifier', { id, texte: 'x' })).st === 403, 'un message ne se modifie pas');
+  ok((await post('bea', 'lu', { id })).j.ok && (await ap('bea', 'nonlus')).j.n === 0, 'Béa le lit : pastille à 0');
+  ok((await post('bea', 'retirer', { id })).j.ok && (await ap('ana', 'liste?type=message')).j.items.length === 1, 'le destinataire peut effacer la conversation'); }
+ok(!/Coucou/.test(s.prepare("SELECT data FROM carnet_items WHERE type = 'message'").all().map((x) => x.data).join(' ')), 'messages chiffrés en base');
+{ const x = await post('bea', 'ajouter', { type: 'musique', titre: 'Douce', artiste: 'X', deezer: 3135556, liste: 'Pour se détendre', album: 'Vacances', image: 'https://e-cdns-images.dzcdn.net/x.jpg' }); ok(x.j.ok, 'musique trouvée ajoutée (liste + album)');
+  const m = (await ap('ana', 'liste?type=musique')).j.items.find((y) => y.id === x.j.id); ok(m.liste === 'Pour se détendre' && m.album === 'Vacances' && m.deezer === 3135556, 'liste, album et numéro gardés', m); }
+ok((await post('bea', 'ajouter', { type: 'musique', deezer: 42 })).j.ok, 'un numéro seul suffit');
+{ const c = await ap('ana', 'chercher?q=douce'); ok(c.j.ok && c.j.resultats.length === 2 && c.j.resultats[0].deezer === 3135556 && c.j.resultats[0].image.startsWith('https://') && c.j.resultats[1].image === '', 'recherche : résultats nettoyés (sans numéro jetés, image non https vidée)', c.j); }
+ok((await ap('ana', 'chercher?q=d')).st === 400 && (await ap('homo', 'chercher?q=douce')).st === 403 && (await ap('', 'chercher?q=douce')).st === 401, 'recherche : membres seulement, 2 lettres au moins');
+ok((await ap('ana', 'titre?lien=' + encodeURIComponent('https://open.spotify.com/track/abc'))).j.titre === 'Titre Spotify', 'titre d\'un lien Spotify');
+ok((await ap('ana', 'titre?lien=' + encodeURIComponent('https://youtu.be/abc'))).j.titre === 'Titre YouTube', 'titre d\'un lien YouTube');
+ok((await ap('ana', 'titre?lien=' + encodeURIComponent('https://www.deezer.com/fr/track/123'))).j.deezer === 123, 'titre d\'un lien Deezer');
+{ const n = appels.length; const t = await ap('ana', 'titre?lien=' + encodeURIComponent('https://interne.example/secret')); ok(t.st === 400 && appels.length === n, 'autre site : refusé SANS que le domaine aille le lire', t.j); }
 
 console.log('7. Kevin délie et retire');
 ok((await post('kev', 'admin/delier', { nom: 'Ana TESTEUR' })).j.ok, 'délier');

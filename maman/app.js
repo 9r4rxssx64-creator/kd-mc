@@ -61,9 +61,40 @@
     $('#r').onclick = accueil;
   }
   function musique() {
+    var C = window.MonCarnetCommun;   /* membre de la famille : la musique partagée (chercher, écouter ici, listes) */
+    if (C && C.moi) { C.moi().then(function (r) { if (r && r.membre) C.liste('musique'); else musiqueIci(); }); return; }
+    musiqueIci();
+  }
+  function musiqueIci() {
     var l = D.musiques.filter(function (m) { return /^https?:\/\//i.test(m.url); });
     vue('<h1>Ma musique</h1>' + (l.length ? l.map(function (m) { return '<a class="btn" target="_blank" rel="noopener" href="' + esc(m.url) + '" style="text-decoration:none">▶ ' + esc(m.titre) + '</a>'; }).join('') : '<div class="carte">Pas encore de musique. Votre proche peut en ajouter.</div>') + '<button class="btn" id="r">Retour</button>');
     $('#r').onclick = accueil;
+  }
+
+  /* ---------- bouger un peu, assis : des gestes doux, lus à voix haute, un minuteur par geste ---------- */
+  var GESTES = [
+    { t: 'Les épaules', d: 'Montez les épaules vers les oreilles, puis relâchez doucement. Cinq fois.', s: 25 },
+    { t: 'Les bras', d: 'Levez un bras vers le ciel, puis l’autre. Comme pour cueillir une pomme.', s: 30 },
+    { t: 'Les mains', d: 'Ouvrez grand les mains, puis fermez les poings. Dix fois, tranquillement.', s: 20 },
+    { t: 'La tête', d: 'Tournez doucement la tête à droite, puis à gauche. Sans forcer.', s: 20 },
+    { t: 'Les jambes', d: 'Tendez une jambe devant vous, puis reposez-la. Puis l’autre jambe.', s: 30 },
+    { t: 'Les pieds', d: 'Pointes des pieds en l’air, puis talons en l’air. Comme une marche sur place.', s: 25 },
+    { t: 'Respirer', d: 'Inspirez par le nez en gonflant le ventre, soufflez doucement par la bouche.', s: 30 }
+  ];
+  function bouger(i) {
+    i = i || 0; clearInterval(bouger.m);
+    if (i >= GESTES.length) { if (D.jours.indexOf(aujourdhui()) < 0) { D.jours.push(aujourdhui()); sauver(); } vue('<h1>Bravo !</h1><div class="bravo">🎉 Tous les gestes sont faits.</div><p class="q">Buvez un verre d’eau.</p><button class="btn gros" id="r">Retour</button>'); parler('Bravo ! Tous les gestes sont faits. Pensez à boire un verre d’eau.'); $('#r').onclick = accueil; return; }
+    var g = GESTES[i], reste = g.s;
+    vue('<div class="haut"><h1>🪑 Bouger un peu</h1><button class="btn doux" id="r">Retour</button></div><p class="petit">Restez bien assise. Si ça tire ou fait mal : on arrête.</p>' +
+      '<div class="carte geste"><p class="petit">Geste ' + (i + 1) + ' sur ' + GESTES.length + '</p><h2>' + esc(g.t) + '</h2><p class="q">' + esc(g.d) + '</p><div class="grand-heure" id="chrono">' + reste + '</div><div class="barre"><i id="avance" style="width:0"></i></div></div>' +
+      '<button class="btn gros" id="suiv">Geste suivant ▶</button><button class="btn doux" id="redire">🔊 Redire</button>');
+    parler(g.t + '. ' + g.d);
+    $('#r').onclick = function () { clearInterval(bouger.m); accueil(); }; $('#suiv').onclick = function () { bouger(i + 1); }; $('#redire').onclick = function () { parler(g.d); };
+    bouger.m = setInterval(function () {
+      var c = document.getElementById('chrono'); if (!c) { clearInterval(bouger.m); return; }
+      reste--; c.textContent = Math.max(0, reste); document.getElementById('avance').style.width = Math.round(100 * (g.s - reste) / g.s) + '%';
+      if (reste <= 0) { clearInterval(bouger.m); parler('Très bien.'); }
+    }, 1000);
   }
 
   /* ---------- écrans ---------- */
@@ -78,24 +109,24 @@
   var J = null; // les jeux (jeux.js), branchés plus bas
   function accueil() {
     var d = new Date(), fait = D.jours.indexOf(aujourdhui()) >= 0;
-    vue('<div class="haut"><h1>Bonjour' + (D.prenom ? ' ' + esc(D.prenom) : '') + '</h1><button class="btn doux" id="aide-btn" aria-label="Réglages">⚙</button></div>' +
+    vue('<div class="haut"><h1>' + (d.getHours() < 18 ? '☀️ Bonjour' : '🌙 Bonsoir') + (D.prenom ? ' ' + esc(D.prenom) : '') + '</h1><button class="btn doux" id="aide-btn" aria-label="Réglages">⚙</button></div>' +
       '<button class="btn gros maintenant" id="mnt"><span class="petit-titre">Maintenant</span>' + JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + '<br><small>' + moment() + '</small></button>' +
       (rdvAVenir()[0] ? '<div class="carte rappel"><b>Prochain rendez-vous</b> : ' + esc(libelleJour(rdvAVenir()[0].d)) + (rdvAVenir()[0].h ? ' à ' + esc(rdvAVenir()[0].h) : '') + ' — ' + esc(rdvAVenir()[0].t) + '</div>' : '') +
       (prochainRappel() ? '<div class="carte rappel"><b>À ' + esc(prochainRappel().heure) + '</b> : ' + esc(prochainRappel().texte) + '</div>' : '') +
+      '<div id="commun-tuile"></div>' +
       '<h2>⭐ Mes jeux préférés</h2><div class="tuiles deux"><button class="tuile fav" id="j-sudoku"><span class="ico">🔢</span>Sudoku</button><button class="tuile fav" id="j-mots"><span class="ico">✏️</span>Mots croisés</button></div>' +
       '<h2>Tous les jeux</h2><div class="tuiles">' + J.CATEGORIES.map(function (c) { return '<button class="tuile" data-cat="' + esc(c.id) + '"><span class="ico">' + c.ico + '</span>' + esc(c.nom) + '</button>'; }).join('') + '</div>' +
-      '<div id="commun-tuile"></div>' +
+      '<button class="btn bouger" id="bou">🪑 Bouger un peu (assise)</button>' +
       '<button class="btn" id="go">' + (fait ? 'Encore un petit exercice' : 'Mon exercice du jour') + '</button>' +
       '<button class="btn" id="souv">Mes souvenirs</button>' +
       '<button class="btn" id="qui">Qui est qui</button>' +
       '<button class="btn" id="agd">Mes rendez-vous</button>' +
-      '<button class="btn" id="mus">Ma musique</button>' +
-      (D.contact.tel ? '<a class="btn" href="tel:' + esc(D.contact.tel.replace(/[^0-9+]/g, '')) + '" style="text-decoration:none">Appeler ' + esc(D.contact.nom || 'mon proche') + '</a>' : '') +
-      '<button class="btn doux" id="prog">Ce que ' + esc(D.aidant || 'mon proche') + ' voit</button>');
+      '<button class="btn" id="mus">🎵 Ma musique</button>' +
+      (D.contact.tel ? '<a class="btn appeler" href="tel:' + esc(D.contact.tel.replace(/[^0-9+]/g, '')) + '" style="text-decoration:none">📞 Appeler ' + esc(D.contact.nom || 'mon proche') + '</a>' : ''));
     $('#mnt').onclick = J.maintenant;
     $('#j-sudoku').onclick = function () { J.ouvrirJeu('sudoku'); }; $('#j-mots').onclick = function () { J.ouvrirJeu('mots'); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (b) { b.onclick = function () { J.ouvrirCategorie(b.getAttribute('data-cat')); }; });
-    $('#go').onclick = seance; $('#souv').onclick = function () { souvenirs(0); }; $('#qui').onclick = quiEstQui; $('#agd').onclick = agenda; $('#mus').onclick = musique; $('#prog').onclick = progres; $('#aide-btn').onclick = reglages;
+    $('#go').onclick = seance; $('#souv').onclick = function () { souvenirs(0); }; $('#qui').onclick = quiEstQui; $('#agd').onclick = agenda; $('#mus').onclick = musique; $('#bou').onclick = function () { bouger(0); }; $('#aide-btn').onclick = reglages;
     if (window.MonCarnetCommun) window.MonCarnetCommun.tuile(document.getElementById('commun-tuile'));
   }
 
@@ -187,8 +218,7 @@
     var par = {}; D.journal.slice(-60).forEach(function (e) { par[e.dom] = par[e.dom] || [0, 0]; par[e.dom][0] += e.ok; par[e.dom][1]++; });
     var noms = {}; Object.keys(DOMAINES).forEach(function (d) { noms[d] = DOMAINES[d]; }); Object.keys(J.NOMS).forEach(function (d) { if (!noms[d] && par[d]) noms[d] = J.NOMS[d]; });
     var lignes = Object.keys(noms).map(function (d) { return '<li>' + esc(noms[d]) + ' : ' + (par[d] ? 'vous avez joué ' + par[d][1] + ' fois' : 'pas encore joué') + '</li>'; }).join('');
-    vue('<h1>Ce que ' + esc(D.aidant || 'votre proche') + ' voit</h1><div class="notice">' + esc(D.aidant || 'Votre proche') + ' voit seulement : les jours où vous avez joué, et les jeux que vous avez faits. Rien d’autre. Ce n’est pas un examen et ce n’est pas une note.</div><div class="carte"><b>' + dern + ' jour(s)</b> de jeu cette semaine.<br>Au total : ' + j + ' jour(s).</div><ul>' + lignes + '</ul><button class="btn" id="r">Retour</button>');
-    $('#r').onclick = accueil;
+    return '<div class="notice">' + esc(D.aidant || 'Votre proche') + ' voit seulement : les jours où vous avez joué, et les jeux que vous avez faits. Rien d’autre. Ce n’est pas un examen et ce n’est pas une note.</div><div class="carte"><b>' + dern + ' jour(s)</b> de jeu cette semaine.<br>Au total : ' + j + ' jour(s).</div><ul>' + lignes + '</ul>';
   }
 
   /* ---------- réglages (aidant) ---------- */
@@ -208,6 +238,7 @@
       '<h2>Contacts</h2><input type="file" id="vcf" accept=".vcf,text/vcard"><div class="petit">Les noms et numéros du fichier sont gardés sur ce téléphone. Les photos se choisissent plus haut.</div>' +
       '<h2>Musique (' + D.musiques.length + ')</h2><input id="mt" placeholder="Titre (ex. Édith Piaf, La vie en rose)"><input id="mu" placeholder="Lien https:// de la chanson"><button class="btn" id="ma">Ajouter la chanson</button><div id="lm"></div>' +
       '<h2>Prêter ou sauvegarder</h2><button class="btn doux" id="ex">Sauvegarder dans un fichier</button><input type="file" id="im" accept="application/json" style="display:none"><button class="btn doux" id="imb">Reprendre un fichier</button>' +
+      '<details class="c-plus" id="vu"><summary>👀 Ce que ' + esc(D.aidant || 'mes proches') + ' voi' + (D.aidant ? 't' : 'ent') + '</summary>' + progres() + '</details>' +
       '<h2>Données</h2><button class="btn doux" id="ef">Tout effacer sur ce téléphone</button>');
     $('#r').onclick = accueil;
     $('#sv').onclick = function () { D.prenom = $('#pn').value.trim(); D.aidant = $('#an').value.trim(); D.contact = { nom: $('#cn').value.trim(), tel: $('#ct').value.trim() }; sauver(); reglages(); };

@@ -19,9 +19,12 @@
  * Tests : services/kdmc-router/carnet.test.mjs (D1 sur SQLite, R2 simulé, sabotages). */
 
 export const LIMITES = { texteMax: 4000, titreMax: 120, lienMax: 500, liste: 200, fichierMax: 8 * 1024 * 1024, totalMax: 1024 * 1024 * 1024, membres: 12, corpsMax: 16 * 1024 };
-export const TYPES = ['note', 'rdv', 'doc', 'vocal', 'anniv', 'musique', 'contact'];
+export const TYPES = ['note', 'rdv', 'doc', 'vocal', 'anniv', 'musique', 'contact', 'message'];
 /* types écrits par POST ajouter (les fichiers passent par « envoyer ») */
-const TYPES_TEXTE = ['note', 'rdv', 'anniv', 'musique', 'contact'];
+const TYPES_TEXTE = ['note', 'rdv', 'anniv', 'musique', 'contact', 'message'];
+/* recherche de musique et titre d'un lien : services publics gratuits, sans clé ; seule la recherche tapée (ou le lien) part, jamais un nom de la famille */
+const DEEZER = 'https://api.deezer.com';
+const OEMBED = [[/^https:\/\/open\.spotify\.com\//, 'https://open.spotify.com/oembed?url='], [/^https:\/\/(www\.|m\.|music\.)?youtube\.com\/|^https:\/\/youtu\.be\//, 'https://www.youtube.com/oembed?format=json&url=']];
 export const ARBRE = 'https://arbre.kd-mc.com/';
 const ETIQUETTE = 'kdmc-carnet-v1';
 const ORIGINE_DOMAINE = /^https:\/\/([a-z0-9-]+\.)*kd-mc\.com$/i;
@@ -72,8 +75,17 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS carnet_items_type ON carnet_items (type, retire, quand)`,
   `CREATE TABLE IF NOT EXISTS carnet_total (k INTEGER PRIMARY KEY, octets INTEGER NOT NULL DEFAULT 0)`,
 ];
+/* messages directs (9.12) : destinataire et « lu » ; colonnes ajoutées sans toucher aux lignes existantes */
+const AJOUTS = [`ALTER TABLE carnet_items ADD COLUMN pour TEXT NOT NULL DEFAULT ''`, `ALTER TABLE carnet_items ADD COLUMN lu INTEGER NOT NULL DEFAULT 0`];
+const INDEX_POUR = `CREATE INDEX IF NOT EXISTS carnet_items_pour ON carnet_items (pour, lu)`;
 const _prets = new WeakSet();
-async function schema(db) { if (_prets.has(db)) return; for (const s of SCHEMA) await db.prepare(s).run(); _prets.add(db); }
+async function schema(db) {
+  if (_prets.has(db)) return;
+  for (const s of SCHEMA) await db.prepare(s).run();
+  for (const s of AJOUTS) { try { await db.prepare(s).run(); } catch { /* colonne déjà là */ } }
+  await db.prepare(INDEX_POUR).run();
+  _prets.add(db);
+}
 const un = (db, sql, ...p) => db.prepare(sql).bind(...p).first();
 const tous = async (db, sql, ...p) => (await db.prepare(sql).bind(...p).all()).results || [];
 const faire = (db, sql, ...p) => db.prepare(sql).bind(...p).run();
@@ -112,7 +124,12 @@ function contenu(type, b) {
     const an = Number(b.annee); const nom = propre(b.nom || b.titre, LIMITES.titreMax);
     return { titre: nom, nom, jour: Number(b.jour) || 0, mois: Number(b.mois) || 0, annee: Number.isInteger(an) && an >= 1900 && an <= 2100 ? an : 0, rappel: Math.min(Math.max(Number.isFinite(Number(b.rappel)) ? Number(b.rappel) : 1, 0), 30), texte: propre(b.texte, 500) };
   }
-  if (type === 'musique') return { titre, artiste: propre(b.artiste, LIMITES.titreMax), lien: lienPropre(b.lien), texte: propre(b.texte, 500) };
+  if (type === 'musique') {
+    const dz = Number(b.deezer);
+    return { titre, artiste: propre(b.artiste, LIMITES.titreMax), lien: lienPropre(b.lien), texte: propre(b.texte, 500), liste: propre(b.liste, 60), album: propre(b.album, 60),
+      deezer: Number.isInteger(dz) && dz > 0 && dz < 1e13 ? dz : 0, image: lienPropre(b.image) };
+  }
+  if (type === 'message') return { texte: propre(b.texte, 1000) };
   if (type === 'contact') { const nom = propre(b.nom || b.titre, LIMITES.titreMax); return { titre: nom, nom, tel: telPropre(b.tel), texte: propre(b.texte, 500) }; }
   return { titre, texte: propre(b.texte, LIMITES.texteMax), dossier: propre(b.dossier, 60) || 'Divers' };
 }
@@ -120,7 +137,8 @@ function contenu(type, b) {
 function manque(type, c) {
   if (type === 'anniv') return !c.nom ? 'nom' : !cleAnniv(c.jour, c.mois) ? 'date' : '';
   if (type === 'contact') return !c.nom ? 'nom' : !c.tel ? 'tel' : '';
-  if (type === 'musique') return !c.titre && !c.lien ? 'vide' : '';
+  if (type === 'musique') return !c.titre && !c.lien && !c.deezer ? 'vide' : '';
+  if (type === 'message') return !c.texte ? 'vide' : '';
   return !c.titre && !c.texte ? 'vide' : '';
 }
 
@@ -177,7 +195,10 @@ export async function handleCarnet(request, url, env, outils) {
     const ordre = type === 'rdv' || type === 'anniv' ? 'ASC' : 'DESC';
     /* rendez-vous : seulement ceux à venir (ou commencés il y a moins de 2 h), sinon les vieux cachent les prochains */
     const depuis = type === 'rdv' ? now - 2 * 3600 * 1000 : 0;
-    const l = await tous(db, `SELECT id, type, quand, cree, maj, auteur, taille, fichier, data FROM carnet_items WHERE type = ? AND retire = 0 AND quand >= ? ORDER BY quand ${ordre}, id ${ordre} LIMIT ?`, type, depuis, LIMITES.liste);
+    /* messages : seulement ceux que j'ai écrits ou qui me sont adressés (même Kevin ne lit pas ceux des autres) */
+    const l = type === 'message'
+      ? await tous(db, 'SELECT id, type, quand, cree, maj, auteur, pour, lu, taille, fichier, data FROM carnet_items WHERE type = ? AND retire = 0 AND (auteur = ? OR pour = ?) ORDER BY quand DESC, id DESC LIMIT ?', type, qui.auteur, qui.auteur, LIMITES.liste)
+      : await tous(db, `SELECT id, type, quand, cree, maj, auteur, taille, fichier, data FROM carnet_items WHERE type = ? AND retire = 0 AND quand >= ? ORDER BY quand ${ordre}, id ${ordre} LIMIT ?`, type, depuis, LIMITES.liste);
     /* « de » = le nom du membre (jamais la clé technique) ; l'admin = Kevin */
     const noms = { admin: 'Kevin' };
     for (const x of await tous(db, 'SELECT cle, nom FROM carnet_membres LIMIT ?', LIMITES.membres)) noms[x.cle] = x.nom;
@@ -191,7 +212,9 @@ export async function handleCarnet(request, url, env, outils) {
       } else {
         try { c = JSON.parse(new TextDecoder().decode(await dechiffrer(secret, deB64(x.data), 'carnet:' + x.id))); } catch { c = { titre: '(illisible)' }; }
       }
-      out.push(Object.assign(c, { id: x.id, type: x.type, quand: x.quand, cree: x.cree, maj: x.maj, de: noms[x.auteur] || '', mien: !!qui.admin || x.auteur === qui.auteur, taille: x.taille, fichier: !!x.fichier }));
+      const o = Object.assign(c, { id: x.id, type: x.type, quand: x.quand, cree: x.cree, maj: x.maj, de: noms[x.auteur] || '', mien: !!qui.admin || x.auteur === qui.auteur, taille: x.taille, fichier: !!x.fichier });
+      if (type === 'message') Object.assign(o, { mien: x.auteur === qui.auteur, pour: noms[x.pour] || '', pourMoi: x.pour === qui.auteur, lu: !!x.lu });
+      out.push(o);
     }
     return J({ ok: true, items: out });
   }
@@ -204,6 +227,41 @@ export async function handleCarnet(request, url, env, outils) {
       gens.push({ nom: x.nom, tel: await tel(x.uid), moi: x.cle === qui.auteur });
     }
     return J({ ok: true, moi: qui.nom, personnes: gens, arbre: ARBRE });
+  }
+  /* messages pas encore lus, pour la pastille de l'accueil (index pour, lu ; 50 au plus) */
+  if (chemin === 'nonlus' && m === 'GET') {
+    const l = await tous(db, "SELECT id FROM carnet_items WHERE pour = ? AND lu = 0 AND retire = 0 AND type = 'message' LIMIT 50", qui.auteur);
+    return J({ ok: true, n: l.length });
+  }
+  /* chercher une musique (catalogue public de Deezer, sans clé) : titre, artiste, pochette, numéro pour l'extrait de 30 s */
+  if (chemin === 'chercher' && m === 'GET') {
+    const q = propre(url.searchParams.get('q'), 100);
+    if (q.length < 2) return J({ ok: false, reason: 'vide' }, 400);
+    const f = outils.fetch || fetch;
+    let d; try { const r = await f(DEEZER + '/search?limit=20&q=' + encodeURIComponent(q), { headers: { accept: 'application/json' } }); if (!r.ok) throw new Error(); d = await r.json(); } catch { return J({ ok: false, reason: 'service' }, 502); }
+    const res = (d && Array.isArray(d.data) ? d.data : []).slice(0, 20).map((t) => ({
+      deezer: Number(t.id) > 0 ? Number(t.id) : 0, titre: propre(t.title, LIMITES.titreMax), artiste: propre(t.artist && t.artist.name, LIMITES.titreMax),
+      image: lienPropre(t.album && (t.album.cover_medium || t.album.cover)), duree: Math.max(0, Number(t.duration) || 0),
+    })).filter((t) => t.deezer && t.titre);
+    return J({ ok: true, resultats: res });
+  }
+  /* le titre d'un lien collé (Spotify, YouTube : leur « oEmbed » public ; Deezer : son catalogue) — seulement ces sites */
+  if (chemin === 'titre' && m === 'GET') {
+    const lien = lienPropre(url.searchParams.get('lien'));
+    if (!lien) return J({ ok: false, reason: 'lien' }, 400);
+    const f = outils.fetch || fetch;
+    try {
+      const dz = lien.match(/^https:\/\/(www\.)?deezer\.com\/(?:[a-z]{2}\/)?track\/(\d{1,13})/);
+      if (dz) {
+        const t = await (await f(DEEZER + '/track/' + dz[2])).json();
+        return J({ ok: true, titre: propre(t.title, LIMITES.titreMax), artiste: propre(t.artist && t.artist.name, LIMITES.titreMax), deezer: Number(dz[2]), image: lienPropre(t.album && t.album.cover_medium) });
+      }
+      const o = OEMBED.find(([re]) => re.test(lien));
+      if (!o) return J({ ok: false, reason: 'site' }, 400);
+      const r = await f(o[1] + encodeURIComponent(lien)); if (!r.ok) throw new Error();
+      const t = await r.json();
+      return J({ ok: true, titre: propre(t.title, LIMITES.titreMax), artiste: propre(t.author_name, LIMITES.titreMax), image: lienPropre(t.thumbnail_url) });
+    } catch { return J({ ok: false, reason: 'service' }, 502); }
   }
   if (chemin.startsWith('fichier/') && m === 'GET') {
     const id = Number(chemin.slice(8)); if (!Number.isInteger(id) || id < 1) return J({ ok: false, reason: 'id' }, 400);
@@ -247,14 +305,30 @@ export async function handleCarnet(request, url, env, outils) {
     const c = contenu(type, b); const pb = manque(type, c); if (pb) return J({ ok: false, reason: pb }, 400);
     const quand = type === 'rdv' ? Number(b.quand) || 0 : type === 'anniv' ? cleAnniv(c.jour, c.mois) : now;
     if (type === 'rdv' && !quand) return J({ ok: false, reason: 'date' }, 400);
-    const r = await faire(db, 'INSERT INTO carnet_items (type, quand, cree, maj, auteur, data) VALUES (?, ?, ?, ?, ?, ?)', type, quand, now, now, qui.auteur, '');
+    /* message : à Kevin ou à un membre relié, jamais à soi-même ; le nom est donné, la clé est retrouvée ici */
+    let pour = '';
+    if (type === 'message') {
+      const p = propre(b.pour, 60);
+      if (/^kevin$/i.test(p)) pour = 'admin';
+      else { const cp = cleDe(p); const mb = cp && await un(db, "SELECT cle FROM carnet_membres WHERE cle = ? AND uid != ''", cp); pour = mb ? mb.cle : ''; }
+      if (!pour) return J({ ok: false, reason: 'destinataire' }, 400);
+      if (pour === qui.auteur) return J({ ok: false, reason: 'soi_meme' }, 400);
+    }
+    const r = await faire(db, 'INSERT INTO carnet_items (type, quand, cree, maj, auteur, pour, data) VALUES (?, ?, ?, ?, ?, ?, ?)', type, quand, now, now, qui.auteur, pour, '');
     const id = r.meta.last_row_id;
     await faire(db, 'UPDATE carnet_items SET data = ? WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), id);
     return J({ ok: true, id });
   }
   const id = Number(b.id); if (!Number.isInteger(id) || id < 1) return J({ ok: false, reason: 'id' }, 400);
-  const x = await un(db, 'SELECT id, type, auteur, taille, fichier, data FROM carnet_items WHERE id = ? AND retire = 0', id);
+  const x = await un(db, 'SELECT id, type, auteur, pour, taille, fichier, data FROM carnet_items WHERE id = ? AND retire = 0', id);
   if (!x) return J({ ok: false, reason: 'absent' }, 404);
+  if (x.type === 'message') {
+    /* un message n'appartient qu'à ses deux personnes : lu (destinataire), retiré (l'une ou l'autre), jamais modifié */
+    if (x.auteur !== qui.auteur && x.pour !== qui.auteur) return J({ ok: false, reason: 'absent' }, 404);
+    if (chemin === 'lu') { if (x.pour !== qui.auteur) return J({ ok: false, reason: 'pas_destinataire' }, 403); await faire(db, 'UPDATE carnet_items SET lu = 1 WHERE id = ?', id); return J({ ok: true }); }
+    if (chemin === 'retirer') { await faire(db, "UPDATE carnet_items SET retire = 1, data = '', maj = ? WHERE id = ?", now, id); return J({ ok: true }); }
+    return J({ ok: false, reason: 'pas_auteur' }, 403);
+  }
   /* seule la personne qui l'a ajouté (ou Kevin) le change ou le retire */
   if (!qui.admin && x.auteur !== qui.auteur) return J({ ok: false, reason: 'pas_auteur' }, 403);
   if (chemin === 'modifier') {

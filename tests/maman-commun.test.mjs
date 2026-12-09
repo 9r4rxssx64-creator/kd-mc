@@ -1,7 +1,7 @@
 // Garde statique (test:ci) de « Mon Carnet » : l'espace « En commun » est chargé, le cache hors ligne ne garde jamais une donnée
 // du domaine (/__…) ni un envoi, et la version de la page = celle du cache. Vrai navigateur : npm run verif:maman-commun.
 // MAMAN_DIR=<ancienne version> doit être rouge.
-import fs from 'node:fs'; import path from 'node:path';
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path';
 const DIR = path.resolve(process.env.MAMAN_DIR || new URL('../maman/', import.meta.url).pathname);
 const lire = f => fs.existsSync(path.join(DIR, f)) ? fs.readFileSync(path.join(DIR, f), 'utf8') : '';
 let ok = 0, ko = 0; const v = (c, m) => { if (c) ok++; else { ko++; console.log('✗', m); } };
@@ -19,6 +19,22 @@ v(/id="c-arbre"/.test(commun) && /arbre\.kd-mc\.com/.test(commun), 'tuile « L�
 v(/formAnniv/.test(commun) && /rappelsAnniv/.test(commun) && /joursAvant/.test(commun), 'anniversaires : formulaire + rappel avant la date');
 v(/formMusique/.test(commun) && /open\.spotify\.com\/search\//.test(commun), 'musique : recherche Spotify gratuite (lien)');
 v(/formContact/.test(commun) && /tel:/.test(commun), 'contacts ajoutés à la main, bouton Appeler');
+v(/navigator\.contacts\.select/.test(commun) && /lireVcard/.test(commun) && /accept="\.vcf/.test(commun), 'contact pris du téléphone : sélecteur Android + fiche .vcf iPhone');
 v(/function remplirReglages/.test(app) && /remplirReglages\(\)/.test(app), 'réglages pré-remplis depuis le domaine');
 v(!/\d{2} \d{2} \d{2} \d{2} \d{2}/.test(commun + app), 'aucun numéro de téléphone écrit dans le code');
+// Lecteur de musique : seules des adresses connues et sûres deviennent un lecteur intégré (jamais un lien arbitraire).
+const bac = { window: {}, document: { addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }, visibilityState: 'visible' }, navigator: {}, setInterval() { return 0; }, clearInterval() {}, setTimeout() { return 0; }, console };
+bac.window = bac; let L = null;
+try { vm.runInNewContext(commun, bac); L = bac.MonCarnetCommun && bac.MonCarnetCommun.lecteurSrc; } catch (e) { console.log('commun.js ne se charge pas :', e.message); }
+v(typeof L === 'function', 'commun.js expose lecteurSrc');
+if (typeof L === 'function') {
+  v(L({ deezer: 3135556 }) === 'https://widget.deezer.com/widget/auto/track/3135556', 'lecteur : morceau Deezer trouvé par la recherche');
+  v(L({ lien: 'https://open.spotify.com/intl-fr/track/4uLU6hMCjMI75M1A2tKUQC?si=x' }) === 'https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC', 'lecteur : lien Spotify (morceau) collé');
+  v(L({ lien: 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M' }) === 'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M', 'lecteur : playlist Spotify');
+  v(L({ lien: 'https://youtu.be/dQw4w9WgXcQ' }) === 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', 'lecteur : YouTube court, sans cookie');
+  v(L({ lien: 'https://www.youtube.com/watch?list=x&v=dQw4w9WgXcQ' }) === 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', 'lecteur : YouTube long');
+  v(L({ lien: 'https://www.deezer.com/fr/album/302127' }) === 'https://widget.deezer.com/widget/auto/album/302127', 'lecteur : album Deezer');
+  v(L({ lien: 'javascript:alert(1)' }) === '' && L({ lien: 'http://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC' }) === '' && L({ lien: 'https://evil.example/open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC' }) === '', 'lecteur : lien piégé, http ou autre site = pas de lecteur');
+  v(L({}) === '' && L(null) === '', 'lecteur : rien sans lien');
+}
 console.log(`maman-commun : ${ok} ✓${ko ? `, ${ko} ✗` : ''}`); process.exit(ko ? 1 : 0);

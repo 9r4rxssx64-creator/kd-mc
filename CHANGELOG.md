@@ -1,5 +1,13 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.5 : musique à elle (recherche, listes, Spotify), messages directs, diaporama en musique, gym assise, accueil plus gai — 9.12.2026 (claude/sleepy-curie-jzmqev)
+- 🎵 Musique : elle tape un titre ou un chanteur → catalogue public gratuit (sans clé), « Écouter un peu » (extrait), « Je la garde » ; ses listes (« Pour danser »…) en pastilles ; un lien Spotify / YouTube / Deezer collé joue dans l'app (lecteurs officiels) ; chaque musique peut aller avec un album de photos.
+- 💌 Messages directs : elle écrit à Kevin ou à un membre relié ; pastille rouge « pas lu » à l'accueil ; lu à l'ouverture. 🖼️ Diaporama d'un album photo avec sa musique en même temps.
+- 🪑 « Bouger un peu (assise) » : 7 gestes doux, dits à voix haute et minutés (la vieillesse compte autant que la mémoire).
+- Accueil : « 💛 Ma famille » (Messages, Ma musique, Mes photos, En famille) juste sous la date, couleurs gaies, « Bonjour / Bonsoir » ; « Ce que mes proches voient » rangé dans les Réglages (repli) ; « Qui a accès » replié pour Kevin.
+- Domaine : `/__carnet/chercher`, `/__carnet/titre` (Spotify/YouTube oEmbed, Deezer ; ces sites seulement), messages (`pour`, `lu`, `/__carnet/nonlus`, `/__carnet/lu`). Gardes : `test:carnet` 96 ✓, `test:maman-commun` 23 ✓ (lecteur : liens piégés refusés), `verif:maman-commun` 85 ✓ (rouge sur v3.4), `verif:maman-navigateur` 203 ✓.
+
+
 ## Mon Carnet v3.3 : anniversaires avec rappel, musique, contacts, lien vers l'arbre, réglages pré-remplis — 9.12.2026 (claude/carnet-plus-1796806690)
 - « En commun » passe à 7 rubriques : 🎂 Anniversaires (jour, mois, année facultative, rappel le jour même / la veille / 3 jours / 1 semaine ; bandeau et voix sur l'accueil), 🎵 Musique (« Écouter » si un lien https, sinon « Chercher sur Spotify » gratuit), 📞 Contacts ajoutés à la main (Kevin et les membres en tête avec « Appeler »), plus la tuile 🌳 « L'arbre de la famille » (lien direct).
 - Réglages remplis tout seuls sur le téléphone d'un membre : prénom, « la personne qui aide » = Kevin, contact = Kevin + le numéro de sa fiche ; rien n'est écrasé, rien sur le téléphone de Kevin.

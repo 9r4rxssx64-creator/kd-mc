@@ -72,3 +72,50 @@ a.tuile{display:block;text-align:center;text-decoration:none}
 .presenter img{max-width:100%;max-height:85vh;object-fit:contain}
 .presenter .grand{font-size:28px;line-height:1.35;text-align:center;max-width:900px;word-break:break-word}
 .presenter .fermer{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;min-height:44px;width:auto;background:#333;color:#fff}
+/* v3.5 — plus gai : fond chaud, tuiles de couleur, gros contrastes (texte foncé sur clair) */
+body{background:linear-gradient(180deg,#fff6e5 0%,#fffaf0 40%,#f3f8ff 100%) fixed}
+.btn.bouger{background:#ffe1ec;border-color:#c2185b;color:#8e0f42}
+.btn.appeler{background:#e3f6e8;border-color:#2e7d32;color:#1b5e20}
+.c-accueil .tuile,.tuiles .tuile[class*=" t-"]{position:relative}
+.tuile.t-message{background:#ffe8f0;border-color:#c2185b;color:#8e0f42}
+.tuile.t-musique{background:#efe6ff;border-color:#6a3fb5;color:#4a2590}
+.tuile.t-doc{background:#e2f4ff;border-color:#1565c0;color:#0d47a1}
+.tuile.t-note{background:#fff6d6;border-color:#b78a00;color:#6d5200}
+.tuile.t-rdv{background:#e6f7ee;border-color:#2e7d32;color:#1b5e20}
+.tuile.t-anniv{background:#fff0e0;border-color:#e65100;color:#a33a00}
+.tuile.t-contact{background:#e9f0ff;border-color:#3949ab;color:#283593}
+.tuile.t-vocal{background:#f1f8e9;border-color:#558b2f;color:#33691e}
+#commun-messages{background:#ffe8f0;border-color:#c2185b;color:#8e0f42}
+#commun-musique{background:#efe6ff;border-color:#6a3fb5;color:#4a2590}
+#commun-photos{background:#e2f4ff;border-color:#1565c0;color:#0d47a1}
+#commun-ouvrir{background:#e6f7ee;border-color:#2e7d32;color:#1b5e20}
+.c-pastille{display:inline-block;min-width:26px;padding:2px 8px;border-radius:13px;background:#d50000;color:#fff;font-size:15px;font-weight:800;line-height:22px}
+.tuile .c-pastille{position:absolute;top:6px;right:6px}
+.c-pastille[hidden]{display:none}
+/* messages */
+.c-fil{max-height:55vh;overflow:auto;padding:4px 2px;margin:8px 0}
+.c-bulle{max-width:86%;margin:8px 0;padding:10px 12px;border-radius:18px;font-size:17px}
+.c-bulle.moi{margin-left:auto;background:#d8ecff;border-bottom-right-radius:6px}
+.c-bulle.eux{margin-right:auto;background:#fff;border:2px solid #f3c1d3;border-bottom-left-radius:6px}
+.c-bulle .petit{margin:4px 0 0}
+.c-mini{display:flex;gap:6px;justify-content:flex-end}.c-mini .btn{width:auto;min-width:44px;min-height:44px;margin:4px 0 0;padding:4px 10px;font-size:16px}
+.c-ecrire textarea{min-height:88px}
+.c-vide{text-align:center;padding:16px}
+/* listes de musique, puces */
+.c-puces{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.c-puce{min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid #6a3fb5;background:#fff;color:#4a2590;font-family:inherit;font-size:16px;font-weight:700;touch-action:manipulation;cursor:pointer}
+.c-puce.choisie{background:#6a3fb5;color:#fff}
+.c-etiq{display:inline-block;margin:4px 6px 0 0;padding:2px 10px;border-radius:12px;background:#efe6ff;color:#4a2590;font-size:14px;font-weight:600}
+.c-musique .c-tete{display:flex;gap:12px;align-items:center}
+.c-pochette{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:0 0 64px;background:#efe6ff}
+.c-pochette.vide{display:flex;align-items:center;justify-content:center;font-size:30px}
+.c-lecteur{display:block;width:100%;border:0;border-radius:12px;margin-top:8px;background:#000}
+.c-plus{margin:12px 0}.c-plus summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:#35557c}
+.btn.diapo{background:#1565c0;color:#fff;border-color:#0d47a1}
+/* diaporama */
+.c-diapo{max-width:100%;max-height:68vh;object-fit:contain;border-radius:12px}
+.c-diapo-titre{margin:8px 0}
+.c-diapo-boutons{display:flex;gap:8px;width:100%;max-width:480px}.c-diapo-boutons .btn{flex:1;background:#333;color:#fff;border-color:#666}
+.c-diapo-son{width:100%;max-width:480px}
+@media (prefers-reduced-motion:no-preference){.c-diapo.entre{animation:fondu 1.2s ease}@keyframes fondu{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}}
+.geste h2{font-size:1.6rem}

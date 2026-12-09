@@ -580,7 +580,7 @@
         if (!actif) return; allumer(i);
         if (i === seq[pos]) { pos++; if (pos === seq.length) { actif = false; noter('suite', rates === 0); setTimeout(function () { bravo('Bravo, toute la suite de ' + long + ' couleurs !', suite.bind(null, retour), retour); }, 500); } return; }
         rates++; actif = false;
-        if (rates >= 2) { noter('suite', false); return bravo('Ce n’est pas grave, c’était difficile. On en refait une ?', suite.bind(null, retour), retour); }
+        if (rates >= 2) { noter('suite', false); return bravo('Cette suite était longue. On en refait une ?', suite.bind(null, retour), retour); }
         $('#m').textContent = 'Presque ! On regarde encore une fois.'; parler('Presque ! On regarde encore une fois.'); minuteur = setTimeout(montrer, 1500);
       }
       $('#r').onclick = function () { clearTimeout(minuteur); retour(); };
@@ -686,12 +686,12 @@
       }
       function jouer() {
         var a = paquet.pop(), b = paquet.pop(), msg; tour++;
-        if (a.r > b.r) { moi++; msg = 'Gagné ! 🎉'; } else if (a.r < b.r) { lui++; msg = 'Le téléphone gagne ce tour.'; } else msg = 'Égalité !';
+        if (a.r > b.r) { moi++; msg = 'Vous gagnez ce tour ! 🎉'; } else if (a.r < b.r) { lui++; msg = 'Le téléphone gagne ce tour.'; } else msg = 'Égalité !';
         var duel = '<div class="duel"><div>Vous' + carteHtml(a) + '</div><div>Téléphone' + carteHtml(b) + '</div></div>';
         if (tour >= TOURS) {
           noter('bataille', true);
           bravo(moi > lui ? 'Vous gagnez la partie ' + moi + ' à ' + lui + ' ! 🏆' : moi < lui ? 'Le téléphone gagne ' + lui + ' à ' + moi + '. La revanche ?' : 'Égalité ' + moi + ' partout !', bataille.bind(null, retour), retour);
-          var z = document.querySelector('.bravo'); if (z) z.insertAdjacentHTML('beforebegin', duel + '<div class="aide">' + esc(msg) + '</div>');
+          var z = document.querySelector('.bravo'); if (z) z.insertAdjacentHTML('beforebegin', duel + '<div class="aide">Dernier tour : ' + esc(msg.replace(/ ?🎉/, '')) + '</div>');
           return;
         }
         dessiner(duel + '<div class="bravo">' + esc(msg) + '</div>'); parler(msg);

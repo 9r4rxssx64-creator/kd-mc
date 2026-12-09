@@ -117,7 +117,7 @@
   }
   function serieHtml() {
     var s = serieJours();
-    if (s.n >= 2) return '<div class="carte serie">🔥 <b>' + s.n + ' jours de suite</b>' + (s.aujourdhui ? ' — bravo, continuez !' : ' — un petit jeu aujourd’hui pour garder la série ?') + (s.parties ? '<br>⭐ ' + s.parties + ' partie' + (s.parties > 1 ? 's' : '') + ' aujourd’hui' : '') + '</div>';
+    if (s.n >= 2) return '<div class="carte serie">🔥 <b>' + s.n + ' jours de suite</b>' + (s.aujourdhui ? ' — bravo, continuez !' : ' — une partie aujourd’hui pour garder la série ?') + (s.parties ? '<br>⭐ ' + s.parties + ' partie' + (s.parties > 1 ? 's' : '') + ' aujourd’hui' : '') + '</div>';
     if (s.parties) return '<div class="carte serie">⭐ ' + s.parties + ' partie' + (s.parties > 1 ? 's' : '') + ' aujourd’hui. Bravo !</div>';
     return '';
   }

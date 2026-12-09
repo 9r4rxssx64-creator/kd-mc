@@ -85,6 +85,13 @@ for (const E of ECRANS) {
   await p.goto(URL0); await clic('[data-cat="plateau"]'); await clic('[data-j="bataille"]'); await etat('bataille');
   for (let k = 0; k < 10 && (await p.locator('#ret').count()); k++) await clic('#ret');
   v(await p.locator('.bravo').count() === 1 && await p.locator('.duel').count() === 1, `${E.nom} : bataille, 10 tours puis résultat`); await etat('bataille fin');
+  // 9.12 (pont 4244) : à la fin, le titre suit le résultat ; plus de « Gagné ! 🎉 » du dernier tour au-dessus d'une partie perdue.
+  for (let partie = 0; partie < 6; partie++) {
+    const fin = await p.evaluate(() => { const b = document.querySelector('.bravo'); return { titre: b ? b.textContent : '', tout: document.body.innerText }; });
+    const perdu = /téléphone gagne|Égalité/.test(fin.titre);
+    v(!/Gagné !/.test(fin.tout) && !(perdu && /🎉/.test(fin.tout)) && /Dernier tour :/.test(fin.tout), `${E.nom} : bataille partie ${partie + 1}, fin cohérente (${perdu ? 'pas gagnée' : 'gagnée'})`);
+    await clic('#enc'); for (let k = 0; k < 10 && (await p.locator('#ret').count()); k++) await clic('#ret');
+  }
   await p.goto(URL0); await clic('[data-cat="memoire"]');
   await p.evaluate(() => { window.__seq = []; new MutationObserver(ms => ms.forEach(m => { const t = m.target; if (t.classList && t.classList.contains('allume') && !(m.oldValue || '').includes('allume')) window.__seq.push(t.dataset.i); })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true }); });
   await clic('[data-j="suite"]'); await etat('suite de couleurs');

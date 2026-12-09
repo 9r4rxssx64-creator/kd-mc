@@ -1,5 +1,10 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.11 : la fin de la bataille suit le résultat, ton d'adulte — 9.12.2026
+- Bug trouvé en réel par le Lenovo (pont 4244) : à la fin de la bataille, « Gagné ! 🎉 » (le dernier tour) s'affichait au-dessus de « Le téléphone gagne 6 à 4 ». Le dernier tour s'écrit maintenant « Dernier tour : … », sans fête, et le titre suit la partie (gagnée, perdue, égalité).
+- Rappel de Kevin (pont 4243, elle a toute sa tête) : deux phrases rendues plus adultes (« Cette suite était longue », « une partie aujourd'hui ») ; garde qui refuse les formules condescendantes.
+- Tests : maman-navigateur 608 ✓ (18 rouges avec l'ancien code), maman-jeux ✓ (rouge avec l'ancienne phrase).
+
 ## Mon Carnet v3.10 : son avis après chaque jeu, et 10 nouveaux exercices — 9.12.2026
 - À la sortie d'un jeu (fini ou quitté, après au moins 4 s, une fois par jour et par jeu) : « Ce jeu vous a plu ? » 😍 / 🙂 / 🙁 ; si ce n'est pas « J'aime beaucoup » : « On le garde ? ». Un jeu enlevé disparaît des catégories et du jeu surprise. Aussi pour « Bouger un peu » et l'exercice du jour.
 - Le tri suit ses goûts : « Mes jeux préférés » = les jeux qu'elle aime le plus ; le jeu surprise tire plus souvent ce qu'elle aime. Réglages › « 😍 Ses goûts » : ses avis et « Remettre » pour un jeu enlevé. Tout reste sur le téléphone.

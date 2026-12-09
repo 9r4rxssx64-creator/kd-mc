@@ -48,6 +48,15 @@ on:
           - "keep"
           - "off"
           - "on"
+      anon_lock:
+        description: "Verrou PAS D'ANONYME (9.12) : /cmcteams exige le jeton du domaine (scope cmc) ou le rôle admin, /coffre_vault le rôle admin. keep = préserver l'état live (défaut) | on = verrouiller (À NE PAS lancer avant la mesure des clients anonymes + le oui de Kevin) | off = rouvrir (rollback)."
+        required: true
+        default: "keep"
+        type: choice
+        options:
+          - "keep"
+          - "off"
+          - "on"
       cmc_admin_lock:
         description: "Verrou ÉCRITURE config admin /cmcteams (cmc_admin_cfg + cmc_motd = role:admin). keep = préserver l'état live (défaut) | on = verrouiller (appareil admin role:admin seul) | off = rouvrir (rollback). Employés/lecture inchangés. Activer APRÈS canary iPhone Kevin."
         required: true
@@ -102,4 +111,5 @@ jobs:
           SHOPS_LOCK: ${{ github.event.inputs.shops_lock || 'keep' }}
           ORDERS_READ: ${{ github.event.inputs.orders_read || 'keep' }}
           CMC_ADMIN_LOCK: ${{ github.event.inputs.cmc_admin_lock || 'keep' }}
+          ANON_LOCK: ${{ github.event.inputs.anon_lock || 'keep' }}
         run: node tools/firebase/deploy-rules.cjs

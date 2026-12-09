@@ -49,6 +49,11 @@ const ECRITURES_LOCK = (process.env.ECRITURES_LOCK || 'keep').toLowerCase();
 // Fiches par personne (8.10.2026, Kevin « fermé au fur et à mesure des connexions ») : cmc_reg entier = admin ;
 // cmc_reg/<uid> fermée dès que cmc_ferme/<uid> existe (posée par la personne à sa connexion). Robot coffre-ecritures-cmc.
 const FICHES_LOCK = (process.env.FICHES_LOCK || 'keep').toLowerCase();
+// Verrou « PAS D'ANONYME » (9.12.2026, mesure réelle apex-cloud 8.12 : un compte anonyme créé avec la clé Web publique lit /cmcteams et /coffre_vault).
+// 'on' = /cmcteams (lecture + écritures `auth != null`) et /cmcteams_prive (écriture) exigent le jeton du DOMAINE (scope 'cmc') ou le rôle admin ;
+// /coffre_vault exige le rôle admin. À NE PAS poser avant la mesure des clients encore anonymes (tools/firebase/mesure-anonyme.mjs + journal du routeur)
+// et avant que le coffre-fort prenne son jeton admin. 'keep' (défaut) = état LIVE préservé ; 'off' = rollback (auth != null).
+const ANON_LOCK = (process.env.ANON_LOCK || 'keep').toLowerCase();
 
 const { getAccessToken } = require('./sa-token.cjs');
 const VERROU = require('./verrou-ecritures.cjs');
@@ -231,6 +236,40 @@ const VERROU = require('./verrou-ecritures.cjs');
     if (JSON.stringify(rules.coffre_vault['.read']) !== '"auth != null"') throw new Error('SECURITÉ : /coffre_vault .read attendu "auth != null" dans le fichier, abort');
     console.log('🔒 HARDEN : /apex + /coffre_vault .read/.write = auth != null');
   }
+  // Verrou « PAS D'ANONYME » : voir ANON_LOCK. Jamais en rollback ouvert. Appliqué APRÈS les verrous précédents (il ne remplace que les `auth != null` EXACTS).
+  let anonLock = ANON_LOCK;
+  if (STATE === 'open' || APEX_STATE === 'open') { anonLock = 'off'; }
+  else if (anonLock === 'keep') {
+    try {
+      const cur = await fetch(DB + '/.settings/rules.json?access_token=' + encodeURIComponent(token)).then(r => r.json());
+      const rc = cur && cur.rules && cur.rules.cmcteams && cur.rules.cmcteams['.read'];
+      anonLock = /scope/.test(String(rc || '')) ? 'on' : 'off';
+      console.log('🔎 ANON_LOCK=keep → état live détecté : ' + anonLock);
+    } catch (e) {
+      throw new Error('ANON_LOCK=keep : lecture des règles live impossible (' + e.message + '), abort');
+    }
+  }
+  const AL = doc._phase_anon_lock;
+  if (anonLock === 'on') {
+    if (!AL || !/auth\.token\.scope === 'cmc'/.test(String(AL.cmc)) || !/auth\.token\.role === 'admin'/.test(String(AL.cmc)) || !/auth\.token\.role === 'admin'/.test(String(AL.admin))) throw new Error('ANON_LOCK=on mais _phase_anon_lock invalide, abort');
+    const remplacer = (n, nb) => {                       // remplace SEULEMENT les `auth != null` exacts, dans tout le sous-arbre
+      if (!n || typeof n !== 'object') return nb;
+      ['.read', '.write'].forEach((k) => { if (n[k] === 'auth != null') { n[k] = AL.cmc; nb++; } });
+      Object.keys(n).forEach((k) => { if (k[0] !== '.') nb = remplacer(n[k], nb); });
+      return nb;
+    };
+    const nbCmc = remplacer(rules.cmcteams, 0);
+    const nbPrive = remplacer(rules.cmcteams_prive, 0);
+    if (nbCmc < 2) throw new Error('ANON_LOCK=on : /cmcteams n\'a pas reçu le verrou (' + nbCmc + ' remplacements), abort');
+    if (rules.cmcteams['.read'] !== AL.cmc) throw new Error('ANON_LOCK=on : /cmcteams .read non verrouillé, abort');
+    rules.coffre_vault['.read'] = AL.admin;
+    rules.coffre_vault['.write'] = AL.admin;
+    // GARDE-FOUS : les secrets restent fermés, la fiche privée reste lisible par son propriétaire seulement.
+    if (rules.cmcteams.cmc_admin_pin['.write'] !== false || rules.cmcteams.cmc_ia_key['.write'] !== false) throw new Error('SECURITÉ : cmc_admin_pin/cmc_ia_key doivent rester .write:false, abort');
+    console.log('🔒 ANON_LOCK=on : /cmcteams (' + nbCmc + ' règles) + /cmcteams_prive (' + nbPrive + ') = jeton du domaine scope cmc ou rôle admin ; /coffre_vault = rôle admin seul');
+  } else {
+    console.log('🛟 ANON_LOCK=off : /cmcteams et /coffre_vault = tout compte connecté, anonyme compris (état actuel, À RESSERRER après mesure)');
+  }
   // Secrets CMCteams (27.09.2026) : /cmcteams_secret illisible par TOUS (hash de mots de passe) ;
   // seuls les codes d'inscription se lisent au rôle admin. Jamais publié autrement, même en rollback.
   const cs = rules.cmcteams_secret;
@@ -281,12 +320,12 @@ const VERROU = require('./verrou-ecritures.cjs');
   const live = await get.json().catch(() => null);
   const cr = live && live.rules && live.rules.cmcteams && live.rules.cmcteams['.read'];
   console.log('🔎 Vérif live : /cmcteams .read = ' + JSON.stringify(cr));
-  const expect = STATE === 'open' ? true : 'auth != null';
+  const expect = STATE === 'open' ? true : (anonLock === 'on' ? AL.cmc : 'auth != null');
   if (JSON.stringify(cr) !== JSON.stringify(expect)) throw new Error('Vérif KO : attendu ' + JSON.stringify(expect) + ', live ' + JSON.stringify(cr));
   const ar = live && live.rules && live.rules.apex && (APEX_STATE === 'open' ? live.rules.apex['.read'] : (live.rules.apex.$key && live.rules.apex.$key['.read']));
   const vr = live && live.rules && live.rules.coffre_vault && live.rules.coffre_vault['.read'];
   console.log('🔎 Vérif live : /apex .read = ' + JSON.stringify(ar) + ' · /coffre_vault .read = ' + JSON.stringify(vr));
-  const expectApex = APEX_STATE === 'open' ? true : 'auth != null';
+  const expectApex = APEX_STATE === 'open' ? true : (anonLock === 'on' ? AL.admin : 'auth != null');
   const expectApexCle = APEX_STATE === 'open' ? true : 'auth != null && !$key.matches(/^ax_pin_/)';
   if (JSON.stringify(ar) !== JSON.stringify(expectApexCle)) throw new Error('Vérif KO /apex : attendu ' + JSON.stringify(expectApexCle) + ', live ' + JSON.stringify(ar));
   if (JSON.stringify(vr) !== JSON.stringify(expectApex)) throw new Error('Vérif KO /coffre_vault : attendu ' + JSON.stringify(expectApex) + ', live ' + JSON.stringify(vr));
@@ -338,10 +377,11 @@ const VERROU = require('./verrou-ecritures.cjs');
   // Vérif STRUCTURELLE du verrou config admin (write authentifié non testable sans token).
   const lc = live && live.rules && live.rules.cmcteams;
   if (cmcLock === 'on') {
-    const keyW = ecrLock === 'on' ? E.key_write : 'auth != null';
+    const anyAuth = anonLock === 'on' ? AL.cmc : 'auth != null';   // 9.12 : le verrou « pas d'anonyme » remplace les `auth != null` exacts
+    const keyW = ecrLock === 'on' ? E.key_write : anyAuth;
     const okLock = lc && lc['.write'] == null && lc.$key && lc.$key['.write'] === keyW
       && lc.cmc_motd && /role/.test(String(lc.cmc_motd['.write'] || '')) && lc.cmc_admin_cfg && /role/.test(String(lc.cmc_admin_cfg['.write'] || ''))
-      && ['cmc_pw'].concat(ecrLock === 'on' ? [] : ['cmc_ov', 'cmc_e']).every((k) => lc[k] && lc[k]['.write'] === 'auth != null');   // 8.10 : cmc_e au rôle admin quand le verrou écritures est posé (phase 2c)
+      && ['cmc_pw'].concat(ecrLock === 'on' ? [] : ['cmc_ov', 'cmc_e']).every((k) => lc[k] && lc[k]['.write'] === anyAuth);   // 8.10 : cmc_e au rôle admin quand le verrou écritures est posé (phase 2c)
     if (!okLock) throw new Error('Vérif KO : structure verrou config admin incorrecte en live, abort');
     console.log('🔒 Config admin /cmcteams : cmc_admin_cfg + cmc_motd = role:admin (employés écrivent le reste, lecture inchangée)');
     if (ecrLock === 'on') {

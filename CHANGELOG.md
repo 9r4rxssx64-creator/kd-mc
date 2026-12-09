@@ -1,5 +1,8 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.2 : Réglages, « la personne qui aide » — 9.12.2026 (claude/carnet-en-ligne-1796776603)
+- Libellé neutre « Prénom de la personne qui aide » ; pas de remplissage automatique sur les deux champs de prénoms.
+
 ## Mon Carnet v3.1 : espace « En commun » (notes, rendez-vous, vocaux, documents) — 9.12.2026 (claude/sleepy-curie-jzmqev)
 - Nouvelle partie `maman/commun.js` + route du domaine `/__carnet/` (`services/kdmc-router/carnet.js`) : contenu chiffré au repos, accès réservé à l'admin et aux noms posés par lui (écran « 👥 Qui a accès », le domaine dit si un compte existe).
 - Service hors ligne v3.1 : plus aucune réponse `/__` ni non-GET en cache.

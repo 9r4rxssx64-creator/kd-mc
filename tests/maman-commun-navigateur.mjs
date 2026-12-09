@@ -64,6 +64,7 @@ await p.click('#commun-ouvrir'); v(await p.locator('[data-t]').count() === 4, 'e
 await p.click('[data-t="note"]'); await attendre('#c-ajout'); await etat('notes'); await p.click('#c-ajout');
 await p.fill('[name=titre]', '<img src=x onerror="window.__pirate=1">Courses'); await p.fill('[name=texte]', 'Pain\nLait'); await etat('formulaire note');
 await p.click('[type=submit]'); await attendre('.carte b');
+await etat('notes avec une carte (Partager, Présenter, Retirer)');
 v((await p.textContent('#c-liste')).includes('<img src=x'), 'note : le texte piégé s’affiche comme du texte'); v(!(await p.evaluate(() => window.__pirate)), 'note : aucun code exécuté');
 await p.click('[data-a="presenter"]'); v(await attendre('.presenter .grand'), 'Présenter : plein écran avec le texte'); await p.click('.presenter .fermer');
 v(await p.locator('.presenter').count() === 0, 'Présenter : « Fermer » referme');
@@ -100,6 +101,7 @@ await p.click('[data-a="ecouter"]'); v(await attendre('[id^="c-son-"] audio'), '
 // 9b. L'élément d'un autre membre : pas de bouton « Retirer » (le domaine refuse de toute façon : pas_auteur).
 B.items.push({ id: ++B.id, type: 'vocal', quand: Date.now(), cree: Date.now(), de: 'Essai Deux', mien: false, fichier: true, mime: 'audio/webm', titre: 'Pas à moi' });
 await p.click('#c-retour'); await p.click('[data-t="vocal"]'); await attendre('[data-a="ecouter"]');
+await etat('vocaux avec des cartes (Écouter, Retirer)');
 v(await p.locator('.carte', { hasText: 'Pas à moi' }).locator('[data-a="retirer"]').count() === 0 && await p.locator('[data-a="retirer"]').count() >= 1, 'l’élément d’un autre : pas de « Retirer » ; les miens : oui');
 // 10. « Qui a accès » : invisible pour un membre, réservé à l'admin ; le domaine dit si le compte existe.
 await p.click('#c-retour'); v(await p.locator('#c-membres').count() === 0, 'membre simple : pas de bouton « Qui a accès »');

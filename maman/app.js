@@ -197,8 +197,8 @@
   }
   function reglages() {
     vue('<div class="haut"><h1>Réglages</h1><button class="btn doux" id="r">Retour</button></div><div class="notice">Pour la personne qui aide. Tout reste sur ce téléphone.</div>' +
-      '<label>Prénom de la personne</label><input id="pn" value="' + esc(D.prenom) + '">' +
-      '<label>Prénom de celui qui aide</label><input id="an" value="' + esc(D.aidant) + '">' +
+      '<label>Prénom de la personne</label><input id="pn" autocomplete="off" value="' + esc(D.prenom) + '">' +
+      '<label>Prénom de la personne qui aide</label><input id="an" autocomplete="off" value="' + esc(D.aidant) + '">' +
       '<label>Proche à appeler : prénom</label><input id="cn" value="' + esc(D.contact.nom) + '">' +
       '<label>Proche à appeler : téléphone</label><input id="ct" inputmode="tel" value="' + esc(D.contact.tel) + '">' +
       '<button class="btn" id="sv">Enregistrer</button>' +

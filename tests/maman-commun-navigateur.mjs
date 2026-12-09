@@ -130,12 +130,25 @@ await p.click('#c-retour');
 v(await p.getAttribute('#c-arbre', 'href') === 'https://arbre.kd-mc.com/' && await p.getAttribute('#c-arbre', 'target') === '_blank', 'tuile « L’arbre de la famille » : lien direct');
 // 9e. Anniversaire de demain : ajouté, rappel « Demain » dans la liste et sur l'accueil.
 const dm = new Date(Date.now() + 86400000);
+const auj = new Date(); B.items.push({ type: 'anniv', id: 900, nom: 'Martin Kevin', jour: auj.getDate(), mois: auj.getMonth() + 1, annee: 0, rappel: 1, quand: (auj.getMonth() + 1) * 100 + auj.getDate(), cree: Date.now(), de: 'Essai Un', mien: true });
 await p.click('[data-t="anniv"]'); await attendre('#c-ajout'); await p.click('#c-ajout'); await etat('formulaire anniversaire');
 await p.fill('[name=nom]', 'Essai Quatre'); await p.selectOption('[name=jour]', String(dm.getDate())); await p.selectOption('[name=mois]', String(dm.getMonth() + 1)); await p.fill('[name=annee]', '1960');
 await p.click('[type=submit]'); await attendre('.carte b');
 v(/Essai Quatre/.test(await p.textContent('#c-liste')) && /[Dd]emain/.test(await p.textContent('#c-liste')), 'anniversaire : ajouté, « demain » affiché'); await etat('anniversaires');
 await p.click('#c-retour'); await p.click('#c-retour'); await attendre('#commun-ouvrir');
 v(await attendre('#commun-anniv .rappel') && /Essai Quatre/.test(await p.textContent('#commun-anniv')), 'accueil : rappel 🎂 la veille de l’anniversaire');
+// 9e2. Anniversaire du jour (ordre de Kevin 9.12) : nom complet, fête animée, appeler / SMS / WhatsApp / écrire dans l'app.
+const k = '#commun-anniv [data-anniv="900"]';
+v(/Martin Kevin/.test(await p.textContent(k)), 'anniversaire du jour : nom ET prénom affichés');
+v(await attendre(k + ' a[href="tel:+33600000001"]'), 'anniversaire : « Appeler » avec le numéro de la famille');
+v(/^sms:\+33600000001\?&body=Joyeux/.test(await p.getAttribute(k + ' a[href^="sms:"]', 'href') || ''), 'anniversaire : SMS avec les vœux déjà écrits');
+v(/^https:\/\/wa\.me\/33600000001\?text=/.test(await p.getAttribute(k + ' a[href^="https://wa.me/"]', 'href') || ''), 'anniversaire : WhatsApp');
+v(await p.locator(k + ' [data-ecrire="Kevin"]').count() === 1, 'anniversaire : « Lui écrire ici » (message par l’app)');
+v(await p.locator('#commun-anniv [data-anniv]:not([data-anniv="900"]) a[href^="tel:"]').count() === 0, 'anniversaire : pas de numéro inventé pour quelqu’un sans contact');
+await p.click(k + ' [data-fete]'); v(await p.locator('.c-fete span').count() >= 28, 'anniversaire : « Encore la fête » relance l’animation'); await etat('anniversaire du jour');
+await p.click(k + ' [data-ecrire="Kevin"]'); await attendre('.c-puce.choisie');
+v((await p.textContent('.c-puce.choisie')).trim().startsWith('Kevin'), 'anniversaire : « Lui écrire ici » ouvre les messages avec cette personne');
+await p.click('#c-retour'); await attendre('#commun-ouvrir');
 // 9f. Musique : chercher dans l'app, écouter un peu, garder dans une liste ; coller un lien Spotify ; lecteur dans l'app.
 await p.click('#commun-ouvrir'); await p.click('[data-t="musique"]'); await attendre('#c-ajout'); await p.click('#c-ajout'); await etat('formulaire musique');
 await p.fill('#c-q', 'Trenet'); await p.click('#c-chercher'); v(await attendre('[data-prendre]'), 'musique : la recherche dans l’app montre des chansons');

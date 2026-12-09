@@ -1,5 +1,9 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.6 : anniversaire du jour avec fête animée et de quoi appeler ou écrire — 9.12.2026
+- Ordre de Kevin du 9.12 (pont 4207) : nom complet, 4 animations selon le jour (rien si le téléphone demande moins d'animations), « Encore la fête », Appeler / SMS avec vœux / WhatsApp (numéro international) / « Lui écrire ici » (messages de l'app), numéro pris dans la famille ou les contacts, jamais inventé.
+- Tests : maman-commun-navigateur 94 ✓ (rouge sur v3.5), maman-navigateur 203 ✓, maman-jeux 1471 ✓.
+
 ## Mon Carnet v3.5 : musique à elle (recherche, listes, Spotify), messages directs, diaporama en musique, gym assise, accueil plus gai — 9.12.2026 (claude/sleepy-curie-jzmqev)
 - 🎵 Musique : elle tape un titre ou un chanteur → catalogue public gratuit (sans clé), « Écouter un peu » (extrait), « Je la garde » ; ses listes (« Pour danser »…) en pastilles ; un lien Spotify / YouTube / Deezer collé joue dans l'app (lecteurs officiels) ; chaque musique peut aller avec un album de photos.
 - 💌 Messages directs : elle écrit à Kevin ou à un membre relié ; pastille rouge « pas lu » à l'accueil ; lu à l'ouverture. 🖼️ Diaporama d'un album photo avec sa musique en même temps.

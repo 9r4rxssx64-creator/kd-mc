@@ -88,7 +88,8 @@
       nonLus();
       annivProches().then(function (l) {
         var z = document.getElementById('commun-anniv'); var a = rappelsAnniv(l); if (!z || !a.length) return;
-        z.innerHTML = a.map(function (x) { return '<div class="carte rappel">🎂 <b>' + esc(quandAnniv(x)) + '</b> : anniversaire de ' + esc(x.nom || '') + '</div>'; }).join('');
+        z.innerHTML = a.map(function (x) { return '<div class="carte rappel c-anniv" data-anniv="' + x.id + '">🎂 <b>' + esc(quandAnniv(x)) + '</b> : anniversaire de <b>' + esc(x.nom || '') + '</b>' + (joursAvant(x.jour, x.mois) === 0 ? '<button class="btn doux c-encore" data-fete="1">🎉 Encore la fête</button>' : '') + '<div class="c-liens"></div></div>'; }).join('');
+        brancherAnniv(z, a);
         a.forEach(function (x) {
           var cle = 'kdmc_anniv_dit_' + x.id + '_' + new Date().toDateString();
           try { if (sessionStorage.getItem(cle)) return; sessionStorage.setItem(cle, '1'); } catch (e) { if (ETAT.annonce['a' + x.id]) return; ETAT.annonce['a' + x.id] = 1; }
@@ -103,6 +104,53 @@
         z.innerHTML = '<div class="carte rappel"><b>' + esc(quand(p.quand, true)) + '</b> : ' + esc(p.titre || 'Rendez-vous') + (v ? '<a class="btn rejoindre" target="_blank" rel="noopener noreferrer" href="' + esc(v) + '">📹 Rejoindre</a>' : '') + '</div>';
         annoncer(p);
       });
+    });
+  }
+  /* anniversaire (ordre de Kevin 9.12, pour toutes les apps) : nom complet, une fête animée le jour même, et de quoi appeler ou écrire */
+  function cleNom(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean); }
+  function memeNom(a, b) {   /* « Paul » = « Paul Martin » ; « Martin Paul » = « Paul Martin » */
+    var x = cleNom(a), y = cleNom(b); if (!x.length || !y.length) return false;
+    var c = x.length <= y.length ? x : y, d = c === x ? y : x;
+    return c.every(function (m) { return d.indexOf(m) >= 0; });
+  }
+  function liensAnniv(x, fam, contacts) {
+    var p = ((fam && fam.ok && fam.personnes) || []).filter(function (q) { return !q.moi && memeNom(q.nom, x.nom); })[0];
+    var c = (contacts || []).filter(function (q) { return memeNom(q.nom, x.nom); })[0];
+    var t = String((p && p.tel) || (c && c.tel) || '').replace(/[^0-9+]/g, '');
+    var voeux = 'Joyeux anniversaire ' + (cleNom(x.nom).length ? String(x.nom).trim().split(/\s+/)[0] : '') + ' ! Je t’embrasse très fort.';
+    var h = '';
+    if (t.length >= 6) {
+      h += '<a class="btn" href="tel:' + esc(t) + '">📞 Appeler</a><a class="btn" href="sms:' + esc(t) + '?&body=' + esc(encodeURIComponent(voeux)) + '">💬 SMS</a>';
+      if (t.charAt(0) === '+') h += '<a class="btn doux" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + esc(t.slice(1)) + '?text=' + esc(encodeURIComponent(voeux)) + '">🟢 WhatsApp</a>';
+    }
+    if (p) h += '<button class="btn" data-ecrire="' + esc(p.nom) + '">💌 Lui écrire ici</button>';
+    return h;
+  }
+  function fete(z) {   /* 4 fêtes selon le jour ; rien si le téléphone demande moins d'animations */
+    try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    var jeux = [['🎊', '🎉', '✨'], ['🎈', '🎈', '🎈', '🎀'], ['🎆', '🎇', '✨'], ['🎂', '🍰', '🧁', '🕯️']][new Date().getDate() % 4];
+    var f = document.createElement('div'); f.className = 'c-fete'; f.setAttribute('aria-hidden', 'true');
+    var h = ''; for (var i = 0; i < 28; i++) h += '<span style="left:' + Math.round(Math.random() * 96) + '%;animation-delay:' + (Math.random() * 1.2).toFixed(2) + 's;font-size:' + (22 + Math.round(Math.random() * 18)) + 'px">' + jeux[i % jeux.length] + '</span>';
+    f.innerHTML = h; document.body.appendChild(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 4800);
+  }
+  function contactsListe() {
+    if (ETAT.contacts && Date.now() - ETAT.contactsQuand < 5 * 60 * 1000) return Promise.resolve(ETAT.contacts);
+    return appel('liste?type=contact').then(function (r) { if (r && r.ok) { ETAT.contacts = r.items; ETAT.contactsQuand = Date.now(); } return ETAT.contacts || []; });
+  }
+  function brancherAnniv(z, a) {
+    if (a.some(function (x) { return joursAvant(x.jour, x.mois) === 0; })) {
+      var cle = 'kdmc_anniv_fete_' + new Date().toDateString(), deja = false;
+      try { deja = !!sessionStorage.getItem(cle); sessionStorage.setItem(cle, '1'); } catch (e) {}
+      if (!deja) fete(z);
+    }
+    z.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.getAttribute('data-fete')) fete(z);
+      var nom = b.getAttribute('data-ecrire'); if (nom) { ETAT.pour = nom; ETAT.depuisAccueil = true; liste('message'); }
+    });
+    Promise.all([famille(), contactsListe()]).then(function (r) {
+      a.forEach(function (x) { var c = z.querySelector('[data-anniv="' + x.id + '"] .c-liens'); if (c) c.innerHTML = liensAnniv(x, r[0], r[1]); });
     });
   }
   function nonLus() {   /* pastille « messages pas encore lus » : une lecture à l'ouverture de l'accueil, annoncée à voix haute une fois */
@@ -181,6 +229,7 @@
       if (!r.ok) { cadre(NOMS[type], ''); message(raison(r)); return; }
       if (type === 'rdv') { ETAT.rdv = r.items; ETAT.rdvQuand = Date.now(); }
       if (type === 'anniv') { ETAT.anniv = r.items; ETAT.annivQuand = Date.now(); }
+      if (type === 'contact') { ETAT.contacts = r.items; ETAT.contactsQuand = Date.now(); }
       var avant = type === 'contact' ? famille().then(function (f) { return f && f.ok ? f.personnes.filter(function (p) { return !p.moi; }) : []; }) : Promise.resolve([]);
       avant.then(function (proches) {
         if (ETAT.ecran !== type) return;

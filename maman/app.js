@@ -107,6 +107,19 @@
     return liste.filter(function (r) { return r.heure >= hm; })[0] || null;
   }
   var J = null; // les jeux (jeux.js), branchés plus bas
+  function serieJours() { // jours de suite où elle a joué (exercice du jour, gestes ou un jeu), jusqu'à aujourd'hui ou hier
+    var vus = {}; D.jours.forEach(function (j) { vus[j] = 1; }); D.journal.forEach(function (e) { vus[e.d] = 1; });
+    var d = new Date(), n = 0; function cle(x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+    if (!vus[cle(d)]) d.setDate(d.getDate() - 1);
+    while (vus[cle(d)] && n < 400) { n++; d.setDate(d.getDate() - 1); }
+    return { n: n, aujourdhui: !!vus[aujourdhui()], parties: D.journal.filter(function (e) { return e.d === aujourdhui(); }).length };
+  }
+  function serieHtml() {
+    var s = serieJours();
+    if (s.n >= 2) return '<div class="carte serie">🔥 <b>' + s.n + ' jours de suite</b>' + (s.aujourdhui ? ' — bravo, continuez !' : ' — un petit jeu aujourd’hui pour garder la série ?') + (s.parties ? '<br>⭐ ' + s.parties + ' partie' + (s.parties > 1 ? 's' : '') + ' aujourd’hui' : '') + '</div>';
+    if (s.parties) return '<div class="carte serie">⭐ ' + s.parties + ' partie' + (s.parties > 1 ? 's' : '') + ' aujourd’hui. Bravo !</div>';
+    return '';
+  }
   function accueil() {
     var d = new Date(), fait = D.jours.indexOf(aujourdhui()) >= 0;
     vue('<div class="haut"><h1>' + (d.getHours() < 18 ? '☀️ Bonjour' : '🌙 Bonsoir') + (D.prenom ? ' ' + esc(D.prenom) : '') + '</h1><button class="btn doux" id="aide-btn" aria-label="Réglages">⚙</button></div>' +
@@ -114,8 +127,10 @@
       (window.MonCarnetFetes && window.MonCarnetFetes.du(d).length ? '<div class="carte fete-jour" id="fete-jour">🌸 <b>Fête du jour</b> · ' + esc(JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]) + '<br>' + esc(window.MonCarnetFetes.du(d).join(', ')) + '</div>' : '') +
       (rdvAVenir()[0] ? '<div class="carte rappel"><b>Prochain rendez-vous</b> : ' + esc(libelleJour(rdvAVenir()[0].d)) + (rdvAVenir()[0].h ? ' à ' + esc(rdvAVenir()[0].h) : '') + ' — ' + esc(rdvAVenir()[0].t) + '</div>' : '') +
       (prochainRappel() ? '<div class="carte rappel"><b>À ' + esc(prochainRappel().heure) + '</b> : ' + esc(prochainRappel().texte) + '</div>' : '') +
+      serieHtml() +
       '<div id="commun-tuile"></div>' +
       '<h2>⭐ Mes jeux préférés</h2><div class="tuiles deux"><button class="tuile fav" id="j-sudoku"><span class="ico">🔢</span>Sudoku</button><button class="tuile fav" id="j-mots"><span class="ico">✏️</span>Mots croisés</button></div>' +
+      '<button class="btn gros surprise" id="surp">🎲 Un jeu surprise !</button>' +
       '<h2>Tous les jeux</h2><div class="tuiles">' + J.CATEGORIES.map(function (c) { return '<button class="tuile" data-cat="' + esc(c.id) + '"><span class="ico">' + c.ico + '</span>' + esc(c.nom) + '</button>'; }).join('') + '</div>' +
       '<button class="btn bouger" id="bou">🪑 Bouger un peu (assise)</button>' +
       '<button class="btn" id="go">' + (fait ? 'Encore un petit exercice' : 'Mon exercice du jour') + '</button>' +
@@ -124,7 +139,7 @@
       '<button class="btn" id="agd">Mes rendez-vous</button>' +
       '<button class="btn" id="mus">🎵 Ma musique</button>' +
       (D.contact.tel ? '<a class="btn appeler" href="tel:' + esc(D.contact.tel.replace(/[^0-9+]/g, '')) + '" style="text-decoration:none">📞 Appeler ' + esc(D.contact.nom || 'mon proche') + '</a>' : ''));
-    $('#mnt').onclick = J.maintenant;
+    $('#mnt').onclick = J.maintenant; $('#surp').onclick = J.surprise;
     $('#j-sudoku').onclick = function () { J.ouvrirJeu('sudoku'); }; $('#j-mots').onclick = function () { J.ouvrirJeu('mots'); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (b) { b.onclick = function () { J.ouvrirCategorie(b.getAttribute('data-cat')); }; });
     $('#go').onclick = seance; $('#souv').onclick = function () { souvenirs(0); }; $('#qui').onclick = quiEstQui; $('#agd').onclick = agenda; $('#mus').onclick = musique; $('#bou').onclick = function () { bouger(0); }; $('#aide-btn').onclick = reglages;

@@ -68,6 +68,30 @@ for (const E of ECRANS) {
   v(await p.locator('#enc').count() === 1, `${E.nom} : retrouver les visages terminé`);
   v((await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('moncarnet.v1')).retrouver || {}).length)) >= 2, `${E.nom} : prochaine date gardée par photo`);
   await p.goto(URL0); v(await p.locator('#prog').count() === 0, `${E.nom} : l’accueil reste simple (progrès rangés dans les réglages)`); await clic('#aide-btn'); await clic('#vu summary'); v(await p.isVisible('#vu .carte, #vu p'), `${E.nom} : réglages › « Ce que … voit » s’ouvre`); await etat('ce que voit l’aidant'); await p.goto(URL0);
+  // v3.9 : série de jours, jeu surprise, et les 5 nouveaux jeux joués jusqu'au bout
+  await p.goto(URL0); v(await p.locator('.carte.serie').count() === 1, `${E.nom} : carte « jours de suite / parties du jour »`);
+  v(await p.locator('#surp').count() === 1, `${E.nom} : bouton « Un jeu surprise »`); await clic('#surp'); await p.waitForTimeout(300);
+  v(await p.locator('#r, .bravo').count() >= 1, `${E.nom} : le jeu surprise ouvre un jeu`); await etat('jeu surprise'); await p.goto(URL0);
+  await clic('[data-cat="chiffres"]'); await clic('[data-j="calcul"]'); await etat('calcul');
+  { const q = (await p.textContent('.q')).match(/(\d+) (.) (\d+)/); const a = +q[1], o = q[2], c = +q[3]; const res = o === '+' ? a + c : o === '×' ? a * c : a - c;
+    await p.locator('.grand-chiffre', { hasText: new RegExp('^' + res + '$') }).click(); v(/Oui/.test(await p.textContent('.bravo')), `${E.nom} : calcul juste = bravo (${a} ${o} ${c})`); }
+  await p.goto(URL0); await clic('[data-cat="mots"]'); await clic('[data-j="melange"]'); await etat('mot mélangé');
+  { const n = await p.locator('#g .btn').count(); for (let k = 0; k < n; k++) await p.locator('#g .btn').first().click();
+    v(await p.locator('.bravo').count() === 1 || /Réessayez/.test(await p.textContent('body')), `${E.nom} : mot mélangé rempli → bravo ou « Réessayez »`);
+    if (!(await p.locator('.bravo').count())) { await clic('#sais'); v(/C’était/.test(await p.textContent('.bravo')), `${E.nom} : mot mélangé, « je ne sais pas » donne le mot`); } }
+  await p.goto(URL0); await clic('[data-cat="images"]'); await clic('[data-j="cherche"]'); await etat('cherche et trouve');
+  { const cible = (await p.textContent('.q')).replace(/^Où est /, '').replace(/ \?$/, '').trim();
+    await p.locator('#g .carte-jeu').filter({ hasText: cible }).first().click(); v(/Trouvé/.test(await p.textContent('.bravo')), `${E.nom} : cherche et trouve réussi`); }
+  await p.goto(URL0); await clic('[data-cat="plateau"]'); await clic('[data-j="bataille"]'); await etat('bataille');
+  for (let k = 0; k < 10 && (await p.locator('#ret').count()); k++) await clic('#ret');
+  v(await p.locator('.bravo').count() === 1 && await p.locator('.duel').count() === 1, `${E.nom} : bataille, 10 tours puis résultat`); await etat('bataille fin');
+  await p.goto(URL0); await clic('[data-cat="memoire"]');
+  await p.evaluate(() => { window.__seq = []; new MutationObserver(ms => ms.forEach(m => { const t = m.target; if (t.classList && t.classList.contains('allume') && !(m.oldValue || '').includes('allume')) window.__seq.push(t.dataset.i); })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true }); });
+  await clic('[data-j="suite"]'); await etat('suite de couleurs');
+  await p.waitForFunction(() => /À vous/.test((document.querySelector('#m') || {}).textContent || ''), null, { timeout: 15000 });
+  { const seq = await p.evaluate(() => window.__seq.slice()); for (const i of seq) { await clic(`.simon-b[data-i="${i}"]`); await p.waitForTimeout(80); }
+    await p.waitForSelector('.bravo', { timeout: 3000 }).catch(() => {}); v(/toute la suite/.test(await p.textContent('body')), `${E.nom} : suite de ${seq.length} couleurs refaite = bravo`); }
+  await p.goto(URL0);
   v(!erreurs.length, `${E.nom} : 0 erreur JavaScript (${erreurs.slice(0, 2)})`);
   await p.screenshot({ path: `/tmp/claude-0/s/931687426426/scratchpad/maman-${E.w}.png` });
   await p.close();

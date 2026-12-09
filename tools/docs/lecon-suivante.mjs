@@ -5,5 +5,6 @@
 import { readFileSync } from 'node:fs';
 /* 29.10 : les deux formats (« 583. **titre** » et « ## 781. titre ») — avant, seul le premier comptait et 781 a été donné deux fois. */
 /* 19.11 : un 3e format « ## 1040 — titre » (121 entrées) n'était pas lu → l'outil a donné 1040, déjà pris (1040-1042 existaient). */
-const nums = [...readFileSync(new URL('../../LESSONS.md', import.meta.url), 'utf8').matchAll(/^(?:(\d+)\. \*\*|## (\d+)(?:\. | — ))/gm)].map((m) => Number(m[1] || m[2]));
+/* 9.12 : un 4e format « - **1117. titre** » (liste) n'était pas lu → l'outil a donné 1117 alors que 1117-1119 existaient. */
+const nums = [...readFileSync(new URL('../../LESSONS.md', import.meta.url), 'utf8').matchAll(/^(?:(\d+)\. \*\*|## (\d+)(?:\. | — )|- \*\*(\d+)\. )/gm)].map((m) => Number(m[1] || m[2] || m[3]));
 console.log(Math.max(0, ...nums) + 1);

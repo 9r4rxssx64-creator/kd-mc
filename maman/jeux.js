@@ -136,14 +136,14 @@
 
   window.MonCarnetJeux = function (ctx) {
     var $ = ctx.$, esc = ctx.esc, vue = ctx.vue, parler = ctx.parler, melange = ctx.melange, alea = ctx.alea, niv = ctx.niv, noter = ctx.noter, D = ctx.D, sauver = ctx.sauver, accueil = ctx.accueil;
-    var NOMS = { sudoku: 'Sudoku', mots: 'Mots croisés', paires: 'Les paires', taquin: 'Le taquin', proverbes: 'Les proverbes', plusmoins: 'Plus ou moins', morpion: 'Le morpion', intrus: 'L’intrus', retrouver: 'Retrouver les visages', respiration: 'Respirer' };
+    var NOMS = { sudoku: 'Sudoku', mots: 'Mots croisés', paires: 'Les paires', taquin: 'Le taquin', proverbes: 'Les proverbes', plusmoins: 'Plus ou moins', morpion: 'Le morpion', intrus: 'L’intrus', retrouver: 'Retrouver les visages', respiration: 'Respirer', suite: 'La suite de couleurs', calcul: 'Le calcul', melange: 'Le mot mélangé', cherche: 'Cherche et trouve', bataille: 'La bataille' };
     var CATEGORIES = [
-      { id: 'memoire', ico: '🧠', nom: 'Mémoire', jeux: ['paires', 'retrouver'] },
+      { id: 'memoire', ico: '🧠', nom: 'Mémoire', jeux: ['paires', 'suite', 'retrouver'] },
       { id: 'logique', ico: '🧩', nom: 'Logique', jeux: ['sudoku', 'taquin'] },
-      { id: 'mots', ico: '🔤', nom: 'Mots', jeux: ['mots', 'proverbes'] },
-      { id: 'chiffres', ico: '🔢', nom: 'Chiffres', jeux: ['plusmoins'] },
-      { id: 'plateau', ico: '🎲', nom: 'Cartes et plateau', jeux: ['morpion'] },
-      { id: 'images', ico: '🖼️', nom: 'Images', jeux: ['intrus'] },
+      { id: 'mots', ico: '🔤', nom: 'Mots', jeux: ['mots', 'proverbes', 'melange'] },
+      { id: 'chiffres', ico: '🔢', nom: 'Chiffres', jeux: ['plusmoins', 'calcul'] },
+      { id: 'plateau', ico: '🎲', nom: 'Cartes et plateau', jeux: ['morpion', 'bataille'] },
+      { id: 'images', ico: '🖼️', nom: 'Images', jeux: ['intrus', 'cherche'] },
       { id: 'souvenirs', ico: '🎵', nom: 'Musique et souvenirs', jeux: ['retrouver'], liens: [['souv', 'Mes souvenirs'], ['mus', 'Ma musique']] },
       { id: 'calme', ico: '🌿', nom: 'Calme', jeux: ['respiration'] }
     ];
@@ -163,7 +163,7 @@
     }
     function ouvrirJeu(j, retour) {
       retour = retour || accueil;
-      var f = { sudoku: choixSudoku, mots: motsCroises, paires: paires, taquin: taquin, proverbes: proverbes, plusmoins: plusMoins, morpion: morpion, intrus: intrus, retrouver: retrouver, respiration: respiration }[j];
+      var f = { sudoku: choixSudoku, mots: motsCroises, paires: paires, taquin: taquin, proverbes: proverbes, plusmoins: plusMoins, morpion: morpion, intrus: intrus, retrouver: retrouver, respiration: respiration, suite: suite, calcul: calcul, melange: motMelange, cherche: cherche, bataille: bataille }[j];
       if (f) f(retour);
     }
 
@@ -486,7 +486,153 @@
       parler(phrase);
     }
 
-    return { CATEGORIES: CATEGORIES, NOMS: NOMS, ouvrirCategorie: ouvrirCategorie, ouvrirJeu: ouvrirJeu, maintenant: maintenant,
-      _test: { sdkFabriquer: sdkFabriquer, sdkCompter: sdkCompter, mcFabriquer: mcFabriquer, taquinFabriquer: taquinFabriquer, sansAccent: sansAccent, MOTS: MOTS, FAMILLES: FAMILLES, saison: saison } };
+    /* ---------- LA SUITE DE COULEURS : regarder, puis refaire (mémoire) ---------- */
+    var COULEURS = [['rouge', '#e0524f'], ['bleu', '#3d7fd9'], ['vert', '#3aa857'], ['jaune', '#e8b923']];
+    function bip(i) {
+      try { var A = window.AudioContext || window.webkitAudioContext; if (!A) return; bip.c = bip.c || new A(); var o = bip.c.createOscillator(), g = bip.c.createGain();
+        o.frequency.value = [330, 392, 494, 587][i] || 440; g.gain.value = 0.12; o.connect(g); g.connect(bip.c.destination); o.start(); o.stop(bip.c.currentTime + 0.3); } catch (e) {}
+    }
+    function suiteLongueur(n) { return Math.min(7, Math.max(2, n + 1)); }
+    function suite(retour) {
+      var long = suiteLongueur(niv('suite').n), seq = [], pos = 0, actif = false, rates = 0, minuteur = null;
+      for (var k = 0; k < long; k++) seq.push(alea(4));
+      vue('<div class="q">Regardez la suite de ' + long + ' couleurs, puis refaites-la.</div><div class="aide" id="m">Regardez bien…</div><div class="simon" id="g"></div>' + retourBtn('r'));
+      COULEURS.forEach(function (c, i) {
+        var b = document.createElement('button'); b.className = 'simon-b'; b.style.background = c[1]; b.setAttribute('aria-label', c[0]); b.setAttribute('data-i', i);
+        b.onclick = function () { toucher(i, b); }; $('#g').appendChild(b);
+      });
+      function allumer(i) { var b = document.querySelector('.simon-b[data-i="' + i + '"]'); if (!b) return; b.classList.add('allume'); bip(i); setTimeout(function () { b.classList.remove('allume'); }, 450); }
+      function montrer() {
+        actif = false; pos = 0; var k = 0; $('#m').textContent = 'Regardez bien…';
+        (function pas() { if (!$('#g')) return; if (k >= seq.length) { actif = true; $('#m').textContent = 'À vous ! Touchez les couleurs dans le même ordre.'; return; } allumer(seq[k++]); minuteur = setTimeout(pas, 800); })();
+      }
+      function toucher(i) {
+        if (!actif) return; allumer(i);
+        if (i === seq[pos]) { pos++; if (pos === seq.length) { actif = false; noter('suite', rates === 0); setTimeout(function () { bravo('Bravo, toute la suite de ' + long + ' couleurs !', suite.bind(null, retour), retour); }, 500); } return; }
+        rates++; actif = false;
+        if (rates >= 2) { noter('suite', false); return bravo('Ce n’est pas grave, c’était difficile. On en refait une ?', suite.bind(null, retour), retour); }
+        $('#m').textContent = 'Presque ! On regarde encore une fois.'; parler('Presque ! On regarde encore une fois.'); minuteur = setTimeout(montrer, 1500);
+      }
+      $('#r').onclick = function () { clearTimeout(minuteur); retour(); };
+      minuteur = setTimeout(montrer, 1000);
+    }
+
+    /* ---------- LE CALCUL : trois réponses, une seule bonne (chiffres) ---------- */
+    function calculFabriquer(n) {
+      var a, b, op, res;
+      if (n <= 1) { a = 1 + alea(9); b = 1 + alea(9); op = '+'; }
+      else if (n === 2) { a = 10 + alea(40); b = 1 + alea(9); op = alea(2) ? '+' : '−'; }
+      else if (n === 3) { a = 20 + alea(80); b = 10 + alea(40); op = alea(2) ? '+' : '−'; }
+      else if (n === 4) { a = 2 + alea(8); b = 2 + alea(8); op = '×'; }
+      else { var t = alea(3); if (t === 0) { a = 2 + alea(8); b = 2 + alea(8); op = '×'; } else { a = 50 + alea(150); b = 10 + alea(90); op = t === 1 ? '+' : '−'; } }
+      if (op === '−' && b > a) { var x = a; a = b; b = x; }
+      res = op === '+' ? a + b : op === '−' ? a - b : a * b;
+      var choix = [res], ecart = Math.max(2, Math.round(res / 10));
+      for (var essai = 0; choix.length < 3 && essai < 50; essai++) { var v = res + (alea(2) ? 1 : -1) * (1 + alea(ecart)); if (v >= 0 && choix.indexOf(v) < 0) choix.push(v); }
+      return { q: a + ' ' + op + ' ' + b, res: res, choix: choix };
+    }
+    function calcul(retour) {
+      var ex = calculFabriquer(niv('calcul').n), choix = melange(ex.choix), essai = 0;
+      function dessiner(msg) {
+        vue('<div class="q">Combien font ' + esc(ex.q) + ' ?</div>' + (msg ? '<div class="aide">' + esc(msg) + '</div>' : '') + '<div class="pave" id="g"></div>' + retourBtn('r'));
+        choix.forEach(function (c) {
+          var b = document.createElement('button'); b.className = 'btn chiffre grand-chiffre'; b.textContent = c;
+          b.onclick = function () {
+            if (c === ex.res) { noter('calcul', essai === 0); return bravo('Oui ! ' + ex.q + ' = ' + ex.res + '.', calcul.bind(null, retour), retour); }
+            essai++; if (essai >= 2) { noter('calcul', false); return bravo('C’était ' + ex.res + ' (' + ex.q + '). On en fait un autre ?', calcul.bind(null, retour), retour); }
+            choix = choix.filter(function (x) { return x !== c; }); dessiner('Pas tout à fait. Essayez encore !');
+          };
+          $('#g').appendChild(b);
+        });
+        $('#r').onclick = retour;
+      }
+      dessiner(''); parler('Combien font ' + ex.q.replace('−', 'moins').replace('×', 'fois') + ' ?');
+    }
+
+    /* ---------- LE MOT MÉLANGÉ : remettre les lettres dans l'ordre (mots) ---------- */
+    function melangeFabriquer(n) {
+      var maxL = n <= 1 ? 4 : n === 2 ? 5 : n === 3 ? 6 : 8, minL = n <= 2 ? 3 : 4;
+      var l = MOTS.filter(function (m) { var w = sansAccent(m[0]); return w.length >= minL && w.length <= maxL; });
+      var m = l[alea(l.length)], mot = sansAccent(m[0]), lettres = mot.split(''), t = 0;
+      do { lettres = melange(lettres); t++; } while (lettres.join('') === mot && t < 20);
+      return { mot: mot, indice: m[1], lettres: lettres };
+    }
+    function motMelange(retour) {
+      var ex = melangeFabriquer(niv('melange').n), pris = [], essai = 0;
+      function dessiner(msg) {
+        var rep = pris.map(function (k) { return ex.lettres[k]; }).join('');
+        vue('<div class="q">Remettez les lettres dans l’ordre</div><div class="aide">Indice : ' + esc(ex.indice) + '</div>' + (msg ? '<div class="aide">' + esc(msg) + '</div>' : '') +
+          '<div class="mot-rep">' + (esc(rep) || '&nbsp;') + '<span class="reste">' + '_'.repeat(ex.mot.length - rep.length) + '</span></div><div class="pave" id="g"></div>' +
+          '<button class="btn doux" id="eff">⌫ Effacer</button><button class="btn doux" id="sais">Je ne sais pas</button>' + retourBtn('r'));
+        ex.lettres.forEach(function (c, k) {
+          if (pris.indexOf(k) >= 0) return;
+          var b = document.createElement('button'); b.className = 'btn chiffre'; b.textContent = c;
+          b.onclick = function () {
+            pris.push(k);
+            if (pris.length < ex.mot.length) return dessiner(msg);
+            var fait = pris.map(function (j) { return ex.lettres[j]; }).join('');
+            if (fait === ex.mot) { noter('melange', essai === 0); return bravo('Bravo ! C’était « ' + ex.mot + ' ».', motMelange.bind(null, retour), retour); }
+            essai++; pris = []; dessiner('Ce n’est pas encore ça. Réessayez !');
+          };
+          $('#g').appendChild(b);
+        });
+        $('#eff').onclick = function () { pris.pop(); dessiner(msg); };
+        $('#sais').onclick = function () { noter('melange', false); bravo('C’était « ' + ex.mot + ' ».', motMelange.bind(null, retour), retour); };
+        $('#r').onclick = retour;
+      }
+      dessiner('');
+    }
+
+    /* ---------- CHERCHE ET TROUVE : retrouver une image parmi d'autres (attention) ---------- */
+    function chercheFabriquer(n) {
+      var tous = []; Object.keys(FAMILLES).forEach(function (f) { tous = tous.concat(FAMILLES[f]); });
+      var nb = n <= 1 ? 6 : n === 2 ? 9 : n === 3 ? 12 : 16, l = melange(tous).slice(0, nb);
+      return { cible: l[alea(l.length)], grille: l };
+    }
+    function cherche(retour) {
+      var ex = chercheFabriquer(niv('cherche').n), rates = 0;
+      vue('<div class="q">Où est ' + ex.cible + ' ?</div><div class="aide" id="m">Touchez-le quand vous l’avez trouvé.</div><div class="cartes ' + (ex.grille.length > 9 ? 'quatre' : '') + '" id="g"></div>' + retourBtn('r'));
+      ex.grille.forEach(function (c) {
+        var b = document.createElement('button'); b.className = 'btn carte-jeu'; b.textContent = c;
+        b.onclick = function () {
+          if (c === ex.cible) { noter('cherche', rates === 0); return bravo('Trouvé ! Bravo.', cherche.bind(null, retour), retour); }
+          rates++; b.classList.add('vide'); $('#m').textContent = 'Non, pas celui-là. Cherchez encore !';
+        };
+        $('#g').appendChild(b);
+      });
+      $('#r').onclick = retour;
+    }
+
+    /* ---------- LA BATAILLE : la carte la plus forte gagne (pour le plaisir) ---------- */
+    var RANGS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'Valet', 'Dame', 'Roi', 'As'], COULEURS_CARTES = ['♥', '♦', '♣', '♠'];
+    function carteHtml(c) { return '<div class="carte-bataille' + (c.c < 2 ? ' rouge' : '') + '"><span>' + esc(RANGS[c.r]) + '</span><span class="sym">' + COULEURS_CARTES[c.c] + '</span></div>'; }
+    function bataille(retour) {
+      var paquet = []; for (var r = 0; r < 13; r++) for (var c = 0; c < 4; c++) paquet.push({ r: r, c: c });
+      paquet = melange(paquet); var tour = 0, moi = 0, lui = 0, TOURS = 10;
+      function dessiner(haut) {
+        vue('<h1>La bataille</h1><div class="aide">Tour ' + Math.min(tour + 1, TOURS) + ' sur ' + TOURS + ' · Vous ' + moi + ' – ' + lui + ' Téléphone</div>' + (haut || '<div class="q">Touchez « Retourner » pour voir les cartes.</div>') +
+          '<button class="btn gros" id="ret">🂠 Retourner</button>' + retourBtn('r'));
+        $('#ret').onclick = jouer; $('#r').onclick = retour;
+      }
+      function jouer() {
+        var a = paquet.pop(), b = paquet.pop(), msg; tour++;
+        if (a.r > b.r) { moi++; msg = 'Gagné ! 🎉'; } else if (a.r < b.r) { lui++; msg = 'Le téléphone gagne ce tour.'; } else msg = 'Égalité !';
+        var duel = '<div class="duel"><div>Vous' + carteHtml(a) + '</div><div>Téléphone' + carteHtml(b) + '</div></div>';
+        if (tour >= TOURS) {
+          noter('bataille', true);
+          bravo(moi > lui ? 'Vous gagnez la partie ' + moi + ' à ' + lui + ' ! 🏆' : moi < lui ? 'Le téléphone gagne ' + lui + ' à ' + moi + '. La revanche ?' : 'Égalité ' + moi + ' partout !', bataille.bind(null, retour), retour);
+          var z = document.querySelector('.bravo'); if (z) z.insertAdjacentHTML('beforebegin', duel + '<div class="aide">' + esc(msg) + '</div>');
+          return;
+        }
+        dessiner(duel + '<div class="bravo">' + esc(msg) + '</div>'); parler(msg);
+      }
+      dessiner('');
+    }
+
+    var SURPRISES = ['paires', 'suite', 'proverbes', 'melange', 'plusmoins', 'calcul', 'morpion', 'bataille', 'intrus', 'cherche', 'taquin'];
+    function surprise() { ouvrirJeu(SURPRISES[alea(SURPRISES.length)]); }
+
+    return { CATEGORIES: CATEGORIES, NOMS: NOMS, ouvrirCategorie: ouvrirCategorie, ouvrirJeu: ouvrirJeu, maintenant: maintenant, surprise: surprise,
+      _test: { sdkFabriquer: sdkFabriquer, sdkCompter: sdkCompter, mcFabriquer: mcFabriquer, taquinFabriquer: taquinFabriquer, sansAccent: sansAccent, MOTS: MOTS, FAMILLES: FAMILLES, saison: saison, calculFabriquer: calculFabriquer, melangeFabriquer: melangeFabriquer, chercheFabriquer: chercheFabriquer, suiteLongueur: suiteLongueur, SURPRISES: SURPRISES } };
   };
 })();

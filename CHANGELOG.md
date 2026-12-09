@@ -1,5 +1,11 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.9 : 5 nouveaux jeux, un jeu surprise, les jours de suite — 9.12.2026
+- Nouveaux jeux, à niveau qui s'adapte : « La suite de couleurs » (mémoire, avec sons), « Le calcul » (3 réponses, une bonne ; addition → multiplication), « Le mot mélangé » (lettres à remettre, avec indice), « Cherche et trouve » (attention, 6 à 16 images), « La bataille » (cartes, 10 tours, pour le plaisir).
+- Accueil : bouton « 🎲 Un jeu surprise ! » et carte « 🔥 N jours de suite » (ou « ⭐ N parties aujourd'hui ») pour donner envie de revenir.
+- Testé sur Android (412 px, l'appareil de sa mère) et iPhone (375 / 390 px) : maman-navigateur 302 ✓ (rouge sur v3.8), maman-jeux 2976 ✓ (rouge sous sabotage du calcul), maman-commun 37 ✓.
+- Guide « téléphone réel » (`.claude/skills/iphone-reel/SKILL.md`) : Android d'abord (scrcpy + débogage à distance de Chrome), iPhone ensuite (iphone-control, KATOPTRON).
+
 ## Mon Carnet v3.8 : « ➕ Ajouter » sur l'accueil, pour tous — 9.12.2026
 - Un bouton « ➕ Ajouter » sous les tuiles « Ma famille ». Il ouvre cinq choix, chacun expliqué en une ligne : un anniversaire, une personne et son téléphone (à taper ou reprise des contacts du téléphone), un rendez-vous, une note, une photo ou un papier.
 - Info utile, discrète : sous « Un anniversaire », le prochain déjà noté et le nombre noté (évite les doublons ; aucune lecture de plus, la liste est déjà en mémoire).

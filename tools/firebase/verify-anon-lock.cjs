@@ -70,6 +70,7 @@ async function run(env) {
   await new Promise((r) => setTimeout(r, 30));
 
   global.fetch = origFetch; process.exit = origExit;
+  if (process.env.DUMP_RULES && captured.put && env.ANON_LOCK && !env.RULES_STATE) fs.writeFileSync(process.env.DUMP_RULES + '-' + env.ANON_LOCK + '.json', JSON.stringify({ rules: captured.put.rules }));   // pour le test d'ÉMULATEUR (tests/verify-anon-lock-emulateur.mjs)
   return { put: captured.put, exitCode, thrown: err };
 }
 

@@ -5,8 +5,10 @@
   'use strict';
   var X = null;                       /* outils fournis par app.js : vue, esc, accueil, parler */
   var ETAT = { moi: null, moiQuand: 0, rdv: null, rdvQuand: 0, ecran: '', minuteur: 0, annonce: {} };
-  var NOMS = { note: 'Notes', rdv: 'Rendez-vous', vocal: 'Vocaux', doc: 'Documents' };
-  var RAISONS = { non_connecte: 'Connectez-vous d’abord au domaine.', code_requis: 'Entrez votre code du domaine d’abord.', pas_membre: 'Cet espace est réservé à la famille.', trop_gros: 'Fichier trop gros (8 Mo au plus).', format: 'Ce type de fichier n’est pas accepté (photo, PDF ou son).', plein: 'L’espace est plein.', vide: 'Il n’y a rien à enregistrer.', date: 'Choisissez une date.', reseau: 'Pas de connexion internet.', trop_long: 'Texte trop long.', nom_complet: 'Écrivez le prénom ET le nom.', trop_de_membres: 'Il y a déjà 12 personnes.', admin_requis: 'Réservé à l’administrateur.', pas_auteur: 'Seule la personne qui l’a ajouté peut le changer ou le retirer.' };
+  var NOMS = { note: 'Notes', rdv: 'Rendez-vous', anniv: 'Anniversaires', musique: 'Musique', contact: 'Contacts', vocal: 'Vocaux', doc: 'Documents' };
+  var ICONES = { note: '📝', rdv: '📅', anniv: '🎂', musique: '🎵', contact: '📞', vocal: '🎙️', doc: '📁' };
+  var ARBRE = 'https://arbre.kd-mc.com/';
+  var RAISONS = { non_connecte: 'Connectez-vous d’abord au domaine.', code_requis: 'Entrez votre code du domaine d’abord.', pas_membre: 'Cet espace est réservé à la famille.', trop_gros: 'Fichier trop gros (8 Mo au plus).', format: 'Ce type de fichier n’est pas accepté (photo, PDF ou son).', plein: 'L’espace est plein.', vide: 'Il n’y a rien à enregistrer.', date: 'Choisissez une date.', reseau: 'Pas de connexion internet.', trop_long: 'Texte trop long.', nom_complet: 'Écrivez le prénom ET le nom.', trop_de_membres: 'Il y a déjà 12 personnes.', admin_requis: 'Réservé à l’administrateur.', pas_auteur: 'Seule la personne qui l’a ajouté peut le changer ou le retirer.', nom: 'Écrivez le nom.', tel: 'Écrivez un numéro de téléphone (chiffres).' };
 
   function lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function entetes(extra) {
@@ -43,6 +45,18 @@
     var j = d.toDateString() === a.toDateString() ? 'Aujourd’hui' : d.toDateString() === demain.toDateString() ? 'Demain' : JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
     return j + (avecHeure ? ' à ' + d.getHours() + 'h' + deux(d.getMinutes()) : '');
   }
+  function telLien(t) { return 'tel:' + String(t || '').replace(/[^0-9+]/g, ''); }
+  /* nombre de jours jusqu'au prochain anniversaire (0 = aujourd'hui) */
+  function joursAvant(jour, mois) {
+    var a = new Date(); a.setHours(0, 0, 0, 0);
+    var d = new Date(a.getFullYear(), mois - 1, jour); if (d < a) d = new Date(a.getFullYear() + 1, mois - 1, jour);
+    return Math.round((d - a) / 86400000);
+  }
+  function quandAnniv(x) {
+    var n = joursAvant(x.jour, x.mois), age = x.annee ? new Date(Date.now() + n * 86400000).getFullYear() - x.annee : 0;
+    return (n === 0 ? 'Aujourd’hui' : n === 1 ? 'Demain' : 'Dans ' + n + ' jours') + (age > 0 ? ' — ' + age + ' ans' : '');
+  }
+  function spotify(q) { return 'https://open.spotify.com/search/' + encodeURIComponent(String(q || '').trim()); }
   function lienSur(l) { return /^https:\/\/[^\s<>"']+$/i.test(String(l || '')) ? l : ''; }
 
   /* ---------- l'accueil : une tuile, seulement pour un membre ---------- */
@@ -55,12 +69,28 @@
     if (ETAT.rdv && Date.now() - ETAT.rdvQuand < 5 * 60 * 1000) return Promise.resolve(ETAT.rdv);
     return appel('liste?type=rdv').then(function (r) { if (r.ok) { ETAT.rdv = r.items; ETAT.rdvQuand = Date.now(); } return ETAT.rdv || []; });
   }
+  function annivProches() {
+    if (ETAT.anniv && Date.now() - ETAT.annivQuand < 5 * 60 * 1000) return Promise.resolve(ETAT.anniv);
+    return appel('liste?type=anniv').then(function (r) { if (r.ok) { ETAT.anniv = r.items; ETAT.annivQuand = Date.now(); } return ETAT.anniv || []; });
+  }
+  /* le rappel : affiché pendant les « rappel » jours qui précèdent (1 par défaut) et le jour même ; dit à voix haute une fois par jour */
+  function rappelsAnniv(l) { return (l || []).filter(function (x) { var n = joursAvant(x.jour, x.mois); return n === 0 || n <= (x.rappel == null ? 1 : x.rappel); }); }
   function tuile(el) {
     if (!el) return;
     moi().then(function (r) {
       if (!r || !r.membre || !document.body.contains(el)) return;
-      el.innerHTML = '<button class="btn commun" id="commun-ouvrir">👪 En commun</button><div id="commun-proche"></div>';
+      el.innerHTML = '<button class="btn commun" id="commun-ouvrir">👪 En commun</button><div id="commun-anniv"></div><div id="commun-proche"></div>';
       $('#commun-ouvrir').onclick = function () { ouvrir(); };
+      annivProches().then(function (l) {
+        var z = document.getElementById('commun-anniv'); var a = rappelsAnniv(l); if (!z || !a.length) return;
+        z.innerHTML = a.map(function (x) { return '<div class="carte rappel">🎂 <b>' + esc(quandAnniv(x)) + '</b> : anniversaire de ' + esc(x.nom || '') + '</div>'; }).join('');
+        a.forEach(function (x) {
+          var cle = 'kdmc_anniv_dit_' + x.id + '_' + new Date().toDateString();
+          try { if (sessionStorage.getItem(cle)) return; sessionStorage.setItem(cle, '1'); } catch (e) { if (ETAT.annonce['a' + x.id]) return; ETAT.annonce['a' + x.id] = 1; }
+          var n = joursAvant(x.jour, x.mois);
+          X.parler((n === 0 ? 'Aujourd’hui, c’est l’anniversaire de ' : n === 1 ? 'Demain, c’est l’anniversaire de ' : 'Dans ' + n + ' jours, c’est l’anniversaire de ') + (x.nom || ''));
+        });
+      });
       rdvProches().then(function (l) {
         var p = (l || []).filter(function (x) { return x.quand >= Date.now() - 30 * 60 * 1000 && x.quand < Date.now() + 36 * 3600 * 1000; })[0];
         var z = document.getElementById('commun-proche'); if (!p || !z) return;
@@ -90,9 +120,9 @@
 
   function ouvrir() {
     arreter(); ETAT.ecran = 'accueil'; ETAT.recharger = null;
-    cadre('En commun', '<div class="tuiles">' + ['note', 'rdv', 'vocal', 'doc'].map(function (t) {
-      return '<button class="tuile" data-t="' + t + '"><span class="ico">' + { note: '📝', rdv: '📅', vocal: '🎙️', doc: '📁' }[t] + '</span>' + NOMS[t] + '</button>';
-    }).join('') + '</div>' + (ETAT.moi && ETAT.moi.admin ? '<button class="btn doux" id="c-membres">👥 Qui a accès</button>' : ''));
+    cadre('En commun', '<div class="tuiles">' + ['note', 'rdv', 'anniv', 'musique', 'contact', 'vocal', 'doc'].map(function (t) {
+      return '<button class="tuile" data-t="' + t + '"><span class="ico">' + ICONES[t] + '</span>' + NOMS[t] + '</button>';
+    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<button class="btn doux" id="c-membres">👥 Qui a accès</button>' : ''));
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { liste(b.getAttribute('data-t')); }; });
     if ($('#c-membres')) $('#c-membres').onclick = function () { membres(); };
   }
@@ -137,13 +167,21 @@
       if (silencieux && document.querySelector('[data-saisie]')) return;
       if (!r.ok) { cadre(NOMS[type], ''); message(raison(r)); return; }
       if (type === 'rdv') { ETAT.rdv = r.items; ETAT.rdvQuand = Date.now(); }
-      cadre(NOMS[type], ajoutBouton(type) + '<div id="c-liste">' + (r.items.length ? rendu(type, r.items) : '<p class="petit">Rien pour l’instant.</p>') + '</div>');
-      brancherListe(type, r.items);
-      suivre(ETAT.recharger);
+      if (type === 'anniv') { ETAT.anniv = r.items; ETAT.annivQuand = Date.now(); }
+      var avant = type === 'contact' ? famille().then(function (f) { return f && f.ok ? f.personnes.filter(function (p) { return !p.moi; }) : []; }) : Promise.resolve([]);
+      avant.then(function (proches) {
+        if (ETAT.ecran !== type) return;
+        var haut = proches.map(function (p) { return '<div class="carte"><b>👪 ' + esc(p.nom) + '</b>' + (p.tel ? '<p class="petit">' + esc(p.tel) + '</p><a class="btn" href="' + esc(telLien(p.tel)) + '">📞 Appeler</a>' : '<p class="petit">Pas de numéro sur son compte.</p>') + '</div>'; }).join('');
+        cadre(NOMS[type], ajoutBouton(type) + '<div id="c-liste">' + haut + (r.items.length ? rendu(type, r.items) : (haut ? '' : '<p class="petit">Rien pour l’instant.</p>')) + '</div>');
+        brancherListe(type, r.items);
+        suivre(ETAT.recharger);
+      });
     });
   }
   function ajoutBouton(type) {
     return { note: '<button class="btn" id="c-ajout">✏️ Écrire une note</button>', rdv: '<button class="btn" id="c-ajout">➕ Nouveau rendez-vous</button>',
+      anniv: '<button class="btn" id="c-ajout">🎂 Ajouter un anniversaire</button>', musique: '<button class="btn" id="c-ajout">🎵 Ajouter une musique</button>',
+      contact: '<button class="btn" id="c-ajout">➕ Ajouter un contact</button>',
       vocal: '<button class="btn" id="c-ajout">🎙️ Enregistrer un vocal</button>', doc: '<button class="btn" id="c-ajout">📷 Ajouter une photo ou un PDF</button>' }[type];
   }
   function actions(x) {
@@ -157,6 +195,17 @@
       return '<div class="carte"><b>' + esc(quand(x.quand, true)) + '</b><p>' + esc(x.titre || 'Rendez-vous') + (x.lieu ? ' — ' + esc(x.lieu) : '') + '</p>' + (x.texte ? '<p class="c-texte">' + esc(x.texte) + '</p>' : '') +
         (v ? '<a class="btn rejoindre" target="_blank" rel="noopener noreferrer" href="' + esc(v) + '">📹 Rejoindre</a>' : '') + actions(x) + '</div>';
     }).join('') || '<p class="petit">Aucun rendez-vous à venir.</p>';
+    if (type === 'anniv') return items.slice().sort(function (a, b) { return joursAvant(a.jour, a.mois) - joursAvant(b.jour, b.mois); }).map(function (x) {
+      return '<div class="carte"><b>🎂 ' + esc(x.nom || '') + '</b><p>' + x.jour + ' ' + MOIS[(x.mois || 1) - 1] + (x.annee ? ' ' + x.annee : '') + '</p><p class="petit">' + esc(quandAnniv(x)) + ' · rappel ' + (x.rappel ? x.rappel + ' jour' + (x.rappel > 1 ? 's' : '') + ' avant' : 'le jour même') + '</p>' + actions(x) + '</div>';
+    }).join('');
+    if (type === 'musique') return items.map(function (x) {
+      var l = lienSur(x.lien), q = (x.titre || '') + ' ' + (x.artiste || '');
+      return '<div class="carte"><b>🎵 ' + esc(x.titre || 'Musique') + '</b>' + (x.artiste ? '<p>' + esc(x.artiste) + '</p>' : '') + signe(x) +
+        (l ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(l) + '">▶️ Écouter</a>' : '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(spotify(q)) + '">🔎 Chercher sur Spotify</a>') + actions(x) + '</div>';
+    }).join('');
+    if (type === 'contact') return items.map(function (x) {
+      return '<div class="carte"><b>' + esc(x.nom || '') + '</b><p class="petit">' + esc(x.tel || '') + (x.texte ? ' · ' + esc(x.texte) : '') + '</p><a class="btn" href="' + esc(telLien(x.tel)) + '">📞 Appeler</a>' + actions(x) + '</div>';
+    }).join('');
     if (type === 'vocal') return items.map(function (x) { return '<div class="carte"><b>' + esc(x.titre || 'Vocal') + '</b>' + signe(x) + '<button class="btn" data-a="ecouter" data-id="' + x.id + '">▶️ Écouter</button><div id="c-son-' + x.id + '"></div>' + actions(x) + '</div>'; }).join('');
     var dossiers = {}; items.forEach(function (x) { (dossiers[x.dossier || 'Divers'] = dossiers[x.dossier || 'Divers'] || []).push(x); });
     return Object.keys(dossiers).sort().map(function (d) {
@@ -167,7 +216,7 @@
   }
   function brancherListe(type, items) {
     var parId = {}; items.forEach(function (x) { parId[x.id] = x; });
-    $('#c-ajout').onclick = function () { ({ note: formNote, rdv: formRdv, vocal: formVocal, doc: formDoc })[type](items); };
+    $('#c-ajout').onclick = function () { ({ note: formNote, rdv: formRdv, anniv: formAnniv, musique: formMusique, contact: formContact, vocal: formVocal, doc: formDoc })[type](items); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-a]'), function (b) {
       b.onclick = function () { var x = parId[b.getAttribute('data-id')]; if (x) agir(b.getAttribute('data-a'), x, type); };
     });
@@ -188,7 +237,11 @@
       partager(x);
     }
   }
-  function texteDe(x) { return x.type === 'rdv' ? quand(x.quand, true) + ' : ' + (x.titre || '') + (x.lieu ? ' — ' + x.lieu : '') + (lienSur(x.visio) ? '\n' + x.visio : '') : (x.titre || '') + (x.texte ? '\n' + x.texte : ''); }
+  function texteDe(x) {
+    if (x.type === 'anniv') return 'Anniversaire de ' + (x.nom || '') + ' : ' + x.jour + ' ' + MOIS[(x.mois || 1) - 1];
+    if (x.type === 'contact') return (x.nom || '') + ' : ' + (x.tel || '');
+    if (x.type === 'musique') return (x.titre || '') + (x.artiste ? ' — ' + x.artiste : '') + (lienSur(x.lien) ? '\n' + x.lien : '');
+    return x.type === 'rdv' ? quand(x.quand, true) + ' : ' + (x.titre || '') + (x.lieu ? ' — ' + x.lieu : '') + (lienSur(x.visio) ? '\n' + x.visio : '') : (x.titre || '') + (x.texte ? '\n' + x.texte : ''); }
   function partager(x) {
     if (x.fichier) {
       fichier(x.id).then(function (b) {
@@ -259,6 +312,30 @@
       }, 'rdv');
     RAISONS.lien = 'Le lien de la visio doit commencer par https://';
   }
+  function formAnniv() {
+    var jours = ''; for (var j = 1; j <= 31; j++) jours += '<option>' + j + '</option>';
+    form('Nouvel anniversaire', '<label>Pour qui (prénom et nom)<input name="nom" maxlength="120" required></label>' +
+      '<label>Jour<select name="jour">' + jours + '</select></label><label>Mois<select name="mois">' + MOIS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join('') + '</select></label>' +
+      '<label>Année de naissance (facultatif)<input name="annee" inputmode="numeric" maxlength="4" placeholder="1960"></label>' +
+      '<label>Me le rappeler<select name="rappel"><option value="0">le jour même</option><option value="1" selected>la veille</option><option value="3">3 jours avant</option><option value="7">une semaine avant</option></select></label>',
+      function (f) { return appel('ajouter', { type: 'anniv', nom: f.nom.value, jour: +f.jour.value, mois: +f.mois.value, annee: +f.annee.value || 0, rappel: +f.rappel.value }); }, 'anniv');
+  }
+  function formMusique() {
+    form('Ajouter une musique', '<label>Titre<input name="titre" maxlength="120" required></label><label>Artiste (facultatif)<input name="artiste" maxlength="120"></label>' +
+      '<button class="btn doux" type="button" id="c-spotify">🔎 Chercher sur Spotify</button>' +
+      '<label>Lien (Spotify, YouTube, Deezer… : touchez « Partager › Copier le lien » puis collez ici)<input name="lien" type="url" inputmode="url" placeholder="https://open.spotify.com/…"></label>',
+      function (f) {
+        var l = f.lien.value.trim(); if (l && !lienSur(l)) return Promise.resolve({ ok: false, reason: 'lien' });
+        return appel('ajouter', { type: 'musique', titre: f.titre.value, artiste: f.artiste.value, lien: l });
+      }, 'musique');
+    RAISONS.lien = 'Le lien doit commencer par https://';
+    $('#c-spotify').onclick = function () { var f = $('#c-form'); window.open(spotify(f.titre.value + ' ' + f.artiste.value), '_blank', 'noopener'); };
+  }
+  function formContact() {
+    form('Nouveau contact', '<label>Prénom et nom<input name="nom" maxlength="120" required></label><label>Téléphone<input name="tel" type="tel" inputmode="tel" required></label>' +
+      '<label>Note (facultatif)<input name="texte" maxlength="200" placeholder="Médecin, voisine…"></label>',
+      function (f) { return appel('ajouter', { type: 'contact', nom: f.nom.value, tel: f.tel.value, texte: f.texte.value }); }, 'contact');
+  }
   function formDoc(items) {
     var ds = {}; (items || []).forEach(function (x) { ds[x.dossier || 'Divers'] = 1; });
     var choix = Object.keys(ds).sort().map(function (d) { return '<option>' + esc(d) + '</option>'; }).join('');
@@ -294,5 +371,15 @@
     };
   }
 
-  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir };
+  /* Kevin et les membres, avec le numéro de leur compte (pour « Appeler » et pour remplir les réglages tout seuls) */
+  function famille() {
+    if (!surDomaine()) return Promise.resolve({ ok: false });
+    if (ETAT.famille && Date.now() - ETAT.familleQuand < 5 * 60 * 1000) return Promise.resolve(ETAT.famille);
+    return moi().then(function (m) {
+      if (!m || !m.membre) return { ok: false };
+      return appel('famille').then(function (r) { if (r.ok) { ETAT.famille = r; ETAT.familleQuand = Date.now(); } return r; });
+    });
+  }
+
+  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, famille: famille };
 })();

@@ -240,6 +240,22 @@
 
   /* ---------- mise à jour automatique (comme les autres apps du domaine) ---------- */
   if (window.MonCarnetCommun) window.MonCarnetCommun.brancher({ vue: vue, esc: esc, accueil: accueil, parler: parler });
+  /* Réglages remplis tout seuls pour un membre du carnet : son prénom, « Kevin » qui aide, Kevin à appeler avec le numéro de son compte.
+     Seulement les cases VIDES : ce que la personne a écrit n'est jamais remplacé. Rien n'est envoyé : on lit, on range sur l'appareil. */
+  function remplirReglages() {
+    if (!window.MonCarnetCommun || !window.MonCarnetCommun.famille) return;
+    window.MonCarnetCommun.famille().then(function (f) {
+      if (!f || !f.ok || !Array.isArray(f.personnes)) return;
+      var kev = f.personnes.filter(function (p) { return p.nom === 'Kevin'; })[0]; if (!kev || kev.moi) return;   /* sur le téléphone de Kevin : rien */
+      var change = false;
+      if (!D.prenom && f.moi) { D.prenom = String(f.moi).split(' ')[0]; change = true; }
+      if (!D.aidant) { D.aidant = 'Kevin'; change = true; }
+      if (!D.contact.nom && !D.contact.tel) { D.contact = { nom: 'Kevin', tel: kev.tel || '' }; change = true; }
+      else if (D.contact.nom === 'Kevin' && !D.contact.tel && kev.tel) { D.contact.tel = kev.tel; change = true; }
+      if (change) { sauver(); if (document.getElementById('commun-tuile')) accueil(); }
+    });
+  }
+  remplirReglages();
   var VERSION = document.documentElement.getAttribute('data-app-ver') || 'v3';
   var badge = document.createElement('div'); badge.className = 'version'; badge.textContent = VERSION; document.body.appendChild(badge);
   function formulaireOuvert() { return !!document.querySelector('input:focus, textarea:focus, [data-saisie]'); }

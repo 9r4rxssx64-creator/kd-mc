@@ -1,5 +1,10 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.3 : anniversaires avec rappel, musique, contacts, lien vers l'arbre, réglages pré-remplis — 9.12.2026 (claude/carnet-plus-1796806690)
+- « En commun » passe à 7 rubriques : 🎂 Anniversaires (jour, mois, année facultative, rappel le jour même / la veille / 3 jours / 1 semaine ; bandeau et voix sur l'accueil), 🎵 Musique (« Écouter » si un lien https, sinon « Chercher sur Spotify » gratuit), 📞 Contacts ajoutés à la main (Kevin et les membres en tête avec « Appeler »), plus la tuile 🌳 « L'arbre de la famille » (lien direct).
+- Réglages remplis tout seuls sur le téléphone d'un membre : prénom, « la personne qui aide » = Kevin, contact = Kevin + le numéro de sa fiche ; rien n'est écrasé, rien sur le téléphone de Kevin.
+- Domaine : nouvelle route `GET /__carnet/famille` (membres seulement, numéros lus dans les fiches d'inscription) ; types `anniv`, `musique`, `contact` chiffrés comme le reste. Gardes : `test:carnet` 73 ✓, `test:maman-commun` 13 ✓, `verif:maman-commun` 51 ✓ (rouge sur v3.2).
+
 ## Mon Carnet v3.2 : Réglages, « la personne qui aide » — 9.12.2026 (claude/carnet-en-ligne-1796776603)
 - Libellé neutre « Prénom de la personne qui aide » ; pas de remplissage automatique sur les deux champs de prénoms.
 

@@ -19,7 +19,10 @@
  * Tests : services/kdmc-router/carnet.test.mjs (D1 sur SQLite, R2 simulé, sabotages). */
 
 export const LIMITES = { texteMax: 4000, titreMax: 120, lienMax: 500, liste: 200, fichierMax: 8 * 1024 * 1024, totalMax: 1024 * 1024 * 1024, membres: 12, corpsMax: 16 * 1024 };
-export const TYPES = ['note', 'rdv', 'doc', 'vocal'];
+export const TYPES = ['note', 'rdv', 'doc', 'vocal', 'anniv', 'musique', 'contact'];
+/* types écrits par POST ajouter (les fichiers passent par « envoyer ») */
+const TYPES_TEXTE = ['note', 'rdv', 'anniv', 'musique', 'contact'];
+export const ARBRE = 'https://arbre.kd-mc.com/';
 const ETIQUETTE = 'kdmc-carnet-v1';
 const ORIGINE_DOMAINE = /^https:\/\/([a-z0-9-]+\.)*kd-mc\.com$/i;
 const MIME_OK = /^(image\/(jpeg|png|webp|heic|heif|gif)|application\/pdf|audio\/(webm|mp4|mpeg|ogg|aac|x-m4a|wav))$/;
@@ -32,6 +35,14 @@ export function cleDe(nom) {
 }
 const propre = (t, max) => String(t == null ? '' : t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max);
 const lienPropre = (l) => { const s = propre(l, LIMITES.lienMax); return /^https:\/\/[^\s<>"']+$/i.test(s) ? s : ''; };
+/* un numéro : chiffres, « + » et espaces seulement, au moins 6 chiffres */
+export const telPropre = (t) => { const s = propre(t, 30).replace(/[^0-9+ ]/g, '').replace(/\s+/g, ' ').trim(); return (s.match(/[0-9]/g) || []).length >= 6 ? s : ''; };
+/* jour/mois valides → clé de tri mois*100+jour (1er janvier = 101) ; 0 sinon */
+export function cleAnniv(jour, mois) {
+  const j = Number(jour), mo = Number(mois);
+  if (!Number.isInteger(j) || !Number.isInteger(mo) || mo < 1 || mo > 12 || j < 1) return 0;
+  return j <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1] ? mo * 100 + j : 0;
+}
 
 /* ── chiffrement ── */
 const enc = (s) => new TextEncoder().encode(s);
@@ -97,7 +108,20 @@ function contenu(type, b) {
   const titre = propre(b.titre, LIMITES.titreMax);
   if (type === 'note') return { titre, texte: propre(b.texte, LIMITES.texteMax) };
   if (type === 'rdv') return { titre, texte: propre(b.texte, LIMITES.texteMax), lieu: propre(b.lieu, LIMITES.titreMax), visio: lienPropre(b.visio), rappel: Math.min(Math.max(Number(b.rappel) || 0, 0), 10080) };
+  if (type === 'anniv') {
+    const an = Number(b.annee); const nom = propre(b.nom || b.titre, LIMITES.titreMax);
+    return { titre: nom, nom, jour: Number(b.jour) || 0, mois: Number(b.mois) || 0, annee: Number.isInteger(an) && an >= 1900 && an <= 2100 ? an : 0, rappel: Math.min(Math.max(Number.isFinite(Number(b.rappel)) ? Number(b.rappel) : 1, 0), 30), texte: propre(b.texte, 500) };
+  }
+  if (type === 'musique') return { titre, artiste: propre(b.artiste, LIMITES.titreMax), lien: lienPropre(b.lien), texte: propre(b.texte, 500) };
+  if (type === 'contact') { const nom = propre(b.nom || b.titre, LIMITES.titreMax); return { titre: nom, nom, tel: telPropre(b.tel), texte: propre(b.texte, 500) }; }
   return { titre, texte: propre(b.texte, LIMITES.texteMax), dossier: propre(b.dossier, 60) || 'Divers' };
+}
+/* un élément est-il assez rempli pour être gardé ? '' = oui, sinon la raison */
+function manque(type, c) {
+  if (type === 'anniv') return !c.nom ? 'nom' : !cleAnniv(c.jour, c.mois) ? 'date' : '';
+  if (type === 'contact') return !c.nom ? 'nom' : !c.tel ? 'tel' : '';
+  if (type === 'musique') return !c.titre && !c.lien ? 'vide' : '';
+  return !c.titre && !c.texte ? 'vide' : '';
 }
 
 export async function handleCarnet(request, url, env, outils) {
@@ -150,7 +174,7 @@ export async function handleCarnet(request, url, env, outils) {
   if (chemin === 'liste' && m === 'GET') {
     const type = url.searchParams.get('type');
     if (!TYPES.includes(type)) return J({ ok: false, reason: 'type' }, 400);
-    const ordre = type === 'rdv' ? 'ASC' : 'DESC';
+    const ordre = type === 'rdv' || type === 'anniv' ? 'ASC' : 'DESC';
     /* rendez-vous : seulement ceux à venir (ou commencés il y a moins de 2 h), sinon les vieux cachent les prochains */
     const depuis = type === 'rdv' ? now - 2 * 3600 * 1000 : 0;
     const l = await tous(db, `SELECT id, type, quand, cree, maj, auteur, taille, fichier, data FROM carnet_items WHERE type = ? AND retire = 0 AND quand >= ? ORDER BY quand ${ordre}, id ${ordre} LIMIT ?`, type, depuis, LIMITES.liste);
@@ -160,10 +184,26 @@ export async function handleCarnet(request, url, env, outils) {
     const out = [];
     for (const x of l) {
       let c = {};
-      try { c = JSON.parse(new TextDecoder().decode(await dechiffrer(secret, deB64(x.data), 'carnet:' + x.id))); } catch { c = { titre: '(illisible)' }; }
+      if (x.data.startsWith('clair:')) {
+        /* ligne posée à la main par l'admin dans la base (ex. un contact donné par Kevin) : nettoyée, chiffrée tout de suite, plus jamais en clair */
+        try { c = contenu(x.type, JSON.parse(x.data.slice(6))); } catch { c = {}; }
+        await faire(db, 'UPDATE carnet_items SET data = ? WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + x.id)), x.id);
+      } else {
+        try { c = JSON.parse(new TextDecoder().decode(await dechiffrer(secret, deB64(x.data), 'carnet:' + x.id))); } catch { c = { titre: '(illisible)' }; }
+      }
       out.push(Object.assign(c, { id: x.id, type: x.type, quand: x.quand, cree: x.cree, maj: x.maj, de: noms[x.auteur] || '', mien: !!qui.admin || x.auteur === qui.auteur, taille: x.taille, fichier: !!x.fichier }));
     }
     return J({ ok: true, items: out });
+  }
+  /* la famille : Kevin + les membres, avec le téléphone de leur fiche d'inscription (au plus 13 lectures, membres seulement), et le lien de l'arbre */
+  if (chemin === 'famille' && m === 'GET') {
+    const tel = async (uid) => (outils.telDe ? telPropre(await outils.telDe(uid)) : '');
+    const gens = [{ nom: 'Kevin', tel: await tel('kdmc_admin'), moi: !!qui.admin }];
+    for (const x of await tous(db, 'SELECT cle, nom, uid FROM carnet_membres ORDER BY ajoute LIMIT ?', LIMITES.membres)) {
+      if (!x.uid) continue;
+      gens.push({ nom: x.nom, tel: await tel(x.uid), moi: x.cle === qui.auteur });
+    }
+    return J({ ok: true, moi: qui.nom, personnes: gens, arbre: ARBRE });
   }
   if (chemin.startsWith('fichier/') && m === 'GET') {
     const id = Number(chemin.slice(8)); if (!Number.isInteger(id) || id < 1) return J({ ok: false, reason: 'id' }, 400);
@@ -203,9 +243,9 @@ export async function handleCarnet(request, url, env, outils) {
 
   const b = await lireCorps(request); if (b.trop) return J({ ok: false, reason: 'trop_long' }, 413);
   if (chemin === 'ajouter') {
-    const type = b.type; if (type !== 'note' && type !== 'rdv') return J({ ok: false, reason: 'type' }, 400);
-    const c = contenu(type, b); if (!c.titre && !c.texte) return J({ ok: false, reason: 'vide' }, 400);
-    const quand = type === 'rdv' ? Number(b.quand) || 0 : now;
+    const type = b.type; if (!TYPES_TEXTE.includes(type)) return J({ ok: false, reason: 'type' }, 400);
+    const c = contenu(type, b); const pb = manque(type, c); if (pb) return J({ ok: false, reason: pb }, 400);
+    const quand = type === 'rdv' ? Number(b.quand) || 0 : type === 'anniv' ? cleAnniv(c.jour, c.mois) : now;
     if (type === 'rdv' && !quand) return J({ ok: false, reason: 'date' }, 400);
     const r = await faire(db, 'INSERT INTO carnet_items (type, quand, cree, maj, auteur, data) VALUES (?, ?, ?, ?, ?, ?)', type, quand, now, now, qui.auteur, '');
     const id = r.meta.last_row_id;
@@ -220,7 +260,8 @@ export async function handleCarnet(request, url, env, outils) {
   if (chemin === 'modifier') {
     let ancien = {}; try { ancien = JSON.parse(new TextDecoder().decode(await dechiffrer(secret, deB64(x.data), 'carnet:' + id))); } catch { ancien = {}; }
     const c = Object.assign(contenu(x.type, Object.assign({}, ancien, b)), ancien.mime ? { mime: ancien.mime } : {});
-    const quand = x.type === 'rdv' && Number(b.quand) ? Number(b.quand) : null;
+    const pb = manque(x.type, c); if (pb) return J({ ok: false, reason: pb }, 400);
+    const quand = x.type === 'rdv' && Number(b.quand) ? Number(b.quand) : x.type === 'anniv' ? cleAnniv(c.jour, c.mois) : null;
     await faire(db, 'UPDATE carnet_items SET data = ?, maj = ?, quand = CASE WHEN ? > 0 THEN ? ELSE quand END WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), now, quand || 0, quand || 0, id);
     return J({ ok: true });
   }

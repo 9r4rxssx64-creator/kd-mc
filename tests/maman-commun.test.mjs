@@ -15,4 +15,10 @@ v(/MonCarnetCommun\.tuile\(/.test(app) && /MonCarnetCommun\.brancher\(/.test(app
 const appels = commun.match(/fetch\([^,)]*/g) || [];
 v(appels.length >= 3 && appels.every(a => /^fetch\('\/__carnet\//.test(a)), `commun.js ne parle qu’à /__carnet de la même adresse (${appels.length} appels)`);
 v(/rel="noopener noreferrer"/.test(commun) && /\^https:/.test(commun), 'visio : https seulement, ouverte sans donner la page');
+v(/id="c-arbre"/.test(commun) && /arbre\.kd-mc\.com/.test(commun), 'tuile « L’arbre de la famille » avec le lien direct');
+v(/formAnniv/.test(commun) && /rappelsAnniv/.test(commun) && /joursAvant/.test(commun), 'anniversaires : formulaire + rappel avant la date');
+v(/formMusique/.test(commun) && /open\.spotify\.com\/search\//.test(commun), 'musique : recherche Spotify gratuite (lien)');
+v(/formContact/.test(commun) && /tel:/.test(commun), 'contacts ajoutés à la main, bouton Appeler');
+v(/function remplirReglages/.test(app) && /remplirReglages\(\)/.test(app), 'réglages pré-remplis depuis le domaine');
+v(!/\d{2} \d{2} \d{2} \d{2} \d{2}/.test(commun + app), 'aucun numéro de téléphone écrit dans le code');
 console.log(`maman-commun : ${ok} ✓${ko ? `, ${ko} ✗` : ''}`); process.exit(ko ? 1 : 0);

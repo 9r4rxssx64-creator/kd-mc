@@ -5,7 +5,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright';
 const DIR = path.resolve(process.env.MAMAN_DIR || new URL('../maman/', import.meta.url).pathname);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
-const B = { membre: false, admin: false, membres: [], comptes: ['essai deux'], items: [], fichiers: {}, id: 0, envois: [] };
+const B = { famille: [{ nom: 'Kevin', tel: '+33 6 00 00 00 01', moi: false }, { nom: 'Essai Un', tel: '', moi: true }], membre: false, admin: false, membres: [], comptes: ['essai deux'], items: [], fichiers: {}, id: 0, envois: [] };
 const json = (r, o, st) => { r.writeHead(st || 200, { 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
 const corps = q => new Promise(ok => { const c = []; q.on('data', d => c.push(d)); q.on('end', () => ok(Buffer.concat(c))); });
 const srv = http.createServer(async (q, r) => {
@@ -23,7 +23,8 @@ const srv = http.createServer(async (q, r) => {
       if (ch === 'admin/retirer') { B.membres = B.membres.filter(x => x.nom !== nom); return json(r, { ok: true }); }
     }
     if (!B.membre) return json(r, { ok: false, reason: 'pas_membre' }, 403);
-    if (ch === 'liste') { const t = u.searchParams.get('type'); const l = B.items.filter(x => x.type === t).sort((a, b) => t === 'rdv' ? a.quand - b.quand : b.quand - a.quand); return json(r, { ok: true, items: l }); }
+    if (ch === 'famille') return json(r, { ok: true, moi: 'Essai Un', personnes: B.famille, arbre: 'https://arbre.kd-mc.com/' });
+    if (ch === 'liste') { const t = u.searchParams.get('type'); const l = B.items.filter(x => x.type === t).sort((a, b) => (t === 'rdv' || t === 'anniv') ? a.quand - b.quand : b.quand - a.quand); return json(r, { ok: true, items: l }); }
     if (ch.startsWith('fichier/')) { const f = B.fichiers[ch.slice(8)]; if (!f) return json(r, { ok: false }, 404); r.writeHead(200, { 'content-type': f.mime }); return r.end(f.octets); }
     const now = Date.now();
     if (ch === 'envoyer') {
@@ -33,7 +34,7 @@ const srv = http.createServer(async (q, r) => {
       return json(r, { ok: true, id });
     }
     const b = JSON.parse((await corps(q)).toString() || '{}');
-    if (ch === 'ajouter') { const id = ++B.id; B.items.push(Object.assign({}, b, { id, quand: b.type === 'rdv' ? b.quand : now, cree: now, de: 'Essai Un', mien: true })); return json(r, { ok: true, id }); }
+    if (ch === 'ajouter') { const id = ++B.id; B.items.push(Object.assign({}, b, { id, quand: b.type === 'rdv' ? b.quand : b.type === 'anniv' ? b.mois * 100 + b.jour : now, cree: now, de: 'Essai Un', mien: true })); return json(r, { ok: true, id }); }
     if (ch === 'retirer') { B.items = B.items.filter(x => x.id !== b.id); return json(r, { ok: true }); }
     return json(r, { ok: false }, 404);
   }
@@ -59,7 +60,7 @@ v(await p.locator('#commun-ouvrir').count() === 0, 'pas membre : pas de tuile «
 // 2. Membre : la tuile apparaît, l'espace s'ouvre sur 4 rubriques.
 B.membre = true; await p.reload();
 v(await attendre('#commun-ouvrir'), 'membre : tuile « En commun » à l’accueil'); await etat('accueil membre');
-await p.click('#commun-ouvrir'); v(await p.locator('[data-t]').count() === 4, 'espace : 4 rubriques (notes, rendez-vous, vocaux, documents)'); await etat('espace');
+await p.click('#commun-ouvrir'); v(await p.locator('[data-t]').count() === 7, 'espace : 7 rubriques (notes, rendez-vous, vocaux, documents, anniversaires, musique, contacts)'); await etat('espace');
 // 3. Note, avec un texte piégé qui doit rester du texte.
 await p.click('[data-t="note"]'); await attendre('#c-ajout'); await etat('notes'); await p.click('#c-ajout');
 await p.fill('[name=titre]', '<img src=x onerror="window.__pirate=1">Courses'); await p.fill('[name=texte]', 'Pain\nLait'); await etat('formulaire note');
@@ -103,6 +104,30 @@ B.items.push({ id: ++B.id, type: 'vocal', quand: Date.now(), cree: Date.now(), d
 await p.click('#c-retour'); await p.click('[data-t="vocal"]'); await attendre('[data-a="ecouter"]');
 await etat('vocaux avec des cartes (Écouter, Retirer)');
 v(await p.locator('.carte', { hasText: 'Pas à moi' }).locator('[data-a="retirer"]').count() === 0 && await p.locator('[data-a="retirer"]').count() >= 1, 'l’élément d’un autre : pas de « Retirer » ; les miens : oui');
+// 9c. Réglages remplis tout seuls (prénom, aidant, contact = Kevin et son numéro), sans écraser ce qui est déjà rempli.
+const D0 = await p.evaluate(() => JSON.parse(localStorage.getItem('moncarnet.v1')));
+v(D0.prenom === 'Test' && D0.aidant === 'Kevin' && D0.contact.nom === 'Kevin' && D0.contact.tel === '+33 6 00 00 00 01', `réglages pré-remplis : prénom gardé, aidant et contact = Kevin + son numéro (${D0.aidant}/${D0.contact.nom})`);
+// 9d. Lien direct vers l'arbre.
+await p.click('#c-retour');
+v(await p.getAttribute('#c-arbre', 'href') === 'https://arbre.kd-mc.com/' && await p.getAttribute('#c-arbre', 'target') === '_blank', 'tuile « L’arbre de la famille » : lien direct');
+// 9e. Anniversaire de demain : ajouté, rappel « Demain » dans la liste et sur l'accueil.
+const dm = new Date(Date.now() + 86400000);
+await p.click('[data-t="anniv"]'); await attendre('#c-ajout'); await p.click('#c-ajout'); await etat('formulaire anniversaire');
+await p.fill('[name=nom]', 'Essai Quatre'); await p.selectOption('[name=jour]', String(dm.getDate())); await p.selectOption('[name=mois]', String(dm.getMonth() + 1)); await p.fill('[name=annee]', '1960');
+await p.click('[type=submit]'); await attendre('.carte b');
+v(/Essai Quatre/.test(await p.textContent('#c-liste')) && /[Dd]emain/.test(await p.textContent('#c-liste')), 'anniversaire : ajouté, « demain » affiché'); await etat('anniversaires');
+await p.click('#c-retour'); await p.click('#c-retour'); await attendre('#commun-ouvrir');
+v(await attendre('#commun-anniv .rappel') && /Essai Quatre/.test(await p.textContent('#commun-anniv')), 'accueil : rappel 🎂 la veille de l’anniversaire');
+// 9f. Musique : sans lien → « Chercher sur Spotify » ; avec lien https → « Écouter ».
+await p.click('#commun-ouvrir'); await p.click('[data-t="musique"]'); await attendre('#c-ajout'); await p.click('#c-ajout'); await etat('formulaire musique');
+await p.fill('[name=titre]', 'La Mer'); await p.fill('[name=artiste]', 'Trenet'); await p.click('[type=submit]'); await attendre('.carte b');
+const spot = await p.locator('#c-liste a[href*="open.spotify.com/search/"]').count();
+v(spot >= 1, 'musique sans lien : bouton « Chercher sur Spotify »'); await etat('musique');
+// 9g. Contact ajouté à la main + Kevin en tête avec « Appeler ».
+await p.click('#c-retour'); await p.click('[data-t="contact"]'); await attendre('#c-ajout');
+v(await p.locator('#c-liste a[href="tel:+33600000001"]').count() === 1, 'contacts : Kevin en tête avec « Appeler »');
+await p.click('#c-ajout'); await p.fill('[name=nom]', 'Essai Cinq'); await p.fill('[name=tel]', '06 00 00 00 02'); await p.click('[type=submit]'); await p.waitForTimeout(500);
+v(await p.locator('#c-liste a[href^="tel:06"]').count() === 1, 'contact ajouté à la main : bouton « Appeler »'); await etat('contacts');
 // 10. « Qui a accès » : invisible pour un membre, réservé à l'admin ; le domaine dit si le compte existe.
 await p.click('#c-retour'); v(await p.locator('#c-membres').count() === 0, 'membre simple : pas de bouton « Qui a accès »');
 B.admin = true; B.membres = [{ nom: 'Essai Trois', lie: false, compte: true }]; B.comptes.push('essai trois'); await p.reload(); await attendre('#commun-ouvrir'); await p.click('#commun-ouvrir');

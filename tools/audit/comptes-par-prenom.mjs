@@ -22,7 +22,7 @@ export function resume(uid, cle, acc) {
   const a = acc || {};
   const jour = (t) => (t ? new Date(t).toISOString().slice(0, 10) : '?');
   const apps = Array.isArray(a.apps) ? a.apps.join(',') : (a.apps && typeof a.apps === 'object' ? Object.keys(a.apps).join(',') : '');
-  return { uid, cle: String(cle).replace(/^nm:/, ''), nom: a.name || a.nom || '?', attente: !!a.attente_admin, vu: jour(a.last_seen), apps: apps || '-' };
+  return { uid, cle: String(cle).replace(/^nm:/, ''), nom: a.name || a.nom || '?', attente: !!a.attente_admin, vu: jour(a.last_seen), apps: apps || '-', telephone: !!(a.fiche && a.fiche.telephone) };   /* oui / non seulement, jamais le numéro */
 }
 
 if (process.argv[1] && /(^|[\\/])comptes-par-prenom\.mjs$/.test(process.argv[1])) {
@@ -55,7 +55,7 @@ if (process.argv[1] && /(^|[\\/])comptes-par-prenom\.mjs$/.test(process.argv[1])
       let acc = null;
       if (uid) { try { acc = JSON.parse((await lire('acc:' + uid)) || 'null'); } catch { acc = null; } }
       const s = resume(uid, c, acc);
-      console.log(`   uid=${s.uid} · clé=${s.cle} · nom=${s.nom} · attente=${s.attente} · vu=${s.vu} · apps=${s.apps}`);
+      console.log(`   uid=${s.uid} · clé=${s.cle} · nom=${s.nom} · attente=${s.attente} · vu=${s.vu} · apps=${s.apps} · tel=${s.telephone ? "oui" : "non"}`);
     }
   }
 }

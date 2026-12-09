@@ -5284,6 +5284,13 @@ function outilsDm(env) {
       }
       return '';
     },
+    /* le téléphone donné à l'inscription (fiche du compte), '' sinon : lu par le carnet pour ses membres seulement, jamais écrit ailleurs */
+    telDe: async (uid) => {
+      if (!uid) return '';
+      let a = null; try { a = await accGet(env, uid); } catch { a = null; }
+      const t = a && a.fiche && a.fiche.telephone;
+      return typeof t === 'string' ? t.replace(/[^0-9+ ]/g, '').trim().slice(0, 24) : '';
+    },
     connu: async (nom) => {
       if (!env || !env.ACCOUNTS) return null;
       const mots = normName(nom).split(' ').filter(Boolean);

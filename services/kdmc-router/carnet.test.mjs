@@ -2,7 +2,8 @@
  * D1 simulée par le SQLite de Node, R2 simulé en mémoire. Prouve : seuls les membres de la liste (code prouvé, compte lié) et l'admin entrent ;
  * un nom déclaré sans code, un homonyme dans l'autre ordre, un compte en attente : refusés ; tout est CHIFFRÉ en base et dans le stockage ;
  * notes, rendez-vous, fichiers : ajouter / lire / modifier / retirer ; limites ; origine du domaine exigée ; coût borné.
- * SABOTAGE=prouve|lien|chiffre|admin → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
+ * 9.12 : anniversaires (rappel), musique (lien https), contacts (numéro propre), famille (téléphones des fiches), ligne « clair: » chiffrée à la lecture.
+ * SABOTAGE=prouve|lien|chiffre|admin|clair|anniv|famille → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -18,11 +19,14 @@ if (SAB) {
   if (SAB === 'auteur') code = code.replace("if (!qui.admin && x.auteur !== qui.auteur) return", 'if (false) return');
   if (SAB === 'passes') code = code.replace("AND quand >= ? ORDER BY", 'AND quand >= ? * 0 ORDER BY');
   if (SAB === 'chiffre') code = code.replace("b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), id);\n    return J({ ok: true, id });", "b64(enc(JSON.stringify(c))), id);\n    return J({ ok: true, id });");
+  if (SAB === 'clair') code = code.replace("await faire(db, 'UPDATE carnet_items SET data = ? WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + x.id)), x.id);", '');
+  if (SAB === 'anniv') code = code.replace("!cleAnniv(c.jour, c.mois) ? 'date' : ''", "''");
+  if (SAB === 'famille') code = code.replace("      if (!x.uid) continue;\n", '');
   if (SAB === 'admin') code = code.replace("if (!qui.admin) return J({ ok: false, reason: 'admin_requis' }, 401);", '');
   if (code === avant) { console.log('SABOTAGE inconnu ou sans effet : ' + SAB); process.exit(2); }
   const f = join(mkdtempSync(join(tmpdir(), 'carnet-sab-')), 'carnet.js'); writeFileSync(f, code); chemin = pathToFileURL(f);
 }
-const { handleCarnet, cleDe, LIMITES } = await import(chemin.href);
+const { handleCarnet, cleDe, LIMITES, cleAnniv, telPropre } = await import(chemin.href);
 
 let pass = 0, fail = 0; const ok = (c, m, d) => { if (c) pass++; else fail++; console.log(`  ${c ? '✅' : '❌'} ${m}${!c && d !== undefined ? '  → ' + JSON.stringify(d).slice(0, 300) : ''}`); };
 
@@ -55,7 +59,8 @@ const gens = {
   zoe: { uid: 'u-zoe', nom: 'Zoe Absente', admin: false, prouve: true },
 };
 const vrais = { 'ana-testeur': 'u-ana', 'bea-essai': 'u-bea' };
-const outils = { qui: async (r) => gens[r.headers.get('x-test')] || null, uidDe: async (nom) => vrais[cleDe(nom)] || '', now: () => 1765270800000 };
+const tels = { kdmc_admin: '+377 06 11 22 33 44', 'u-ana': '06 00 00 00 01<script>' };
+const outils = { qui: async (r) => gens[r.headers.get('x-test')] || null, uidDe: async (nom) => vrais[cleDe(nom)] || '', telDe: async (uid) => tels[uid] || '', now: () => 1765270800000 };
 const O = 'https://carnet.kd-mc.com';
 async function ap(qui, chemin, { methode = 'GET', corps, origine = O, entetes = {} } = {}) {
   const h = Object.assign({ 'x-test': qui || '', origin: origine }, entetes);
@@ -138,6 +143,29 @@ ok(tot() === pdf.length + 4, 'la place prise est comptée', tot());
 ok((await post('bea', 'retirer', { id: f1.j.id })).st === 403 && r2.size === 2, 'Béa ne peut pas effacer le fichier d\'Ana');
 ok((await post('ana', 'retirer', { id: f1.j.id })).j.ok && r2.size === 1 && tot() === 4, 'retirer efface le fichier et rend la place');
 ok((await ap('ana', 'fichier/' + f1.j.id)).st === 404, 'fichier retiré : introuvable');
+
+console.log('6b. Anniversaires, musique, contacts, famille');
+ok(cleAnniv(29, 2) === 229 && cleAnniv(31, 4) === 0 && cleAnniv(0, 1) === 0 && cleAnniv(1, 13) === 0, 'dates d\'anniversaire : valides / invalides');
+ok(telPropre('12<b>34') === '' && telPropre('+33 6 00 00 00 09') === '+33 6 00 00 00 09' && telPropre('abc') === '', 'numéro : chiffres seulement, 6 au moins');
+const a1 = await post('ana', 'ajouter', { type: 'anniv', nom: 'Tata Test', jour: 14, mois: 7, annee: 1960, rappel: 3 }); ok(a1.j.ok, 'anniversaire ajouté', a1.j);
+await post('bea', 'ajouter', { type: 'anniv', nom: 'Papi Test', jour: 2, mois: 1 });
+{ const x = await post('ana', 'ajouter', { type: 'anniv', nom: 'Faux', jour: 31, mois: 2 }); ok(x.st === 400 && x.j.reason === 'date', '31 février refusé', x.j); }
+ok((await post('ana', 'ajouter', { type: 'anniv', jour: 3, mois: 3 })).st === 400, 'anniversaire sans nom refusé');
+{ const l = (await ap('bea', 'liste?type=anniv')).j.items; ok(l.length === 2 && l[0].nom === 'Papi Test' && l[1].rappel === 3 && l[1].annee === 1960, 'anniversaires triés par jour de l\'année (janvier avant juillet), rappel gardé', l); }
+ok((await post('ana', 'modifier', { id: a1.j.id, jour: 1, mois: 1 })).j.ok && (await ap('ana', 'liste?type=anniv')).j.items[0].nom === 'Tata Test', 'changer la date re-trie');
+const mu = await post('bea', 'ajouter', { type: 'musique', titre: 'Chanson', artiste: 'Quelqu\'un', lien: 'https://open.spotify.com/track/abc' }); ok(mu.j.ok, 'musique ajoutée');
+await post('bea', 'ajouter', { type: 'musique', titre: 'Piégée', lien: 'javascript:alert(1)' });
+{ const l = (await ap('ana', 'liste?type=musique')).j.items; ok(l.length === 2 && l.find((x) => x.titre === 'Chanson').lien.startsWith('https://open.spotify.com') && l.find((x) => x.titre === 'Piégée').lien === '', 'lien de musique https gardé, autre lien jeté', l); }
+ok((await post('ana', 'ajouter', { type: 'contact', nom: 'Docteur Test', tel: '04 93 00 00 00' })).j.ok, 'contact ajouté à la main');
+ok((await post('ana', 'ajouter', { type: 'contact', nom: 'Sans numéro', tel: 'abc' })).st === 400, 'contact sans vrai numéro refusé');
+s.prepare("INSERT INTO carnet_items (type, quand, cree, maj, auteur, data) VALUES ('contact', 1, 1, 1, 'admin', ?)").run('clair:' + JSON.stringify({ nom: 'Posé Main', tel: '06 99 88 77 66', pirate: '<x>' }));
+{ const l = (await ap('bea', 'liste?type=contact')).j.items; const p = l.find((x) => x.nom === 'Posé Main'); ok(p && p.tel === '06 99 88 77 66' && !('pirate' in p), 'ligne posée en clair par l\'admin : lue et nettoyée', l); }
+ok(!s.prepare("SELECT data FROM carnet_items WHERE type = 'contact'").all().some((x) => x.data.startsWith('clair:') || x.data.includes('99 88')), 'la ligne en clair est chiffrée dès la première lecture');
+{ const f = (await ap('bea', 'famille')).j; ok(f.ok && f.arbre === 'https://arbre.kd-mc.com/' && f.moi === 'Béa Essai', 'famille : lien de l\'arbre et mon nom', f);
+  ok(f.personnes[0].nom === 'Kevin' && f.personnes[0].tel === '+377 06 11 22 33 44', 'famille : le numéro de Kevin vient de sa fiche', f.personnes);
+  ok(f.personnes.find((x) => x.nom === 'Ana TESTEUR').tel === '06 00 00 00 01', 'numéro d\'un membre nettoyé (rien d\'autre que chiffres)', f.personnes);
+  ok(f.personnes.find((x) => x.nom === 'Béa Essai').moi === true && f.personnes.length === 3, 'famille : les membres reliés seulement, « moi » marqué', f.personnes); }
+ok((await ap('homo', 'famille')).st === 403 && (await ap('', 'famille')).st === 401, 'famille : fermée aux autres comptes et aux inconnus');
 
 console.log('7. Kevin délie et retire');
 ok((await post('kev', 'admin/delier', { nom: 'Ana TESTEUR' })).j.ok, 'délier');

@@ -86,6 +86,7 @@ const SITES = [
   'rotaplan.kd-mc.com',   /* offre B2B Rotaplan (page de vente) — ajoutée 15.09.2026 */
   'kit.kd-mc.com',        /* Kit IA (indépendants) — produit numérique, 16.09 */
   'croupier.kd-mc.com',   /* Devenir croupier — guide de métier */
+  'carnet.kd-mc.com',     /* Mon Carnet — carnet simple + « En commun » de la famille (8.12.2026) */
   'javis.kd-mc.com',    /* Javis — app installable de Bee */
   'tor.kd-mc.com',        /* « Tor en clair » — routée le 15.09 sans être surveillée */
   'dossiers.kd-mc.com',   /* routée sans être surveillée — une adresse hors sonde tombe SANS que personne le sache (22.09) */

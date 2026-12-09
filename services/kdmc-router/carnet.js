@@ -1,0 +1,234 @@
+/* ═══ LE CARNET EN COMMUN (carnet.kd-mc.com) ═══
+ *
+ * Kevin, 8 et 9.12.2026 : un espace privé partagé par quelques membres choisis par lui (trois personnes), avec leurs comptes du domaine
+ * déjà existants. On y range : notes en commun, rendez-vous (avec un lien de visio), vocaux, documents (photo ou PDF) par dossier.
+ * « Sécurisé par rapport aux données », « tout gratuit, vérifie les quotas », « au plus simple ».
+ *
+ * QUI ENTRE (rien n'est décidé par la page) :
+ *   - Kevin = l'admin PROUVÉ par le domaine. Il voit tout et gère la liste des membres (/admin/*).
+ *   - Un membre = une session du domaine au code PROUVÉ (code ou Face ID), pas en attente, dont le nom (mots triés, sans accent) est sur la
+ *     liste des membres. La ligne du membre est LIÉE à l'uid de son compte : au premier passage seulement si le domaine confirme que ce nom
+ *     appartient à cet uid (`uidDe`), ensuite tout autre compte est refusé (un homonyme inscrit dans l'autre ordre n'entre pas).
+ *   - Écriture : origine *.kd-mc.com exigée.
+ * CE QUI EST RANGÉ : base D1 gratuite `kdmc-cercle` (tables carnet_*) et fichiers dans R2 (préfixe `carnet/`). TOUT le contenu est CHIFFRÉ
+ *   (AES-GCM 256, clé dérivée par HKDF du secret des sessions avec l'étiquette dédiée ci-dessous) : la base et le stockage ne contiennent
+ *   que du chiffré. Ce n'est pas un chiffrement « de bout en bout » : le domaine sait déchiffrer pour servir les membres.
+ *   Les noms des membres ne vivent que dans la base, jamais dans le dépôt. Aucune IA, aucun service extérieur, rien dans les journaux.
+ * COÛT (quotas gratuits) : une liste = 200 lignes au plus par l'index (type, quand) ; un membre = 1 ligne (clé primaire) ; jamais de comptage de table entière ;
+ *   la place prise est un total tenu à jour (carnet_total), plafonné à 1 Go (R2 gratuit : 10 Go pour tout le compte) ; fichier ≤ 8 Mo.
+ * Tests : services/kdmc-router/carnet.test.mjs (D1 sur SQLite, R2 simulé, sabotages). */
+
+export const LIMITES = { texteMax: 4000, titreMax: 120, lienMax: 500, liste: 200, fichierMax: 8 * 1024 * 1024, totalMax: 1024 * 1024 * 1024, membres: 12, corpsMax: 16 * 1024 };
+export const TYPES = ['note', 'rdv', 'doc', 'vocal'];
+const ETIQUETTE = 'kdmc-carnet-v1';
+const ORIGINE_DOMAINE = /^https:\/\/([a-z0-9-]+\.)*kd-mc\.com$/i;
+const MIME_OK = /^(image\/(jpeg|png|webp|heic|heif|gif)|application\/pdf|audio\/(webm|mp4|mpeg|ogg|aac|x-m4a|wav))$/;
+
+export function cleDe(nom) {
+  const mots = String(nom || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  if (mots.length < 2 || mots.length > 8) return '';
+  const cle = mots.sort().join('-');
+  return cle.length <= 80 ? cle : '';
+}
+const propre = (t, max) => String(t == null ? '' : t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max);
+const lienPropre = (l) => { const s = propre(l, LIMITES.lienMax); return /^https:\/\/[^\s<>"']+$/i.test(s) ? s : ''; };
+
+/* ── chiffrement ── */
+const enc = (s) => new TextEncoder().encode(s);
+const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const deB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const _cles = new Map();
+async function cle(secret) {
+  if (_cles.has(secret)) return _cles.get(secret);
+  const ikm = await crypto.subtle.importKey('raw', enc(secret), 'HKDF', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: enc('kd-mc.com'), info: enc(ETIQUETTE) }, ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  _cles.set(secret, k); return k;
+}
+export async function chiffrer(secret, octets, ad) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc(ad) }, await cle(secret), octets));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return out;
+}
+export async function dechiffrer(secret, octets, ad) {
+  return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: octets.subarray(0, 12), additionalData: enc(ad) }, await cle(secret), octets.subarray(12)));
+}
+
+/* ── base ── */
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS carnet_membres (cle TEXT PRIMARY KEY, nom TEXT NOT NULL, uid TEXT NOT NULL DEFAULT '', ajoute INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE TABLE IF NOT EXISTS carnet_items (id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT NOT NULL, quand INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL,
+    maj INTEGER NOT NULL, auteur TEXT NOT NULL DEFAULT '', taille INTEGER NOT NULL DEFAULT 0, fichier TEXT NOT NULL DEFAULT '', retire INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS carnet_items_type ON carnet_items (type, retire, quand)`,
+  `CREATE TABLE IF NOT EXISTS carnet_total (k INTEGER PRIMARY KEY, octets INTEGER NOT NULL DEFAULT 0)`,
+];
+const _prets = new WeakSet();
+async function schema(db) { if (_prets.has(db)) return; for (const s of SCHEMA) await db.prepare(s).run(); _prets.add(db); }
+const un = (db, sql, ...p) => db.prepare(sql).bind(...p).first();
+const tous = async (db, sql, ...p) => (await db.prepare(sql).bind(...p).all()).results || [];
+const faire = (db, sql, ...p) => db.prepare(sql).bind(...p).run();
+
+async function total(db) { const r = await un(db, 'SELECT octets FROM carnet_total WHERE k = 1'); return r ? Number(r.octets) : 0; }
+async function ajouterTotal(db, n) { await faire(db, 'INSERT INTO carnet_total (k, octets) VALUES (1, ?) ON CONFLICT(k) DO UPDATE SET octets = MAX(0, carnet_total.octets + ?)', Math.max(0, n), n); }
+
+/* Qui est-ce pour le carnet ? → { admin, membre, nom, cle } ; null = personne. */
+async function moi(db, outils, request) {
+  const q = await outils.qui(request);
+  if (!q) return null;
+  if (q.admin) return { admin: true, membre: true, nom: 'Kevin', auteur: 'admin' };
+  if (!q.prouve || q.attente) return { admin: false, membre: false, raison: q.attente ? 'compte_en_attente' : 'code_requis' };
+  const c = cleDe(q.nom);
+  if (!c) return { admin: false, membre: false, raison: 'pas_membre' };
+  const m = await un(db, 'SELECT cle, nom, uid FROM carnet_membres WHERE cle = ?', c);
+  if (!m) return { admin: false, membre: false, raison: 'pas_membre' };
+  /* Le compte est relié par Kevin quand il ajoute la personne (jamais au premier passage) ;
+     sans lien, ou avec un autre compte : même réponse que « pas sur la liste » (on ne révèle rien). */
+  if (!m.uid || m.uid !== q.uid) return { admin: false, membre: false, raison: 'pas_membre' };
+  return { admin: false, membre: true, nom: m.nom, auteur: c };
+}
+
+async function lireCorps(request) {
+  const t = await request.text();
+  if (t.length > LIMITES.corpsMax) return { trop: true };
+  try { return JSON.parse(t || '{}') || {}; } catch { return {}; }
+}
+
+/* Contenu d'un élément selon son type (tout le reste est jeté). */
+function contenu(type, b) {
+  const titre = propre(b.titre, LIMITES.titreMax);
+  if (type === 'note') return { titre, texte: propre(b.texte, LIMITES.texteMax) };
+  if (type === 'rdv') return { titre, texte: propre(b.texte, LIMITES.texteMax), lieu: propre(b.lieu, LIMITES.titreMax), visio: lienPropre(b.visio), rappel: Math.min(Math.max(Number(b.rappel) || 0, 0), 10080) };
+  return { titre, texte: propre(b.texte, LIMITES.texteMax), dossier: propre(b.dossier, 60) || 'Divers' };
+}
+
+export async function handleCarnet(request, url, env, outils) {
+  const origine = request.headers.get('Origin') || '';
+  const cors = ORIGINE_DOMAINE.test(origine) ? { 'Access-Control-Allow-Origin': origine, 'Access-Control-Allow-Credentials': 'true', Vary: 'Origin' } : {};
+  const J = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: Object.assign({ 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }, cors) });
+  const m = request.method;
+  if (m === 'OPTIONS') return new Response(null, { status: 204, headers: Object.assign({ 'Access-Control-Allow-Methods': 'GET,POST', 'Access-Control-Allow-Headers': 'content-type,authorization,x-kdmc-sso,x-kdmc-admin,x-carnet-titre,x-carnet-dossier,x-carnet-type' }, cors) });
+  const db = env && env.CERCLE_DB; const secret = env && env.KDMC_SSO_SECRET;
+  if (!db || !secret) return J({ ok: false, reason: 'indisponible' }, 503);
+  if (m === 'POST' && !ORIGINE_DOMAINE.test(origine)) return J({ ok: false, reason: 'origine' }, 403);
+  await schema(db);
+  const chemin = url.pathname.replace(/^\/__carnet\/?/, '');
+  const now = outils.now ? outils.now() : Date.now();
+  const qui = await moi(db, outils, request);
+
+  if (chemin === 'moi' && m === 'GET') return J({ ok: true, connecte: !!qui, membre: !!(qui && qui.membre), admin: !!(qui && qui.admin), nom: qui && qui.membre ? qui.nom : '', raison: qui ? qui.raison || '' : 'non_connecte' });
+  if (!qui) return J({ ok: false, reason: 'non_connecte' }, 401);
+
+  /* ── admin : la liste des membres ── */
+  if (chemin.startsWith('admin/')) {
+    if (!qui.admin) return J({ ok: false, reason: 'admin_requis' }, 401);
+    const act = chemin.slice(6);
+    if (act === 'membres' && m === 'GET') {
+      const l = await tous(db, 'SELECT cle, nom, uid != \'\' AS lie, ajoute FROM carnet_membres ORDER BY ajoute LIMIT ?', LIMITES.membres);
+      /* « compte » = le domaine connaît un compte à ce nom (au plus 12 lectures, à la demande de l'admin seulement) */
+      for (const x of l) x.compte = !!x.lie || !!(outils.uidDe && await outils.uidDe(x.nom));
+      return J({ ok: true, membres: l });
+    }
+    if (m !== 'POST') return J({ ok: false, reason: 'methode' }, 405);
+    const b = await lireCorps(request); if (b.trop) return J({ ok: false, reason: 'trop_long' }, 413);
+    const nom = propre(b.nom, 60).replace(/[<>]/g, ' ').replace(/\s+/g, ' '); const c = cleDe(nom || b.cle);
+    if (!c) return J({ ok: false, reason: 'nom_complet' }, 400);
+    if (act === 'ajouter') {
+      const n = await tous(db, 'SELECT cle FROM carnet_membres LIMIT ?', LIMITES.membres + 1);
+      if (n.length >= LIMITES.membres && !n.some((x) => x.cle === c)) return J({ ok: false, reason: 'trop_de_membres' }, 400);
+      /* Kevin relie ici le compte du domaine qui porte ce nom (sinon : relié plus tard par « Relier ») */
+      const uid = (outils.uidDe && await outils.uidDe(nom)) || '';
+      await faire(db, "INSERT INTO carnet_membres (cle, nom, ajoute, uid) VALUES (?, ?, ?, ?) ON CONFLICT(cle) DO UPDATE SET nom = excluded.nom, uid = CASE WHEN excluded.uid != '' THEN excluded.uid ELSE carnet_membres.uid END", c, nom, now, uid);
+      return J({ ok: true, cle: c, compte: !!uid });
+    }
+    if (act === 'retirer') { await faire(db, 'DELETE FROM carnet_membres WHERE cle = ?', c); return J({ ok: true }); }
+    if (act === 'delier') { await faire(db, "UPDATE carnet_membres SET uid = '' WHERE cle = ?", c); return J({ ok: true }); }
+    return J({ ok: false, reason: 'inconnu' }, 404);
+  }
+
+  if (!qui.membre) return J({ ok: false, reason: qui.raison || 'pas_membre' }, 403);
+
+  /* ── lire ── */
+  if (chemin === 'liste' && m === 'GET') {
+    const type = url.searchParams.get('type');
+    if (!TYPES.includes(type)) return J({ ok: false, reason: 'type' }, 400);
+    const ordre = type === 'rdv' ? 'ASC' : 'DESC';
+    /* rendez-vous : seulement ceux à venir (ou commencés il y a moins de 2 h), sinon les vieux cachent les prochains */
+    const depuis = type === 'rdv' ? now - 2 * 3600 * 1000 : 0;
+    const l = await tous(db, `SELECT id, type, quand, cree, maj, auteur, taille, fichier, data FROM carnet_items WHERE type = ? AND retire = 0 AND quand >= ? ORDER BY quand ${ordre}, id ${ordre} LIMIT ?`, type, depuis, LIMITES.liste);
+    /* « de » = le nom du membre (jamais la clé technique) ; l'admin = Kevin */
+    const noms = { admin: 'Kevin' };
+    for (const x of await tous(db, 'SELECT cle, nom FROM carnet_membres LIMIT ?', LIMITES.membres)) noms[x.cle] = x.nom;
+    const out = [];
+    for (const x of l) {
+      let c = {};
+      try { c = JSON.parse(new TextDecoder().decode(await dechiffrer(secret, deB64(x.data), 'carnet:' + x.id))); } catch { c = { titre: '(illisible)' }; }
+      out.push(Object.assign(c, { id: x.id, type: x.type, quand: x.quand, cree: x.cree, maj: x.maj, de: noms[x.auteur] || '', mien: !!qui.admin || x.auteur === qui.auteur, taille: x.taille, fichier: !!x.fichier }));
+    }
+    return J({ ok: true, items: out });
+  }
+  if (chemin.startsWith('fichier/') && m === 'GET') {
+    const id = Number(chemin.slice(8)); if (!Number.isInteger(id) || id < 1) return J({ ok: false, reason: 'id' }, 400);
+    const x = await un(db, 'SELECT fichier FROM carnet_items WHERE id = ? AND retire = 0', id);
+    if (!x || !x.fichier || !env.ARBRE_MEDIA) return J({ ok: false, reason: 'absent' }, 404);
+    const o = await env.ARBRE_MEDIA.get(x.fichier); if (!o) return J({ ok: false, reason: 'absent' }, 404);
+    let clair; try { clair = await dechiffrer(secret, new Uint8Array(await o.arrayBuffer()), x.fichier); } catch { return J({ ok: false, reason: 'illisible' }, 500); }
+    const mime = (o.customMetadata && o.customMetadata.m) || 'application/octet-stream';
+    return new Response(clair, { headers: Object.assign({ 'content-type': MIME_OK.test(mime) ? mime : 'application/octet-stream', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff', 'content-disposition': 'inline', 'content-security-policy': "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox" }, cors) });
+  }
+
+  /* ── écrire ── */
+  if (m !== 'POST') return J({ ok: false, reason: 'methode' }, 405);
+
+  if (chemin === 'envoyer') {   /* fichier brut (photo, PDF, vocal) + son élément */
+    const type = (request.headers.get('x-carnet-type') || 'doc') === 'vocal' ? 'vocal' : 'doc';
+    const mime = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    if (!MIME_OK.test(mime)) return J({ ok: false, reason: 'format' }, 415);
+    const lg = Number(request.headers.get('content-length') || 0);
+    if (lg > LIMITES.fichierMax) return J({ ok: false, reason: 'trop_gros' }, 413);
+    const octets = new Uint8Array(await request.arrayBuffer());
+    if (!octets.length) return J({ ok: false, reason: 'vide' }, 400);
+    if (octets.length > LIMITES.fichierMax) return J({ ok: false, reason: 'trop_gros' }, 413);
+    if ((await total(db)) + octets.length > LIMITES.totalMax) return J({ ok: false, reason: 'plein' }, 507);
+    if (!env.ARBRE_MEDIA) return J({ ok: false, reason: 'indisponible' }, 503);
+    const dec = (h) => { try { return decodeURIComponent(request.headers.get(h) || ''); } catch { return ''; } };
+    const c = contenu(type, { titre: dec('x-carnet-titre') || (type === 'vocal' ? 'Vocal' : 'Document'), dossier: dec('x-carnet-dossier') });
+    c.mime = mime;
+    const cleR2 = 'carnet/' + Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join('');
+    await env.ARBRE_MEDIA.put(cleR2, await chiffrer(secret, octets, cleR2), { customMetadata: { m: mime } });
+    const r = await faire(db, 'INSERT INTO carnet_items (type, quand, cree, maj, auteur, taille, fichier, data) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', type, now, now, now, qui.auteur, octets.length, cleR2, '');
+    const id = r.meta.last_row_id;
+    await faire(db, 'UPDATE carnet_items SET data = ? WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), id);
+    await ajouterTotal(db, octets.length);
+    return J({ ok: true, id });
+  }
+
+  const b = await lireCorps(request); if (b.trop) return J({ ok: false, reason: 'trop_long' }, 413);
+  if (chemin === 'ajouter') {
+    const type = b.type; if (type !== 'note' && type !== 'rdv') return J({ ok: false, reason: 'type' }, 400);
+    const c = contenu(type, b); if (!c.titre && !c.texte) return J({ ok: false, reason: 'vide' }, 400);
+    const quand = type === 'rdv' ? Number(b.quand) || 0 : now;
+    if (type === 'rdv' && !quand) return J({ ok: false, reason: 'date' }, 400);
+    const r = await faire(db, 'INSERT INTO carnet_items (type, quand, cree, maj, auteur, data) VALUES (?, ?, ?, ?, ?, ?)', type, quand, now, now, qui.auteur, '');
+    const id = r.meta.last_row_id;
+    await faire(db, 'UPDATE carnet_items SET data = ? WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), id);
+    return J({ ok: true, id });
+  }
+  const id = Number(b.id); if (!Number.isInteger(id) || id < 1) return J({ ok: false, reason: 'id' }, 400);
+  const x = await un(db, 'SELECT id, type, auteur, taille, fichier, data FROM carnet_items WHERE id = ? AND retire = 0', id);
+  if (!x) return J({ ok: false, reason: 'absent' }, 404);
+  /* seule la personne qui l'a ajouté (ou Kevin) le change ou le retire */
+  if (!qui.admin && x.auteur !== qui.auteur) return J({ ok: false, reason: 'pas_auteur' }, 403);
+  if (chemin === 'modifier') {
+    let ancien = {}; try { ancien = JSON.parse(new TextDecoder().decode(await dechiffrer(secret, deB64(x.data), 'carnet:' + id))); } catch { ancien = {}; }
+    const c = Object.assign(contenu(x.type, Object.assign({}, ancien, b)), ancien.mime ? { mime: ancien.mime } : {});
+    const quand = x.type === 'rdv' && Number(b.quand) ? Number(b.quand) : null;
+    await faire(db, 'UPDATE carnet_items SET data = ?, maj = ?, quand = CASE WHEN ? > 0 THEN ? ELSE quand END WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), now, quand || 0, quand || 0, id);
+    return J({ ok: true });
+  }
+  if (chemin === 'retirer') {
+    if (x.fichier && env.ARBRE_MEDIA) { try { await env.ARBRE_MEDIA.delete(x.fichier); } catch { /* le total reste juste */ } }
+    await faire(db, "UPDATE carnet_items SET retire = 1, data = '', fichier = '', maj = ? WHERE id = ?", now, id);
+    if (x.taille) await ajouterTotal(db, -x.taille);
+    return J({ ok: true });
+  }
+  return J({ ok: false, reason: 'inconnu' }, 404);
+}

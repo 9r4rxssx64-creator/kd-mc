@@ -24,7 +24,7 @@ import { chromium, webkit, devices } from 'playwright';
 import { writeFileSync } from 'node:fs';
 
 export const ADRESSES = ['kd-mc.com', 'www', 'cmcteams', 'cmcteams-light', 'apex-ai', 'apex-chat', 'arbre', 'autorisations', 'beatbot', 'bot',
-  'chez-lolo', 'cocina', 'coffre', 'croupier', 'cuisine', 'cujina', 'dashboard', 'departs', 'dossiers', 'ia', 'javis', 'kit', 'la-detente',
+  'carnet', 'chez-lolo', 'cocina', 'coffre', 'croupier', 'cuisine', 'cujina', 'dashboard', 'departs', 'dossiers', 'ia', 'javis', 'kit', 'la-detente',
   'lingua', 'osint', 'outils', 'rotaplan', 'shops', 'sourcing', 'staging', 'studio', 'tor', 'worldmonitor'];
 export const url = (h) => 'https://' + (h.includes('.') ? h : h + '.kd-mc.com') + '/';
 

@@ -1,0 +1,90 @@
+// Vrai navigateur : chaque écran et chaque jeu de « Mon Carnet » s'ouvre, se joue jusqu'au bout, sans erreur ni débordement.
+// MAMAN_DIR=<autre dossier> pour lancer contre une ancienne version (doit être rouge).
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright';
+const DIR = path.resolve(process.env.MAMAN_DIR || new URL('../maman/', import.meta.url).pathname);
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+let SW_V = null; // version servie du sw.js (changée en cours de test pour la mise à jour automatique)
+const srv = http.createServer((q, r) => { if (SW_V && q.url.startsWith('/sw.js')) { r.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }); return r.end(fs.readFileSync(path.join(DIR, 'sw.js'), 'utf8').replace(/const V='[^']*'/, `const V='${SW_V}'`)); } const f = path.join(DIR, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(DIR) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
+await new Promise(ok => srv.listen(0, ok)); const URL0 = `http://127.0.0.1:${srv.address().port}/`;
+const ECRANS = [{ nom: 'iPhone SE', w: 375, h: 667 }, { nom: 'iPhone 13', w: 390, h: 664 }, { nom: 'Android', w: 412, h: 915 }];
+const b = await chromium.launch(); let echecs = 0, ok = 0;
+const v = (c, m) => { if (c) ok++; else { echecs++; console.log('✗', m); } };
+for (const E of ECRANS) {
+  const p = await b.newPage({ viewport: { width: E.w, height: E.h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+  const erreurs = []; p.on('pageerror', e => erreurs.push(e.message));
+  await p.addInitScript(() => { window.speechSynthesis && (window.speechSynthesis.speak = () => {}); });
+  await p.goto(URL0); await p.evaluate(() => {
+    const img = c => { const k = document.createElement('canvas'); k.width = k.height = 40; const x = k.getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 40, 40); return k.toDataURL('image/jpeg'); };
+    localStorage.setItem('moncarnet.v1', JSON.stringify({ prenom: 'Test', contact: { nom: '', tel: '' }, aidant: '', photos: [{ nom: 'Alpha', lien: 'ami', data: img('red') }, { nom: 'Bravo', lien: 'voisin', data: img('blue') }, { nom: 'Charlie', data: img('green') }], rappels: [{ heure: '23:59', texte: 'Essai' }], rdv: [], musiques: [], niveaux: {}, journal: [], jours: [] }));
+  });
+  await p.reload();
+  const etat = async (quoi) => {
+    const m = await p.evaluate(() => { const w = innerWidth; const petits = [...document.querySelectorAll('button,a.btn,input')].filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.height < 44 || r.width < 44) && !x.closest('.sdk.n9'); }).map(x => x.className + ':' + Math.round(x.getBoundingClientRect().height)); return { deb: document.documentElement.scrollWidth - w, petits }; });
+    v(m.deb <= 0, `${E.nom} · ${quoi} : rien ne déborde (${m.deb} px)`); v(!m.petits.length, `${E.nom} · ${quoi} : boutons ≥ 44 px (${m.petits.slice(0, 3)})`);
+  };
+  const clic = s => p.click(s);
+  await etat('accueil'); v(await p.locator('.tuile').count() === 10, `${E.nom} : 2 jeux préférés + 8 catégories`);
+  // Maintenant
+  await clic('#mnt'); v(/h \d\d/.test(await p.textContent('.grand-heure')), `${E.nom} : Maintenant affiche l'heure`); await etat('maintenant'); await clic('#r');
+  // Sudoku 4×4, résolu avec la solution gardée sur l'appareil
+  await clic('#j-sudoku'); await etat('choix sudoku'); await clic('[data-n="4"]'); await p.waitForSelector('.sdk'); await etat('sudoku 4');
+  for (let tour = 0; tour < 20; tour++) {
+    const s = await p.evaluate(() => JSON.parse(localStorage.getItem('moncarnet.v1')).sudoku); if (!s) break;
+    const i = s.jeu.findIndex((x, k) => x !== s.sol[k]); if (i < 0) break;
+    await clic(`[data-i="${i}"]`); await clic(`[data-v="${s.sol[i]}"]`);
+  }
+  v(/terminée/.test(await p.textContent('.bravo')), `${E.nom} : sudoku 4×4 terminé`); await clic('#enc');
+  await clic('[data-n="9"]'); await p.waitForSelector('.sdk.n9', { timeout: 15000 }); await etat('sudoku 9');
+  const t9 = await p.evaluate(() => Math.round(document.querySelector('.sdk-c').getBoundingClientRect().width)); console.log(`  ${E.nom} : case du 9×9 = ${t9} px`);
+  await clic('#ver'); await clic('#r'); v(await p.locator('#j-sudoku').count() === 1, `${E.nom} : retour à l'accueil, grille gardée`); await clic('#j-sudoku'); v(await p.locator('#rep').count() === 1, `${E.nom} : « Reprendre ma grille »`); await clic('#r');
+  // Mots croisés, résolus avec les mots gardés sur l'appareil
+  await clic('#j-mots'); await p.waitForSelector('.mc'); await etat('mots croisés');
+  for (let tour = 0; tour < 10; tour++) {
+    const g = await p.evaluate(() => JSON.parse(localStorage.getItem('moncarnet.v1')).motsCroises); if (!g) break;
+    const i = g.mots.findIndex(m => !m.trouve); if (i < 0) break;
+    await clic(`[data-m="${i}"]`); if (tour === 0) { await p.fill('#rep', 'zzz'); await clic('#ok'); v(/Pas tout à fait/.test(await p.textContent('.carte')), `${E.nom} : mauvais mot = aide douce`); }
+    await p.fill('#rep', g.mots[i].mot.toLowerCase()); await clic('#ok');
+  }
+  v(/remplie/.test(await p.textContent('.bravo')), `${E.nom} : mots croisés remplis`); await clic('#fin');
+  // Chaque catégorie s'ouvre ; chaque jeu démarre
+  for (const cat of ['memoire', 'logique', 'mots', 'chiffres', 'plateau', 'images', 'souvenirs', 'calme']) {
+    await clic(`[data-cat="${cat}"]`); await etat('catégorie ' + cat); const n = await p.locator('[data-j]').count();
+    for (let k = 0; k < n; k++) { await p.locator('[data-j]').nth(k).click(); await p.waitForTimeout(150); await etat(`${cat} jeu ${k + 1}`); const r = p.locator('#r'); if (await r.count()) await r.click(); else await p.goto(URL0); if (!(await p.locator('[data-j]').count())) { await p.goto(URL0); await clic(`[data-cat="${cat}"]`); } }
+    await p.goto(URL0);
+  }
+  // Jeux joués jusqu'au bout
+  await clic('[data-cat="chiffres"]'); await clic('[data-j="plusmoins"]');
+  for (let k = 0; k < 25 && !(await p.locator('.bravo').count()); k++) {
+    if (await p.locator('#pm').count()) { const [a, b] = ((await p.getAttribute('#pm', 'placeholder')).match(/\d+/g) || []).map(Number); await p.fill('#pm', String(Math.floor((a + b) / 2))); await clic('#ok'); }
+    else await p.locator('[data-v]').first().click();
+  }
+  v(await p.locator('.bravo').count() === 1, `${E.nom} : plus ou moins trouvé`); await p.goto(URL0);
+  await clic('[data-cat="plateau"]'); await clic('[data-j="morpion"]');
+  for (let k = 0; k < 9 && !(await p.locator('.bravo').count()); k++) { const c = p.locator('.carte-jeu', { hasText: /^$/ }); if (await c.count()) await c.first().click(); await p.waitForTimeout(800); }
+  v(await p.locator('.bravo').count() === 1, `${E.nom} : morpion terminé`); await p.goto(URL0);
+  await clic('[data-cat="images"]'); await clic('[data-j="intrus"]'); await clic('#sais'); v(/autres sont/.test(await p.textContent('.bravo')), `${E.nom} : intrus, « je ne sais pas » accepté`); await p.goto(URL0);
+  await clic('[data-cat="memoire"]'); await clic('[data-j="retrouver"]'); await p.waitForSelector('img.photo');
+  for (let k = 0; k < 12 && !(await p.locator('#enc').count()); k++) { if (await p.locator('#sais').count()) await clic('#sais'); else await clic('#s'); }
+  v(await p.locator('#enc').count() === 1, `${E.nom} : retrouver les visages terminé`);
+  v((await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('moncarnet.v1')).retrouver || {}).length)) >= 2, `${E.nom} : prochaine date gardée par photo`);
+  await p.goto(URL0); await clic('#prog'); await etat('ce que voit l’aidant'); await p.goto(URL0);
+  v(!erreurs.length, `${E.nom} : 0 erreur JavaScript (${erreurs.slice(0, 2)})`);
+  await p.screenshot({ path: `/tmp/claude-0/s/931687426426/scratchpad/maman-${E.w}.png` });
+  await p.close();
+}
+// Mise à jour automatique : une nouvelle version publiée recharge l'app toute seule (pas de geste).
+{
+  SW_V = 'essai-1';
+  const ctx = await b.newContext(); const p = await ctx.newPage();
+  await p.goto(URL0); await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 });
+  v((await p.locator('.version').count()) === 1 && /^v\d+/.test(await p.locator('.version').textContent()), 'pastille de version visible');
+  await p.evaluate(() => { window.__avant = 1; });
+  SW_V = 'essai-2';
+  await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  let recharge = false;
+  for (let k = 0; k < 40 && !recharge; k++) { await p.waitForTimeout(250); recharge = await p.evaluate(() => !window.__avant).catch(() => false); }
+  v(recharge, 'nouvelle version → l’app se recharge toute seule');
+  await ctx.close(); SW_V = null;
+}
+await b.close(); srv.close();
+console.log(`maman-navigateur : ${ok} ✓, ${echecs} ✗`); process.exit(echecs ? 1 : 0);

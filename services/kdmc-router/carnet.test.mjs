@@ -1,0 +1,155 @@
+/* GARDE — LE CARNET EN COMMUN (carnet.kd-mc.com, Kevin 8-9.12.2026).
+ * D1 simulée par le SQLite de Node, R2 simulé en mémoire. Prouve : seuls les membres de la liste (code prouvé, compte lié) et l'admin entrent ;
+ * un nom déclaré sans code, un homonyme dans l'autre ordre, un compte en attente : refusés ; tout est CHIFFRÉ en base et dans le stockage ;
+ * notes, rendez-vous, fichiers : ajouter / lire / modifier / retirer ; limites ; origine du domaine exigée ; coût borné.
+ * SABOTAGE=prouve|lien|chiffre|admin → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const SAB = process.env.SABOTAGE || '';
+let chemin = new URL('./carnet.js', import.meta.url);
+if (SAB) {
+  let code = readFileSync(chemin, 'utf8'); const avant = code;
+  if (SAB === 'prouve') code = code.replace('if (!q.prouve || q.attente) return', 'if (false) return');
+  if (SAB === 'lien') code = code.replace("if (!m.uid || m.uid !== q.uid) return { admin: false, membre: false, raison: 'pas_membre' };", '');
+  if (SAB === 'auteur') code = code.replace("if (!qui.admin && x.auteur !== qui.auteur) return", 'if (false) return');
+  if (SAB === 'passes') code = code.replace("AND quand >= ? ORDER BY", 'AND quand >= ? * 0 ORDER BY');
+  if (SAB === 'chiffre') code = code.replace("b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), id);\n    return J({ ok: true, id });", "b64(enc(JSON.stringify(c))), id);\n    return J({ ok: true, id });");
+  if (SAB === 'admin') code = code.replace("if (!qui.admin) return J({ ok: false, reason: 'admin_requis' }, 401);", '');
+  if (code === avant) { console.log('SABOTAGE inconnu ou sans effet : ' + SAB); process.exit(2); }
+  const f = join(mkdtempSync(join(tmpdir(), 'carnet-sab-')), 'carnet.js'); writeFileSync(f, code); chemin = pathToFileURL(f);
+}
+const { handleCarnet, cleDe, LIMITES } = await import(chemin.href);
+
+let pass = 0, fail = 0; const ok = (c, m, d) => { if (c) pass++; else fail++; console.log(`  ${c ? '✅' : '❌'} ${m}${!c && d !== undefined ? '  → ' + JSON.stringify(d).slice(0, 300) : ''}`); };
+
+const s = new DatabaseSync(':memory:'); let lignes = 0;
+const stmt = (sql, p = []) => ({
+  bind: (...x) => stmt(sql, x),
+  first: async () => { const r = s.prepare(sql).get(...p) ?? null; if (r) lignes++; return r; },
+  all: async () => { const rs = s.prepare(sql).all(...p); lignes += rs.length; return { results: rs }; },
+  run: async () => { const r = s.prepare(sql).run(...p); return { meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; },
+});
+const r2 = new Map();
+const env = {
+  CERCLE_DB: { prepare: (sql) => stmt(sql) },
+  KDMC_SSO_SECRET: 'secret-de-test-seulement',
+  ARBRE_MEDIA: {
+    put: async (k, v, o) => { r2.set(k, { v: new Uint8Array(v), m: (o && o.customMetadata) || {} }); },
+    get: async (k) => { const x = r2.get(k); return x ? { arrayBuffer: async () => x.v.slice().buffer, customMetadata: x.m } : null; },
+    delete: async (k) => { r2.delete(k); },
+  },
+};
+const gens = {
+  kev: { uid: 'kdmc_admin', nom: 'Admin KDMC', admin: true, prouve: true },
+  ana: { uid: 'u-ana', nom: 'Ana TESTEUR', admin: false, prouve: true },
+  bea: { uid: 'u-bea', nom: 'Béa Essai', admin: false, prouve: true },
+  sanscode: { uid: 'u-ana', nom: 'Ana TESTEUR', admin: false, prouve: false },   /* le vrai compte, mais session sans code */
+  faux: { uid: 'u-faux', nom: 'Ana Testeur', admin: false, prouve: false },
+  homo: { uid: 'u-homo', nom: 'TESTEUR Ana', admin: false, prouve: true },
+  att: { uid: 'u-att', nom: 'Béa Essai', admin: false, prouve: true, attente: true },
+  autre: { uid: 'u-autre', nom: 'Zed INCONNU', admin: false, prouve: true },
+  zoe: { uid: 'u-zoe', nom: 'Zoe Absente', admin: false, prouve: true },
+};
+const vrais = { 'ana-testeur': 'u-ana', 'bea-essai': 'u-bea' };
+const outils = { qui: async (r) => gens[r.headers.get('x-test')] || null, uidDe: async (nom) => vrais[cleDe(nom)] || '', now: () => 1765270800000 };
+const O = 'https://carnet.kd-mc.com';
+async function ap(qui, chemin, { methode = 'GET', corps, origine = O, entetes = {} } = {}) {
+  const h = Object.assign({ 'x-test': qui || '', origin: origine }, entetes);
+  const init = { method: methode, headers: h };
+  if (corps !== undefined) init.body = corps instanceof Uint8Array ? corps : JSON.stringify(corps);
+  const rep = await handleCarnet(new Request('https://carnet.kd-mc.com/__carnet/' + chemin, init), new URL('https://carnet.kd-mc.com/__carnet/' + chemin), env, outils);
+  const t = rep.headers.get('content-type') || '';
+  return { st: rep.status, j: t.includes('json') ? await rep.json() : null, rep };
+}
+const post = (q, c, corps, x = {}) => ap(q, c, Object.assign({ methode: 'POST', corps }, x));
+
+console.log('1. Personne n\'entre sans être sur la liste');
+ok((await ap('', 'moi')).j.connecte === false, 'inconnu : non connecté');
+ok((await ap('', 'liste?type=note')).st === 401, 'inconnu : liste refusée 401');
+ok((await ap('ana', 'liste?type=note')).st === 403, 'compte non membre : 403');
+ok((await post('ana', 'admin/ajouter', { nom: 'Ana TESTEUR' })).st === 401, 'un membre ne gère pas la liste');
+
+console.log('2. Kevin ajoute deux membres');
+{ const a = await post('kev', 'admin/ajouter', { nom: 'Ana TESTEUR' }); ok(a.j.ok && a.j.compte === true, 'ajout Ana : le domaine connaît son compte'); }
+ok((await post('kev', 'admin/ajouter', { nom: 'Béa Essai' })).j.ok, 'ajout Béa');
+ok((await post('kev', 'admin/ajouter', { nom: 'Seul' })).st === 400, 'un prénom seul refusé');
+ok((await ap('kev', 'admin/membres')).j.membres.length === 2, 'liste : 2 membres');
+{ const z = await post('kev', 'admin/ajouter', { nom: 'Zoe Absente' }); ok(z.j.ok && z.j.compte === false, 'nom sans compte : compte=false (Kevin le voit)'); }
+{ const l = (await ap('kev', 'admin/membres')).j.membres; ok(l.find((x) => x.cle === cleDe('Zoe Absente')).compte === false && l.find((x) => x.cle === cleDe('Ana TESTEUR')).compte === true, 'liste : compte trouvé / pas trouvé'); }
+ok((await ap('zoe', 'liste?type=note')).st === 403, 'compte créé APRÈS l\'ajout : pas relié tout seul');
+vrais[cleDe('Zoe Absente')] = 'u-zoe';
+{ const m = await ap('zoe', 'moi'); ok(m.j.membre === false && m.j.raison === 'pas_membre', 'pas de lien au premier passage (le premier compte venu ne prend pas la place)', m.j); }
+{ const z = await post('kev', 'admin/ajouter', { nom: 'Zoe Absente' }); ok(z.j.compte === true && (await ap('zoe', 'moi')).j.membre === true, 'Kevin « Relier » : le compte entre'); }
+await post('kev', 'admin/retirer', { nom: 'Zoe Absente' });
+
+console.log('3. Qui entre');
+ok((await ap('faux', 'liste?type=note')).st === 403, 'nom déclaré sans code : refusé');
+ok((await ap('sanscode', 'liste?type=note')).st === 403, 'le bon compte SANS code prouvé : refusé');
+ok((await ap('att', 'liste?type=note')).st === 403, 'compte en attente : refusé');
+{ const h = await ap('homo', 'liste?type=note'); ok(h.st === 403 && h.j.reason === 'pas_membre', 'homonyme dans l\'autre ordre, autre compte : refusé, sans dire que le nom est sur la liste', h.j); }
+const m1 = await ap('ana', 'moi'); ok(m1.j.membre === true && m1.j.nom === 'Ana TESTEUR', 'Ana est membre', m1.j);
+ok((await ap('homo', 'liste?type=note')).st === 403, 'après le lien, l\'homonyme reste dehors');
+ok((await ap('kev', 'moi')).j.admin === true, 'Kevin : admin');
+
+console.log('4. Notes et rendez-vous');
+ok((await post('ana', 'ajouter', { type: 'note', titre: 'Courses', texte: 'Pain, lait' }, { origine: 'https://pirate.example' })).st === 403, 'écriture depuis un autre site : 403');
+const n1 = await post('ana', 'ajouter', { type: 'note', titre: 'Courses', texte: 'Pain, lait' }); ok(n1.j.ok, 'note ajoutée');
+const r1 = await post('bea', 'ajouter', { type: 'rdv', titre: 'Rendez-vous', quand: 1765400000000, visio: 'https://meet.example.org/abc', lieu: 'Ici' }); ok(r1.j.ok, 'rendez-vous ajouté');
+ok((await post('bea', 'ajouter', { type: 'rdv', titre: 'Sans date' })).st === 400, 'rendez-vous sans date refusé');
+const rv = await post('bea', 'ajouter', { type: 'rdv', titre: 'Lien piégé', quand: 1765500000000, visio: 'javascript:alert(1)' });
+const lr = (await ap('kev', 'liste?type=rdv')).j.items;
+ok(lr.length === 2 && lr[0].visio === 'https://meet.example.org/abc', 'Kevin voit les rendez-vous, lien de visio gardé', lr);
+ok(lr.find((x) => x.id === rv.j.id).visio === '', 'un lien de visio non https est jeté');
+const ln = (await ap('bea', 'liste?type=note')).j.items;
+ok(ln.length === 1 && ln[0].texte === 'Pain, lait' && ln[0].de === 'Ana TESTEUR', 'Béa lit la note d\'Ana (signée de son nom, jamais de la clé)', ln);
+{ const x = await post('bea', 'modifier', { id: n1.j.id, texte: 'piraté' }); ok(x.st === 403 && x.j.reason === 'pas_auteur', 'Béa ne modifie pas la note d\'Ana', x.j); }
+ok((await post('bea', 'retirer', { id: n1.j.id })).st === 403, 'Béa ne retire pas la note d\'Ana');
+ok((await post('ana', 'modifier', { id: n1.j.id, texte: 'Pain, lait, œufs' })).j.ok, 'Ana modifie sa note');
+ok((await post('kev', 'modifier', { id: r1.j.id, lieu: 'Là' })).j.ok, 'Kevin peut tout modifier');
+{ await post('bea', 'ajouter', { type: 'rdv', titre: 'Passé', quand: 1765270800000 - 3 * 3600 * 1000 }); const l = (await ap('bea', 'liste?type=rdv')).j.items; ok(l.length === 2 && !l.some((x) => x.titre === 'Passé'), 'un rendez-vous passé (plus de 2 h) ne s\'affiche plus', l.map((x) => x.titre)); }
+ok((await ap('ana', 'liste?type=note')).j.items[0].texte === 'Pain, lait, œufs', 'la modification est lue');
+ok((await post('ana', 'ajouter', { type: 'note', texte: 'x'.repeat(LIMITES.corpsMax + 10) })).st === 413, 'corps trop long : 413');
+
+console.log('5. Tout est chiffré en base');
+const brut = s.prepare('SELECT data FROM carnet_items').all().map((x) => x.data).join(' ');
+ok(!/Pain|Courses|meet\.example|Rendez/.test(brut), 'aucun texte en clair dans la base');
+ok(!/Ana|Béa/i.test(s.prepare('SELECT type, auteur FROM carnet_items').all().map((x) => x.type + x.auteur).join(' ').replace(/ana-testeur|bea-essai/g, '')), 'la base des éléments ne contient pas de nom en clair hors clé');
+
+console.log('6. Fichiers (document, vocal)');
+const pdf = new TextEncoder().encode('%PDF-1.4 contenu secret de test');
+const f1 = await post('ana', 'envoyer', pdf, { entetes: { 'content-type': 'application/pdf', 'x-carnet-titre': encodeURIComponent('Facture'), 'x-carnet-dossier': encodeURIComponent('Papiers') } });
+ok(f1.j && f1.j.ok, 'document envoyé', f1.j);
+const stock = [...r2.values()][0];
+ok(stock && !new TextDecoder().decode(stock.v).includes('contenu secret'), 'stocké CHIFFRÉ');
+const lf = await ap('bea', 'fichier/' + f1.j.id);
+ok(lf.st === 200 && new TextDecoder().decode(new Uint8Array(await lf.rep.arrayBuffer())).includes('contenu secret'), 'Béa relit le document en clair');
+ok(lf.rep.headers.get('content-type') === 'application/pdf' && /sandbox/.test(lf.rep.headers.get('content-security-policy')), 'servi en PDF, page isolée');
+ok((await ap('homo', 'fichier/' + f1.j.id)).st === 403, 'l\'homonyme ne lit pas le fichier');
+const ld = (await ap('ana', 'liste?type=doc')).j.items; ok(ld[0].titre === 'Facture' && ld[0].dossier === 'Papiers' && ld[0].fichier, 'document listé avec son dossier', ld);
+ok((await post('ana', 'envoyer', pdf, { entetes: { 'content-type': 'text/html' } })).st === 415, 'un fichier HTML est refusé');
+const voc = await post('bea', 'envoyer', new Uint8Array([1, 2, 3, 4]), { entetes: { 'content-type': 'audio/webm', 'x-carnet-type': 'vocal' } });
+ok(voc.j.ok && (await ap('ana', 'liste?type=vocal')).j.items.length === 1, 'vocal envoyé et listé');
+const tot = () => s.prepare('SELECT octets FROM carnet_total').get().octets;
+ok(tot() === pdf.length + 4, 'la place prise est comptée', tot());
+ok((await post('bea', 'retirer', { id: f1.j.id })).st === 403 && r2.size === 2, 'Béa ne peut pas effacer le fichier d\'Ana');
+ok((await post('ana', 'retirer', { id: f1.j.id })).j.ok && r2.size === 1 && tot() === 4, 'retirer efface le fichier et rend la place');
+ok((await ap('ana', 'fichier/' + f1.j.id)).st === 404, 'fichier retiré : introuvable');
+
+console.log('7. Kevin délie et retire');
+ok((await post('kev', 'admin/delier', { nom: 'Ana TESTEUR' })).j.ok, 'délier');
+ok((await ap('ana', 'liste?type=note')).st === 403, 'délié : Ana n\'entre plus (pas de lien automatique)');
+ok((await post('kev', 'admin/retirer', { nom: 'Béa Essai' })).j.ok, 'retirer Béa');
+ok((await ap('bea', 'liste?type=note')).st === 403, 'Béa retirée : refusée');
+
+console.log('8. Coût borné');
+lignes = 0; await ap('ana', 'liste?type=note'); ok(lignes <= LIMITES.liste + 3, 'une liste lit peu de lignes', lignes);
+const plan = s.prepare("EXPLAIN QUERY PLAN SELECT id FROM carnet_items WHERE type = 'note' AND retire = 0 ORDER BY quand DESC LIMIT 200").all().map((x) => x.detail).join(' ');
+ok(/USING (COVERING )?INDEX carnet_items_type/.test(plan), 'la liste passe par l\'index', plan);
+ok(!/COUNT\(\*\)/i.test(readFileSync(new URL('./carnet.js', import.meta.url), 'utf8')), 'aucun COUNT(*)');
+
+console.log(`\n${pass} ✓ · ${fail} ✗`);
+process.exit(fail ? 1 : 0);

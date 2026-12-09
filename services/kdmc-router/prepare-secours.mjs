@@ -95,6 +95,7 @@ const APPS = [
   { chemin: 'shops/rotaplan', quoi: 'rotaplan.kd-mc.com' },
   { chemin: 'shops/kit-ia', quoi: 'kit.kd-mc.com' },
   { chemin: 'shops/croupier', quoi: 'croupier.kd-mc.com' },
+  { chemin: 'maman', quoi: 'carnet.kd-mc.com' },
 ];
 /* Routes servies par un dossier PARENT déjà copié ci-dessus (cpSync est récursif) :
    les « belles adresses » de kdmc-home. Listées pour la parité avec ROUTES. */

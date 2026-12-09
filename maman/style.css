@@ -1,0 +1,73 @@
+:root{--bleu:#1d4e89;--fond:#fffaf0;--texte:#1a1a1a;--ok:#2e7d32;--or:#e8a33d}
+*{box-sizing:border-box}html{font-size:17px}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0;color:var(--bleu)}h2{font-size:1.3rem;margin:.6em 0 .3em;color:var(--bleu)}
+.date{font-size:1.5rem;font-weight:700;text-align:center;margin:.4em 0}
+.moment{text-align:center;font-size:1.1rem;margin-bottom:.8em}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px;border:3px solid var(--bleu);border-radius:18px;background:#fff;color:var(--bleu);font-size:1.2rem;font-weight:700;text-align:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);touch-action:manipulation;font-family:inherit}
+.btn.gros{background:var(--bleu);color:#fff;min-height:64px;font-size:1.4rem}
+.btn.doux{border-color:#9bb8d9;color:#35557c;font-weight:600}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn[disabled]{opacity:.45}
+.carte{background:#fff;border:2px solid #d9e2ee;border-radius:16px;padding:14px;margin:12px 0}
+.rappel{border-color:var(--or);background:#fff4dc;font-size:1.15rem}
+.photo{width:100%;max-height:48vh;object-fit:contain;border-radius:14px;background:#eee}
+.q{font-size:1.5rem;font-weight:700;margin:.5em 0;text-align:center}
+.bravo{font-size:1.5rem;text-align:center;color:var(--ok);font-weight:700;margin:.5em 0}
+.aide{font-size:1.2rem;text-align:center;color:#8a5a00;margin:.5em 0}
+.haut{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.haut .btn{width:auto;min-height:48px;margin:0;padding:8px 16px;font-size:1rem}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.carte-jeu{min-height:70px;font-size:2.2rem;margin:0;padding:0}
+.carte-jeu.vue{background:#e8f2ff}.carte-jeu.fait{background:#e5f5e5;border-color:var(--ok)}
+.barre{height:14px;background:#e4eaf2;border-radius:7px;overflow:hidden}.barre i{display:block;height:100%;background:var(--bleu)}
+input,textarea,select{width:100%;font-size:1rem;padding:12px;border:2px solid #9bb8d9;border-radius:12px;margin:6px 0;font-family:inherit}
+label{display:block;font-weight:600;margin-top:.6em}
+small,.petit{font-size:.85rem;color:#444}
+.ligne{display:flex;gap:8px;align-items:center}
+.ligne>*{flex:1}.ligne .btn{flex:0 0 auto;width:auto;min-height:48px;margin:0}
+.notice{background:#eef5ff;border-left:6px solid var(--bleu);padding:10px 12px;margin:12px 0;border-radius:8px;font-size:.95rem}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .08s}}
+/* accueil : tuiles de jeux */
+.tuiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 14px}
+.tuile{min-height:80px;border:3px solid var(--bleu);border-radius:18px;background:#fff;color:var(--bleu);font-family:inherit;font-weight:700;font-size:1.1rem;line-height:1.2;padding:10px 6px;box-shadow:0 3px 0 rgba(0,0,0,.18);touch-action:manipulation;cursor:pointer}
+.tuile .ico{display:block;font-size:2rem;margin-bottom:4px}
+.tuile.fav{background:#fff4dc;border-color:var(--or);min-height:90px;font-size:1.2rem}
+.tuile:active{transform:translateY(2px);box-shadow:none}
+.btn.maintenant{line-height:1.25}.petit-titre{display:block;font-size:.85rem;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.grand-heure{font-size:2.6rem;font-weight:800;text-align:center;color:var(--bleu);margin:.2em 0}
+/* sudoku */
+.sdk{display:grid;border:3px solid var(--bleu);border-radius:10px;overflow:hidden;margin:10px auto;max-width:520px;background:#fff}
+.sdk-c{aspect-ratio:1;min-height:38px;border:1px solid #c7d3e3;background:#fff;color:#1d4e89;font-family:inherit;font-weight:700;font-size:1.35rem;padding:0;touch-action:manipulation}
+.sdk.n4 .sdk-c{font-size:2rem}.sdk.n6 .sdk-c{font-size:1.6rem}
+.sdk-c.fixe{color:var(--texte);background:#eef2f7}.sdk-c.sel{background:#ffe9b8;outline:3px solid var(--or);outline-offset:-3px}
+.sdk-c.revoir{background:#ffd9b0}.sdk-c.bd{border-right:3px solid var(--bleu)}.sdk-c.bb{border-bottom:3px solid var(--bleu)}
+.pave{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.btn.chiffre{width:auto;min-width:56px;min-height:56px;margin:0;padding:6px 10px;font-size:1.4rem}
+/* mots croisés */
+.mc{display:grid;gap:2px;margin:10px auto;max-width:460px}
+.mc-c{position:relative;aspect-ratio:1;background:#fff;border:2px solid var(--bleu);border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:var(--bleu)}
+.mc-c.noir{background:transparent;border-color:transparent}.mc-n{position:absolute;top:1px;left:3px;font-size:.6rem;color:#444;font-weight:600}
+.btn.def{text-align:left;font-size:1.05rem;font-weight:600;min-height:56px}.btn.def.fait{border-color:var(--ok);color:var(--ok);background:#e5f5e5}.btn.def.sel{background:#fff4dc}
+/* jeux à cartes */
+.cartes.deux{grid-template-columns:repeat(2,1fr)}.carte-jeu.vide{background:#eef2f7;border-style:dashed;box-shadow:none}
+/* respirer */
+.souffle{height:52vh;max-height:340px;display:flex;align-items:center;justify-content:center}
+.bulle{width:90px;height:90px;border-radius:50%;background:#9bb8d9;transition:transform 4s ease-in-out;transform:scale(1)}
+.bulle.grand{transform:scale(2.8);background:#7fa8d6}
+@media (prefers-reduced-motion:reduce){.bulle{transition:none}}
+.btn.maintenant small{color:#fff;font-size:1rem;font-weight:600;opacity:.95}
+.version{position:fixed;right:6px;bottom:calc(4px + env(safe-area-inset-bottom));font-size:14px;opacity:.55;pointer-events:none}
+/* « En commun » */
+.btn.commun{background:#2f6f4e;color:#fff}
+.btn.rejoindre{display:block;text-align:center;text-decoration:none;background:#2f6f4e;color:#fff;margin-top:8px}
+.c-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.c-actions .btn{flex:1 1 30%;min-height:44px;font-size:15px;padding:6px}
+.c-texte{white-space:pre-wrap;word-break:break-word}
+.c-dossier summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#c-form label{display:block;margin:10px 0;font-weight:600}
+#c-form input,#c-form textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;font-size:17px;padding:8px;margin-top:4px;border-radius:10px;border:1px solid #9aa}
+.presenter{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));overflow:auto}
+.presenter img{max-width:100%;max-height:85vh;object-fit:contain}
+.presenter .grand{font-size:28px;line-height:1.35;text-align:center;max-width:900px;word-break:break-word}
+.presenter .fermer{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;min-height:44px;width:auto;background:#333;color:#fff}

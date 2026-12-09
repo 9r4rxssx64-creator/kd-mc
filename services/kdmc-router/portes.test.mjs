@@ -104,7 +104,7 @@ kv.set('acc:kevin-desarzens', JSON.stringify({ uid: 'kevin-desarzens', name: 'Ke
 /* ---- 3. Boutiques et pages de vente : depuis le 3.10 (Kevin : « Aucune consultation sans compte nulle part ») elles montrent
    la porte à un inconnu, comme les autres. Seul le portail (la porte elle-même) reste ouvert. Preuve complète : compte-obligatoire.test.mjs ---- */
 for (const u of ['https://shops.kd-mc.com/', 'https://la-detente.kd-mc.com/', 'https://chez-lolo.kd-mc.com/', 'https://rotaplan.kd-mc.com/',
-  'https://kit.kd-mc.com/', 'https://croupier.kd-mc.com/']) {
+  'https://kit.kd-mc.com/', 'https://croupier.kd-mc.com/', 'https://carnet.kd-mc.com/']) {
   const r = await va(u); ok(!r.servi && r.porte === 'fiche', 'page de vente : un inconnu voit la porte, pas la page : ' + u);
 }
 { const r = await va('https://kd-mc.com/'); ok(r.servi, 'le portail reste ouvert (c\'est LA porte : inscription et connexion)'); }

@@ -11,6 +11,7 @@
 import { makeChallenge, parseRegistration, verifyAssertion, b64uEnc, b64uDec } from './webauthn.js';
 import { mintShopsAdminIdToken, mintShopsIdToken, mintCmcIdToken } from './fb-token.js';
 import { handleDm, cleDe as dmCleDe } from './mini-chat.js';
+import { handleCarnet } from './carnet.js';
 import { handleBoite, codeAttenteDeposer, inscriptionAdminDeposer, presenceBattre, INSCR_ADMIN_SCHEMA, FB_URL } from './boite.js';
 import { lotKV } from './lot-kv.js';
 import { envAvecSecours } from './kv-secours.js';   // KV ACCOUNTS au plafond / en panne → les écritures texte partent dans D1 (gratuit, 100 000/jour) — voir kv-secours.js   // création de compte : chaque clé KV écrite UNE fois (1 écriture/s/clé au KV) — voir lot-kv.js
@@ -167,6 +168,7 @@ const ROUTES = {
   'rotaplan.kd-mc.com': '/CMCteams/shops/rotaplan',
   'kit.kd-mc.com': '/CMCteams/shops/kit-ia', // Kit IA de l'indépendant — produit numérique neuf (Kevin 2026-09-16)
   'dossiers.kd-mc.com': '/CMCteams/dossiers', // Archive Epstein : INDEX des sources officielles, aucun document hébergé (Kevin 2026-09-18)
+  'carnet.kd-mc.com': '/CMCteams/maman', // Mon Carnet — carnet simple + espace « En commun » de la famille (Kevin 2026-12-08)
   'croupier.kd-mc.com': '/CMCteams/shops/croupier', // Devenir croupier — guide de métier (Kevin 2026-09-15) // Rotaplan — planning des équipes en rotation, offre B2B (Kevin 2026-09-15)
   'staging.kd-mc.com': '/CMCteams/staging', // Environnement de TEST (Kevin 22.10 « oui staging.kd-mc.com ») — admin seul, noindex, données séparées
   'shops.kd-mc.com': '/CMCteams/shops',  // « A Cüjina de Mùnegu » — adresse au nom monégasque correct/sourcé (Kevin 2026-08-13)
@@ -235,6 +237,7 @@ const APPS = {
   'staging.kd-mc.com': 'staging',
   'rotaplan.kd-mc.com': 'rotaplan',
   'croupier.kd-mc.com': 'croupier',
+  'carnet.kd-mc.com': 'carnet',
   'javis.kd-mc.com': 'javis',
 };
 /* Prénom ET nom : au moins deux mots d'au moins deux lettres (accents, tirets, apostrophes
@@ -781,6 +784,7 @@ const ROUTEUR = {
     if (url.pathname.startsWith('/__boite/')) return handleBoite(request, url, env, outilsBoite(env));
     /* 💬 LE MINI-CHAT DIRECT KEVIN ⇄ CHAQUE PERSONNE (Kevin 5.11.2026, CMCteams + light) : un fil par personne, jamais entre deux employés — D1, jamais le KV. */
     if (url.pathname.startsWith('/__dm/')) return handleDm(request, url, env, outilsDm(env));
+    if (url.pathname.startsWith('/__carnet/')) return handleCarnet(request, url, env, outilsDm(env));   /* carnet en commun, membres choisis par Kevin (carnet.js) */
     /* 📲 L'INSTALLATION ET LES NOTIFICATIONS DE TOUTES LES APPS (Kevin 22.10.2026) : ressources publiques (la page de connexion aussi doit pouvoir proposer l'installation) + API des abonnements (compte requis). */
     if (url.pathname.startsWith('/__installer/')) return handleInstaller(request, url);
     if (url.pathname.startsWith('/__push/')) return handlePush(request, url, env, outilsCercle(env));
@@ -2110,6 +2114,7 @@ const PORTES = [
   { dossier: '/CMCteams/kdmc-home/outils', niveau: 'fiche', app: 'outils.kd-mc.com', nom: 'Mes outils gratuits' },
   { dossier: '/CMCteams/tools/tor', niveau: 'fiche', app: 'tor.kd-mc.com', nom: 'Tor en clair' },
   { dossier: '/CMCteams/dossiers', niveau: 'fiche', app: 'dossiers.kd-mc.com', nom: 'Dossiers publics' },
+  { dossier: '/CMCteams/maman', niveau: 'fiche', app: 'carnet.kd-mc.com', nom: 'Mon Carnet' },
 ];
 function cheminNormal(chemin) {
   let c = String(chemin || '');

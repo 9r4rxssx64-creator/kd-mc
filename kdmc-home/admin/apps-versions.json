@@ -1,6 +1,6 @@
 {
  "_doc": "Généré par tools/admin/apps-versions.mjs — relevé dans le dépôt, pas en direct.",
- "genere": "2026-12-08",
+ "genere": "2026-12-09",
  "apps": {
   "kd-mc.com": {
    "page": "kdmc-home/index.html",
@@ -121,6 +121,10 @@
   "dossiers.kd-mc.com": {
    "page": "dossiers/index.html",
    "version": "v1.0.4"
+  },
+  "carnet.kd-mc.com": {
+   "page": "maman/index.html",
+   "version": "v3.1"
   },
   "croupier.kd-mc.com": {
    "page": "shops/croupier/index.html",

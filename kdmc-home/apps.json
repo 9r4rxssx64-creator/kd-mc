@@ -132,6 +132,10 @@
     "dossiers.kd-mc.com": {
       "icon": "🗂️",
       "name": "Dossiers publics"
+    },
+    "carnet.kd-mc.com": {
+      "name": "Mon Carnet",
+      "icon": "📒"
     }
   }
 }

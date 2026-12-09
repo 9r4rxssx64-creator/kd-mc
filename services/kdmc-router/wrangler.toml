@@ -40,6 +40,7 @@ routes = [
   { pattern = "kit.kd-mc.com", custom_domain = true },
   { pattern = "dossiers.kd-mc.com", custom_domain = true },
   { pattern = "croupier.kd-mc.com", custom_domain = true },
+  { pattern = "carnet.kd-mc.com", custom_domain = true },
   # javis : le pilote « fichiers statiques sans Worker » (30.09 → 8.10, pilote-pages-javis.yml) servait
   # javis par Cloudflare Pages SANS la porte du compte — mesuré le 8.10 : 200 sans session, contraire à
   # « AUCUNE CONSULTATION SANS COMPTE, NULLE PART » (Kevin 8.10). Mode « revenir » lancé le 8.10 : le Worker

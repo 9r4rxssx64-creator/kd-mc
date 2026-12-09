@@ -515,6 +515,7 @@
   "tools/arbre/verif-profonde-arbre.mjs",
   "tools/arbre/verify-a-completer.mjs",
   "tools/arbre/verify-ajout-famille.mjs",
+  "tools/arbre/verify-anniv-contact.mjs",
   "tools/arbre/verify-bee-ne-cache-rien.mjs",
   "tools/arbre/verify-branche-complete.mjs",
   "tools/arbre/verify-cadrage.mjs",

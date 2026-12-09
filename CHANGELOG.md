@@ -1,5 +1,16 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.8 : « ➕ Ajouter » sur l'accueil, pour tous — 9.12.2026
+- Un bouton « ➕ Ajouter » sous les tuiles « Ma famille ». Il ouvre cinq choix, chacun expliqué en une ligne : un anniversaire, une personne et son téléphone (à taper ou reprise des contacts du téléphone), un rendez-vous, une note, une photo ou un papier.
+- Info utile, discrète : sous « Un anniversaire », le prochain déjà noté et le nombre noté (évite les doublons ; aucune lecture de plus, la liste est déjà en mémoire).
+- « Retour » ou « Annuler » ramène à l'accueil. Tests : maman-commun 37 ✓, navigateur 116 ✓ (375 px), maman-navigateur 203 ✓ ; rouges sur v3.7.
+
+## Mon Carnet v3.7 : la fête du jour avec la date, et « Bonne fête » pour les proches — 9.12.2026
+- Accueil : carte 🌸 « Fête du jour · mercredi 9 décembre — sainte Léocadie, saint Pierre Fourier » ; écran « Maintenant » : la fête affichée et lue à voix haute.
+- Plus loin : un proche ou un contact dont le premier prénom est fêté aujourd'hui (ou demain) a sa carte « Bonne fête » avec Appeler / SMS / WhatsApp (vœux déjà écrits) / « Lui écrire ici », annoncée une fois par jour.
+- Données : liste ouverte « Les saints et fêtes du calendrier » (data.gouv.fr, Licence Ouverte), 923 noms, nettoyée (encodage) par `tools/maman/gen-fetes.mjs` → `maman/fetes.js` (gratuit, hors ligne, rien ne sort).
+- Tests : maman-commun 34 ✓, maman-commun-navigateur 104 ✓ (rouges sur v3.6), maman-navigateur 203 ✓, maman-jeux 1476 ✓.
+
 ## Mon Carnet v3.6 : anniversaire du jour avec fête animée et de quoi appeler ou écrire — 9.12.2026
 - Ordre de Kevin du 9.12 (pont 4207) : nom complet, 4 animations selon le jour (rien si le téléphone demande moins d'animations), « Encore la fête », Appeler / SMS avec vœux / WhatsApp (numéro international) / « Lui écrire ici » (messages de l'app), numéro pris dans la famille ou les contacts, jamais inventé.
 - Tests : maman-commun-navigateur 94 ✓ (rouge sur v3.5), maman-navigateur 203 ✓, maman-jeux 1471 ✓.

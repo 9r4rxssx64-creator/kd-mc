@@ -37,4 +37,28 @@ if (typeof L === 'function') {
   v(L({ lien: 'javascript:alert(1)' }) === '' && L({ lien: 'http://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC' }) === '' && L({ lien: 'https://evil.example/open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC' }) === '', 'lecteur : lien piégé, http ou autre site = pas de lecteur');
   v(L({}) === '' && L(null) === '', 'lecteur : rien sans lien');
 }
+// « ➕ Ajouter » pour tous sur l'accueil (Kevin 9.12) : bouton, 5 choix expliqués, retour à l'accueil, exposé par l'API
+v(/id="commun-ajouter"/.test(commun) && /function ajouter\(/.test(commun) && /ajouter: ajouter/.test(commun), 'accueil : « ➕ Ajouter » branché et exposé');
+v(['anniv', 'contact', 'rdv', 'note', 'doc'].every(t => new RegExp("\\['" + t + "', '").test(commun)), 'ajouter : anniversaire, personne, rendez-vous, note, photo');
+v(/function ajouter\([^)]*\) \{\s*arreter\(\); ETAT\.depuisAccueil = true/.test(commun), 'ajouter : « Retour » ramène à l’accueil');
+// fête du jour (Kevin 9.12) : fichier chargé avant jeux.js, en cache, 366 jours propres, valeurs connues de la source ouverte
+{
+  const f = lire('fetes.js');
+  v(/<script src="fetes\.js"><\/script><script src="jeux\.js">/.test(index) && /'\.\/fetes\.js'/.test(sw), 'fetes.js chargé avant jeux.js et mis en cache');
+  const w = {}; try { vm.runInNewContext(f, { window: w }); } catch (e) {}
+  const F = w.MonCarnetFetes;
+  v(F && typeof F.du === 'function', 'fetes.js expose MonCarnetFetes');
+  if (F) {
+    let vides = 0; for (let m = 0; m < 12; m++) for (let j = 1; j <= 31; j++) { const d = new Date(2024, m, j); if (d.getMonth() === m && !F.du(d).length) vides++; }
+    v(vides === 0, `366 jours avec une fête (${vides} vides)`);
+    v(F.du(new Date(2026, 11, 9)).join() === 'sainte Léocadie,saint Pierre Fourier', '9 décembre : sainte Léocadie, saint Pierre Fourier');
+    v(F.du(new Date(2026, 11, 25)).includes('Noël') && F.du(new Date(2024, 1, 29)).length > 0, 'Noël écrit juste, 29 février présent');
+    v(!/Ã|à«|à®|Converstion/.test(f), 'aucune faute d’encodage (Ã, à«) ni coquille');
+    v(F.fete('Pierre Martin', new Date(2026, 11, 9)) && !F.fete('Martin Pierre', new Date(2026, 11, 9)) && !F.fete('', new Date()), 'fête : premier prénom seulement, rien pour un nom vide');
+    v(F.prenoms(new Date(2026, 0, 12)).includes('tatiana'), 'fête : prénom alternatif « (ou Tatiana) » compris');
+    v(/fêtée? aujourd|on fête/.test(F.phrase(new Date(2026, 11, 9))), 'phrase lue à voix haute');
+  }
+  v(/fetesProches\(/.test(commun) && /Bonne fête/.test(commun), 'commun.js : carte « Bonne fête » pour un proche');
+  v(/fete-jour/.test(app) && /MonCarnetFetes/.test(lire('jeux.js')), 'accueil et « Maintenant » montrent la fête du jour');
+}
 console.log(`maman-commun : ${ok} ✓${ko ? `, ${ko} ✗` : ''}`); process.exit(ko ? 1 : 0);

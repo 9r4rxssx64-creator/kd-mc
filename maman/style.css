@@ -127,3 +127,11 @@ body{background:linear-gradient(180deg,#fff6e5 0%,#fffaf0 40%,#f3f8ff 100%) fixe
 .c-fete span{position:absolute;top:-60px;animation:c-tombe 3.4s ease-in forwards;will-change:transform,opacity}
 @keyframes c-tombe{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(110vh) rotate(320deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.c-fete{display:none}}
+/* fête du jour (v3.7) */
+.fete-jour{border-color:#f3b7cf;background:#fff0f6;font-size:1.15rem;line-height:1.5}
+.c-fete-carte{border-color:#f3b7cf;background:#fff0f6}
+/* ➕ Ajouter (v3.8) : un bouton sur l'accueil, un choix clair par ligne */
+.btn.c-ajouter{border-style:dashed;line-height:1.25}.btn.c-ajouter .petit{display:block;font-weight:400}
+.c-choix-un{display:flex;align-items:center;gap:12px;text-align:left;min-height:72px}
+.c-choix-un .c-choix-ico{font-size:1.9rem;flex:0 0 auto}.c-choix-un .petit{display:block;font-weight:400;margin-top:2px}
+.c-choix-un .c-prochain{color:#7a2b4f}

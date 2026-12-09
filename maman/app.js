@@ -111,6 +111,7 @@
     var d = new Date(), fait = D.jours.indexOf(aujourdhui()) >= 0;
     vue('<div class="haut"><h1>' + (d.getHours() < 18 ? '☀️ Bonjour' : '🌙 Bonsoir') + (D.prenom ? ' ' + esc(D.prenom) : '') + '</h1><button class="btn doux" id="aide-btn" aria-label="Réglages">⚙</button></div>' +
       '<button class="btn gros maintenant" id="mnt"><span class="petit-titre">Maintenant</span>' + JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + '<br><small>' + moment() + '</small></button>' +
+      (window.MonCarnetFetes && window.MonCarnetFetes.du(d).length ? '<div class="carte fete-jour" id="fete-jour">🌸 <b>Fête du jour</b> · ' + esc(JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]) + '<br>' + esc(window.MonCarnetFetes.du(d).join(', ')) + '</div>' : '') +
       (rdvAVenir()[0] ? '<div class="carte rappel"><b>Prochain rendez-vous</b> : ' + esc(libelleJour(rdvAVenir()[0].d)) + (rdvAVenir()[0].h ? ' à ' + esc(rdvAVenir()[0].h) : '') + ' — ' + esc(rdvAVenir()[0].t) + '</div>' : '') +
       (prochainRappel() ? '<div class="carte rappel"><b>À ' + esc(prochainRappel().heure) + '</b> : ' + esc(prochainRappel().texte) + '</div>' : '') +
       '<div id="commun-tuile"></div>' +

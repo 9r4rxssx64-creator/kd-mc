@@ -79,12 +79,13 @@
     if (!el) return;
     moi().then(function (r) {
       if (!r || !r.membre || !document.body.contains(el)) return;
-      el.innerHTML = '<h2>💛 Ma famille</h2><div class="tuiles c-accueil"><button class="tuile t-message" id="commun-messages"><span class="ico">💌</span>Messages<span class="c-pastille" id="commun-nonlus" hidden></span></button><button class="tuile t-musique" id="commun-musique"><span class="ico">🎵</span>Ma musique</button><button class="tuile t-photo" id="commun-photos"><span class="ico">🖼️</span>Mes photos</button><button class="tuile t-commun" id="commun-ouvrir"><span class="ico">👪</span>En famille</button></div><div id="commun-anniv"></div><div id="commun-proche"></div>';
+      el.innerHTML = '<h2>💛 Ma famille</h2><div class="tuiles c-accueil"><button class="tuile t-message" id="commun-messages"><span class="ico">💌</span>Messages<span class="c-pastille" id="commun-nonlus" hidden></span></button><button class="tuile t-musique" id="commun-musique"><span class="ico">🎵</span>Ma musique</button><button class="tuile t-photo" id="commun-photos"><span class="ico">🖼️</span>Mes photos</button><button class="tuile t-commun" id="commun-ouvrir"><span class="ico">👪</span>En famille</button></div><button class="btn c-ajouter" id="commun-ajouter">➕ Ajouter<span class="petit">anniversaire, téléphone, rendez-vous…</span></button><div id="commun-anniv"></div><div id="commun-fetes"></div><div id="commun-proche"></div>';
       $('#commun-ouvrir').onclick = function () { ouvrir(); };
       var mus = document.getElementById('mus'); if (mus) mus.style.display = 'none';   /* « Ma musique » est déjà une tuile : pas de doublon */
       $('#commun-messages').onclick = function () { ETAT.depuisAccueil = true; liste('message'); };
       $('#commun-musique').onclick = function () { ETAT.depuisAccueil = true; liste('musique'); };
       $('#commun-photos').onclick = function () { ETAT.depuisAccueil = true; liste('doc'); };
+      $('#commun-ajouter').onclick = function () { ajouter(); };
       nonLus();
       annivProches().then(function (l) {
         var z = document.getElementById('commun-anniv'); var a = rappelsAnniv(l); if (!z || !a.length) return;
@@ -97,6 +98,7 @@
           X.parler((n === 0 ? 'Aujourd’hui, c’est l’anniversaire de ' : n === 1 ? 'Demain, c’est l’anniversaire de ' : 'Dans ' + n + ' jours, c’est l’anniversaire de ') + (x.nom || ''));
         });
       });
+      fetesProches(document.getElementById('commun-fetes'));
       rdvProches().then(function (l) {
         var p = (l || []).filter(function (x) { return x.quand >= Date.now() - 30 * 60 * 1000 && x.quand < Date.now() + 36 * 3600 * 1000; })[0];
         var z = document.getElementById('commun-proche'); if (!p || !z) return;
@@ -106,6 +108,31 @@
       });
     });
   }
+  /* ➕ Ajouter depuis l'accueil (Kevin 9.12 : « tous ajouter manuellement anniversaires, personnes, tel… au plus simple, épuré ») :
+     un choix, une ligne d'explication, puis le formulaire ; « Retour » ramène à l'accueil. */
+  var AJOUTS = [
+    ['anniv', '🎂', 'Un anniversaire', 'Il s’affichera sur l’accueil, avec un rappel avant le jour.'],
+    ['contact', '📞', 'Une personne et son téléphone', 'À taper, ou à reprendre de vos contacts.'],
+    ['rdv', '📅', 'Un rendez-vous', 'Il s’affichera sur l’accueil le jour venu.'],
+    ['note', '📝', 'Une note', 'Un mot, une liste, une idée à garder.'],
+    ['doc', '🖼️', 'Une photo ou un papier', 'Rangé dans « Mes photos ».']
+  ];
+  var FORMS_AJOUT = { anniv: function () { formAnniv(); }, contact: function () { formContact(); }, rdv: function () { formRdv(); }, note: function () { formNote(); }, doc: function () { formDoc([]); } };
+  function ajouter(type) {
+    arreter(); ETAT.depuisAccueil = true; ETAT.recharger = null;
+    if (FORMS_AJOUT[type]) { ETAT.ecran = type; FORMS_AJOUT[type](); return; }
+    ETAT.ecran = 'ajouter';
+    cadre('Ajouter', '<p>Que voulez-vous ajouter ?</p><div class="c-choix">' + AJOUTS.map(function (a) {
+      return '<button class="btn c-choix-un" data-ajout="' + a[0] + '"><span class="c-choix-ico">' + a[1] + '</span><span><b>' + a[2] + '</b><span class="petit">' + a[3] + '</span>' + (a[0] === 'anniv' ? '<span class="petit c-prochain" id="c-prochain-anniv"></span>' : '') + '</span></button>';
+    }).join('') + '</div>');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ajout]'), function (b) { b.onclick = function () { ajouter(b.getAttribute('data-ajout')); }; });
+    /* info utile, discrète : le prochain anniversaire déjà noté (évite d'ajouter un doublon) */
+    annivProches().then(function (l) {
+      var z = document.getElementById('c-prochain-anniv'); if (!z || ETAT.ecran !== 'ajouter' || !l || !l.length) return;
+      var p = l.slice().sort(function (a, b) { return joursAvant(a.jour, a.mois) - joursAvant(b.jour, b.mois); })[0];
+      z.textContent = 'Prochain noté : ' + (p.nom || '') + ', ' + quandAnniv(p).replace(/^./, function (c) { return c.toLowerCase(); }) + ' · ' + l.length + ' noté' + (l.length > 1 ? 's' : '');
+    });
+  }
   /* anniversaire (ordre de Kevin 9.12, pour toutes les apps) : nom complet, une fête animée le jour même, et de quoi appeler ou écrire */
   function cleNom(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean); }
   function memeNom(a, b) {   /* « Paul » = « Paul Martin » ; « Martin Paul » = « Paul Martin » */
@@ -113,11 +140,11 @@
     var c = x.length <= y.length ? x : y, d = c === x ? y : x;
     return c.every(function (m) { return d.indexOf(m) >= 0; });
   }
-  function liensAnniv(x, fam, contacts) {
+  function liensAnniv(x, fam, contacts, voeuxDonnes) {
     var p = ((fam && fam.ok && fam.personnes) || []).filter(function (q) { return !q.moi && memeNom(q.nom, x.nom); })[0];
     var c = (contacts || []).filter(function (q) { return memeNom(q.nom, x.nom); })[0];
     var t = String((p && p.tel) || (c && c.tel) || '').replace(/[^0-9+]/g, '');
-    var voeux = 'Joyeux anniversaire ' + (cleNom(x.nom).length ? String(x.nom).trim().split(/\s+/)[0] : '') + ' ! Je t’embrasse très fort.';
+    var voeux = voeuxDonnes || ('Joyeux anniversaire ' + (cleNom(x.nom).length ? String(x.nom).trim().split(/\s+/)[0] : '') + ' ! Je t’embrasse très fort.');
     var h = '';
     if (t.length >= 6) {
       h += '<a class="btn" href="tel:' + esc(t) + '">📞 Appeler</a><a class="btn" href="sms:' + esc(t) + '?&body=' + esc(encodeURIComponent(voeux)) + '">💬 SMS</a>';
@@ -151,6 +178,39 @@
     });
     Promise.all([famille(), contactsListe()]).then(function (r) {
       a.forEach(function (x) { var c = z.querySelector('[data-anniv="' + x.id + '"] .c-liens'); if (c) c.innerHTML = liensAnniv(x, r[0], r[1]); });
+    });
+  }
+  /* « Bonne fête » (Kevin 9.12 : la fête du jour, et plus loin) : un proche ou un contact dont le premier prénom est fêté aujourd'hui ou demain */
+  function fetesDesProches(fam, contacts, d) {
+    var F = window.MonCarnetFetes; if (!F) return [];
+    var vus = [], r = [];
+    ((fam && fam.ok && fam.personnes) || []).filter(function (q) { return !q.moi; }).concat(contacts || []).forEach(function (q) {
+      var nom = String((q && q.nom) || '').trim(); if (!nom || !F.fete(nom, d)) return;
+      if (vus.some(function (v) { return memeNom(v, nom); })) return;
+      vus.push(nom); r.push({ nom: nom });
+    });
+    return r;
+  }
+  function fetesProches(z) {
+    if (!z || !window.MonCarnetFetes) return;
+    Promise.all([famille(), contactsListe()]).then(function (r) {
+      if (!document.body.contains(z)) return;
+      var auj = new Date(), dem = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + 1);
+      var a = fetesDesProches(r[0], r[1], auj).map(function (x) { x.quand = 0; return x; });
+      var b = fetesDesProches(r[0], r[1], dem).filter(function (x) { return !a.some(function (y) { return memeNom(y.nom, x.nom); }); }).map(function (x) { x.quand = 1; return x; });
+      var l = a.concat(b); if (!l.length) return;
+      z.innerHTML = l.map(function (x, i) {
+        var prenom = x.nom.split(/\s+/)[0];
+        return '<div class="carte rappel c-fete-carte" data-fete-i="' + i + '">🌸 <b>' + (x.quand ? 'Demain' : 'Aujourd’hui') + '</b> : c’est la fête de <b>' + esc(x.nom) + '</b>' +
+          '<div class="c-liens">' + liensAnniv(x, r[0], r[1], 'Bonne fête ' + prenom + ' ! Je t’embrasse.') + '</div></div>';
+      }).join('');
+      z.addEventListener('click', function (e) {
+        var bt = e.target.closest('button'); if (!bt) return;
+        var nom = bt.getAttribute('data-ecrire'); if (nom) { ETAT.pour = nom; ETAT.depuisAccueil = true; liste('message'); }
+      });
+      var cle = 'kdmc_fete_dit_' + auj.toDateString(), deja = false;
+      try { deja = !!sessionStorage.getItem(cle); sessionStorage.setItem(cle, '1'); } catch (e) { deja = !!ETAT.annonce.fete; ETAT.annonce.fete = 1; }
+      if (!deja) X.parler(l.map(function (x) { return (x.quand ? 'Demain, c’est la fête de ' : 'Aujourd’hui, c’est la fête de ') + x.nom + '.'; }).join(' '));
     });
   }
   function nonLus() {   /* pastille « messages pas encore lus » : une lecture à l'ouverture de l'accueil, annoncée à voix haute une fois */
@@ -627,5 +687,5 @@
     });
   }
 
-  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc };
+  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, ajouter: ajouter, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc };
 })();

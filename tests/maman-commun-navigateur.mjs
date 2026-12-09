@@ -211,6 +211,60 @@ await p.click('[data-m="relier"]'); await p.waitForTimeout(400);
 v(B.membres.find(x => x.nom === 'Essai Trois').lie === true && /Relié/.test(await p.textContent('#c-msg')) && await p.locator('[data-m="relier"]').count() === 0, 'qui a accès : « Relier » relie le compte');
 for (const n of ['Essai Trois', '<b>Sans</b> Compte']) { await p.locator(`[data-m="retirer"][data-nom="${n.replace(/"/g, '\\"')}"]`).click(); await p.waitForTimeout(400); }
 v(B.membres.length === 1 && B.membres[0].nom === 'Essai Deux', 'qui a accès : « Retirer » enlève l’accès');
+// 10b. La fête du jour (Kevin 9.12 : « donne la fête du jour avec la date, va plus loin ») : carte datée à l'accueil, écran « Maintenant »,
+// et « Bonne fête » pour un contact dont le prénom est fêté aujourd'hui ou demain (prénoms lus dans fetes.js : le test marche chaque jour).
+{
+  const F = await p.evaluate(() => { const a = new Date(), d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1), M = window.MonCarnetFetes;
+    return M ? { du: M.du(a), auj: M.prenoms(a), dem: M.prenoms(d).filter(x => M.prenoms(a).indexOf(x) < 0) } : null; });
+  v(F && F.du.length > 0, `fête du jour : fetes.js chargé (${F ? F.du.join(', ') : 'absent'})`);
+  const maj = t => t.charAt(0).toUpperCase() + t.slice(1);
+  if (F && F.auj.length) B.items.push({ id: ++B.id, type: 'contact', nom: maj(F.auj[0]) + ' Essai', tel: '+33 6 00 00 00 09', quand: 1, cree: 1, de: 'Essai Un', mien: true });
+  if (F && F.dem.length) B.items.push({ id: ++B.id, type: 'contact', nom: maj(F.dem[0]) + ' Demain', tel: '', quand: 1, cree: 1, de: 'Essai Un', mien: true });
+  B.items.push({ id: ++B.id, type: 'contact', nom: 'Zzqx Personne', tel: '+33 6 00 00 00 10', quand: 1, cree: 1, de: 'Essai Un', mien: true });
+  await p.reload(); await attendre('#commun-ouvrir');
+  const fj = await p.textContent('#fete-jour').catch(() => '');
+  const d0 = new Date(), mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  v(/Fête du jour/.test(fj) && fj.includes(d0.getDate() + ' ' + mois[d0.getMonth()]) && F && F.du.every(n => fj.includes(n)), 'accueil : carte « Fête du jour » avec la date et les saints');
+  v(await attendre('#commun-fetes .c-fete-carte'), 'accueil : carte « Bonne fête » pour un proche fêté');
+  const tf = await p.textContent('#commun-fetes');
+  v(F && tf.includes(maj(F.auj[0]) + ' Essai') && /Aujourd’hui/.test(tf), 'bonne fête : nom complet du contact fêté aujourd’hui');
+  v(!/Zzqx/.test(tf), 'bonne fête : personne d’autre (pas de fête inventée)');
+  v(/^sms:\+33600000009\?&body=Bonne%20f/.test(await p.getAttribute('#commun-fetes a[href^="sms:"]', 'href') || ''), 'bonne fête : SMS avec « Bonne fête » déjà écrit');
+  v(await p.locator('#commun-fetes a[href="tel:+33600000009"]').count() === 1, 'bonne fête : « Appeler »');
+  if (F && F.dem.length) v(tf.includes(maj(F.dem[0]) + ' Demain') && /Demain/.test(tf), 'bonne fête : prévient la veille');
+  await etat('fête du jour');
+  await p.click('#mnt'); await attendre('.grand-heure');
+  const mt = await p.textContent('#app');
+  v(/Fête du jour/.test(mt) && F && F.du.every(n => mt.includes(n)), 'écran « Maintenant » : la fête du jour');
+  await p.click('#r'); await attendre('#commun-ouvrir');
+}
+// 10c. « ➕ Ajouter » sur l'accueil (Kevin 9.12 : « pouvoir tous ajouter manuellement anniversaires, personnes, tel… au plus simple,
+// clairement expliqué, épuré ») : un bouton, cinq choix expliqués d'une ligne, le formulaire, et « Retour » ramène à l'accueil.
+{
+  v(await attendre('#commun-ajouter'), 'accueil : bouton « ➕ Ajouter » pour tous');
+  await p.click('#commun-ajouter'); await attendre('[data-ajout]');
+  const choix = await p.$$eval('[data-ajout]', l => l.map(b => ({ t: b.getAttribute('data-ajout'), x: b.textContent, h: b.getBoundingClientRect().height, w: b.getBoundingClientRect().right })));
+  v(['anniv', 'contact', 'rdv', 'note', 'doc'].every(t => choix.some(c => c.t === t)) && choix.length === 5, `ajouter : 5 choix (${choix.map(c => c.t)})`);
+  v(choix.every(c => c.h >= 44) && choix.every(c => c.w <= (p.viewportSize() || { width: 9999 }).width + 1), 'ajouter : choix ≥ 44 px, rien ne déborde');
+  v(/rappel/.test(choix.find(c => c.t === 'anniv').x) && /téléphone/.test(choix.find(c => c.t === 'contact').x), 'ajouter : chaque choix expliqué en une ligne');
+  if (B.items.some(x => x.type === 'anniv')) { await p.waitForFunction(() => /Prochain noté/.test((document.getElementById('c-prochain-anniv') || {}).textContent || ''), null, { timeout: 4000 }).catch(() => {}); v(/Prochain noté : .+ · \d+ noté/.test(await p.textContent('#c-prochain-anniv')), 'ajouter : info utile, le prochain anniversaire déjà noté'); }
+  await etat('ajouter le choix');
+  await p.click('[data-ajout="anniv"]'); await attendre('#c-form');
+  await p.fill('#c-form [name=nom]', 'Paul Martin'); await p.selectOption('#c-form [name=jour]', '3'); await p.selectOption('#c-form [name=mois]', '5');
+  await p.click('#c-form [type=submit]'); await p.waitForFunction(() => /Paul Martin/.test((document.getElementById('c-liste') || {}).textContent || ''), null, { timeout: 4000 }).catch(() => {});
+  v(B.items.some(x => x.type === 'anniv' && x.nom === 'Paul Martin' && x.jour === 3 && x.mois === 5), 'ajouter : anniversaire enregistré (nom, jour, mois)');
+  await p.click('#c-retour'); v(await attendre('#commun-ajouter'), 'ajouter : « Retour » ramène à l’accueil');
+  await p.click('#commun-ajouter'); await attendre('[data-ajout]'); await p.click('[data-ajout="contact"]'); await attendre('#c-form');
+  v(await p.locator('#c-tel-vcf-l').count() === 1, 'ajouter une personne : « Choisir une fiche contact » du téléphone proposé');
+  await p.fill('#c-form [name=nom]', 'Essai Voisine'); await p.fill('#c-form [name=tel]', '+33 6 00 00 00 11');
+  await p.click('#c-form [type=submit]'); await p.waitForFunction(() => /Essai Voisine/.test((document.getElementById('c-liste') || {}).textContent || ''), null, { timeout: 4000 }).catch(() => {});
+  v(B.items.some(x => x.type === 'contact' && x.nom === 'Essai Voisine' && x.tel === '+33 6 00 00 00 11'), 'ajouter : personne et téléphone enregistrés');
+  await p.click('#c-retour'); await attendre('#commun-ajouter');
+  await p.click('#commun-ajouter'); await attendre('[data-ajout]'); await p.click('[data-ajout="rdv"]'); await attendre('#c-form');
+  await p.click('#c-annuler'); await attendre('#c-liste'); await p.click('#c-retour');
+  v(await attendre('#commun-ajouter'), 'ajouter : « Annuler » puis « Retour » ramène à l’accueil');
+  await etat('ajouter');
+}
 // 11. Le cache hors ligne ne garde jamais une donnée du domaine.
 await p.waitForTimeout(800);
 const cles = await p.evaluate(async () => { const out = []; for (const k of await caches.keys()) for (const q of await (await caches.open(k)).keys()) out.push(new URL(q.url).pathname); return out; });

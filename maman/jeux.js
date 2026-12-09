@@ -473,9 +473,11 @@
     function maintenant() {
       var d = new Date(), hh = d.getHours(), mm = ('0' + d.getMinutes()).slice(-2), r = ctx.prochainRappel(), rv = ctx.rdvAVenir()[0];
       var jour = ctx.JOURS[d.getDay()], date = d.getDate() + ' ' + ctx.MOIS[d.getMonth()] + ' ' + d.getFullYear();
-      var phrase = 'Nous sommes ' + jour + ' ' + date + '. Il est ' + hh + ' heures ' + (+mm ? +mm : '') + '. ' + ctx.moment() + '. C’est ' + saison(d) + '.';
+      var phrase = 'Nous sommes ' + jour + ' ' + date + '. Il est ' + hh + ' heures ' + (+mm ? +mm : '') + '. ' + ctx.moment() + '. C’est ' + saison(d) + '.' + (window.MonCarnetFetes ? ' ' + window.MonCarnetFetes.phrase(d) : '');
+      var fetes = window.MonCarnetFetes ? window.MonCarnetFetes.du(d) : [];
       vue('<h1>Maintenant</h1><div class="grand-heure">' + hh + ' h ' + mm + '</div><div class="date">' + esc(jour) + '<br>' + esc(date) + '</div>' +
         '<div class="moment">' + esc(ctx.moment()) + ' · c’est ' + esc(saison(d)) + '</div>' +
+        (fetes.length ? '<div class="carte fete-jour">🌸 <b>Fête du jour</b> : ' + esc(fetes.join(', ')) + '</div>' : '') +
         (r ? '<div class="carte rappel"><b>À ' + esc(r.heure) + '</b> : ' + esc(r.texte) + '</div>' : '<div class="carte">Rien d’autre de prévu aujourd’hui.</div>') +
         (rv ? '<div class="carte rappel"><b>Prochain rendez-vous</b> : ' + esc(ctx.libelleJour(rv.d)) + (rv.h ? ' à ' + esc(rv.h) : '') + ' — ' + esc(rv.t) + '</div>' : '') +
         '<button class="btn gros" id="l">🔊 Écouter</button>' + retourBtn('r'));

@@ -12,7 +12,7 @@ const v = (c, m) => { if (c) ok++; else { echecs++; console.log('✗', m); } };
 for (const E of ECRANS) {
   const p = await b.newPage({ viewport: { width: E.w, height: E.h }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
   const erreurs = []; p.on('pageerror', e => erreurs.push(e.message));
-  await p.addInitScript(() => { window.speechSynthesis && (window.speechSynthesis.speak = () => {}); });
+  await p.addInitScript(() => { window.speechSynthesis && (window.speechSynthesis.speak = () => {}); window.__carnetAvisMin = 1e9; });
   await p.goto(URL0); await p.evaluate(() => {
     const img = c => { const k = document.createElement('canvas'); k.width = k.height = 40; const x = k.getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 40, 40); return k.toDataURL('image/jpeg'); };
     localStorage.setItem('moncarnet.v1', JSON.stringify({ prenom: 'Test', contact: { nom: '', tel: '' }, aidant: '', photos: [{ nom: 'Alpha', lien: 'ami', data: img('red') }, { nom: 'Bravo', lien: 'voisin', data: img('blue') }, { nom: 'Charlie', data: img('green') }], rappels: [{ heure: '23:59', texte: 'Essai' }], rdv: [], musiques: [], niveaux: {}, journal: [], jours: [] }));
@@ -23,7 +23,7 @@ for (const E of ECRANS) {
     v(m.deb <= 0, `${E.nom} · ${quoi} : rien ne déborde (${m.deb} px)`); v(!m.petits.length, `${E.nom} · ${quoi} : boutons ≥ 44 px (${m.petits.slice(0, 3)})`);
   };
   const clic = s => p.click(s);
-  await etat('accueil'); v(await p.locator('.tuile').count() === 10, `${E.nom} : 2 jeux préférés + 8 catégories`);
+  await etat('accueil'); v(await p.locator('.tuile').count() === 11, `${E.nom} : 2 jeux préférés + 9 catégories`);
   // Maintenant
   await clic('#mnt'); v(/h \d\d/.test(await p.textContent('.grand-heure')), `${E.nom} : Maintenant affiche l'heure`); await etat('maintenant'); await clic('#r');
   // Sudoku 4×4, résolu avec la solution gardée sur l'appareil
@@ -47,7 +47,7 @@ for (const E of ECRANS) {
   }
   v(/remplie/.test(await p.textContent('.bravo')), `${E.nom} : mots croisés remplis`); await clic('#fin');
   // Chaque catégorie s'ouvre ; chaque jeu démarre
-  for (const cat of ['memoire', 'logique', 'mots', 'chiffres', 'plateau', 'images', 'souvenirs', 'calme']) {
+  for (const cat of ['memoire', 'logique', 'mots', 'chiffres', 'plateau', 'images', 'culture', 'souvenirs', 'calme']) {
     await clic(`[data-cat="${cat}"]`); await etat('catégorie ' + cat); const n = await p.locator('[data-j]').count();
     for (let k = 0; k < n; k++) { await p.locator('[data-j]').nth(k).click(); await p.waitForTimeout(150); await etat(`${cat} jeu ${k + 1}`); const r = p.locator('#r'); if (await r.count()) await r.click(); else await p.goto(URL0); if (!(await p.locator('[data-j]').count())) { await p.goto(URL0); await clic(`[data-cat="${cat}"]`); } }
     await p.goto(URL0);
@@ -91,6 +91,36 @@ for (const E of ECRANS) {
   await p.waitForFunction(() => /À vous/.test((document.querySelector('#m') || {}).textContent || ''), null, { timeout: 15000 });
   { const seq = await p.evaluate(() => window.__seq.slice()); for (const i of seq) { await clic(`.simon-b[data-i="${i}"]`); await p.waitForTimeout(80); }
     await p.waitForSelector('.bravo', { timeout: 3000 }).catch(() => {}); v(/toute la suite/.test(await p.textContent('body')), `${E.nom} : suite de ${seq.length} couleurs refaite = bravo`); }
+
+  // v3.10 : les 10 nouveaux exercices, joués jusqu'au bout (réponse juste ou aide puis réponse donnée)
+  const finir = async () => { for (let k = 0; k < 20 && !(await p.locator('.bravo').count()); k++) { const a = p.locator('#g .aide-vert'); if (await a.count()) await a.first().click(); else await p.locator('#g .btn').first().click(); await p.waitForTimeout(60); } };
+  for (const [cat, j] of [['memoire', 'liste'], ['memoire', 'ou'], ['culture', 'heure'], ['culture', 'quiz'], ['chiffres', 'monnaie'], ['images', 'couleurs'], ['images', 'compter'], ['mots', 'contraires'], ['mots', 'rimes'], ['logique', 'ordre']]) {
+    await p.goto(URL0); await clic(`[data-cat="${cat}"]`); await clic(`[data-j="${j}"]`); await p.waitForTimeout(120); await etat('exercice ' + j);
+    if (j === 'heure') v(await p.locator('svg.horloge').count() === 1, `${E.nom} : l’horloge est dessinée`);
+    if (j === 'couleurs') v(await p.locator('.mot-encre').count() === 1, `${E.nom} : le mot en couleur est affiché`);
+    if (j === 'liste') { await clic('#ret'); await etat('liste, retrouver'); await p.locator('#g .btn').first().click(); await clic('#fini'); }
+    else if (j === 'ou') { await p.waitForFunction(() => [...document.querySelectorAll('#g .btn')].some(b => b.textContent === '?'), null, { timeout: 15000 }); await etat('où était-il, caché');
+      await p.locator('#g .btn').first().click(); if (!(await p.locator('.bravo').count())) await p.locator('#g .btn').first().click(); await p.waitForSelector('.bravo', { timeout: 5000 }).catch(() => {}); }
+    else await finir();
+    v(await p.locator('.bravo').count() === 1 && await p.locator('#enc').count() === 1, `${E.nom} : ${j} joué jusqu’au bout`); await etat(j + ' fin');
+  }
+  // v3.10 : son avis à la sortie, « on l’enlève », « Remettre », et ses préférés qui suivent ses goûts
+  await p.goto(URL0); await p.evaluate(() => { window.__carnetAvisMin = 0; });
+  await clic('[data-cat="culture"]'); await clic('[data-j="quiz"]'); await finir(); await clic('#fin');
+  v(await p.locator('.btn.avis').count() === 3, `${E.nom} : à la sortie, « Ce jeu vous a plu ? » (3 réponses)`); await etat('avis');
+  await clic('[data-a="non"]'); v(await p.locator('#g-oui').count() === 1 && await p.locator('#g-non').count() === 1, `${E.nom} : « Pas trop » → « On le garde ? »`); await etat('on le garde');
+  await clic('#g-non'); v(/plus proposé/.test(await p.textContent('.bravo')), `${E.nom} : « on l’enlève » confirmé avec douceur`); await clic('#cont');
+  v(await p.locator('[data-j="quiz"]').count() === 0 && await p.locator('[data-j="heure"]').count() === 1, `${E.nom} : le quiz a disparu de sa catégorie`);
+  v(await p.evaluate(() => !!JSON.parse(localStorage.getItem('moncarnet.v1')).retires.quiz), `${E.nom} : retrait gardé sur l’appareil`);
+  await clic('[data-j="heure"]'); await clic('#r'); v(await p.locator('.btn.avis').count() === 3, `${E.nom} : avis aussi quand on quitte en cours`); await clic('#passer');
+  v(await p.locator('[data-j="heure"]').count() === 1, `${E.nom} : « Passer » revient à la catégorie`);
+  await clic('[data-j="heure"]'); await clic('#r'); v(await p.locator('.btn.avis').count() === 0, `${E.nom} : une seule fois par jour et par jeu`);
+  await clic('#r'); await clic('[data-cat="mots"]'); await clic('[data-j="contraires"]'); await finir(); await clic('#fin'); await clic('[data-a="oui"]'); await clic('#cont'); await clic('#r');
+  v(await p.locator('#j-contraires').count() === 1, `${E.nom} : un jeu aimé arrive dans « Mes jeux préférés »`);
+  await clic('#aide-btn'); await clic('#gouts summary'); await etat('ses goûts');
+  v(await p.locator('[data-remettre="quiz"]').count() === 1, `${E.nom} : réglages › « Ses goûts » montre le jeu enlevé`); await clic('[data-remettre="quiz"]');
+  v(await p.locator('[data-remettre="quiz"]').count() === 0 && await p.evaluate(() => !JSON.parse(localStorage.getItem('moncarnet.v1')).retires.quiz), `${E.nom} : « Remettre » le remet`);
+  await p.goto(URL0); await clic('[data-cat="culture"]'); v(await p.locator('[data-j="quiz"]').count() === 1, `${E.nom} : le quiz est revenu dans sa catégorie`);
   await p.goto(URL0);
   v(!erreurs.length, `${E.nom} : 0 erreur JavaScript (${erreurs.slice(0, 2)})`);
   await p.screenshot({ path: `/tmp/claude-0/s/931687426426/scratchpad/maman-${E.w}.png` });

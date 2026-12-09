@@ -148,3 +148,11 @@ body{background:linear-gradient(180deg,#fff6e5 0%,#fffaf0 40%,#f3f8ff 100%) fixe
 .carte-bataille .sym{font-size:2.6rem}.carte-bataille.rouge{color:#c62828;border-color:#c62828}
 .carte.serie{background:#fff6e0;border-color:#f0c050}
 .btn.surprise{background:linear-gradient(135deg,#ffd36b,#ff9f6b);color:#3a2300}
+/* v3.10 : avis après un jeu + nouveaux exercices */
+.btn.avis{font-size:1.35rem;min-height:64px}
+.horloge{display:block;width:min(70vw,260px);height:auto;margin:8px auto}
+.mot-encre{font-size:2.6rem;font-weight:800;text-align:center;margin:14px 0;letter-spacing:.05em}
+.compte{display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #d8e2ee;border-radius:12px}
+.btn.mot-liste{font-size:1.05rem;min-height:60px;padding:6px;line-height:1.2}
+.liste-c{font-size:1.3rem;line-height:1.8}
+.btn.aide-vert{border-color:var(--ok);background:#e5f5e5}

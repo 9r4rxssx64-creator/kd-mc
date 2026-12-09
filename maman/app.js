@@ -82,14 +82,15 @@
     { t: 'Respirer', d: 'Inspirez par le nez en gonflant le ventre, soufflez doucement par la bouche.', s: 30 }
   ];
   function bouger(i) {
-    i = i || 0; clearInterval(bouger.m);
-    if (i >= GESTES.length) { if (D.jours.indexOf(aujourdhui()) < 0) { D.jours.push(aujourdhui()); sauver(); } vue('<h1>Bravo !</h1><div class="bravo">🎉 Tous les gestes sont faits.</div><p class="q">Buvez un verre d’eau.</p><button class="btn gros" id="r">Retour</button>'); parler('Bravo ! Tous les gestes sont faits. Pensez à boire un verre d’eau.'); $('#r').onclick = accueil; return; }
+    i = i || 0; clearInterval(bouger.m); if (!i) bouger.debut = Date.now();
+    function sortie() { clearInterval(bouger.m); J.apresJeu('bouger', bouger.debut || Date.now(), accueil); }
+    if (i >= GESTES.length) { if (D.jours.indexOf(aujourdhui()) < 0) { D.jours.push(aujourdhui()); sauver(); } vue('<h1>Bravo !</h1><div class="bravo">🎉 Tous les gestes sont faits.</div><p class="q">Buvez un verre d’eau.</p><button class="btn gros" id="r">Retour</button>'); parler('Bravo ! Tous les gestes sont faits. Pensez à boire un verre d’eau.'); $('#r').onclick = sortie; return; }
     var g = GESTES[i], reste = g.s;
     vue('<div class="haut"><h1>🪑 Bouger un peu</h1><button class="btn doux" id="r">Retour</button></div><p class="petit">Restez bien assise. Si ça tire ou fait mal : on arrête.</p>' +
       '<div class="carte geste"><p class="petit">Geste ' + (i + 1) + ' sur ' + GESTES.length + '</p><h2>' + esc(g.t) + '</h2><p class="q">' + esc(g.d) + '</p><div class="grand-heure" id="chrono">' + reste + '</div><div class="barre"><i id="avance" style="width:0"></i></div></div>' +
       '<button class="btn gros" id="suiv">Geste suivant ▶</button><button class="btn doux" id="redire">🔊 Redire</button>');
     parler(g.t + '. ' + g.d);
-    $('#r').onclick = function () { clearInterval(bouger.m); accueil(); }; $('#suiv').onclick = function () { bouger(i + 1); }; $('#redire').onclick = function () { parler(g.d); };
+    $('#r').onclick = sortie; $('#suiv').onclick = function () { bouger(i + 1); }; $('#redire').onclick = function () { parler(g.d); };
     bouger.m = setInterval(function () {
       var c = document.getElementById('chrono'); if (!c) { clearInterval(bouger.m); return; }
       reste--; c.textContent = Math.max(0, reste); document.getElementById('avance').style.width = Math.round(100 * (g.s - reste) / g.s) + '%';
@@ -129,20 +130,21 @@
       (prochainRappel() ? '<div class="carte rappel"><b>À ' + esc(prochainRappel().heure) + '</b> : ' + esc(prochainRappel().texte) + '</div>' : '') +
       serieHtml() +
       '<div id="commun-tuile"></div>' +
-      '<h2>⭐ Mes jeux préférés</h2><div class="tuiles deux"><button class="tuile fav" id="j-sudoku"><span class="ico">🔢</span>Sudoku</button><button class="tuile fav" id="j-mots"><span class="ico">✏️</span>Mots croisés</button></div>' +
+      (J.preferes().length ? '<h2>⭐ Mes jeux préférés</h2><div class="tuiles deux">' + J.preferes().map(function (f) { return '<button class="tuile fav" id="j-' + esc(f.id) + '" data-fav="' + esc(f.id) + '"><span class="ico">' + f.ico + '</span>' + esc(f.nom) + '</button>'; }).join('') + '</div>' : '') +
       '<button class="btn gros surprise" id="surp">🎲 Un jeu surprise !</button>' +
-      '<h2>Tous les jeux</h2><div class="tuiles">' + J.CATEGORIES.map(function (c) { return '<button class="tuile" data-cat="' + esc(c.id) + '"><span class="ico">' + c.ico + '</span>' + esc(c.nom) + '</button>'; }).join('') + '</div>' +
-      '<button class="btn bouger" id="bou">🪑 Bouger un peu (assise)</button>' +
-      '<button class="btn" id="go">' + (fait ? 'Encore un petit exercice' : 'Mon exercice du jour') + '</button>' +
+      '<h2>Tous les jeux</h2><div class="tuiles">' + J.categories().map(function (c) { return '<button class="tuile" data-cat="' + esc(c.id) + '"><span class="ico">' + c.ico + '</span>' + esc(c.nom) + '</button>'; }).join('') + '</div>' +
+      (J.estRetire('bouger') ? '' : '<button class="btn bouger" id="bou">🪑 Bouger un peu (assise)</button>') +
+      (J.estRetire('seance') ? '' : '<button class="btn" id="go">' + (fait ? 'Encore un petit exercice' : 'Mon exercice du jour') + '</button>') +
       '<button class="btn" id="souv">Mes souvenirs</button>' +
       '<button class="btn" id="qui">Qui est qui</button>' +
       '<button class="btn" id="agd">Mes rendez-vous</button>' +
       '<button class="btn" id="mus">🎵 Ma musique</button>' +
       (D.contact.tel ? '<a class="btn appeler" href="tel:' + esc(D.contact.tel.replace(/[^0-9+]/g, '')) + '" style="text-decoration:none">📞 Appeler ' + esc(D.contact.nom || 'mon proche') + '</a>' : ''));
     $('#mnt').onclick = J.maintenant; $('#surp').onclick = J.surprise;
-    $('#j-sudoku').onclick = function () { J.ouvrirJeu('sudoku'); }; $('#j-mots').onclick = function () { J.ouvrirJeu('mots'); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fav]'), function (b) { b.onclick = function () { J.ouvrirJeu(b.getAttribute('data-fav')); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (b) { b.onclick = function () { J.ouvrirCategorie(b.getAttribute('data-cat')); }; });
-    $('#go').onclick = seance; $('#souv').onclick = function () { souvenirs(0); }; $('#qui').onclick = quiEstQui; $('#agd').onclick = agenda; $('#mus').onclick = musique; $('#bou').onclick = function () { bouger(0); }; $('#aide-btn').onclick = reglages;
+    if ($('#go')) $('#go').onclick = seance; if ($('#bou')) $('#bou').onclick = function () { bouger(0); };
+    $('#souv').onclick = function () { souvenirs(0); }; $('#qui').onclick = quiEstQui; $('#agd').onclick = agenda; $('#mus').onclick = musique; $('#aide-btn').onclick = reglages;
     if (window.MonCarnetCommun) window.MonCarnetCommun.tuile(document.getElementById('commun-tuile'));
   }
 
@@ -171,13 +173,14 @@
   }
 
   var etat = null;
+  function finSeance() { J.apresJeu('seance', etat && etat.debut || Date.now(), accueil); }
   function seance() {
     var doms = melange(Object.keys(DOMAINES)).filter(function (d) { return fabrique(d); }).slice(0, 3);
     if (!doms.length) { vue('<h1>Un peu de patience</h1><div class="carte">Ajoutez d’abord quelques photos avec leur prénom dans les réglages.</div><button class="btn" id="ret">Retour</button>'); $('#ret').onclick = accueil; return; }
-    etat = { doms: doms, i: 0, ok: 0 }; suivant();
+    etat = { doms: doms, i: 0, ok: 0, debut: Date.now() }; suivant();
   }
   function suivant() {
-    if (etat.i >= etat.doms.length) { if (D.jours.indexOf(aujourdhui()) < 0) { D.jours.push(aujourdhui()); D.jours = D.jours.slice(-120); sauver(); } vue('<h1>Bravo !</h1><div class="bravo">C’est fini pour aujourd’hui.<br>Vous avez bien travaillé.</div><button class="btn gros" id="ok">Revenir à l’accueil</button>'); parler('Séance terminée.'); $('#ok').onclick = accueil; return; }
+    if (etat.i >= etat.doms.length) { if (D.jours.indexOf(aujourdhui()) < 0) { D.jours.push(aujourdhui()); D.jours = D.jours.slice(-120); sauver(); } vue('<h1>Bravo !</h1><div class="bravo">C’est fini pour aujourd’hui.<br>Vous avez bien travaillé.</div><button class="btn gros" id="ok">Revenir à l’accueil</button>'); parler('Séance terminée.'); $('#ok').onclick = finSeance; return; }
     var ex = fabrique(etat.doms[etat.i]); if (!ex) { etat.i++; return suivant(); }
     if (ex.jeu === 'ordre') return jeuOrdre(ex);
     if (ex.jeu === 'paires') return jeuPaires(ex);
@@ -187,7 +190,7 @@
     var barre = '<div class="barre"><i style="width:' + Math.round(100 * etat.i / etat.doms.length) + '%"></i></div>';
     vue(barre + '<div class="q">' + esc(ex.q) + '</div>' + (ex.photo ? '<img class="photo" alt="" src="' + ex.photo + '">' : '') + (ex.rappel ? '<div class="aide">' + esc(ex.rappel) + '</div>' : '') + '<div id="zone"></div><button class="btn doux" id="lire">🔊 Écouter</button><button class="btn doux" id="stop">Arrêter pour aujourd’hui</button>');
     var zone = $('#zone'); ex.choix.forEach(function (c) { var b = document.createElement('button'); b.className = 'btn'; b.textContent = c; b.onclick = function () { repondre(ex, c, essai, b); }; zone.appendChild(b); });
-    $('#lire').onclick = function () { parler(ex.q + ' ' + ex.choix.join(', ou ')); }; $('#stop').onclick = accueil;
+    $('#lire').onclick = function () { parler(ex.q + ' ' + ex.choix.join(', ou ')); }; $('#stop').onclick = finSeance;
   }
   function repondre(ex, c, essai, bouton) {
     if (c === ex.bon) { if (essai === 0) etat.ok++; noter(ex.dom, essai === 0); vue('<div class="bravo">Oui, c’est bien ça.</div>' + (ex.apres ? '<div class="q">' + esc(ex.apres) + '</div>' : '') + '<button class="btn gros" id="s">Continuer</button>'); parler('Oui, c’est bien ça. ' + (ex.apres || '')); $('#s').onclick = function () { etat.i++; suivant(); }; return; }
@@ -199,7 +202,7 @@
     function dessiner() {
       vue('<div class="barre"><i style="width:' + Math.round(100 * etat.i / etat.doms.length) + '%"></i></div><div class="q">' + esc(ex.q) + '</div><div class="carte">' + (choisis.length ? choisis.map(function (c, i) { return (i + 1) + '. ' + esc(c); }).join('<br>') : 'Touchez dans l’ordre.') + '</div><div id="zone"></div><button class="btn doux" id="stop">Arrêter pour aujourd’hui</button>');
       ordre.filter(function (o) { return choisis.indexOf(o) < 0; }).forEach(function (o) { var b = document.createElement('button'); b.className = 'btn'; b.textContent = o; b.onclick = function () { if (o === attendu[choisis.length]) { choisis.push(o); if (choisis.length === attendu.length) fini(); else dessiner(); } else { rates++; dessiner(); var a = document.createElement('div'); a.className = 'aide'; a.textContent = 'Essayons autre chose. Il y a un indice : ' + (attendu[choisis.length].charAt(0)) + '…'; $('#zone').parentNode.insertBefore(a, $('#zone')); } }; $('#zone').appendChild(b); });
-      $('#stop').onclick = accueil;
+      $('#stop').onclick = finSeance;
     }
     function fini() { var ok = rates <= 1; if (ok) etat.ok++; noter(ex.dom, ok); vue('<div class="bravo">Voilà, tout est dans l’ordre.</div><div class="carte">' + attendu.map(function (c, i) { return (i + 1) + '. ' + esc(c); }).join('<br>') + '</div><button class="btn gros" id="s">Continuer</button>'); parler('Voilà, tout est dans l’ordre.'); $('#s').onclick = function () { etat.i++; suivant(); }; }
     dessiner();
@@ -209,7 +212,7 @@
     function dessiner() {
       vue('<div class="barre"><i style="width:' + Math.round(100 * etat.i / etat.doms.length) + '%"></i></div><div class="q">' + esc(ex.q) + '</div><div class="cartes" id="g"></div><button class="btn doux" id="stop">Arrêter pour aujourd’hui</button>');
       var g = $('#g'); cartes.forEach(function (c, i) { var b = document.createElement('button'); var vis = ouvertes.indexOf(i) >= 0 || trouves[c]; b.className = 'btn carte-jeu' + (trouves[c] ? ' fait' : vis ? ' vue' : ''); b.textContent = vis ? c : '?'; b.setAttribute('aria-label', vis ? c : 'carte cachée'); b.onclick = function () { if (bloque || vis) return; ouvertes.push(i); if (ouvertes.length === 2) { coups++; var a = cartes[ouvertes[0]], bb = cartes[ouvertes[1]]; if (a === bb) { trouves[a] = 1; ouvertes = []; dessiner(); if (Object.keys(trouves).length === ex.paires) setTimeout(fini, 500); } else { bloque = true; dessiner(); setTimeout(function () { ouvertes = []; bloque = false; dessiner(); }, 1400); } } else dessiner(); }; g.appendChild(b); });
-      $('#stop').onclick = accueil;
+      $('#stop').onclick = finSeance;
     }
     function fini() { var ok = coups <= ex.paires * 2; if (ok) etat.ok++; noter(ex.dom, ok); vue('<div class="bravo">Toutes les paires sont trouvées. Bravo !</div><button class="btn gros" id="s">Continuer</button>'); parler('Toutes les paires sont trouvées. Bravo.'); $('#s').onclick = function () { etat.i++; suivant(); }; }
     dessiner();
@@ -254,9 +257,11 @@
       '<h2>Contacts</h2><input type="file" id="vcf" accept=".vcf,text/vcard"><div class="petit">Les noms et numéros du fichier sont gardés sur ce téléphone. Les photos se choisissent plus haut.</div>' +
       '<h2>Musique (' + D.musiques.length + ')</h2><input id="mt" placeholder="Titre (ex. Édith Piaf, La vie en rose)"><input id="mu" placeholder="Lien https:// de la chanson"><button class="btn" id="ma">Ajouter la chanson</button><div id="lm"></div>' +
       '<h2>Prêter ou sauvegarder</h2><button class="btn doux" id="ex">Sauvegarder dans un fichier</button><input type="file" id="im" accept="application/json" style="display:none"><button class="btn doux" id="imb">Reprendre un fichier</button>' +
+      '<details class="c-plus" id="gouts"><summary>😍 Ses goûts</summary>' + J.goutsHtml() + '</details>' +
       '<details class="c-plus" id="vu"><summary>👀 Ce que ' + esc(D.aidant || 'mes proches') + ' voi' + (D.aidant ? 't' : 'ent') + '</summary>' + progres() + '</details>' +
       '<h2>Données</h2><button class="btn doux" id="ef">Tout effacer sur ce téléphone</button>');
     $('#r').onclick = accueil;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-remettre]'), function (b) { b.onclick = function () { J.retirer(b.getAttribute('data-remettre'), false); reglages(); var g = $('#gouts'); if (g) g.open = true; }; });
     $('#sv').onclick = function () { D.prenom = $('#pn').value.trim(); D.aidant = $('#an').value.trim(); D.contact = { nom: $('#cn').value.trim(), tel: $('#ct').value.trim() }; sauver(); reglages(); };
     $('#pa').onclick = function () { var f = $('#pf').files[0]; if (!f) { alert('Choisissez d’abord une photo.'); return; } reduire(f, function (data) { D.photos.push({ id: Date.now(), data: data, nom: $('#pnom').value.trim(), lien: $('#plien').value.trim(), legende: $('#pleg').value.trim() }); sauver(); reglages(); }); };
     $('#lp').innerHTML = D.photos.map(function (p, i) { return '<div class="carte ligne"><img src="' + p.data + '" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;flex:0 0 56px"><div>' + esc(p.nom || '(sans nom)') + '</div><button class="btn doux" data-p="' + i + '">Retirer</button></div>'; }).join('');

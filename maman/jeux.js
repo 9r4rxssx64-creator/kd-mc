@@ -136,14 +136,16 @@
 
   window.MonCarnetJeux = function (ctx) {
     var $ = ctx.$, esc = ctx.esc, vue = ctx.vue, parler = ctx.parler, melange = ctx.melange, alea = ctx.alea, niv = ctx.niv, noter = ctx.noter, D = ctx.D, sauver = ctx.sauver, accueil = ctx.accueil;
-    var NOMS = { sudoku: 'Sudoku', mots: 'Mots croisés', paires: 'Les paires', taquin: 'Le taquin', proverbes: 'Les proverbes', plusmoins: 'Plus ou moins', morpion: 'Le morpion', intrus: 'L’intrus', retrouver: 'Retrouver les visages', respiration: 'Respirer', suite: 'La suite de couleurs', calcul: 'Le calcul', melange: 'Le mot mélangé', cherche: 'Cherche et trouve', bataille: 'La bataille' };
+    var NOMS = { sudoku: 'Sudoku', mots: 'Mots croisés', paires: 'Les paires', taquin: 'Le taquin', proverbes: 'Les proverbes', plusmoins: 'Plus ou moins', morpion: 'Le morpion', intrus: 'L’intrus', retrouver: 'Retrouver les visages', respiration: 'Respirer', suite: 'La suite de couleurs', calcul: 'Le calcul', melange: 'Le mot mélangé', cherche: 'Cherche et trouve', bataille: 'La bataille',
+      liste: 'La liste de courses', ou: 'Où était-il ?', heure: 'Lire l’heure', monnaie: 'Les courses et la monnaie', couleurs: 'La couleur du mot', compter: 'Combien y en a-t-il ?', contraires: 'Les contraires', rimes: 'Les rimes', ordre: 'Remettre dans l’ordre', quiz: 'Le quiz' };
     var CATEGORIES = [
-      { id: 'memoire', ico: '🧠', nom: 'Mémoire', jeux: ['paires', 'suite', 'retrouver'] },
-      { id: 'logique', ico: '🧩', nom: 'Logique', jeux: ['sudoku', 'taquin'] },
-      { id: 'mots', ico: '🔤', nom: 'Mots', jeux: ['mots', 'proverbes', 'melange'] },
-      { id: 'chiffres', ico: '🔢', nom: 'Chiffres', jeux: ['plusmoins', 'calcul'] },
+      { id: 'memoire', ico: '🧠', nom: 'Mémoire', jeux: ['paires', 'suite', 'liste', 'ou', 'retrouver'] },
+      { id: 'logique', ico: '🧩', nom: 'Logique', jeux: ['sudoku', 'taquin', 'ordre'] },
+      { id: 'mots', ico: '🔤', nom: 'Mots', jeux: ['mots', 'proverbes', 'melange', 'contraires', 'rimes'] },
+      { id: 'chiffres', ico: '🔢', nom: 'Chiffres', jeux: ['plusmoins', 'calcul', 'monnaie'] },
       { id: 'plateau', ico: '🎲', nom: 'Cartes et plateau', jeux: ['morpion', 'bataille'] },
-      { id: 'images', ico: '🖼️', nom: 'Images', jeux: ['intrus', 'cherche'] },
+      { id: 'images', ico: '🖼️', nom: 'Images', jeux: ['intrus', 'cherche', 'compter', 'couleurs'] },
+      { id: 'culture', ico: '🌍', nom: 'Culture et repères', jeux: ['quiz', 'heure'] },
       { id: 'souvenirs', ico: '🎵', nom: 'Musique et souvenirs', jeux: ['retrouver'], liens: [['souv', 'Mes souvenirs'], ['mus', 'Ma musique']] },
       { id: 'calme', ico: '🌿', nom: 'Calme', jeux: ['respiration'] }
     ];
@@ -153,8 +155,73 @@
       parler(texte); $('#enc').onclick = rejouer; $('#fin').onclick = retour || accueil;
     }
 
+    /* ================= v3.10 : SON AVIS APRÈS CHAQUE JEU, ET LE TRI SELON SES GOÛTS =================
+       À la sortie d'un jeu (fini ou quitté), une fois par jour et par jeu : « Ce jeu vous a plu ? » puis « On le garde ? ».
+       Un jeu enlevé disparaît des catégories et du jeu surprise ; il se remet dans les réglages. Rien ne sort du téléphone. */
+    var AUTRES_NOMS = { seance: 'L’exercice du jour', bouger: 'Bouger un peu' };
+    var ICO = { sudoku: '🔢', mots: '✏️', paires: '🃏', taquin: '🧩', proverbes: '📜', plusmoins: '↕️', morpion: '⭕', intrus: '🔍', retrouver: '🙂', respiration: '🌿', suite: '🎨', calcul: '➕', melange: '🔤', cherche: '👀', bataille: '🂡',
+      liste: '🛒', ou: '📍', heure: '🕰️', monnaie: '💶', couleurs: '🖍️', compter: '🔢', contraires: '↔️', rimes: '🎶', ordre: '📋', quiz: '❓', seance: '⭐', bouger: '🪑' };
+    function nomJeu(j) { return NOMS[j] || AUTRES_NOMS[j] || j; }
+    function avisDe(j) { D.avis = D.avis || {}; return D.avis[j] || (D.avis[j] = { oui: 0, un: 0, non: 0 }); }
+    function estRetire(j) { return !!(D.retires && D.retires[j]); }
+    function retirer(j, oui) { D.retires = D.retires || {}; if (oui) D.retires[j] = ctx.aujourdhui(); else delete D.retires[j]; sauver(); }
+    function gout(j) { var a = (D.avis || {})[j]; return a ? 2 * a.oui + a.un - 2 * a.non : 0; }
+    function minAvis() { return typeof window.__carnetAvisMin === 'number' ? window.__carnetAvisMin : 4000; }
+    function merci(texte, suite) {
+      vue('<div class="bravo">' + esc(texte) + '</div><button class="btn gros" id="cont">Continuer</button>'); parler(texte);
+      var parti = false, tm = setTimeout(go, 2600);
+      function go() { if (parti) return; parti = true; clearTimeout(tm); suite(); }
+      $('#cont').onclick = go;
+    }
+    function avis(j, suite) {
+      var a = avisDe(j), auj = ctx.aujourdhui();
+      if (a.d === auj) return suite();
+      vue('<h1>' + (ICO[j] || '🎲') + ' ' + esc(nomJeu(j)) + '</h1><div class="q">Ce jeu vous a plu ?</div>' +
+        '<button class="btn avis" data-a="oui">😍 J’aime beaucoup</button><button class="btn avis" data-a="un">🙂 Un peu</button><button class="btn avis" data-a="non">🙁 Pas trop</button>' + retourBtn('passer', 'Passer'));
+      parler('Ce jeu vous a plu ?');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-a]'), function (b) {
+        b.onclick = function () {
+          var r = b.getAttribute('data-a'); a[r]++; a.d = auj; a.dernier = r; sauver();
+          if (r === 'oui') return merci('Merci ! On le garde.', suite);
+          vue('<div class="q">On garde « ' + esc(nomJeu(j)) + ' » dans le carnet ?</div><button class="btn gros" id="g-oui">✅ Oui, on le garde</button><button class="btn" id="g-non">🗑️ Non, on l’enlève</button>');
+          parler('On le garde dans le carnet ?');
+          $('#g-oui').onclick = function () { merci('Très bien, on le garde.', suite); };
+          $('#g-non').onclick = function () { retirer(j, true); merci('C’est noté : il ne sera plus proposé. On pourra le remettre plus tard.', suite); };
+        };
+      });
+      $('#passer').onclick = function () { a.d = auj; sauver(); suite(); };
+    }
+    /* Appelé à la sortie d'un jeu : rien si la partie a duré moins de 4 secondes (simple coup d'œil). */
+    function apresJeu(j, debut, suite) { if (Date.now() - debut < minAvis()) return suite(); avis(j, suite); }
+    function categories() {
+      return CATEGORIES.map(function (c) { return { id: c.id, ico: c.ico, nom: c.nom, liens: c.liens, jeux: c.jeux.filter(function (j) { return !estRetire(j); }) }; })
+        .filter(function (c) { return c.jeux.length || (c.liens && c.liens.length); });
+    }
+    /* Ses préférés : les jeux qu'elle a aimés, le mieux aimé d'abord (4 au plus), complétés par le sudoku et les mots croisés. */
+    function preferes() {
+      var l = Object.keys(NOMS).filter(function (j) { return !estRetire(j) && (D.avis || {})[j] && D.avis[j].oui > 0 && gout(j) > 0; })
+        .sort(function (x, y) { return gout(y) - gout(x); }).slice(0, 4);
+      ['sudoku', 'mots'].forEach(function (j) { if (l.length < 4 && l.indexOf(j) < 0 && !estRetire(j)) l.push(j); });
+      return l.map(function (j) { return { id: j, nom: NOMS[j], ico: ICO[j] || '🎲' }; });
+    }
+    function poids(j) { var a = (D.avis || {})[j] || { oui: 0, un: 0, non: 0 }; return Math.max(1, 2 + 2 * a.oui + a.un - 2 * a.non); }
+    function tirer(liste) {
+      var total = 0; liste.forEach(function (j) { total += poids(j); });
+      var x = alea(total); for (var i = 0; i < liste.length; i++) { x -= poids(liste[i]); if (x < 0) return liste[i]; }
+      return liste[liste.length - 1];
+    }
+    /* Ses goûts, pour la personne qui aide (réglages) : ce qu'elle aime, et les jeux enlevés, avec « Remettre ». */
+    function goutsHtml() {
+      var vus = Object.keys(D.avis || {}).filter(function (j) { return nomJeu(j) !== j; }).sort(function (x, y) { return gout(y) - gout(x); });
+      var ret = Object.keys(D.retires || {}).filter(function (j) { return nomJeu(j) !== j; });
+      return '<div class="notice">Après chaque jeu, elle peut dire si elle aime. Les jeux qu’elle aime sont proposés plus souvent.</div>' +
+        (vus.length ? '<ul>' + vus.map(function (j) { var a = D.avis[j]; return '<li>' + (ICO[j] || '') + ' ' + esc(nomJeu(j)) + ' : 😍 ' + a.oui + ' · 🙂 ' + a.un + ' · 🙁 ' + a.non + '</li>'; }).join('') + '</ul>' : '<div class="petit">Pas encore d’avis.</div>') +
+        (ret.length ? '<h3>Jeux enlevés</h3>' + ret.map(function (j) { return '<div class="carte ligne"><div>' + esc(nomJeu(j)) + '</div><button class="btn doux" data-remettre="' + esc(j) + '">Remettre</button></div>'; }).join('') : '');
+    }
+
+
     function ouvrirCategorie(id) {
-      var cat = CATEGORIES.filter(function (c) { return c.id === id; })[0]; if (!cat) return accueil();
+      var cat = categories().filter(function (c) { return c.id === id; })[0]; if (!cat) return accueil();
       vue('<h1>' + cat.ico + ' ' + esc(cat.nom) + '</h1>' + cat.jeux.map(function (j) { return '<button class="btn" data-j="' + esc(j) + '">' + esc(NOMS[j]) + '</button>'; }).join('') +
         (cat.liens || []).map(function (l) { return '<button class="btn" data-l="' + esc(l[0]) + '">' + esc(l[1]) + '</button>'; }).join('') + retourBtn('r'));
       Array.prototype.forEach.call(document.querySelectorAll('[data-j]'), function (b) { b.onclick = function () { ouvrirJeu(b.getAttribute('data-j'), function () { ouvrirCategorie(id); }); }; });
@@ -163,8 +230,11 @@
     }
     function ouvrirJeu(j, retour) {
       retour = retour || accueil;
-      var f = { sudoku: choixSudoku, mots: motsCroises, paires: paires, taquin: taquin, proverbes: proverbes, plusmoins: plusMoins, morpion: morpion, intrus: intrus, retrouver: retrouver, respiration: respiration, suite: suite, calcul: calcul, melange: motMelange, cherche: cherche, bataille: bataille }[j];
-      if (f) f(retour);
+      var f = { sudoku: choixSudoku, mots: motsCroises, paires: paires, taquin: taquin, proverbes: proverbes, plusmoins: plusMoins, morpion: morpion, intrus: intrus, retrouver: retrouver, respiration: respiration, suite: suite, calcul: calcul, melange: motMelange, cherche: cherche, bataille: bataille,
+        liste: liste, ou: ou, heure: heure, monnaie: monnaie, couleurs: couleurs, compter: compter, contraires: contraires, rimes: rimes, ordre: ordre, quiz: quiz }[j];
+      if (!f) return;
+      var debut = Date.now();
+      f(function () { apresJeu(j, debut, retour); });
     }
 
     /* ---------- SUDOKU ---------- */
@@ -629,10 +699,250 @@
       dessiner('');
     }
 
-    var SURPRISES = ['paires', 'suite', 'proverbes', 'melange', 'plusmoins', 'calcul', 'morpion', 'bataille', 'intrus', 'cherche', 'taquin'];
-    function surprise() { ouvrirJeu(SURPRISES[alea(SURPRISES.length)]); }
+    /* ================= v3.10 : DIX NOUVEAUX EXERCICES (mémoire, attention, langage, repères, calcul de tous les jours) =================
+       Chacun garde son niveau (niv), s'adapte (noter) et ne dit jamais qu'une réponse est mauvaise : il aide, puis donne la réponse. */
+
+    /* Question à choix : deux essais, puis la réponse avec douceur. */
+    function qcm(id, ex, rejouer, retour) {
+      var essai = 0, choix = melange(ex.choix.slice());
+      function dessiner(msg) {
+        vue((ex.haut || '') + '<div class="q">' + esc(ex.q) + '</div>' + (msg ? '<div class="aide">' + esc(msg) + '</div>' : '') + '<div class="' + (ex.grille || 'choix') + '" id="g"></div>' +
+          '<button class="btn doux" id="lire">🔊 Écouter</button>' + retourBtn('r'));
+        choix.forEach(function (c) {
+          var b = document.createElement('button'); b.className = 'btn' + (ex.classe ? ' ' + ex.classe : ''); b.textContent = c.t;
+          if (c.fond) { b.style.background = c.fond; b.style.color = '#fff'; b.style.borderColor = c.fond; }
+          b.onclick = function () {
+            if (c.v === ex.bon) { noter(id, essai === 0); return bravo(ex.oui || 'Oui, c’est bien ça !', rejouer, retour); }
+            essai++; if (essai >= 2) { noter(id, false); return bravo('C’était : ' + ex.solution + '. On en fait un autre ?', rejouer, retour); }
+            choix = choix.filter(function (x) { return x !== c; }); dessiner('Pas tout à fait. Essayez encore !');
+          };
+          $('#g').appendChild(b);
+        });
+        $('#lire').onclick = function () { parler(ex.dire || ex.q); }; $('#r').onclick = retour;
+      }
+      dessiner(''); parler(ex.dire || ex.q);
+    }
+    function autres(liste, sauf, k) { return melange(liste.filter(function (x) { return sauf.indexOf(x) < 0; })).slice(0, k); }
+
+    /* ---------- LES CONTRAIRES (mots) ---------- */
+    var CONTRAIRES = [['chaud', 'froid'], ['grand', 'petit'], ['le jour', 'la nuit'], ['haut', 'bas'], ['ouvert', 'fermé'], ['lourd', 'léger'], ['rapide', 'lent'], ['plein', 'vide'], ['dur', 'mou'], ['propre', 'sale'],
+      ['gauche', 'droite'], ['entrer', 'sortir'], ['monter', 'descendre'], ['acheter', 'vendre'], ['gagner', 'perdre'], ['toujours', 'jamais'], ['avant', 'après'], ['dedans', 'dehors'], ['allumer', 'éteindre'],
+      ['commencer', 'finir'], ['sec', 'mouillé'], ['facile', 'difficile'], ['joyeux', 'triste'], ['large', 'étroit'], ['clair', 'sombre'], ['premier', 'dernier'], ['rire', 'pleurer'], ['devant', 'derrière'],
+      ['se lever', 'se coucher'], ['donner', 'recevoir'], ['loin', 'près'], ['doux', 'piquant'], ['vrai', 'inventé'], ['beaucoup', 'peu'], ['l’été', 'l’hiver'], ['le matin', 'le soir']];
+    function contrairesFabriquer(n) {
+      var p = CONTRAIRES[alea(CONTRAIRES.length)], sens = alea(2), mot = p[sens], bon = p[1 - sens], k = n <= 2 ? 2 : 3;
+      var leurres = autres(CONTRAIRES.map(function (x) { return x[alea(2)]; }), [mot, bon], k);
+      return { mot: mot, bon: bon, choix: [bon].concat(leurres) };
+    }
+    function contraires(retour) {
+      var ex = contrairesFabriquer(niv('contraires').n);
+      qcm('contraires', { q: 'Le contraire de « ' + ex.mot + ' » ?', choix: ex.choix.map(function (c) { return { t: c, v: c }; }), bon: ex.bon, solution: ex.bon, oui: 'Oui ! « ' + ex.mot + ' » et « ' + ex.bon + ' ».' }, contraires.bind(null, retour), retour);
+    }
+
+    /* ---------- LES RIMES (mots, sons) ---------- */
+    var RIMES = [['chapeau', 'gâteau', 'bateau', 'château', 'oiseau'], ['maison', 'saison', 'poisson', 'chanson', 'raison'], ['fleur', 'cœur', 'beurre', 'heure', 'sœur'], ['soleil', 'abeille', 'oreille', 'bouteille'],
+      ['lune', 'plume', 'prune', 'dune'], ['main', 'pain', 'train', 'lapin', 'jardin'], ['nuit', 'fruit', 'bruit', 'pluie'], ['montagne', 'campagne', 'Espagne', 'champagne'], ['bouche', 'mouche', 'douche', 'souche'],
+      ['carotte', 'botte', 'marmotte', 'culotte'], ['étoile', 'voile', 'toile'], ['cheval', 'bal', 'journal', 'canal'], ['chaussure', 'voiture', 'confiture', 'peinture']];
+    function rimesFabriquer(n) {
+      var gi = alea(RIMES.length), g = melange(RIMES[gi]), mot = g[0], bon = g[1], k = n <= 2 ? 2 : 3;
+      var leurres = melange(RIMES.filter(function (_, i) { return i !== gi; })).slice(0, k).map(function (x) { return x[alea(x.length)]; });
+      return { mot: mot, bon: bon, choix: [bon].concat(leurres) };
+    }
+    function rimes(retour) {
+      var ex = rimesFabriquer(niv('rimes').n);
+      qcm('rimes', { q: 'Quel mot rime avec « ' + ex.mot + ' » ?', choix: ex.choix.map(function (c) { return { t: c, v: c }; }), bon: ex.bon, solution: ex.bon, oui: 'Oui ! « ' + ex.mot + ' » et « ' + ex.bon + ' », ça rime.' }, rimes.bind(null, retour), retour);
+    }
+
+    /* ---------- L'HEURE (repères) : une horloge, trois heures possibles ---------- */
+    function heureTexte(h, m) { return h + ' h' + (m ? ' ' + ('0' + m).slice(-2) : ''); }
+    function heureFabriquer(n) {
+      var pas = n <= 2 ? 60 : n === 3 ? 30 : n === 4 ? 15 : 5, h = 1 + alea(12), m = pas === 60 ? 0 : pas * alea(60 / pas), bon = heureTexte(h, m), choix = [bon];
+      for (var t = 0; choix.length < 3 && t < 60; t++) {
+        var h2 = alea(2) ? h : 1 + alea(12), m2 = pas === 60 ? 0 : pas * alea(60 / pas); if (h2 === h && m2 === m) h2 = h % 12 + 1;
+        var x = heureTexte(h2, m2); if (choix.indexOf(x) < 0) choix.push(x);
+      }
+      return { h: h, m: m, bon: bon, choix: choix };
+    }
+    function horloge(h, m) {
+      var s = '<svg class="horloge" viewBox="0 0 200 200" role="img" aria-label="Une horloge"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#1d4e89" stroke-width="6"/>';
+      for (var k = 1; k <= 12; k++) { var a = k * Math.PI / 6; s += '<text x="' + (100 + 74 * Math.sin(a)).toFixed(1) + '" y="' + (100 - 74 * Math.cos(a) + 8).toFixed(1) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a">' + k + '</text>'; }
+      var am = m * Math.PI / 30, ah = ((h % 12) + m / 60) * Math.PI / 6;
+      s += '<line x1="100" y1="100" x2="' + (100 + 46 * Math.sin(ah)).toFixed(1) + '" y2="' + (100 - 46 * Math.cos(ah)).toFixed(1) + '" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round"/>';
+      s += '<line x1="100" y1="100" x2="' + (100 + 70 * Math.sin(am)).toFixed(1) + '" y2="' + (100 - 70 * Math.cos(am)).toFixed(1) + '" stroke="#1d4e89" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#1a1a1a"/></svg>';
+      return s;
+    }
+    function heure(retour) {
+      var ex = heureFabriquer(niv('heure').n);
+      qcm('heure', { haut: horloge(ex.h, ex.m), q: 'Quelle heure indique l’horloge ?', dire: 'Quelle heure indique l’horloge ? La petite aiguille montre les heures, la grande les minutes.', choix: ex.choix.map(function (c) { return { t: c, v: c }; }), bon: ex.bon, solution: ex.bon, oui: 'Oui ! Il est ' + ex.bon + '.' }, heure.bind(null, retour), retour);
+    }
+
+    /* ---------- LA MONNAIE (chiffres de tous les jours) : calcul en centimes, jamais d'arrondi surprise ---------- */
+    var ARTICLES = [['une baguette', 120], ['un journal', 250], ['un café', 180], ['un kilo de pommes', 300], ['un bouquet de fleurs', 1200], ['un pot de confiture', 450], ['une boîte d’œufs', 320],
+      ['un litre de lait', 110], ['un carnet de timbres', 1500], ['un croissant', 130], ['un fromage', 680], ['un melon', 350], ['une tarte', 1450], ['un savon', 290]];
+    function euros(c) { return (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : String(c / 100)) + ' €'; }
+    function monnaieFabriquer(n) {
+      var a = ARTICLES[alea(ARTICLES.length)], b = autres(ARTICLES, [a], 1)[0], pa = a[1], pb = b[1], q, bon, pas;
+      if (n <= 2) { pa = Math.max(1, Math.round(pa / 100)) * 100; pb = Math.max(1, Math.round(pb / 100)) * 100; }
+      if (n <= 3) { q = 'Vous achetez ' + a[0] + ' à ' + euros(pa) + ' et ' + b[0] + ' à ' + euros(pb) + '. Combien en tout ?'; bon = pa + pb; }
+      else { var total = pa + pb, billet = total < 500 ? 500 : total < 1000 ? 1000 : total < 2000 ? 2000 : 5000; q = 'Vous achetez ' + a[0] + ' à ' + euros(pa) + ' et ' + b[0] + ' à ' + euros(pb) + '. Vous payez avec un billet de ' + euros(billet) + '. Combien vous rend-on ?'; bon = billet - total; }
+      pas = n <= 2 ? 100 : 10; var choix = [bon];
+      for (var t = 0; choix.length < 3 && t < 60; t++) { var x = bon + (alea(2) ? 1 : -1) * pas * (1 + alea(5)); if (x > 0 && choix.indexOf(x) < 0) choix.push(x); }
+      return { q: q, bon: bon, choix: choix };
+    }
+    function monnaie(retour) {
+      var ex = monnaieFabriquer(niv('monnaie').n);
+      qcm('monnaie', { q: ex.q, choix: ex.choix.map(function (c) { return { t: euros(c), v: c }; }), bon: ex.bon, solution: euros(ex.bon), oui: 'Oui ! ' + euros(ex.bon) + '.' }, monnaie.bind(null, retour), retour);
+    }
+
+    /* ---------- LA COULEUR DE L'ENCRE (attention : lire le mot ou voir la couleur ?) ---------- */
+    var TEINTES = [['rouge', '#c62828'], ['bleu', '#1565c0'], ['vert', '#2e7d32'], ['violet', '#6a1b9a'], ['orange', '#e65100'], ['marron', '#5d4037']];
+    var MOTS_NEUTRES = ['MAISON', 'JARDIN', 'TABLE', 'SOLEIL', 'CHAISE', 'PAIN'];
+    function couleursFabriquer(n) {
+      var encre = TEINTES[alea(TEINTES.length)], k = n <= 2 ? 3 : 4, mot;
+      if (n <= 2) mot = MOTS_NEUTRES[alea(MOTS_NEUTRES.length)];
+      else mot = autres(TEINTES, [encre], 1)[0][0].toUpperCase();   // le mot dit une autre couleur que l'encre : c'est tout l'exercice
+      var choix = [encre].concat(autres(TEINTES, [encre], k - 1));
+      if (n > 2 && !choix.some(function (c) { return c[0].toUpperCase() === mot; })) choix[1] = TEINTES.filter(function (c) { return c[0].toUpperCase() === mot; })[0];
+      return { mot: mot, encre: encre, choix: choix };
+    }
+    function couleurs(retour) {
+      var ex = couleursFabriquer(niv('couleurs').n);
+      qcm('couleurs', { haut: '<div class="mot-encre" style="color:' + ex.encre[1] + '">' + esc(ex.mot) + '</div>', q: 'De quelle couleur est écrit ce mot ?', dire: 'De quelle couleur est écrit ce mot ? Regardez la couleur, pas ce qui est écrit.',
+        choix: ex.choix.map(function (c) { return { t: c[0], v: c[0], fond: c[1] }; }), bon: ex.encre[0], solution: 'en ' + ex.encre[0], oui: 'Oui ! Il est écrit en ' + ex.encre[0] + '.' }, couleurs.bind(null, retour), retour);
+    }
+
+    /* ---------- COMPTER (attention) : combien de pommes dans le panier ? ---------- */
+    function compterFabriquer(n) {
+      var fams = melange(Object.keys(FAMILLES)).slice(0, 2), l = FAMILLES[fams[0]].concat(FAMILLES[fams[1]]), cible = l[alea(l.length)];
+      var total = n <= 1 ? 6 : n === 2 ? 9 : n === 3 ? 12 : 16, nb = 2 + alea(n <= 2 ? 3 : 5), g = [];
+      for (var i = 0; i < nb; i++) g.push(cible);
+      var reste = l.filter(function (x) { return x !== cible; });
+      while (g.length < total) g.push(reste[alea(reste.length)]);
+      var choix = [nb]; for (var t = 0; choix.length < 3 && t < 30; t++) { var x = nb + (alea(2) ? 1 : -1) * (1 + alea(2)); if (x > 0 && choix.indexOf(x) < 0) choix.push(x); }
+      return { cible: cible, nb: nb, grille: melange(g), choix: choix };
+    }
+    function compter(retour) {
+      var ex = compterFabriquer(niv('compter').n);
+      qcm('compter', { haut: '<div class="cartes ' + (ex.grille.length > 9 ? 'quatre' : '') + ' a-compter">' + ex.grille.map(function (c) { return '<div class="carte-jeu compte">' + c + '</div>'; }).join('') + '</div>',
+        q: 'Combien y a-t-il de ' + ex.cible + ' ?', grille: 'pave', classe: 'chiffre grand-chiffre', choix: ex.choix.map(function (c) { return { t: String(c), v: c }; }), bon: ex.nb, solution: String(ex.nb), oui: 'Oui ! Il y en a ' + ex.nb + '.' }, compter.bind(null, retour), retour);
+    }
+
+    /* ---------- LA LISTE DE COURSES (mémoire) : regarder, retenir, retrouver ---------- */
+    var COURSES = [['🍎', 'des pommes'], ['🥖', 'du pain'], ['🧀', 'du fromage'], ['🥛', 'du lait'], ['🥚', 'des œufs'], ['🍌', 'des bananes'], ['🥕', 'des carottes'], ['🍅', 'des tomates'], ['☕', 'du café'], ['🧈', 'du beurre'],
+      ['🍫', 'du chocolat'], ['🍯', 'du miel'], ['🐟', 'du poisson'], ['🍗', 'du poulet'], ['🍋', 'des citrons'], ['🥔', 'des pommes de terre'], ['🍇', 'du raisin'], ['🧅', 'des oignons'], ['🍓', 'des fraises'], ['🍝', 'des pâtes']];
+    function listeTaille(n) { return Math.min(6, Math.max(2, n + 1)); }
+    function liste(retour) {
+      var k = listeTaille(niv('liste').n), tous = melange(COURSES), a = tous.slice(0, k), choix = melange(tous.slice(0, 2 * k)), pris = {};
+      vue('<h1>🛒 La liste de courses</h1><div class="q">Regardez bien et retenez :</div><div class="carte liste-c">' + a.map(function (x) { return '<div>' + x[0] + ' ' + esc(x[1]) + '</div>'; }).join('') + '</div>' +
+        '<button class="btn gros" id="ret">J’ai retenu ✔</button>' + retourBtn('r'));
+      parler('Retenez : ' + a.map(function (x) { return x[1]; }).join(', ') + '.');
+      $('#r').onclick = retour; $('#ret').onclick = retrouverListe;
+      function retrouverListe(msg) {
+        vue('<div class="q">Qu’y avait-il sur la liste ?</div><div class="aide">' + esc(msg || 'Touchez les ' + k + ' choses, puis « C’est tout ».') + '</div><div class="cartes deux" id="g"></div><button class="btn gros" id="fini">C’est tout</button>' + retourBtn('r'));
+        choix.forEach(function (x) {
+          var b = document.createElement('button'); b.className = 'btn carte-jeu mot-liste' + (pris[x[1]] ? ' vue' : ''); b.textContent = x[0] + ' ' + x[1];
+          b.onclick = function () { if (pris[x[1]]) delete pris[x[1]]; else pris[x[1]] = 1; b.classList.toggle('vue'); };
+          $('#g').appendChild(b);
+        });
+        $('#r').onclick = retour;
+        $('#fini').onclick = function () {
+          var bons = a.filter(function (x) { return pris[x[1]]; }).length, ajoutes = Object.keys(pris).length - bons, ok = bons === k && !ajoutes;
+          noter('liste', ok);
+          bravo(ok ? 'Bravo ! Toute la liste est retrouvée.' : 'Vous en avez retrouvé ' + bons + ' sur ' + k + '. La liste était : ' + a.map(function (x) { return x[1]; }).join(', ') + '.', liste.bind(null, retour), retour);
+        };
+      }
+    }
+
+    /* ---------- OÙ ÉTAIT-IL ? (mémoire des places) ---------- */
+    function ouFabriquer(n) {
+      var nb = n <= 1 ? 2 : n === 2 ? 3 : n === 3 ? 4 : n === 4 ? 5 : 6, tous = []; Object.keys(FAMILLES).forEach(function (f) { tous = tous.concat(FAMILLES[f]); });
+      var objets = melange(tous).slice(0, nb), places = melange([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, nb), grille = ['', '', '', '', '', '', '', '', ''];
+      objets.forEach(function (o, i) { grille[places[i]] = o; });
+      var c = alea(nb); return { grille: grille, cible: objets[c], place: places[c], temps: 2500 + nb * 900 };
+    }
+    function ou(retour) {
+      var ex = ouFabriquer(niv('ou').n), essai = 0, minuteur;
+      function dessiner(cache, msg) {
+        vue('<div class="q">' + (cache ? 'Où était ' + ex.cible + ' ?' : 'Retenez où sont les images') + '</div><div class="aide" id="m">' + esc(msg || (cache ? 'Touchez la bonne case.' : 'Elles vont se cacher.')) + '</div><div class="cartes" id="g"></div>' + retourBtn('r'));
+        ex.grille.forEach(function (c, i) {
+          var b = document.createElement('button'); b.className = 'btn carte-jeu'; b.textContent = cache ? '?' : (c || ' '); b.setAttribute('aria-label', cache ? 'case ' + (i + 1) : (c || 'case vide'));
+          if (cache) b.onclick = function () {
+            if (i === ex.place) { noter('ou', essai === 0); return bravo('Oui ! ' + ex.cible + ' était là.', ou.bind(null, retour), retour); }
+            essai++; if (essai >= 2) { noter('ou', false); b.textContent = ex.grille[i] || ' '; var bonne = document.querySelectorAll('#g .btn')[ex.place]; bonne.textContent = ex.cible; bonne.classList.add('fait'); $('#m').textContent = 'Il était ici. On en refait un ?'; minuteur = setTimeout(function () { bravo('Il était dans la case en vert. On recommence ?', ou.bind(null, retour), retour); }, 1800); return; }
+            b.textContent = ex.grille[i] || ' '; b.classList.add('vide'); $('#m').textContent = 'Pas ici. Essayez encore !';
+          };
+          $('#g').appendChild(b);
+        });
+        $('#r').onclick = function () { clearTimeout(minuteur); retour(); };
+      }
+      dessiner(false); parler('Retenez où sont les images.');
+      minuteur = setTimeout(function () { dessiner(true); parler('Où était-il ?'); }, ex.temps);
+    }
+
+    /* ---------- REMETTRE DANS L'ORDRE (logique, gestes de tous les jours) ---------- */
+    var JOURS_S = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], MOIS_A = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    var ETAPES = [['Remplir la bouilloire', 'Faire chauffer l’eau', 'Verser l’eau sur le thé', 'Laisser infuser', 'Boire le thé'],
+      ['Se lever', 'Faire sa toilette', 'S’habiller', 'Prendre le petit-déjeuner', 'Sortir se promener'],
+      ['Éplucher les pommes de terre', 'Les couper en morceaux', 'Les mettre dans l’eau', 'Les faire cuire', 'Les servir'],
+      ['Écrire la lettre', 'La plier', 'La mettre dans l’enveloppe', 'Coller le timbre', 'La poster'],
+      ['Le printemps', 'L’été', 'L’automne', 'L’hiver'],
+      ['Semer la graine', 'Arroser', 'La plante pousse', 'La fleur s’ouvre', 'Cueillir la fleur']];
+    function ordreFabriquer(n) {
+      var k = n <= 2 ? 3 : n === 3 ? 4 : 5, t = alea(3), suite;
+      if (t === 0) { var d = alea(JOURS_S.length - k + 1); suite = JOURS_S.slice(d, d + k); }
+      else if (t === 1) { var m = alea(MOIS_A.length - k + 1); suite = MOIS_A.slice(m, m + k); }
+      else { var e = ETAPES.filter(function (x) { return x.length >= k; }); e = e[alea(e.length)]; suite = e.slice(0, k); }
+      return { etapes: suite };
+    }
+    function ordre(retour) {
+      var ex = ordreFabriquer(niv('ordre').n), melangees = melange(ex.etapes), choisis = [], rates = 0, aide = false;
+      function dessiner(msg) {
+        vue('<div class="q">Remettez dans l’ordre</div>' + (msg ? '<div class="aide">' + esc(msg) + '</div>' : '') + '<div class="carte">' + (choisis.length ? choisis.map(function (c, i) { return (i + 1) + '. ' + esc(c); }).join('<br>') : 'Touchez ce qui vient en premier.') + '</div><div id="g"></div>' + retourBtn('r'));
+        melangees.filter(function (o) { return choisis.indexOf(o) < 0; }).forEach(function (o) {
+          var b = document.createElement('button'); b.className = 'btn' + (aide && o === ex.etapes[choisis.length] ? ' aide-vert' : ''); b.textContent = o;
+          b.onclick = function () {
+            if (o === ex.etapes[choisis.length]) { aide = false; choisis.push(o); if (choisis.length < ex.etapes.length) return dessiner(''); noter('ordre', rates <= 1); return bravo('Voilà, tout est dans l’ordre !', ordre.bind(null, retour), retour); }
+            rates++; aide = true; dessiner('Pas encore. Ce qui vient maintenant est en vert.');
+          };
+          $('#g').appendChild(b);
+        });
+        $('#r').onclick = retour;
+      }
+      dessiner(''); parler('Remettez dans l’ordre.');
+    }
+
+    /* ---------- LE QUIZ (culture générale, savoirs bien ancrés) ---------- */
+    var QUIZ = [['La capitale de l’Italie ?', 'Rome', ['Milan', 'Naples', 'Turin']], ['La capitale de l’Espagne ?', 'Madrid', ['Barcelone', 'Séville', 'Valence']], ['La capitale de la Belgique ?', 'Bruxelles', ['Liège', 'Anvers', 'Gand']],
+      ['Combien de jours dans une semaine ?', '7', ['5', '6', '8']], ['Combien de mois dans une année ?', '12', ['10', '11', '13']], ['Combien de pattes a une araignée ?', '8', ['6', '4', '10']],
+      ['Quel animal donne le lait ?', 'La vache', ['Le cheval', 'Le chien', 'Le mouton']], ['Où vit le poisson ?', 'Dans l’eau', ['Dans un arbre', 'Sous la terre', 'Dans le ciel']],
+      ['Quelle couleur obtient-on avec du bleu et du jaune ?', 'Le vert', ['Le violet', 'L’orange', 'Le rose']], ['Quel fruit est jaune et courbé ?', 'La banane', ['La pomme', 'La fraise', 'La prune']],
+      ['De quelle couleur est le ciel par beau temps ?', 'Bleu', ['Vert', 'Rouge', 'Jaune']], ['Avec quoi écrit-on au tableau ?', 'Une craie', ['Une cuillère', 'Une fourchette', 'Un peigne']],
+      ['Quel est le plus grand océan ?', 'Le Pacifique', ['L’Atlantique', 'L’Indien', 'L’Arctique']], ['Combien de minutes dans une heure ?', '60', ['30', '100', '24']],
+      ['Quelle saison vient après l’été ?', 'L’automne', ['Le printemps', 'L’hiver', 'L’été']], ['Combien de côtés a un triangle ?', '3', ['4', '5', '6']],
+      ['Quel oiseau chante « cocorico » ?', 'Le coq', ['Le pigeon', 'Le canard', 'Le hibou']], ['Que fabrique l’abeille ?', 'Le miel', ['Le lait', 'La laine', 'Le pain']],
+      ['Quel instrument a des touches noires et blanches ?', 'Le piano', ['La guitare', 'La flûte', 'Le tambour']], ['Avec quoi fait-on une omelette ?', 'Des œufs', ['Du riz', 'Des pâtes', 'Du pain']],
+      ['Quel est le plus haut sommet d’Europe de l’Ouest ?', 'Le mont Blanc', ['Le mont Ventoux', 'Le Cervin', 'Le puy de Dôme']], ['Quelle ville a la tour Eiffel ?', 'Paris', ['Lyon', 'Marseille', 'Nice']],
+      ['Combien font une douzaine ?', '12', ['10', '6', '20']], ['Quelle planète habitons-nous ?', 'La Terre', ['Mars', 'Vénus', 'Jupiter']], ['Quel légume est orange et long ?', 'La carotte', ['Le poireau', 'Le radis', 'Le chou']],
+      ['Quel jour vient après le samedi ?', 'Le dimanche', ['Le lundi', 'Le vendredi', 'Le jeudi']], ['Qu’utilise-t-on quand il pleut ?', 'Un parapluie', ['Une pelle', 'Un balai', 'Un marteau']]];
+    function quizFabriquer(n) { var x = QUIZ[alea(QUIZ.length)], k = n <= 2 ? 2 : 3; return { q: x[0], bon: x[1], choix: [x[1]].concat(melange(x[2]).slice(0, k)) }; }
+    function quiz(retour) {
+      var ex = quizFabriquer(niv('quiz').n);
+      qcm('quiz', { q: ex.q, choix: ex.choix.map(function (c) { return { t: c, v: c }; }), bon: ex.bon, solution: ex.bon, oui: 'Oui ! ' + ex.bon + '.' }, quiz.bind(null, retour), retour);
+    }
+
+    var SURPRISES = ['paires', 'suite', 'proverbes', 'melange', 'plusmoins', 'calcul', 'morpion', 'bataille', 'intrus', 'cherche', 'taquin',
+      'liste', 'ou', 'heure', 'monnaie', 'couleurs', 'compter', 'contraires', 'rimes', 'ordre', 'quiz'];
+    function surprise() {
+      var l = SURPRISES.filter(function (j) { return !estRetire(j); });
+      if (!l.length) l = Object.keys(NOMS).filter(function (j) { return !estRetire(j); });
+      if (!l.length) return accueil();
+      ouvrirJeu(tirer(l));
+    }
 
     return { CATEGORIES: CATEGORIES, NOMS: NOMS, ouvrirCategorie: ouvrirCategorie, ouvrirJeu: ouvrirJeu, maintenant: maintenant, surprise: surprise,
-      _test: { sdkFabriquer: sdkFabriquer, sdkCompter: sdkCompter, mcFabriquer: mcFabriquer, taquinFabriquer: taquinFabriquer, sansAccent: sansAccent, MOTS: MOTS, FAMILLES: FAMILLES, saison: saison, calculFabriquer: calculFabriquer, melangeFabriquer: melangeFabriquer, chercheFabriquer: chercheFabriquer, suiteLongueur: suiteLongueur, SURPRISES: SURPRISES } };
+      avis: avis, apresJeu: apresJeu, estRetire: estRetire, retirer: retirer, categories: categories, preferes: preferes, nomJeu: nomJeu, goutsHtml: goutsHtml,
+      _test: { sdkFabriquer: sdkFabriquer, sdkCompter: sdkCompter, mcFabriquer: mcFabriquer, taquinFabriquer: taquinFabriquer, sansAccent: sansAccent, MOTS: MOTS, FAMILLES: FAMILLES, saison: saison, calculFabriquer: calculFabriquer, melangeFabriquer: melangeFabriquer, chercheFabriquer: chercheFabriquer, suiteLongueur: suiteLongueur, SURPRISES: SURPRISES,
+        contrairesFabriquer: contrairesFabriquer, rimesFabriquer: rimesFabriquer, heureFabriquer: heureFabriquer, heureTexte: heureTexte, monnaieFabriquer: monnaieFabriquer, euros: euros, couleursFabriquer: couleursFabriquer,
+        compterFabriquer: compterFabriquer, listeTaille: listeTaille, ouFabriquer: ouFabriquer, ordreFabriquer: ordreFabriquer, quizFabriquer: quizFabriquer, CONTRAIRES: CONTRAIRES, RIMES: RIMES, QUIZ: QUIZ, COURSES: COURSES, ETAPES: ETAPES, poids: poids } };
   };
 })();

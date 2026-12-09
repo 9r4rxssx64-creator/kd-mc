@@ -1,5 +1,11 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.10 : son avis après chaque jeu, et 10 nouveaux exercices — 9.12.2026
+- À la sortie d'un jeu (fini ou quitté, après au moins 4 s, une fois par jour et par jeu) : « Ce jeu vous a plu ? » 😍 / 🙂 / 🙁 ; si ce n'est pas « J'aime beaucoup » : « On le garde ? ». Un jeu enlevé disparaît des catégories et du jeu surprise. Aussi pour « Bouger un peu » et l'exercice du jour.
+- Le tri suit ses goûts : « Mes jeux préférés » = les jeux qu'elle aime le plus ; le jeu surprise tire plus souvent ce qu'elle aime. Réglages › « 😍 Ses goûts » : ses avis et « Remettre » pour un jeu enlevé. Tout reste sur le téléphone.
+- 10 exercices de plus (mémoire, attention, langage, repères, calcul de tous les jours) : La liste de courses, Où était-il ?, Lire l'heure (horloge), Les courses et la monnaie, La couleur du mot, Combien y en a-t-il ?, Les contraires, Les rimes, Remettre dans l'ordre, Le quiz. Nouvelle catégorie « 🌍 Culture et repères ». Chacun s'adapte (5 niveaux), aide puis donne la réponse, jamais « faux ».
+- Tests : maman-navigateur 590 ✓ (Android 412 px + iPhone 375/390 ; rouge sur v3.9), maman-jeux 9 646 ✓ (rouge sous sabotage : le test a trouvé une monnaie rendue de 0 €, corrigée).
+
 ## Mon Carnet v3.9 : 5 nouveaux jeux, un jeu surprise, les jours de suite — 9.12.2026
 - Nouveaux jeux, à niveau qui s'adapte : « La suite de couleurs » (mémoire, avec sons), « Le calcul » (3 réponses, une bonne ; addition → multiplication), « Le mot mélangé » (lettres à remettre, avec indice), « Cherche et trouve » (attention, 6 à 16 images), « La bataille » (cartes, 10 tours, pour le plaisir).
 - Accueil : bouton « 🎲 Un jeu surprise ! » et carte « 🔥 N jours de suite » (ou « ⭐ N parties aujourd'hui ») pour donner envie de revenir.

@@ -18,9 +18,12 @@ const PIN_SHA = crypto.createHash('sha256').update(PIN).digest('hex');
 const ENV = { FIREBASE_CLIENT_EMAIL: 'sa@x.iam.gserviceaccount.com', FIREBASE_PRIVATE_KEY: privateKey, APEX_ADMIN_PIN_SHA256: PIN_SHA };
 
 const NOW = Date.now();
+// Jour « récent » RELATIF à aujourd'hui (jamais une date écrite en dur : la rétention est de 120 jours,
+// un jour fixe finit toujours par expirer et le test casse tout seul — 9.12.2026 avec '2026-08-04').
+const RECENT = new Date(NOW - 86400000).toISOString().slice(0, 10);
 // Stockage par bucket-jour : { '<YYYY-MM-DD>': { id: ev } }
 const FB_NESTED = {
-  '2026-08-04': {
+  [RECENT]: {
     a: { app: 'cmcteams', uid: 'U11804', name: 'Kevin DESARZENS', event: 'connexion', device: 'iPhone', tier: 'admin', ts: NOW - 1000 },
     b: { app: 'apex', uid: 'U11804', name: 'Kevin DESARZENS', event: 'ouvre chat', device: 'iPhone', ts: NOW - 60000 },
     c: { app: 'apex-chat', uid: 'laurence', name: 'Laurence', event: 'connexion', device: 'Android', tier: 'laurence', ts: NOW - 9 * 60000 },
@@ -89,7 +92,7 @@ test('POST /log avec session → 204 + évènement écrit, uid/nom IMPOSÉS par 
     assert.match(cap.posted.ip_h || '', /^[0-9a-f]{16}$/, 'IP : empreinte salée tronquée');
     assert.ok(cap.posted.ts > 0, 'horodaté serveur');
     assert.ok(cap.patched && cap.patched['2020-01-01'] === null, 'purge auto : bucket-jour hors rétention supprimé');
-    assert.ok(!('2026-08-04' in (cap.patched || {})), 'purge : bucket récent conservé');
+    assert.ok(!(RECENT in (cap.patched || {})), 'purge : bucket récent conservé');
   } finally { globalThis.fetch = orig; }
 });
 

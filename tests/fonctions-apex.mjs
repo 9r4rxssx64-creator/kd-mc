@@ -397,7 +397,12 @@ try {
       if (!(d.j && d.j.reason === 'not_found')) break;
       if (essai < 4) await new Promise((r) => setTimeout(r, 5000));
     }
-    noter('Nettoyage : compte du domaine ' + u.slice(0, 14), d.j && d.j.ok === true, 'ligne Apex Chat à retirer : kdmc_' + u + (d.j && d.j.ok === true ? '' : ' · réponse du domaine : HTTP ' + (d.http || '?') + ' ' + JSON.stringify(d.j || {}).slice(0, 140)));
+    /* 9.12 (run 48196538731) : « not_found » 9 min après la création, HORS redéploiement (fini 8 min plus tôt) : le compte n'existait déjà plus (0 reste au balayage à blanc). Le but du nettoyage est « la trace n'existe plus » : après les essais, on RELIT la liste des comptes ; absent = nettoyé (dit « déjà absent »), présent = KO. SABOTAGE=reste fait croire qu'il reste. */
+    let dejaAbsent = false;
+    if (!(d.j && d.j.ok === true) && d.j && d.j.reason === 'not_found') {
+      try { const l = await fetch(DOMAINE + '/__admin/accounts', { headers: H }); const lj = await l.json().catch(() => ({})); dejaAbsent = l.ok && Array.isArray(lj.accounts) && !lj.accounts.some((a) => a && a.uid === u) && process.env.SABOTAGE !== 'reste'; } catch { dejaAbsent = false; }
+    }
+    noter('Nettoyage : compte du domaine ' + u.slice(0, 14), (d.j && d.j.ok === true) || dejaAbsent, 'ligne Apex Chat à retirer : kdmc_' + u + (dejaAbsent ? ' · déjà absent (relu dans la liste des comptes)' : '') + ((d.j && d.j.ok === true) || dejaAbsent ? '' : ' · réponse du domaine : HTTP ' + (d.http || '?') + ' ' + JSON.stringify(d.j || {}).slice(0, 140)));
   }
   const ko = RES.filter((r) => r.ok === false), ok = RES.filter((r) => r.ok === true), nt = RES.filter((r) => r.ok === null);
   const lignes = RES.map((r) => `${r.ok === true ? '✅' : r.ok === false ? '❌' : '➖'} ${r.nom} — ${r.detail}`);

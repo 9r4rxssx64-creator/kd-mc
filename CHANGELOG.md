@@ -1,5 +1,11 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.041 (+ light inchangée v1.170) : deux écarts de janvier trouvés par le Lenovo, corrigés — 10.12.2026
+- Écart A : « maladie 15 au lieu de 16 » en janvier — ‹employé› (en maladie longue durée, dans le PDF) était caché de TOUS les mois du seed par une ancienne date de départ codée en dur dans la liste des employés (`toMo:1`). Une personne présente dans un mois du PDF est maintenant active ce mois-là (`_cmcSeedPoseEquipes`), et l'ancienne date est retirée.
+- Écart B : 2 cases corrigées à la livraison de janvier (sept. ‹employé› j1 = CP, nov. MIRANDA T j1 = M) n'arrivaient pas sur un appareil déjà passé par le seed, parce que le repère de version du seed (`parser`) était resté à v10.039. Seed régénéré : repère v10.041 → ces appareils reprennent les mois corrigés.
+- Pas changé (expliqué) : la bannière « 1 conflit critique » de janvier vient du PDF lui-même (« CHOISIT J : 19/4C » le jour 15 entre deux CP) ; les 7 CP en rouge du PDF ne sont pas marqués en rouge (le lecteur ne lit la couleur que sur les horaires, depuis v9.831) — décision à demander à Kevin.
+- Gardes : `test:seed-emps-actifs` (+ sabotage : rouge sans le correctif) ; `test:seed-remplace` cas E (appareil au repère v10.039 → septembre corrigé ; rouge avec l'ancien repère).
+
 ## CMCteams v10.040 + light v1.170 : janvier 2027 V1, à l'identique du PDF — 10.12.2026
 - Le planning de janvier 2027 (8 pages) est dans CMCteams ET dans la light, de la même passe d'import : 292 personnes, 9 052 cases, 39 équipes, 18 équipes miroir. Chaque case vient du PDF (relecture indépendante : 246 personnes d'équipe / 7 518 cases identiques, 17 contrôles).
 - 23 élèves de l'école de jeux : 12 PUNTO dans leur équipe du 1 au 9 puis en formation (départs seulement le vendredi et le samedi) ; 11 EUROPE en formation tout le mois. ‹employé›, ‹employé›, ‹employé›, ‹employé› remises dans le bon sens (leur « début » dans le fichier marque ici le premier jour d'école, pas d'équipe).

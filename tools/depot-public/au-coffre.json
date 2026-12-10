@@ -454,6 +454,8 @@
   "tests/verify-seances.mjs",
   "tests/verify-secrets-cmc.mjs",
   "tests/verify-secteur.mjs",
+  "tests/verify-seed-emps-actifs-sabotage.mjs",
+  "tests/verify-seed-emps-actifs.mjs",
   "tests/verify-seed-firebase-perime.mjs",
   "tests/verify-seed-remplace-import-perime.mjs",
   "tests/verify-studio-voix.mjs",

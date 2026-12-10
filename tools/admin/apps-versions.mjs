@@ -20,6 +20,13 @@ export function routes(src) {
   return out;
 }
 export function versionDe(html) {
+  /* 10.12 : la bulle peut dire « data-version-global=APP_VER » ; à l'écran c'est la variable qui s'affiche, la valeur
+     data-version n'est qu'un repli souvent périmé (arbre : repli v3.73, page v3.244). La variable passe donc d'abord. */
+  const g = html.match(/version-badge[^>]*data-version-global="([A-Za-z_$][\w$]*)"/);
+  if (g) {
+    const v = html.match(new RegExp('(?:var|let|const|window\\.)\\s*' + g[1].replace(/\$/g, '\\$') + '\\s*=\\s*[\'"](v?\\d[^\'"]*)[\'"]'));
+    if (v) return v[1].startsWith('v') ? v[1] : 'v' + v[1];
+  }
   const m = html.match(/version-badge[^>]*data-version="(v?\d[^"]*)"/) || html.match(/data-version="(v?\d[^"]*)"[^>]*version-badge/)
     || html.match(/data-app-ver="(v?\d[^"]*)"/) || html.match(/"data-version":\s*"(v?\d[^"]*)"/)
     || html.match(/APP_VER\s*=\s*['"](v?\d[^'"]*)['"]/) || html.match(/<!--\s*(v\d+\.\d+[\w.-]*)\s*-->/);

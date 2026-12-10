@@ -1,5 +1,10 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.043 + light v1.172 : en « Voir une personne », on choisit le mois — 10.12.2026
+- Kevin : « quand j'entre quelqu'un pour son planning, je veux aussi pouvoir choisir le mois, là ça bloque sur le mois en cours ». Cause mesurée en vrai Chromium : en vue-employé, l'accueil de la personne n'avait AUCUNE flèche de mois, et chaque changement d'onglet (accueil, départs, mon planning) remettait le mois à aujourd'hui (`sv()`).
+- Corrigé : une barre ‹ mois › + « 📍 Aujourd'hui » (boutons 44 px) sur l'accueil, Mon planning et Départs de la personne ; le mois choisi reste en changeant d'onglet ; la barre n'existe qu'en vue-employé. Light : « Ma vue » + choix du mois verrouillé par un test (aucun blocage reproduit, le comportement est figé).
+- Gardes : `test:mois-vue-employe` (CMCteams 18 + light 8, vrai Chromium 375 px) · `test:mois-vue-employe-sabotage` (3 cas rouges sans le correctif). Leçon 1132.
+
 ## CMCteams v10.042 + light v1.171 : « 🏖 Suivi congés & récup » pour l'admin — 10.12.2026
 - Kevin : « un suivi pour moi, l'admin, de toutes les périodes de vacances et récup, RRT, etc. pour chaque personne, d'une année sur l'autre, sur le même mois, pour voir si les congés tournent équitablement. » Nouveau module partagé `tools/shared/suivi-conges.js` (copie identique `tools/departs/`), lecture seule, admin seul.
 - Il COMPTE les codes écrits dans les plannings importés (CP 10 054, RH, RRT 261, M 3 190, AF, CSS, PRT, PAT, CLM, DELPT…) : 9 familles (congés payés, récup/RRT, convention & spéciaux, délégation/déplacement, maladie, sans solde, formation, repos, « autres codes » : rien n'est jeté). CMCteams et la light donnent les MÊMES totaux (CP 10 054, RRT 261).

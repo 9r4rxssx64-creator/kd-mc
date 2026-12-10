@@ -46,4 +46,9 @@ runs:
         done
         rm -f ~/.ssh/coffre
         ( cd /tmp/coffre && node tools/depot-public/exporter.mjs --copier-prives-vers "$GITHUB_WORKSPACE" | tail -1 )
+        # 10.12 : la copie publique relève les versions SANS les pages privées (8 apps « null » sur le tableau admin :
+        # CMCteams, light, arbre, Apex…). Les pages privées sont maintenant là : on relève à nouveau, pour ce qui sera servi.
+        if [ -f "$GITHUB_WORKSPACE/tools/admin/apps-versions.mjs" ]; then
+          ( cd "$GITHUB_WORKSPACE" && node tools/admin/apps-versions.mjs | tail -1 ) || echo "::warning::versions des apps non relevées"
+        fi
         rm -rf /tmp/coffre

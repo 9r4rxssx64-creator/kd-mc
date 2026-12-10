@@ -111,6 +111,17 @@ ok(await E(p, () => VIEWSTYLE) === 'paysage', '15. app déjà ouverte : #vue=pay
 ok(await E(p, () => localStorage.getItem('arbre_viewstyle2')) !== 'paysage', '16. la vue demandée n\'est PAS enregistrée comme préférence (affichage seulement)');
 await ctx.close();
 
+console.log('\n== 8. v3.244 : #valider ouvre l\'onglet « À valider » (Carnet de Marie-Noëlle) ==');
+({ ctx, p } = await ouvrir({ hash: '#valider' })); await p.waitForTimeout(600);
+ok(await E(p, () => VIEW) === 'valider', '17. #valider → onglet À valider ouvert (' + await E(p, () => VIEW) + ')');
+await ctx.close();
+({ ctx, p } = await ouvrir({ hash: '#fiche=co&valider' })); await p.waitForTimeout(600);
+ok(await E(p, () => VIEW) === 'valider', '18. #fiche=co&valider → c\'est À valider qui reste à l\'écran');
+await ctx.close();
+({ ctx, p } = await ouvrir({ hash: '#validerX' })); await p.waitForTimeout(500);
+ok(await E(p, () => VIEW) !== 'valider', '19. #validerX (mot voisin) → ignoré');
+await ctx.close();
+
 console.log('\n== 6. garde : lecture seule (aucune écriture au nuage ni au domaine) ==');
 { const src = fs.readFileSync(path.join(ARBRE, 'index.html'), 'utf8'); const a = src.indexOf('function ouvrirParLien'), b = src.indexOf('var _lienProfondPose');
   const corps = src.slice(a, b); ok(a > 0 && b > a && !/cloudPush|cloudDelete|saveLocal|fetch\(|XMLHttpRequest|idbSet|\.innerHTML\s*=/.test(corps), '8. ouvrirParLien ne contient ni écriture, ni réseau, ni innerHTML'); }

@@ -139,12 +139,14 @@
       '<button class="btn" id="qui">Qui est qui</button>' +
       '<button class="btn" id="agd">Mes rendez-vous</button>' +
       '<button class="btn" id="mus">🎵 Ma musique</button>' +
-      (D.contact.tel ? '<a class="btn appeler" href="tel:' + esc(D.contact.tel.replace(/[^0-9+]/g, '')) + '" style="text-decoration:none">📞 Appeler ' + esc(D.contact.nom || 'mon proche') + '</a>' : ''));
+      '<button class="btn" id="arb">🌳 L’exercice de l’arbre</button>' +
+      (D.contact.tel ? '<a class="btn appeler" href="tel:' + esc(D.contact.tel.replace(/[^0-9+]/g, '')) + '" style="text-decoration:none">📞 Appeler ' + esc(D.contact.nom || 'mon proche') + '</a>' : '') +
+      '<a class="portail" href="https://kd-mc.com/" rel="noopener">kd-mc.com</a>');
     $('#mnt').onclick = J.maintenant; $('#surp').onclick = J.surprise;
     Array.prototype.forEach.call(document.querySelectorAll('[data-fav]'), function (b) { b.onclick = function () { J.ouvrirJeu(b.getAttribute('data-fav')); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (b) { b.onclick = function () { J.ouvrirCategorie(b.getAttribute('data-cat')); }; });
     if ($('#go')) $('#go').onclick = seance; if ($('#bou')) $('#bou').onclick = function () { bouger(0); };
-    $('#souv').onclick = function () { souvenirs(0); }; $('#qui').onclick = quiEstQui; $('#agd').onclick = agenda; $('#mus').onclick = musique; $('#aide-btn').onclick = reglages;
+    $('#souv').onclick = function () { souvenirs(0); }; $('#qui').onclick = quiEstQui; $('#agd').onclick = agenda; $('#mus').onclick = musique; $('#aide-btn').onclick = reglages; $('#arb').onclick = function () { J.ouvrirCategorie('famille'); };
     if (window.MonCarnetCommun) window.MonCarnetCommun.tuile(document.getElementById('commun-tuile'));
   }
 
@@ -287,7 +289,11 @@
 
   function brancherJeux() { J = window.MonCarnetJeux({ $: $, esc: esc, vue: vue, parler: parler, melange: melange, alea: alea, niv: niv, noter: noter, D: D, sauver: sauver, accueil: accueil,
     aujourdhui: aujourdhui, moment: moment, prochainRappel: prochainRappel, rdvAVenir: rdvAVenir, libelleJour: libelleJour, JOURS: JOURS, MOIS: MOIS, PROVERBES: PROVERBES,
-    lien: function (q) { if (q === 'souv') souvenirs(0); else if (q === 'mus') musique(); } }); }
+    lien: function (q) {
+      if (q === 'souv') souvenirs(0); else if (q === 'mus') musique();
+      else if (q === 'famille' && window.MonCarnetArbre) window.MonCarnetArbre.ecran({ vue: vue, esc: esc, parler: parler, accueil: accueil }, function () { J.ouvrirCategorie('famille'); });
+      else if (q === 'confirmer' && window.MonCarnetArbre) window.MonCarnetArbre.ouvrir(window.MonCarnetArbre.lienValider());
+    } }); }
   brancherJeux(); // à refaire quand le carnet est remplacé (import, effacement)
 
   /* ---------- mise à jour automatique (comme les autres apps du domaine) ---------- */

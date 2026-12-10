@@ -147,7 +147,9 @@
       { id: 'images', ico: '🖼️', nom: 'Images', jeux: ['intrus', 'cherche', 'compter', 'couleurs'] },
       { id: 'culture', ico: '🌍', nom: 'Culture et repères', jeux: ['quiz', 'heure'] },
       { id: 'souvenirs', ico: '🎵', nom: 'Musique et souvenirs', jeux: ['retrouver'], liens: [['souv', 'Mes souvenirs'], ['mus', 'Ma musique']] },
-      { id: 'calme', ico: '🌿', nom: 'Calme', jeux: ['respiration'] }
+      { id: 'calme', ico: '🌿', nom: 'Calme', jeux: ['respiration'] },
+      /* v3.12 : l'exercice de l'arbre — SA famille, lue dans l'arbre (maman/arbre.js), avec SON compte. Pas dans le jeu surprise. */
+      { id: 'famille', ico: '🌳', nom: 'L’exercice de l’arbre', jeux: ['famlien', 'famparents', 'famannee', 'famphoto'], liens: [['famille', 'Ma famille : fiches, histoires, souvenirs'], ['confirmer', 'Photos et informations à confirmer']] }
     ];
     function retourBtn(id, texte) { return '<button class="btn doux" id="' + id + '">' + esc(texte || 'Retour') + '</button>'; }
     function bravo(texte, rejouer, retour) {
@@ -158,9 +160,9 @@
     /* ================= v3.10 : SON AVIS APRÈS CHAQUE JEU, ET LE TRI SELON SES GOÛTS =================
        À la sortie d'un jeu (fini ou quitté), une fois par jour et par jeu : « Ce jeu vous a plu ? » puis « On le garde ? ».
        Un jeu enlevé disparaît des catégories et du jeu surprise ; il se remet dans les réglages. Rien ne sort du téléphone. */
-    var AUTRES_NOMS = { seance: 'L’exercice du jour', bouger: 'Bouger un peu' };
+    var AUTRES_NOMS = { seance: 'L’exercice du jour', bouger: 'Bouger un peu', famlien: 'Qui est-ce pour vous ?', famparents: 'Les parents de…', famannee: 'L’année de naissance', famphoto: 'La photo de famille' };
     var ICO = { sudoku: '🔢', mots: '✏️', paires: '🃏', taquin: '🧩', proverbes: '📜', plusmoins: '↕️', morpion: '⭕', intrus: '🔍', retrouver: '🙂', respiration: '🌿', suite: '🎨', calcul: '➕', melange: '🔤', cherche: '👀', bataille: '🂡',
-      liste: '🛒', ou: '📍', heure: '🕰️', monnaie: '💶', couleurs: '🖍️', compter: '🔢', contraires: '↔️', rimes: '🎶', ordre: '📋', quiz: '❓', seance: '⭐', bouger: '🪑' };
+      liste: '🛒', ou: '📍', heure: '🕰️', monnaie: '💶', couleurs: '🖍️', compter: '🔢', contraires: '↔️', rimes: '🎶', ordre: '📋', quiz: '❓', seance: '⭐', bouger: '🪑', famlien: '👪', famparents: '🌳', famannee: '📅', famphoto: '🖼️' };
     function nomJeu(j) { return NOMS[j] || AUTRES_NOMS[j] || j; }
     function avisDe(j) { D.avis = D.avis || {}; return D.avis[j] || (D.avis[j] = { oui: 0, un: 0, non: 0 }); }
     function estRetire(j) { return !!(D.retires && D.retires[j]); }
@@ -222,7 +224,7 @@
 
     function ouvrirCategorie(id) {
       var cat = categories().filter(function (c) { return c.id === id; })[0]; if (!cat) return accueil();
-      vue('<h1>' + cat.ico + ' ' + esc(cat.nom) + '</h1>' + cat.jeux.map(function (j) { return '<button class="btn" data-j="' + esc(j) + '">' + esc(NOMS[j]) + '</button>'; }).join('') +
+      vue('<h1>' + cat.ico + ' ' + esc(cat.nom) + '</h1>' + cat.jeux.map(function (j) { return '<button class="btn" data-j="' + esc(j) + '">' + (ICO[j] || '') + ' ' + esc(nomJeu(j)) + '</button>'; }).join('') +
         (cat.liens || []).map(function (l) { return '<button class="btn" data-l="' + esc(l[0]) + '">' + esc(l[1]) + '</button>'; }).join('') + retourBtn('r'));
       Array.prototype.forEach.call(document.querySelectorAll('[data-j]'), function (b) { b.onclick = function () { ouvrirJeu(b.getAttribute('data-j'), function () { ouvrirCategorie(id); }); }; });
       Array.prototype.forEach.call(document.querySelectorAll('[data-l]'), function (b) { b.onclick = function () { ctx.lien(b.getAttribute('data-l')); }; });
@@ -231,7 +233,7 @@
     function ouvrirJeu(j, retour) {
       retour = retour || accueil;
       var f = { sudoku: choixSudoku, mots: motsCroises, paires: paires, taquin: taquin, proverbes: proverbes, plusmoins: plusMoins, morpion: morpion, intrus: intrus, retrouver: retrouver, respiration: respiration, suite: suite, calcul: calcul, melange: motMelange, cherche: cherche, bataille: bataille,
-        liste: liste, ou: ou, heure: heure, monnaie: monnaie, couleurs: couleurs, compter: compter, contraires: contraires, rimes: rimes, ordre: ordre, quiz: quiz }[j];
+        liste: liste, ou: ou, heure: heure, monnaie: monnaie, couleurs: couleurs, compter: compter, contraires: contraires, rimes: rimes, ordre: ordre, quiz: quiz, famlien: famlien, famparents: famparents, famannee: famannee, famphoto: famphoto }[j];
       if (!f) return;
       var debut = Date.now();
       f(function () { apresJeu(j, debut, retour); });
@@ -723,6 +725,45 @@
       dessiner(''); parler(ex.dire || ex.q);
     }
     function autres(liste, sauf, k) { return melange(liste.filter(function (x) { return sauf.indexOf(x) < 0; })).slice(0, k); }
+
+    /* ---------- L'EXERCICE DE L'ARBRE (v3.12) : sa famille, lue dans l'arbre avec SON compte ----------
+       Les questions sont fabriquées par maman/arbre.js à partir de l'arbre ; rien de la famille n'est écrit dans ce fichier. */
+    function famOutils() { return { vue: vue, esc: esc, parler: parler, accueil: accueil }; }
+    function famPasAssez(retour) {
+      vue('<div class="notice">L’arbre n’a pas encore assez de renseignements pour cet exercice. Il s’enrichit avec les photos et les souvenirs de chacun.</div>' + retourBtn('r'));
+      $('#r').onclick = retour;
+    }
+    function famJeu(id, fabriquer) {
+      return function jouer(retour) {
+        var A = window.MonCarnetArbre; if (!A) return retour();
+        A.attendre(famOutils(), function () {
+          var ex = fabriquer(A, A.famille(), niv(id).n <= 2 ? 2 : 3);
+          if (!ex) return famPasAssez(retour);
+          qcm(id, { q: ex.q, choix: ex.choix.map(function (c) { return { t: c, v: c }; }), bon: ex.bon, solution: ex.bon, oui: ex.oui, haut: ex.haut }, jouer.bind(null, retour), retour);
+        }, retour);
+      };
+    }
+    var famlien = famJeu('famlien', function (A, fam, k) { return A.exLien(fam, k, alea); });
+    var famparents = famJeu('famparents', function (A, fam, k) { return A.exParents(fam, k - 1, alea); });
+    var famannee = famJeu('famannee', function (A, fam, k) { return A.exAnnee(fam, k, alea); });
+    /* La photo de famille : une photo de l'arbre, à qui appartient cette fiche ? Les photos viennent de la base de l'arbre. */
+    function famphoto(retour) {
+      var A = window.MonCarnetArbre; if (!A) return retour();
+      A.attendre(famOutils(), function () {
+        var fam = A.famille(), avec = melange(fam.filter(function (x) { return x.photos > 0; }));
+        if (!avec.length) return famPasAssez(retour);
+        vue('<div class="q">Je cherche une photo…</div>');
+        var x = avec[0];
+        A.photos(x.id).then(function (l) {
+          if (!l.length) return famPasAssez(retour);
+          var k = niv('famphoto').n <= 2 ? 2 : 3, noms = [];
+          melange(fam.filter(function (y) { return y.id !== x.id && y.sexe === x.sexe; })).forEach(function (y) { if (noms.length < k && noms.indexOf(y.nom) < 0 && y.nom !== x.nom) noms.push(y.nom); });
+          if (!noms.length) return famPasAssez(retour);
+          qcm('famphoto', { q: 'Cette photo est dans la fiche de qui ?', haut: '<div class="fam-photos"><img src="' + esc(l[alea(l.length)]) + '" alt="Une photo de famille"></div>',
+            choix: [x.nom].concat(noms).map(function (c) { return { t: c, v: c }; }), bon: x.nom, solution: x.nom + ' (' + x.lien + ')', oui: 'Oui ! C’est ' + x.nom + ', ' + x.lien + '.' }, famphoto.bind(null, retour), retour);
+        });
+      }, retour);
+    }
 
     /* ---------- LES CONTRAIRES (mots) ---------- */
     var CONTRAIRES = [['chaud', 'froid'], ['grand', 'petit'], ['le jour', 'la nuit'], ['haut', 'bas'], ['ouvert', 'fermé'], ['lourd', 'léger'], ['rapide', 'lent'], ['plein', 'vide'], ['dur', 'mou'], ['propre', 'sale'],

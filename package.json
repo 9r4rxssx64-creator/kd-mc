@@ -522,7 +522,6 @@
     "test:javis-app-boutons-domaine": "node tests/verify-javis-app-boutons-domaine.mjs",
     "test:boutiques-version-visible": "node tests/verify-boutiques-version-visible.mjs",
     "test:affichage-cloud-poste": "node tests/verify-affichage-cloud-poste.mjs",
-    "verif:maman-navigateur": "node tests/maman-navigateur.mjs",
     "verif:maman-commun": "node tests/maman-commun-navigateur.mjs",
     "test:maman-commun": "node tests/maman-commun.test.mjs",
     "test:carnet": "node services/kdmc-router/carnet.test.mjs",

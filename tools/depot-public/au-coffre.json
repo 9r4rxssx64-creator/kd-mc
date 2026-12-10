@@ -156,6 +156,7 @@
   "tests/live-verify-departs.mjs",
   "tests/live-verify-deploy.mjs",
   "tests/maman-jeux.test.mjs",
+  "tests/maman-navigateur.mjs",
   "tests/mobile-ios-config.test.mjs",
   "tests/no-cadres-in-seed.mjs",
   "tests/no-conflict-markers.test.mjs",

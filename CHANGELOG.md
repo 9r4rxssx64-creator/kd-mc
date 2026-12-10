@@ -1,5 +1,14 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.12 + arbre v3.244 : « L'exercice de l'arbre » — 10.12.2026
+- Demande de Kevin (10.12) : relier le carnet de sa mère à l'arbre, sur SES branches, pour les exercices de mémoire, et qu'elle puisse ajouter souvenirs, dates, anecdotes, photos et qui est dessus.
+- Nouvelle partie « 🌳 L'exercice de l'arbre » (bouton à l'accueil + catégorie) : 4 exercices tirés de sa vraie famille (« Pour vous, X est… ? », « Les parents de… », « L'année de naissance », « La photo de famille »).
+- « Ma famille » : toutes ses branches (côté père, côté mère, proches : ancêtres sur 6 générations, leurs descendants, les conjoints), chaque fiche avec ses photos, « Écouter son histoire », « Voir toute sa fiche dans l'arbre », « Ajouter un souvenir » et « Ajouter une photo, et qui est dessus ». Ce qu'elle ajoute part dans « À valider » de l'arbre, à son nom.
+- Chacun avec SON compte (pont 4336) : le choix « qui je suis » est gardé sous le nom du compte connecté ; la clé de l'arbre n'est rendue par le domaine qu'à un compte à qui Kevin a ouvert l'arbre.
+- Lien discret vers le portail kd-mc.com en bas de l'accueil (pont 4338).
+- Arbre v3.244 : lien direct `#valider` (ouvre l'onglet « À valider »), utilisé par « Photos et informations à confirmer ».
+- Tests : maman-jeux (famille inventée, 3 sabotages rouges), maman-navigateur (faux domaine + faux nuage, 3 écrans), arbre-lien-profond 28 ✓ (2 rouges sans le correctif).
+
 ## Mon Carnet v3.11 : la fin de la bataille suit le résultat, ton d'adulte — 9.12.2026
 - Bug trouvé en réel par le Lenovo (pont 4244) : à la fin de la bataille, « Gagné ! 🎉 » (le dernier tour) s'affichait au-dessus de « Le téléphone gagne 6 à 4 ». Le dernier tour s'écrit maintenant « Dernier tour : … », sans fête, et le titre suit la partie (gagnée, perdue, égalité).
 - Rappel de Kevin (pont 4243, elle a toute sa tête) : deux phrases rendues plus adultes (« Cette suite était longue », « une partie aujourd'hui ») ; garde qui refuse les formules condescendantes.

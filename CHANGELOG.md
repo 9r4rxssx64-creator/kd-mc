@@ -1,5 +1,11 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.040 + light v1.170 : janvier 2027 V1, à l'identique du PDF — 10.12.2026
+- Le planning de janvier 2027 (8 pages) est dans CMCteams ET dans la light, de la même passe d'import : 292 personnes, 9 052 cases, 39 équipes, 18 équipes miroir. Chaque case vient du PDF (relecture indépendante : 246 personnes d'équipe / 7 518 cases identiques, 17 contrôles).
+- 23 élèves de l'école de jeux : 12 PUNTO dans leur équipe du 1 au 9 puis en formation (départs seulement le vendredi et le samedi) ; 11 EUROPE en formation tout le mois. ‹employé›, ‹employé›, ‹employé›, ‹employé› remises dans le bon sens (leur « début » dans le fichier marque ici le premier jour d'école, pas d'équipe).
+- Lecteur de PDF : 4 corrections dans l'import (une personne lue en partie mais avec sa grille est gardée ; un « AF » ne masque plus un vrai code à la fusion ; une personne de moins de 3 cases est ignorée à la 2ᵉ passe ; un « AF » ne remplace plus un code pour quelqu'un qui commence en cours de mois). Deux cases d'autres mois corrigées d'après leurs PDF : septembre ‹employé› jour 1 = CP, novembre MIRANDA T jour 1 = M.
+- Gardes : `test:janvier-departs-personnes` (292 personnes une par une, 19 contrôles ; 7 sabotages rouges) et `test:janvier-pdf-independant` ; deux anciens gardes rouges remis d'aplomb (`test:departs-serie-decalage`, `test:departs-algo` : ils lisaient une pastille et une taille de case qui avaient changé). Leçons 1126 et 1127.
+
 ## Mon Carnet v3.12 + arbre v3.244 : « L'exercice de l'arbre » — 10.12.2026
 - Demande de Kevin (10.12) : relier le carnet de sa mère à l'arbre, sur SES branches, pour les exercices de mémoire, et qu'elle puisse ajouter souvenirs, dates, anecdotes, photos et qui est dessus.
 - Nouvelle partie « 🌳 L'exercice de l'arbre » (bouton à l'accueil + catégorie) : 4 exercices tirés de sa vraie famille (« Pour vous, X est… ? », « Les parents de… », « L'année de naissance », « La photo de famille »).

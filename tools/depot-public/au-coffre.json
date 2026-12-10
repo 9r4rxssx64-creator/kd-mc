@@ -531,6 +531,7 @@
   "tools/arbre/verify-ecrans-ranges.mjs",
   "tools/arbre/verify-enfant-complete.mjs",
   "tools/arbre/verify-envoi-visible.mjs",
+  "tools/arbre/verify-etag-persistant.mjs",
   "tools/arbre/verify-famille-entiere.mjs",
   "tools/arbre/verify-famille-simple.mjs",
   "tools/arbre/verify-focus-famille.mjs",

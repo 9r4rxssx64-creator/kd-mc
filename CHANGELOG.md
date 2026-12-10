@@ -1,5 +1,12 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.042 + light v1.171 : « 🏖 Suivi congés & récup » pour l'admin — 10.12.2026
+- Kevin : « un suivi pour moi, l'admin, de toutes les périodes de vacances et récup, RRT, etc. pour chaque personne, d'une année sur l'autre, sur le même mois, pour voir si les congés tournent équitablement. » Nouveau module partagé `tools/shared/suivi-conges.js` (copie identique `tools/departs/`), lecture seule, admin seul.
+- Il COMPTE les codes écrits dans les plannings importés (CP 10 054, RH, RRT 261, M 3 190, AF, CSS, PRT, PAT, CLM, DELPT…) : 9 familles (congés payés, récup/RRT, convention & spéciaux, délégation/déplacement, maladie, sans solde, formation, repos, « autres codes » : rien n'est jeté). CMCteams et la light donnent les MÊMES totaux (CP 10 054, RRT 261).
+- 3 vues : 📅 par année (graphique par mois, une carte par personne avec les jours exacts) · 🔄 même mois d'une année à l'autre (▲/▼) · ⚖️ « ça tourne ? » (été + chaque mois : qui a toujours des congés, à tour de rôle, ou jamais ; seules les années COMPLÈTES sont comparées). Un mois non importé est « – », jamais zéro.
+- Où : CMCteams → Admin → Équipes & Employés → « 🏖 Suivi congés & récup » ; light → bouton « 🏖 Congés » (visible seulement en mode admin, derrière la porte d'identité). Aujourd'hui une seule année existe (juil. 2026 → janv. 2027) : la comparaison année sur année se remplira avec les plannings passés que Kevin donnera (porte d'import unique `_mois-import.mjs`).
+- Gardes : `test:suivi-conges` (calcul pur, 18) · `test:suivi-conges-ecran` (vrai Chromium CMCteams 27 + light 18 : totaux = seed, admin seul, 375 px, boutons ≥ 44 px, équité) · `test:suivi-conges-sabotage` (rouge sans le module, des deux côtés).
+
 ## CMCteams v10.041 (+ light inchangée v1.170) : deux écarts de janvier trouvés par le Lenovo, corrigés — 10.12.2026
 - Écart A : « maladie 15 au lieu de 16 » en janvier — ‹employé› (en maladie longue durée, dans le PDF) était caché de TOUS les mois du seed par une ancienne date de départ codée en dur dans la liste des employés (`toMo:1`). Une personne présente dans un mois du PDF est maintenant active ce mois-là (`_cmcSeedPoseEquipes`), et l'ancienne date est retirée.
 - Écart B : 2 cases corrigées à la livraison de janvier (sept. ‹employé› j1 = CP, nov. MIRANDA T j1 = M) n'arrivaient pas sur un appareil déjà passé par le seed, parce que le repère de version du seed (`parser`) était resté à v10.039. Seed régénéré : repère v10.041 → ces appareils reprennent les mois corrigés.

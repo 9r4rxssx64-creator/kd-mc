@@ -293,7 +293,7 @@
       "maj": "2026-12-10",
       "attend_kevin": null,
       "attend_session": "javis-bee : test:fiches-privees ROUGE 8 fois sur 12 sur main (mesuré 27.09) : « ce qu'un vieux téléphone republie est rangé au privé par l'appareil de l'admin » — il rend test:ci rouge pour tout le monde",
-      "note": "v10.041 : écarts A/B du Lenovo corrigés (‹employé›, repère seed), réponse + relance au pont"
+      "note": "10.12 nuit : suivi congés/RRT/récup admin (CMCteams v10.042 + light v1.171), branche claude/suivi-conges-admin, gardes verts, publication en cours"
     },
     "secrets-guard": {
       "titre": "Garde anti-fuite de secrets (branche annexe de domaine-audit)",

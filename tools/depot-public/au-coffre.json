@@ -369,8 +369,6 @@
   "tests/verify-liens-portail-paquet.mjs",
   "tests/verify-lieu-live.mjs",
   "tests/verify-lieux-parite.mjs",
-  "tests/verify-light-admin-ecran.mjs",
-  "tests/verify-light-admin-parite.mjs",
   "tests/verify-light-admin-reentrer.mjs",
   "tests/verify-light-amenage-reste-special-sabotage.mjs",
   "tests/verify-light-amenage-reste-special.mjs",

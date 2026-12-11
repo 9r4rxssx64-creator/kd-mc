@@ -1,0 +1,52 @@
+name: Firebase - connexion Anonyme (lire par défaut, éteindre sur ordre)
+
+# 11.12.2026 (Kevin : « il n'est pas censé y avoir de compte invité nulle part »). Lit l'état du réglage « Anonyme » de Firebase
+# Authentication (tools/firebase/auth-anonyme.cjs, GET seulement). L'écriture (desactiver / activer) exige CONFIRMER=oui-kevin :
+# sans ce mot, l'outil REFUSE et ne touche à rien. Destination : le projet Firebase cmcteams-c16ab (Identity Toolkit, API d'administration).
+# Lancement à la main / API uniquement — jamais de cron (suspension du 15.08). Compte de service : FIREBASE_CLIENT_EMAIL / FIREBASE_PRIVATE_KEY.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "lire (défaut, aucune écriture) | desactiver (éteint « Anonyme ») | activer (retour arrière)"
+        required: true
+        default: "lire"
+        type: choice
+        options:
+          - "lire"
+          - "desactiver"
+          - "activer"
+      confirmer:
+        description: "Pour desactiver / activer SEULEMENT : écrire oui-kevin (le oui de Kevin). Vide = refus."
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+# File (garde test:gratuit R6) : une exécution à la fois ; `false` : une exécution annulée serait payée quand même.
+concurrency:
+  group: firebase-auth-anonyme
+  cancel-in-progress: false
+
+jobs:
+  auth-anonyme:
+    runs-on: ubuntu-latest   # interrupteur Lenovo (garde test:runner-interrupteur)
+    timeout-minutes: 5   # gratuit par défaut (Kevin 30.09) : borné
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Lire ou changer la connexion Anonyme
+        env:
+          FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+          FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_PRIVATE_KEY }}
+          MODE: ${{ github.event.inputs.mode || 'lire' }}
+          CONFIRMER: ${{ github.event.inputs.confirmer || '' }}
+        run: |
+          set -euo pipefail
+          trap 'echo "::error title=auth-anonyme::commande en échec : $BASH_COMMAND"' ERR
+          node tools/firebase/auth-anonyme.cjs

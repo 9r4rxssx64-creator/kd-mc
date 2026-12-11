@@ -39,7 +39,7 @@ function clePrivee(raw) {
   }
 }
 
-async function getAccessToken() {
+async function getAccessToken(scope) {
   const { email, raw } = lireSecrets();
   const { cle, how } = clePrivee(raw);
   console.log('   clé: ' + (cle ? 'OK ' : 'ÉCHEC ') + how);
@@ -48,7 +48,7 @@ async function getAccessToken() {
   const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const claim = b64url(JSON.stringify({
     iss: email,
-    scope: 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email',
+    scope: scope || 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email',
     aud: 'https://oauth2.googleapis.com/token',
     iat: now, exp: now + 3600
   }));

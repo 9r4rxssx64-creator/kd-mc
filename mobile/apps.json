@@ -48,6 +48,7 @@
         "tools/shared/ecritures-cmc.js",
         "tools/shared/retraite-cmc.js",
         "tools/shared/suivi-conges.js",
+        "tools/shared/conges-prevus.js",
         "tools/shared/formations-ecole.js",
         "tools/shared/horaires-amenages.js",
         "tools/shared/secteur.js",

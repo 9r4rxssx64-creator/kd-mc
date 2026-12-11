@@ -1,5 +1,11 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.045 + light v1.174 : « 📝 Prévu / réel » — les congés prévus des chefs américains comparés aux plannings, bilan tenu à jour — 11.12.2026
+- Kevin : « J'ai ajouté au drive les périodes prévues de congé avant changement. Intègre, une section. Compare avec le réel… » puis « Fais-moi avec le prévu, le réel, le décompte, etc. un bilan que tu tiens à jour ».
+- Nouveau : 4ᵉ onglet « 📝 Prévu / réel » dans « 🏖 Suivi congés & récup » (admin, CMCteams ET light) : écarts, par chef, décompte ; données compactes chargées à la demande (`tools/shared/conges-prevus.js`, copie identique `tools/departs/`), aucune photo dans le dépôt.
+- Bilan écrit `BILAN-CONGES-CHEFS.md`, régénéré par `node tools/conges-prevus/maj.mjs` (à relancer à chaque nouvel import de planning ; le garde passe au rouge s'il est périmé). Mesuré : 19 mois de réel, 198 lignes ; écarts par saison 8 · 9 · 7 · 4 ; trous honnêtes (nov. 2023, janv. 2025 absents du Drive ; déc. 2025 incomplet).
+- Gardes : `test:conges-prevus` (26) · `test:conges-prevus-ecran` (22, vrai Chromium 375 px, CMCteams + light) · `test:conges-prevus-sabotage` (2 cas rouges). Leçon 1135.
+
 ## CMCteams v10.044 + light v1.173 : les CP / PRT / RRT écrits en ROUGE dans le PDF restent rouges — 11.12.2026
 - Kevin : « Toujours identique aux imports » (7 cases CP écrites en rouge dans le PDF de janvier 2027, perdues). Cause mesurée : le lecteur de PDF ne regardait la couleur que pour les cases AVEC une heure ; les codes d'absence (CP, PRT, RRT, CLM) perdaient leur encre rouge.
 - Corrigé : le lecteur lit aussi l'encre rouge des codes d'absence (jamais un fond « convention » pour eux) ; relu sur les 7 mois : janvier CP×7 · décembre CP×17 PRT×12 · novembre PRT×19 RRT×2 · octobre PRT×13 CLM×6 RRT×1 · septembre PRT×26 RRT×2 · août PRT×41 CP×29 · juillet PRT×22 RRT×1, chacun égal à un comptage indépendant du PDF ; 0 code de case changé. Light : une absence à encre rouge garde le fond de son code (rose pour CP…) et prend seulement l'écriture rouge.

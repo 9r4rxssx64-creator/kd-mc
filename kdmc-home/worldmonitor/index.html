@@ -1864,10 +1864,19 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)fast
 (function(){
   var FBKEY="AIzaSyDciW-0sIIg9msdmgZjQHBksqzsfA6DCMs",FB="https://cmcteams-c16ab-default-rtdb.europe-west1.firebasedatabase.app";
   var modal=document.getElementById("briefModal"),body=document.getElementById("briefBody"),meta=document.getElementById("briefMeta"),_tok="";
-  function anonTok(){
-    if(_tok)return Promise.resolve(_tok);
+  /* 11.12 (Kevin : « aucun compte invité nulle part ») : d'abord le jeton du DOMAINE (POST /__sso/fbtoken, session prouvée, même origine) ;
+     le compte invité ne reste qu'en secours, tant que la connexion « Anonyme » de Firebase n'est pas éteinte. */
+  function invTok(){
     return fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+FBKEY,{method:"POST",headers:{"Content-Type":"application/json"},body:"{\"returnSecureToken\":true}"})
       .then(function(r){return r.json();}).then(function(j){_tok=j.idToken||"";return _tok;}).catch(function(){return "";});
+  }
+  function anonTok(){
+    if(_tok)return Promise.resolve(_tok);
+    var hd={"Content-Type":"application/json"}; try{var pt=localStorage.getItem("kdmc_sso_token"); if(pt)hd.Authorization="Bearer "+pt;}catch(_){}
+    return fetch("/__sso/fbtoken",{method:"POST",credentials:"include",headers:hd,body:'{"scope":"cmc"}'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(j){ if(j&&j.ok&&j.id_token){_tok=String(j.id_token);return _tok;} return invTok(); })
+      .catch(function(){ return invTok(); });
   }
   function openBrief(){
     modal.style.display="flex";body.textContent="Chargement du brief…";meta.textContent="";

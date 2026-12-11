@@ -149,6 +149,7 @@
   "tests/depot-public.test.mjs",
   "tests/docs-fraicheur.test.mjs",
   "tests/export-public-propre.mjs",
+  "tests/fbtoken-vieux-jeton.test.mjs",
   "tests/generateurs-reproductibles.test.mjs",
   "tests/import-real-pdf.mjs",
   "tests/journal-domaine-apps.test.mjs",

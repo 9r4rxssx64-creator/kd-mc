@@ -1,5 +1,9 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.048 + light v1.177 : un vieux jeton de connexion ne casse plus la synchro — 11.12.2026
+- Cause trouvée par le Lenovo (pont 4455/4462) : depuis que Firebase « Anonyme » est éteint, la light (et le jeton de CMCteams) renvoyait un vieux `kdmc_sso_token` en « Bearer » au domaine → 401 → repli anonyme refusé → 13 lectures en erreur, 10 minutes de blocage, et un jeton invalide fermait même la session du domaine dans ce navigateur.
+- Correctif (`_fbAuth` de la light, `cmcFbDomaine` de CMCteams) : le domaine est d'abord interrogé AVEC LE COOKIE SEUL ; le jeton n'est envoyé que si le cookie ne suffit pas ; un jeton refusé (401/403) est retiré de l'appareil et jamais renvoyé. Les flèches ← de trois écrans admin passent de 30 à 44 px (Lenovo 4464).
+- Garde : `test:fbtoken-vieux-jeton` (14, vm, faux réseau, rouge sur l'ancien comportement : 8 OK · 4 échecs sous `SABOTAGE=1`, et sur l'ancien index.html) · `test:fbtoken-vieux-jeton-sabotage`. Leçon 1138.
 ## CMCteams v10.047 + light v1.176 : les plannings passés dans « Suivi congés & récup » (admin) — 11.12.2026
 - Kevin : « Je t'intégrerai les différents plannings passés aussi, à titre consultatif, pour les statistiques et le suivi des congés / RRT / récup / jours de convention ». pc-config (Lenovo) a lu tous les anciens PDF du Drive dans un seul fichier `historique-conges.json` (391 personnes, 56 mois, nov. 2020 → janv. 2027).
 - Dans le suivi admin : carte « 📂 Charger l'historique » (CMCteams ET light). Le fichier se choisit une fois ; il reste sur CET appareil seulement (IndexedDB), jamais envoyé ni publié ni dans le dépôt (santé des collègues). Un mois déjà dans l'app reste celui de l'app ; l'historique ne comble que les mois absents.

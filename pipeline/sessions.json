@@ -289,7 +289,7 @@
       "branche": "claude/verify-cmcteams-light-data-rzlvau",
       "sujet": "fidelite-pdf",
       "surfaces": [],
-      "etat": "Identités des chefs notées (bilan congés) ; plannings passés v10.047 en ligne, vérif Lenovo n° 4412 attendue",
+      "etat": "CMCteams v10.048 + light v1.177 : vieux jeton Bearer corrigé (cookie seul d'abord), flèches ← 44 px ; mesure réelle confiée à pc-config",
       "maj": "2026-12-11",
       "attend_kevin": null,
       "attend_session": "javis-bee : test:fiches-privees ROUGE 8 fois sur 12 sur main (mesuré 27.09) : « ce qu'un vieux téléphone republie est rangé au privé par l'appareil de l'admin » — il rend test:ci rouge pour tout le monde",

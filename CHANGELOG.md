@@ -1,5 +1,11 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.044 + light v1.173 : les CP / PRT / RRT écrits en ROUGE dans le PDF restent rouges — 11.12.2026
+- Kevin : « Toujours identique aux imports » (7 cases CP écrites en rouge dans le PDF de janvier 2027, perdues). Cause mesurée : le lecteur de PDF ne regardait la couleur que pour les cases AVEC une heure ; les codes d'absence (CP, PRT, RRT, CLM) perdaient leur encre rouge.
+- Corrigé : le lecteur lit aussi l'encre rouge des codes d'absence (jamais un fond « convention » pour eux) ; relu sur les 7 mois : janvier CP×7 · décembre CP×17 PRT×12 · novembre PRT×19 RRT×2 · octobre PRT×13 CLM×6 RRT×1 · septembre PRT×26 RRT×2 · août PRT×41 CP×29 · juillet PRT×22 RRT×1, chacun égal à un comptage indépendant du PDF ; 0 code de case changé. Light : une absence à encre rouge garde le fond de son code (rose pour CP…) et prend seulement l'écriture rouge.
+- Légende : CTTR = repos (Kevin 11.12 : « rouge cttr = repos »), code des anciens plannings 2020-2021, noté dans NOTES_USER, `codes-decoder` et `convention-sbm`.
+- Gardes : `test:cp-rouge` (lecteur + données + light, 17 contrôles) · `test:cp-rouge-sabotage` (2 cas rouges). Leçon 1133.
+
 ## CMCteams v10.043 + light v1.172 : en « Voir une personne », on choisit le mois — 10.12.2026
 - Kevin : « quand j'entre quelqu'un pour son planning, je veux aussi pouvoir choisir le mois, là ça bloque sur le mois en cours ». Cause mesurée en vrai Chromium : en vue-employé, l'accueil de la personne n'avait AUCUNE flèche de mois, et chaque changement d'onglet (accueil, départs, mon planning) remettait le mois à aujourd'hui (`sv()`).
 - Corrigé : une barre ‹ mois › + « 📍 Aujourd'hui » (boutons 44 px) sur l'accueil, Mon planning et Départs de la personne ; le mois choisi reste en changeant d'onglet ; la barre n'existe qu'en vue-employé. Light : « Ma vue » + choix du mois verrouillé par un test (aucun blocage reproduit, le comportement est figé).

@@ -189,7 +189,8 @@ Quinzaines prévues → prises (feuille), puis jours réels de CP, de récup (RR
 ## Identités à confirmer
 - Plusieurs personnes portent le même nom de famille (MORRA, MANFREDI, AGLIARDI, EL MISSOURI, BONO, DESSI, MALGHERINI) : la comparaison suit le nom exact lu dans le planning (colonne « nom lu » du détail).
 - Précisé par Kevin le 11.12.2026 : MORRA Patrick (MORRA P) est à la retraite · AGLIARDI Maximilien (‹employé›), EL MISSOURI Olivier (‹employé›), BONO Franck (‹employé›) et DESSI Fabrice (‹employé›) sont chefs américains · MALGHERINI (‹employé›) est à la retraite bientôt ou déjà (date non donnée) · « Manfred René » est à la formation (la feuille liste MANFREDI J et ‹employé› : l'initiale de René n'est pas donnée, rien n'est déduit).
-- Reste à préciser : la date de départ de ‹employé›, l'initiale de MANFREDI René, et les autres MORRA (MORRA C, ‹employé›) que les feuilles peuvent aussi citer.
+- Précisé par Kevin le 11.12.2026 (soir) : MORRA C (MORRA C) est à la retraite · MANFREDI Jean René (MANFREDI J) est à la retraite depuis qu'il n'est plus sur les plannings (remplace « à la formation » : la formation de déc. 2024 était un stage passé) · ‹employé› est une autre personne, non concernée.
+- Reste à préciser : la date de départ de ‹employé›, et ce que devient ‹employé› (non précisé).
 
 ## Sources
 - Photo de la feuille brouillon 2023-24 — 2023-08-24 (Drive : dossier « Congé taff », fichier 1BWlwd5YoYRTY5SyOC0FaFWgzy2ReXTWv)

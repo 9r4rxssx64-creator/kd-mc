@@ -162,9 +162,13 @@
     if (ETAT.tok && Date.now() < ETAT.tokExp - 60000) return Promise.resolve(ETAT.tok);
     var rt = lit('moncarnet.arbre.rt');
     function garder(id, exp, r) { ETAT.tok = id; ETAT.tokExp = Date.now() + (+exp || 3600) * 1000; if (r) ecrit('moncarnet.arbre.rt', r); return id; }
+    /* 11.12 : plus de compte invité (connexion Anonyme de Firebase éteinte) — le jeton du DOMAINE d'abord (session prouvée). */
     function creer() {
-      return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + FB_KEY, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true }) })
-        .then(function (r) { if (!r.ok) throw new Error('auth'); return r.json(); }).then(function (j) { return garder(j.idToken, j.expiresIn, j.refreshToken); });
+      var hd = { 'content-type': 'application/json' };
+      try { var pt = localStorage.getItem('kdmc_sso_token'); if (pt) hd.Authorization = 'Bearer ' + pt; } catch (e) { /* rien */ }
+      return fetch('/__sso/fbtoken', { method: 'POST', credentials: 'include', headers: hd, body: '{"scope":"cmc"}', cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('auth'); return r.json(); })
+        .then(function (j) { if (!j || !j.ok || !j.id_token) throw new Error('auth'); return garder(String(j.id_token), j.expires_in, ''); });
     }
     if (!rt) return creer();
     return fetch('https://securetoken.googleapis.com/v1/token?key=' + FB_KEY, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(rt) })

@@ -10,6 +10,8 @@
 
 import { makeChallenge, parseRegistration, verifyAssertion, b64uEnc, b64uDec } from './webauthn.js';
 import { mintShopsAdminIdToken, mintShopsIdToken, mintCmcIdToken } from './fb-token.js';
+/* 11.12 : la connexion Anonyme de Firebase est éteinte → Bee écrit dans l'arbre avec un jeton du DOMAINE (jamais un compte invité). */
+const jetonArbreDomaine = (env) => async () => { const x = await mintCmcIdToken(env, 'bee-arbre'); return x?.ok && x.id_token ? x.id_token : ''; };
 import { handleDm, cleDe as dmCleDe } from './mini-chat.js';
 import { handleCarnet } from './carnet.js';
 import { handleBoite, codeAttenteDeposer, inscriptionAdminDeposer, presenceBattre, INSCR_ADMIN_SCHEMA, FB_URL } from './boite.js';
@@ -5164,7 +5166,7 @@ async function diagBee(request, env, session) {
     let ch = null; try { ch = await arbreCodehash(env); } catch (_) { ch = null; }
     o.codehash = !!(ch && ARBRE_HEX64.test(String(ch).trim().toLowerCase()));
     if (o.codehash && o.seed && String(env && env.BEE_ARBRE_ECRIRE) !== '0') {
-      try { const cl = nuageArbre({ fetchFn: (u, i) => fetch(u, i), codehash: async () => ch }); await cl.lire(Object.keys(seed.persons)[0]); o.nuage = true; }
+      try { const cl = nuageArbre({ fetchFn: (u, i) => fetch(u, i), codehash: async () => ch, jetonFn: env?.FIREBASE_PRIVATE_KEY ? jetonArbreDomaine(env) : undefined }); await cl.lire(Object.keys(seed.persons)[0]); o.nuage = true; }
       catch (e) { o.nuage = false; o.erreur = 'le nuage dit : ' + String(e && e.message || e).slice(0, 70); }
     }
     return o;
@@ -5197,7 +5199,7 @@ function outilsBee(env, ctx) {
     /* JOURNAL DU DOMAINE (« qui a fait quoi ») : la ligne est classée au nom de la session prouvée (Kevin), jamais sans personne. */
     noter: async (ev, request) => { const qui = await personneDe(env, request); if (qui) await activite.noter(env, Object.assign({ uid: qui.uid, nom: qui.nom, appareil: appareilLabel(request.headers.get('user-agent') || '') }, ev)); },
     /* L'ARBRE, en écriture (BEE_ARBRE_ECRIRE = '0' coupe) : le nuage de l'arbre, joint avec l'empreinte du code famille lue chez le domaine (jamais écrite ni affichée). */
-    arbre: () => (String(env && env.BEE_ARBRE_ECRIRE) !== '0' && env && env.ACCOUNTS ? nuageArbre({ fetchFn: (u, o) => fetch(u, o), codehash: () => arbreCodehash(env) }) : null),
+    arbre: () => (String(env?.BEE_ARBRE_ECRIRE) !== '0' && env?.ACCOUNTS ? nuageArbre({ fetchFn: (u, o) => fetch(u, o), codehash: () => arbreCodehash(env), jetonFn: env?.FIREBASE_PRIVATE_KEY ? jetonArbreDomaine(env) : undefined }) : null),
     doublon: async (prenom, nom) => { try { return chercherDoublon((await arbreSeedOut(env)).seed, prenom, nom); } catch (_) { return ''; } },
     /* VOIR (lecture seule) : une PAGE du domaine, lue avec la session de Kevin. Jamais une porte (/__…), jamais hors du domaine. */
     voir: async (request, url) => {

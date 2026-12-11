@@ -81,6 +81,12 @@ export function nuage(o) {
   }
   async function jeton() {
     if (_jeton.v && now() < _jeton.exp) return _jeton.v;
+    /* 11.12 : connexion Anonyme de Firebase éteinte → jeton du DOMAINE fabriqué par le worker (o.jetonFn), jamais de compte invité. */
+    if (o.jetonFn) {
+      const t = await o.jetonFn();
+      if (!t) throw new Error('le nuage de l\'arbre refuse la connexion pour le moment');
+      _jeton = { v: t, exp: now() + 45 * 60000 }; return t;
+    }
     const r = await appel('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + FB_KEY, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true }) });
     const j = await r.json().catch(() => null);
     if (!r.ok || !j || !j.idToken) throw new Error('le nuage de l\'arbre refuse la connexion pour le moment');

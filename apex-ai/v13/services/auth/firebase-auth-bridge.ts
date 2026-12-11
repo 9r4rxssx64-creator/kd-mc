@@ -100,6 +100,28 @@ class FirebaseAuthBridge {
     if (Date.now() < this.anonNextTs) return '';
     if (this.anonInflight) return this.anonInflight;
     this.anonInflight = (async () => {
+      /* 11.12.2026 (Kevin : « aucun compte invité nulle part ») : d'abord le jeton du DOMAINE (POST /__sso/fbtoken, session prouvée,
+       * même origine) ; le compte invité (signUp) ne reste qu'en secours, tant que la connexion « Anonyme » de Firebase n'est pas éteinte.
+       * Le jeton du domaine est un vrai jeton authentifié (auth != null satisfait) : il occupe les mêmes champs que le repli. */
+      try {
+        const hd: Record<string, string> = { 'Content-Type': 'application/json' };
+        try { const pt = localStorage.getItem('kdmc_sso_token'); if (pt) hd['Authorization'] = `Bearer ${pt}`; } catch { /* ignore */ }
+        const rd = await fetch('/__sso/fbtoken', {
+          method: 'POST', credentials: 'include', headers: hd, body: JSON.stringify({ scope: 'cmc' }),
+          signal: AbortSignal.timeout(10_000),
+        });
+        const dd = rd.ok ? await rd.json().catch(() => null) as { ok?: boolean; id_token?: string; expires_in?: number | string } | null : null;
+        if (dd?.ok && dd.id_token) {
+          this.anonToken = String(dd.id_token);
+          this.anonExp = Date.now() + Math.max(60, (parseInt(String(dd.expires_in ?? '3600'), 10) || 3600) - 120) * 1000;
+          try {
+            localStorage.setItem(ANON_TOKEN_KEY, this.anonToken);
+            localStorage.setItem(ANON_EXP_KEY, String(this.anonExp));
+          } catch { /* ignore */ }
+          this.anonInflight = null; /* sortie anticipée : le `finally` du secours invité n'est pas atteint */
+          return this.anonToken;
+        }
+      } catch { /* domaine muet : secours invité ci-dessous */ }
       try {
         const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(FB_WEB_API_KEY)}`, {
           method: 'POST',

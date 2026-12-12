@@ -35,6 +35,7 @@
   "clayscore-extract-private.yml",
   "clayscore-verif-prix.yml",
   "cmc-runtime-audit.yml",
+  "coffre-arbre-elaguer-copies.yml",
   "coffre-arbre-migrer-r2.yml",
   "coffre-archiver-firebase.yml",
   "coffre-arme-sauvegarde.yml",

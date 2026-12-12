@@ -470,6 +470,7 @@
   "tests/verify-seed-emps-actifs.mjs",
   "tests/verify-seed-firebase-perime.mjs",
   "tests/verify-seed-remplace-import-perime.mjs",
+  "tests/verify-sonar-javis-bee.mjs",
   "tests/verify-studio-voix.mjs",
   "tests/verify-suivi-conges-historique-sabotage.mjs",
   "tests/verify-suivi-conges-historique.mjs",

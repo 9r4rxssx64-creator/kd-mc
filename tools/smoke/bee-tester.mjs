@@ -27,6 +27,8 @@ const val = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const APP = String(val('--app', 'arbre')).replace(/[^a-z0-9-]/gi, '') || 'arbre';
 const ATTEND = String(val('--attend', '')).replace(/[^a-z_]/g, '').slice(0, 24); /* type de carte que la réponse DOIT porter (preuve des outils de parité) */
 const QUESTION = String(val('--question', 'Quelle est la date d’aujourd’hui ? Réponds en une phrase.'));
+/* Sonar S5145 (journal) : une valeur venue du domaine n'entre dans le journal que comme ENTIER fini, jamais avec un saut de ligne. */
+const nombreSur = (v) => { const n = Number(v); return Number.isFinite(n) ? String(Math.trunc(n)).replace(/[^0-9-]/g, '') : '0'; };
 const annot = (niveau, titre, msg) => console.log(`::${niveau} title=${titre}::${String(msg).replace(/\n/g, ' · ')}`);
 
 const session = await passPortail(DOMAINE);
@@ -124,9 +126,9 @@ if (Array.isArray(q.j.outils_pourquoi)) {
 }
 console.log(`outils servis : ${outilsUtilises.length ? outilsUtilises.join(', ') : 'aucun'}`);
 const chat = cartes.find((c) => c && c.t === 'apex_chat');
-if (chat) console.log(`apex_chat : ${Array.isArray(chat.messages) ? chat.messages.length : 0} message(s) prêt(s) · rien n'est envoyé (Kevin touche pour valider)`);
+if (chat) console.log(`apex_chat : ${nombreSur(Array.isArray(chat.messages) ? chat.messages.length : 0)} message(s) prêt(s) · rien n'est envoyé (Kevin touche pour valider)`);
 const liste = cartes.find((c) => c && c.t === 'liste_comptes');
-if (liste) console.log(`liste_comptes : ${Array.isArray(liste.lignes) ? liste.lignes.length : 0} lignes · total ${Number(liste.total) || 0} · avec identifiant SBM ${Number(liste.avec_matricule) || 0}`);
+if (liste) console.log(`liste_comptes : ${nombreSur(Array.isArray(liste.lignes) ? liste.lignes.length : 0)} lignes · total ${nombreSur(liste.total)} · avec identifiant SBM ${nombreSur(liste.avec_matricule)}`);
 let attendOk = true;
 if (ATTEND) {
   attendOk = !!parType[ATTEND];

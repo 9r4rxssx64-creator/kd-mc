@@ -30,7 +30,7 @@ export async function lireDirect(url, f = fetch, ms = 9000) {
     }
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const ty = String(r.headers.get('content-type') || '');
-    if (ty && !/^text\/(html|plain)|application\/xhtml/i.test(ty)) throw new Error('type de page non lisible (' + ty.slice(0, 40) + ')');
+    if (ty && !/^(?:text\/(?:html|plain)|application\/xhtml)/i.test(ty)) throw new Error('type de page non lisible (' + ty.slice(0, 40) + ')');
     const brut = (await r.text()).slice(0, 200000);
     const txt = (/html/i.test(ty) || /<html|<body|<p[ >]/i.test(brut.slice(0, 2000)) ? texteDeHtml(brut) : brut.trim()).slice(0, 5000);
     if (!txt) throw new Error('page vide');

@@ -49,7 +49,7 @@
      ligne est passee. C'est exactement le defaut que j'ai mesure sur Lingua le meme
      jour (message m085 aux autres sessions) : je me l'applique a moi-meme.
      Une ligne, aucun effet visible. L'audit LIVE du domaine la lit tout seul. */
-  var JAVIS_VER = 'v1.42';
+  var JAVIS_VER = 'v1.43';
   try { window.JAVIS_VER = JAVIS_VER; } catch (e) {}
   /* d'où ce fichier vient : la mise à jour relit CETTE adresse pour savoir quelle Bee est servie (document.currentScript
      n'existe qu'au chargement du fichier, pas plus tard) */
@@ -1871,7 +1871,10 @@
       var cp = bouton('📋 Copier la liste');
       cp.addEventListener('click', function () {
         var txt = lg.map(function (x) { return x.nom + (x.mat ? '\t' + x.mat : ''); }).join('\n');
-        try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { fin.textContent = '✅ Liste copiée.'; }, function () { fin.textContent = 'Je n\'ai pas pu copier : sélectionne la liste à la main.'; }); } else fin.textContent = 'Je n\'ai pas pu copier : sélectionne la liste à la main.'; } catch (e) { fin.textContent = 'Je n\'ai pas pu copier.'; }
+        /* Sonar S4822 : la promesse n'est plus dans un try (un rejet ne passe pas par catch) ; une erreur synchrone devient un rejet traité par le 2e rappel. */
+        var copieOk = function () { fin.textContent = '✅ Liste copiée.'; };
+        var copieKo = function () { fin.textContent = 'Je n\'ai pas pu copier : sélectionne la liste à la main.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) { Promise.resolve().then(function () { return navigator.clipboard.writeText(txt); }).then(copieOk, copieKo); } else copieKo();
       });
       bs.appendChild(cp);
       carte.appendChild(bs); carte.appendChild(fin); list.appendChild(carte); list.scrollTop = list.scrollHeight; return;
@@ -1897,7 +1900,6 @@
         b.addEventListener('click', function () { try { var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.display = 'none'; document.body.appendChild(a); a.click(); document.body.removeChild(a); fin.textContent = 'Apex Chat s\'ouvre avec ton message : relis-le puis touche Envoyer.'; } catch (e) { fin.textContent = 'Je n\'ai pas pu ouvrir Apex Chat.'; } });
         bs.appendChild(b);
       });
-      if (t === null) { carte.appendChild(bs); carte.appendChild(fin); list.appendChild(carte); list.scrollTop = list.scrollHeight; return; }
     } else return;
     carte.appendChild(t); carte.appendChild(bs); carte.appendChild(fin); list.appendChild(carte); list.scrollTop = list.scrollHeight;
   }

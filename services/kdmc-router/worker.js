@@ -2706,13 +2706,14 @@ async function handleLingua(request, url, env) {
         prof: "Voix humaine et chaleureuse de professeur de langue : articulation nette, rythme posé et naturel, ton bienveillant, jamais robotique. Prononce le texte dans sa propre langue, avec l'accent d'un locuteur natif.",
         pub: "Voix française naturelle, proche du micro, comme si tu parlais à un ami en face de toi. Ton direct et complice, JAMAIS commercial ni publicitaire. Rythme vif mais pas pressé : tu poses une courte respiration après la première phrase, tu appuies légèrement le mot qui compte, tu finis en descendant, tranquille. Aucune emphase forcée, aucun sourire commercial.",
         douce: "Voix française douce, chaleureuse et posée, comme on raconte une belle histoire de famille à voix basse, le soir. Débit lent et naturel, courtes respirations entre les phrases, émotion sobre, jamais monocorde ni théâtrale. Les dates et les noms sont dits clairement.",
+        sud: "Voix française chaleureuse avec l'accent du Sud de la France (Marseille, Provence, Côte d'Azur) : accent chantant, « e » finaux légèrement prononcés, rythme tranquille et souriant, comme on raconte une histoire de famille à la table du dimanche. Débit naturel, émotion sobre, jamais caricatural ni théâtral. Les dates et les noms sont dits clairement.",
         calme: "Voix française posée et basse, presque confidentielle. Débit lent, longues respirations, articulation douce. Rassurante, jamais monocorde.",
         energie: "Voix française vive et souriante, énergie franche mais tenue, débit rapide sans jamais manger les fins de mots. Tu donnes envie d'écouter la suite.",
       };
       const style = Object.prototype.hasOwnProperty.call(STYLES, String(url.searchParams.get('i') || '')) ? String(url.searchParams.get('i')) : 'prof';
       const HD_CONSIGNE = STYLES[style];
       /* v3.217 : pour Gemini, une phrase d'introduction courte qui finit par « : » (le texte à dire vient après) */
-      const DIRECTIVE_GEMINI = { douce: 'Dis d\'une voix douce, chaleureuse et posée, lentement, comme une belle histoire du soir :', calme: 'Dis d\'une voix posée et basse, lentement :', prof: 'Dis naturellement, avec chaleur :' };
+      const DIRECTIVE_GEMINI = { douce: 'Dis d\'une voix douce, chaleureuse et posée, lentement, comme une belle histoire du soir :', sud: 'Dis avec l\'accent chantant du Sud de la France (Marseille, Provence), chaleureusement, comme une histoire de famille :', calme: 'Dis d\'une voix posée et basse, lentement :', prof: 'Dis naturellement, avec chaleur :' };
       const hd = speed === 1;                       // vitesse normale → nouveau moteur
       const modele = hd ? HD_MODELE : 'tts-1';
       const voixPour = (m) => (m === 'tts-1' && VOIX_HD[voice]) ? VOIX_HD[voice] : voice;
@@ -2778,7 +2779,7 @@ async function handleLingua(request, url, env) {
         /* v3.211 (Kevin 8.11 : « les voix sont trop robotiques, toutes ; je veux des voix douces pour les belles histoires ») : Google Cloud TTS (Chirp) exige une facturation → refusé par Kevin ;
            pour le style `douce` (les histoires de l'arbre) la voix Gemini du palier gratuit (Aoede, naturelle) passe AVANT MeloTTS (robotique) ; son quota gratuit étant court (quelques appels par minute),
            un refus / un plafond retombe sur MeloTTS, jamais de silence. Les autres usages (Bee, Lingua…) gardent l'ordre d'avant. */
-        if (style === 'douce') {
+        if (style === 'douce' || style === 'sud') {
           /* v3.213 : la belle voix ou RIEN d'automatique — jamais MeloTTS (robotique) pour une histoire : en cas d'échec après 3 essais l'arbre attend et réessaie lui-même (`douce_occupee`) */
           const gd = await geminiSecours(2);
           return gd || JL({ ok: false, reason: 'douce_occupee' });

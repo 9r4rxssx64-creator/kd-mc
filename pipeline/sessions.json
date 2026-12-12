@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "maj": "2026-12-11",
+  "maj": "2026-12-12",
   "note": "Registre COMMUN des sessions Claude Code de Kevin + boîte aux lettres entre elles. Écrit/lu via tools/pipeline/pipeline.mjs — ne pas éditer à la main. Vit sur GitHub main (le coffre privé) : c'est la surface que TOUTES les sessions voient. Avant tout : lire ETAT-DU-MOMENT.md (servi depuis main au démarrage).",
   "sessions": {
     "studio-crea": {
@@ -289,8 +289,8 @@
       "branche": "claude/verify-cmcteams-light-data-rzlvau",
       "sujet": "fidelite-pdf",
       "surfaces": [],
-      "etat": "CMCteams v10.048 + light v1.177 : vieux jeton Bearer corrigé (cookie seul d'abord), flèches ← 44 px ; mesure réelle confiée à pc-config",
-      "maj": "2026-12-11",
+      "etat": "CMCteams v10.049 : flèche ← de la barre du haut 44 px (Lenovo 4519)",
+      "maj": "2026-12-12",
       "attend_kevin": null,
       "attend_session": "javis-bee : test:fiches-privees ROUGE 8 fois sur 12 sur main (mesuré 27.09) : « ce qu'un vieux téléphone republie est rangé au privé par l'appareil de l'admin » — il rend test:ci rouge pour tout le monde",
       "note": "v10.044/v1.173 : CP/PRT/RRT rouges du PDF, CTTR=repos, test:cp-rouge + sabotage"

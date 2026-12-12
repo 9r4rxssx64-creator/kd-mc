@@ -1,5 +1,10 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.049 : la flèche ← de la barre du haut fait 44 px — 12.12.2026
+- Le Lenovo (pont 4519, dans la session admin de Kevin) a mesuré la flèche « Retour » de la barre du haut (bouton `goBack`) : 37×30 px, sous le minimum tactile de 44 px. Elle fait maintenant 44×44 px (CMCteams ; la light n'a pas cette barre). Aucune autre modification, aucune version de la light.
+- Mesuré aussi par le Lenovo : 15 requêtes firebase/fbtoken à l'ouverture de CMCteams v10.048, 0 refusée, 0 signUp ; historique toujours là (391 personnes, 56 mois).
+- Garde : `test:fbtoken-vieux-jeton` cas E (16 OK ; rouge sur l'ancien index.html).
+
 ## CMCteams v10.048 + light v1.177 : un vieux jeton de connexion ne casse plus la synchro — 11.12.2026
 - Cause trouvée par le Lenovo (pont 4455/4462) : depuis que Firebase « Anonyme » est éteint, la light (et le jeton de CMCteams) renvoyait un vieux `kdmc_sso_token` en « Bearer » au domaine → 401 → repli anonyme refusé → 13 lectures en erreur, 10 minutes de blocage, et un jeton invalide fermait même la session du domaine dans ce navigateur.
 - Correctif (`_fbAuth` de la light, `cmcFbDomaine` de CMCteams) : le domaine est d'abord interrogé AVEC LE COOKIE SEUL ; le jeton n'est envoyé que si le cookie ne suffit pas ; un jeton refusé (401/403) est retiré de l'appareil et jamais renvoyé. Les flèches ← de trois écrans admin passent de 30 à 44 px (Lenovo 4464).

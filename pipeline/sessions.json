@@ -289,7 +289,7 @@
       "branche": "claude/verify-cmcteams-light-data-rzlvau",
       "sujet": "fidelite-pdf",
       "surfaces": [],
-      "etat": "v10.050 : flèches ‹ › du mois à 44 px (Lenovo 4530), en cours de publication",
+      "etat": "CMCteams v10.051 : 4 petits boutons à 44 px (Lenovo 4541), attend vérif Lenovo",
       "maj": "2026-12-12",
       "attend_kevin": null,
       "attend_session": "javis-bee : test:fiches-privees ROUGE 8 fois sur 12 sur main (mesuré 27.09) : « ce qu'un vieux téléphone republie est rangé au privé par l'appareil de l'admin » — il rend test:ci rouge pour tout le monde",

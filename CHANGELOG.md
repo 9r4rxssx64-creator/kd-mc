@@ -3,6 +3,10 @@
 ## Bee v1.43 : cinq défauts de qualité de code corrigés (Sonar) — 12.12.2026
 - Pont 3500 / 3512 / 4034 : SonarCloud signalait des lignes de Bee. Widget (3 copies identiques) : test inutile « t === null » retiré, copie de la liste sans promesse dans un `try`. Routeur : `lire-page-direct.js` (regex groupée), `bee-agir.js` (clé `nom` en double retirée). Robot d'essai `bee-tester` : valeurs du domaine journalisées comme entiers seulement. `sonar-project.properties` : les pages d'essai du moteur de recherche ne sont plus analysées comme du code.
 - Aucun changement visible pour Kevin. Garde : `test:sonar-javis-bee` (16 contrôles, rouge sous `SABOTAGE=1`, dans `test:ci`).
+## CMCteams v10.051 : quatre petits boutons passent à 44 px — 12.12.2026
+- Le Lenovo (pont 4541, session admin de Kevin, cadre 375 px) a confirmé les flèches du mois à 44×44 (v10.050) et relevé quatre boutons encore trop petits : l'export CSV du planning (38×48), l'impression du planning (26×48), le bouton 🔄 « Re-vérifier » de l'écran de vérification (21×48) et les boutons d'action des rapports d'agents de l'accueil (le « Voir planning », 110×25). La règle CSS des flèches est élargie à ces boutons (44 px mini) ; pour gagner la place (plafond mono-fichier jamais relevé), un long commentaire de code mort a été raccourci : index.html 3 387 312 octets (plafond 3 387 468).
+- Aucune donnée touchée ; la light n'a pas ces boutons. Garde : `test:fbtoken-vieux-jeton` cas G (26 OK ; 6 échecs sur l'ancien index.html).
+
 ## CMCteams v10.050 : les flèches ‹ › du mois font 44 px de large — 12.12.2026
 - Le Lenovo (pont 4530, session admin de Kevin) a confirmé la flèche du haut à 44×44 (v10.049) et mesuré en plus la flèche ‹ du Planning équipe : 34×48 px (trop étroite). Une seule règle CSS (`button[onclick="prevM()"],button[onclick="nextM()"]`, 44 px minimum) couvre les 20 boutons ‹ › du mois de CMCteams (+84 octets). La light n'a pas ces boutons : aucune version.
 - Garde : `test:fbtoken-vieux-jeton` cas F (19 OK ; rouge sur l'ancien index.html).

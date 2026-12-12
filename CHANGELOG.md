@@ -1,5 +1,9 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.050 : les flèches ‹ › du mois font 44 px de large — 12.12.2026
+- Le Lenovo (pont 4530, session admin de Kevin) a confirmé la flèche du haut à 44×44 (v10.049) et mesuré en plus la flèche ‹ du Planning équipe : 34×48 px (trop étroite). Une seule règle CSS (`button[onclick="prevM()"],button[onclick="nextM()"]`, 44 px minimum) couvre les 20 boutons ‹ › du mois de CMCteams (+84 octets). La light n'a pas ces boutons : aucune version.
+- Garde : `test:fbtoken-vieux-jeton` cas F (19 OK ; rouge sur l'ancien index.html).
+
 ## CMCteams v10.049 : la flèche ← de la barre du haut fait 44 px — 12.12.2026
 - Le Lenovo (pont 4519, dans la session admin de Kevin) a mesuré la flèche « Retour » de la barre du haut (bouton `goBack`) : 37×30 px, sous le minimum tactile de 44 px. Elle fait maintenant 44×44 px (CMCteams ; la light n'a pas cette barre). Aucune autre modification, aucune version de la light.
 - Mesuré aussi par le Lenovo : 15 requêtes firebase/fbtoken à l'ouverture de CMCteams v10.048, 0 refusée, 0 signUp ; historique toujours là (391 personnes, 56 mois).

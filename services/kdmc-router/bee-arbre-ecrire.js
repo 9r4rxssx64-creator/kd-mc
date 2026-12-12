@@ -58,7 +58,7 @@ export function listeInfos(l) {
 /* ───────────────────────── le nuage (Firebase REST) ───────────────────────── */
 /** `o` : { fetchFn, codehash: async () → 64 hex, now: () → ms }. Rend les opérations de lecture / écriture, toutes bornées dans le temps. */
 /* ───────── l'historique d'une fiche : libellés et résumés (jamais une valeur privée) ───────── */
-const LIBELLES_HISTO = { naissance: 'naissance', deces: 'décès', metier: 'métier', sexe: 'sexe', vivant: 'vivant', infos: 'informations', comments: 'commentaire', pere: 'père', mere: 'mère', conjoints: 'conjoint(s)', notes: 'notes' };
+const LIBELLES_HISTO = { prenom: 'prénom', nom: 'nom', naissance: 'naissance', deces: 'décès', metier: 'métier', sexe: 'sexe', vivant: 'vivant', infos: 'informations', comments: 'commentaire', pere: 'père', mere: 'mère', conjoints: 'conjoint(s)', notes: 'notes' };
 const libelleChamp = (k) => LIBELLES_HISTO[k] || String(k).slice(0, 30);
 const parLisible = (par) => (par === 'bee' || !par ? 'Kevin (via Bee ou Apex AI, ✅)' : String(par).slice(0, 60));
 function resumeChamp(k, v, avant, ancien) {
@@ -220,6 +220,22 @@ export function preparerChamp(avant, c) {
   const nom = nomDe(avant);
   return { patch, phrase: (rempli ? 'REMPLACER ' + libChamp[champ] + ' de ' + nom + ' : « ' + actuel + ' » → « ' + valeur + ' » (l\'ancienne valeur reste dans le tiroir de sauvegarde).' : 'RENSEIGNER ' + libChamp[champ] + ' de ' + nom + ' : « ' + valeur + ' ».') + (patch.vivant === false && avant.vivant !== false ? ' (La fiche passe en « décédé(e) ».)' : '') };
 }
+/** RENOMMER (tâche 144, Kevin 12.12) : le prénom et/ou le nom changent ; l'ANCIEN nom est gardé dans les infos de la fiche (« Ancien nom »), jamais perdu. */
+export function preparerRenommer(avant, c) {
+  const prenom = propre(c.prenom, 40), nom = propre(c.nom, 60);
+  if (!prenom && !nom) return { erreur: 'Il manque le nouveau prénom ou le nouveau nom.' };
+  const nouveauPrenom = prenom || String(avant.prenom || ''), nouveauNom = nom || String(avant.nom || '');
+  const ancien = nomDe(avant), nouveau = nomDe({ prenom: nouveauPrenom, nom: nouveauNom });
+  if (ancien === nouveau) return { erreur: 'La fiche s\'appelle déjà « ' + ancien + ' ».' };
+  if (!nouveauPrenom && !nouveauNom) return { erreur: 'Une fiche ne peut pas rester sans nom.' };
+  const patch = {};
+  if (nouveauPrenom !== String(avant.prenom || '')) patch.prenom = nouveauPrenom;
+  if (nouveauNom !== String(avant.nom || '')) patch.nom = nouveauNom;
+  const info = { type: 'Autre', libelle: 'Ancien nom', valeur: ancien, par: 'Kevin (via Bee)', le: Date.now() };
+  const existantes = listeInfos(avant.infos);
+  if (!existantes.some((x) => cleInfo(x) === cleInfo(info))) patch.infos = existantes.concat([info]);
+  return { patch, phrase: 'RENOMMER : « ' + ancien + ' » devient « ' + nouveau + ' ». L\'ancien nom reste dans la fiche (infos › « Ancien nom »), rien n\'est supprimé.' };
+}
 export function preparerCommentaire(avant, c) {
   const texte = propre(c.texte, 600); if (!texte) return { erreur: 'Il manque le texte du commentaire.' };
   const l = Array.isArray(avant.comments) ? avant.comments : (avant.comments && typeof avant.comments === 'object' ? Object.keys(avant.comments).map((k) => avant.comments[k]) : []);
@@ -297,6 +313,14 @@ export const ACTIONS_ARBRE = {
     async enrichir(c, ctx) { const f = await fiche(ctx, c.id); if (f.erreur) return f; const r = preparerCommentaire(f.p, c); return r.erreur ? r : { champs: Object.assign({}, c, { phrase: r.phrase }) }; },
     resume: (c) => c.phrase,
     async executer(env, c, o) { return ecrire(o, c, preparerCommentaire); },
+  },
+  arbre_renommer: {
+    titre: 'Renommer une fiche de l\'arbre', icone: '🏷️', risque: 'moyen',
+    aide: 'champs : id (identifiant de la fiche, donné par l\'outil arbre), prenom et/ou nom = le NOUVEAU prénom / nom (l\'ancien nom est gardé dans les infos de la fiche)',
+    valider(c) { return RE_ID.test(idDe(c)) ? { champs: { id: idDe(c), prenom: propre(c.prenom, 40), nom: propre(c.nom, 60) } } : { erreur: 'Il manque l\'identifiant de la fiche : cherche la personne avec l\'outil arbre.' }; },
+    async enrichir(c, ctx) { const f = await fiche(ctx, c.id); if (f.erreur) return f; const r = preparerRenommer(f.p, c); return r.erreur ? r : { champs: Object.assign({}, c, { phrase: r.phrase }) }; },
+    resume: (c) => c.phrase,
+    async executer(env, c, o) { return ecrire(o, c, preparerRenommer); },
   },
   arbre_lien: {
     titre: 'Relier ou créer un proche dans l\'arbre', icone: '🔗', risque: 'moyen',
@@ -382,6 +406,6 @@ export const DEFINITIONS_ARBRE_ECRIRE = [
   { name: 'arbre_bilan', description: 'Le bilan de l\'ARBRE DE FAMILLE : combien de fiches sans date de naissance, sans parents, sans sexe, sans métier, décédés sans date, noms en double, couples à sens unique — avec des exemples et leur identifiant. À utiliser pour « qu\'est-ce qui manque dans l\'arbre ? », « arrange l\'arbre », « range les fiches ».',
     parameters: { type: 'object', properties: { critere: { type: 'string', description: 'facultatif : date de naissance, parents, sexe, décès, métier, doublons, couples' } }, required: [] } },
 ];
-export const REGLES_ARBRE_ECRIRE = ' Tu peux MODIFIER l\'arbre, avec le bouton ✅ de Kevin : arbre_info (ajouter un téléphone, un e-mail, une adresse… à une fiche), arbre_champ (renseigner une date, un lieu, un métier, le sexe ; remplacer une valeur déjà là SEULEMENT si Kevin dit « remplace »), arbre_commentaire, arbre_lien (relier deux personnes ou en créer une : père, mère, conjoint, enfant). '
+export const REGLES_ARBRE_ECRIRE = ' Tu peux MODIFIER l\'arbre, avec le bouton ✅ de Kevin : arbre_info (ajouter un téléphone, un e-mail, une adresse… à une fiche), arbre_champ (renseigner une date, un lieu, un métier, le sexe ; remplacer une valeur déjà là SEULEMENT si Kevin dit « remplace »), arbre_commentaire, arbre_renommer (changer le prénom ou le nom d\'une fiche : l\'ancien nom reste dans la fiche), arbre_lien (relier deux personnes ou en créer une : père, mère, conjoint, enfant). '
   + 'Procède ainsi : 1) cherche la personne avec l\'outil arbre pour avoir son identifiant (jamais deviné) ; 2) appelle proposer_action ; 3) dis « j\'ai préparé… confirme avec le bouton ». Tu ne supprimes JAMAIS une fiche, une info ni un lien : tu ajoutes et tu complètes ; une copie de sauvegarde est faite avant chaque écriture. '
   + 'Pour « arranger » ou « ranger », commence par arbre_bilan (ce qui manque, les doublons), puis propose les corrections UNE PAR UNE, en demandant à Kevin quand une info n\'est pas dans l\'arbre ; ne devine jamais une date, un lieu ou un lien de parenté : une valeur vient de Kevin ou d\'un document, jamais de toi.';

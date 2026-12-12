@@ -15,7 +15,7 @@ describe('lireProposition', () => {
     ['action hors liste', { ...PROP, action: 'bot_kill' }], ['action de risque', { ...PROP, action: 'compte_creer' }], ['jeton mal formé', { ...PROP, jeton: 'v1.x.y' }], ['jeton sans signature', { ...PROP, jeton: 'v1.' + 'a'.repeat(40) + '.zz' }], ['résumé vide', { ...PROP, resume: '  ' }],
   ])('refuse : %s', (_n, p) => { expect(lireProposition({ ok: true, proposition: p })).toBeNull(); });
   it('refus ou illisible → null', () => { expect(lireProposition({ ok: false })).toBeNull(); expect(lireProposition(null)).toBeNull(); expect(lireProposition('x')).toBeNull(); });
-  it('les 5 actions ouvertes = celles du domaine', () => { expect([...ACTIONS_OUVERTES]).toEqual(['arbre_info', 'arbre_champ', 'arbre_commentaire', 'arbre_lien', 'message_direct']); expect(JETON.test(JET)).toBe(true); });
+  it('les 6 actions ouvertes = celles du domaine', () => { expect([...ACTIONS_OUVERTES]).toEqual(['arbre_info', 'arbre_champ', 'arbre_commentaire', 'arbre_renommer', 'arbre_lien', 'message_direct']); expect(JETON.test(JET)).toBe(true); });
 });
 
 describe('proposerAuDomaine / confirmerAuDomaine', () => {

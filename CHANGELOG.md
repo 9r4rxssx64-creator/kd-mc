@@ -1,5 +1,9 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Bee : renommer une fiche de l'arbre derrière ✅ (`arbre_renommer`), Bee ET Apex AI — 12.12.2026
+- Tâche 144 (2) d'arbre-cloud : Kevin dit « renomme X en Y » → carte ✅ / ✖ ; le domaine écrit seulement le prénom et/ou le nom qui change, **garde l'ancien nom** dans la fiche (infos › « Ancien nom »), copie de sécurité avant, relecture après, rien n'est supprimé. Même mécanique que les 4 autres écritures de l'arbre (`bee-arbre-ecrire.js`).
+- Parité (règle du 18.11) : le même outil est porté dans Apex AI (`admin-tools.ts`, `apex-tools-dispatch.ts`, `proposer-action.ts`) et ouvert par la porte `/__admin/proposer` (liste blanche : 6 actions). Preuve réelle sur écran : à venir (mission au Lenovo, jamais Confirmer).
+- Gardes : `test:bee-arbre-ecrire` 94 ✓ (6 cas neufs, rouge sans la conservation de l'ancien nom), `test:proposer-admin` 13, `test:bee-droits` 69 (catalogue 28 → 29), Apex `parite-bee-apex-ai` (rouge sans l'outil), `proposer-action` 16.
 ## Bee v1.43 : cinq défauts de qualité de code corrigés (Sonar) — 12.12.2026
 - Pont 3500 / 3512 / 4034 : SonarCloud signalait des lignes de Bee. Widget (3 copies identiques) : test inutile « t === null » retiré, copie de la liste sans promesse dans un `try`. Routeur : `lire-page-direct.js` (regex groupée), `bee-agir.js` (clé `nom` en double retirée). Robot d'essai `bee-tester` : valeurs du domaine journalisées comme entiers seulement. `sonar-project.properties` : les pages d'essai du moteur de recherche ne sont plus analysées comme du code.
 - Aucun changement visible pour Kevin. Garde : `test:sonar-javis-bee` (16 contrôles, rouge sous `SABOTAGE=1`, dans `test:ci`).

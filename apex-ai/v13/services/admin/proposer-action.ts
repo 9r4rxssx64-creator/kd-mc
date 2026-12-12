@@ -11,7 +11,7 @@ import { escapeHtml } from '../../core/escape-html.js';
 
 export const PORTE_PROPOSER = '/__admin/proposer';
 export const PORTE_AGIR = '/__javis/agir';
-export const ACTIONS_OUVERTES = ['arbre_info', 'arbre_champ', 'arbre_commentaire', 'arbre_lien', 'message_direct'] as const;
+export const ACTIONS_OUVERTES = ['arbre_info', 'arbre_champ', 'arbre_commentaire', 'arbre_renommer', 'arbre_lien', 'message_direct'] as const;
 export type ActionOuverte = (typeof ACTIONS_OUVERTES)[number];
 export const JETON = /^v1\.[A-Za-z0-9_-]{10,4000}\.[0-9a-f]{64}$/;
 

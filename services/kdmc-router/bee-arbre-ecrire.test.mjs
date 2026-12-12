@@ -13,7 +13,7 @@
 import { createHash, createHmac } from 'node:crypto';
 import mod from './worker.js';
 import {
-  FB, FB_KEY, TYPES_INFO, CHAMPS, GARDES_MAX, nuage, canon, cleInfo, listeInfos, trouverPertes, preparerInfo, preparerChamp, preparerCommentaire, preparerLien,
+  FB, FB_KEY, TYPES_INFO, CHAMPS, GARDES_MAX, nuage, canon, cleInfo, listeInfos, trouverPertes, preparerInfo, preparerChamp, preparerCommentaire, preparerLien, preparerRenommer,
   ACTIONS_ARBRE, NOMS_ACTIONS_ARBRE, auditerSeed, chercherDoublon, outilsBilan, REGLES_ARBRE_ECRIRE,
 } from './bee-arbre-ecrire.js';
 import { CATALOGUE, REGLES_AGIR } from './bee-agir.js';
@@ -63,7 +63,16 @@ ok(/déjà dans l'arbre/.test(preparerLien(ZELIE, 'p1', { lien: 'enfant', prenom
 ok(trouverPertes(ZELIE, Object.assign({}, ZELIE, { prenom: '' })).length === 1 && trouverPertes(ZELIE, Object.assign({}, ZELIE, { comments: [] })).some((x) => /comments/.test(x)) && trouverPertes(ZELIE, Object.assign({}, ZELIE, { infos: [] })).some((x) => /infos/.test(x)), '1w. le contrôle des pertes voit un nom effacé, des commentaires et des infos disparus');
 ok(trouverPertes(ZELIE, Object.assign({}, ZELIE, preparerInfo(ZELIE, { type: 'Loisir', valeur: 'tennis' }).patch)).length === 0 && trouverPertes(ZELIE, Object.assign({}, ZELIE, { metier: 'coiffeuse' })).length === 0, '1x. ajouter ou remplacer une valeur n\'est PAS une perte');
 ok(JSON.stringify(canon({ b: 1, a: { d: [], c: null, e: 2 } })) === '{"a":{"e":2},"b":1}', '1y. canon : clés rangées, null et tableaux vides ignorés (comme Firebase)');
-ok(Object.keys(ACTIONS_ARBRE).join() === 'arbre_info,arbre_champ,arbre_commentaire,arbre_lien' && NOMS_ACTIONS_ARBRE.every((n) => CATALOGUE[n]), '1z. les 4 actions de l\'arbre sont dans la liste blanche de Bee (rien d\'autre, pas de suppression)');
+ok(Object.keys(ACTIONS_ARBRE).join() === 'arbre_info,arbre_champ,arbre_commentaire,arbre_renommer,arbre_lien' && NOMS_ACTIONS_ARBRE.every((n) => CATALOGUE[n]), '1z. les 5 actions de l\'arbre sont dans la liste blanche de Bee (rien d\'autre, pas de suppression)');
+/* 1za. RENOMMER (tâche 144, 12.12) : l'ancien nom est GARDÉ dans la fiche, rien ne disparaît, jamais deux fois la même info */
+{ const r = preparerRenommer(ZELIE, { nom: 'TESTARD-LEROY' });
+  ok(r.patch && r.patch.nom === 'TESTARD-LEROY' && !('prenom' in r.patch), '1za. renommer : seul le champ changé est écrit');
+  ok(r.patch.infos.length === 2 && r.patch.infos[0].valeur === '06 11 22 33 44' && r.patch.infos[1].libelle === 'Ancien nom' && r.patch.infos[1].valeur === 'Zélie TESTARD' && r.patch.infos[1].par === 'Kevin (via Bee)', '1zb. l\'ANCIEN nom est gardé dans les infos, les infos déjà là restent');
+  ok(/RENOMMER : « Zélie TESTARD » devient « Zélie TESTARD-LEROY »/.test(r.phrase) && /rien n'est supprimé/.test(r.phrase), '1zc. la carte lue par Kevin porte l\'ancien ET le nouveau nom');
+  ok(trouverPertes(ZELIE, Object.assign({}, ZELIE, r.patch)).length === 0, '1zd. renommer n\'est PAS une perte (le contrôle des pertes laisse passer)'); }
+{ const deja = Object.assign({}, ZELIE, { infos: ZELIE.infos.concat([{ type: 'Autre', libelle: 'Ancien nom', valeur: 'Zélie TESTARD' }]) });
+  ok(!('infos' in preparerRenommer(deja, { prenom: 'Zélia' }).patch), '1ze. l\'ancien nom déjà noté n\'est pas noté deux fois'); }
+ok(/déjà/.test(preparerRenommer(ZELIE, { prenom: 'Zélie', nom: 'TESTARD' }).erreur) && /nouveau prénom ou le nouveau nom/.test(preparerRenommer(ZELIE, { prenom: '<>' }).erreur), '1zf. même nom, ou nom vide / fait de balises : refusés, rien à écrire');
 ok(!NOMS_ACTIONS_ARBRE.some((n) => /suppr|efface|delete|fusion/i.test(n)) && !/supprime la fiche|fusionne/i.test(REGLES_ARBRE_ECRIRE.replace(/ne supprimes JAMAIS/, '')), '1zz. aucune action de suppression ni de fusion n\'existe');
 
 /* ───────── 2. le nuage, avec un faux Firebase fidèle ───────── */

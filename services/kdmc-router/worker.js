@@ -5148,7 +5148,7 @@ let _fbJeton = { v: '', exp: 0 };
      et seulement celles de cette liste blanche. */
 /* 16.10 (Kevin : « il doit pouvoir tout faire… » ; réponses à un choix : lire plus, gérer les comptes, régler le robot ; le reste RESTE FERMÉ) — voir bee-droits-plus.js */
 /* Les actions que Bee PROPOSE et qu'Apex AI peut aussi proposer (parité, 21.11) : liste blanche ; ajouter une action = ajouter une ligne ET son test. */
-const ACTIONS_APEX_AI = ['arbre_info', 'arbre_champ', 'arbre_commentaire', 'arbre_lien', 'message_direct'];
+const ACTIONS_APEX_AI = ['arbre_info', 'arbre_champ', 'arbre_commentaire', 'arbre_renommer', 'arbre_lien', 'message_direct'];
 const PORTES_BEE = ['/__boite/admin', '/__boite/admin/lu', '/__boite/admin/repondre', '/__bot/kill', '/__bot/start', '/__bot/status',
   '/__admin/apps-fermees', '/__admin/acces', '/__admin/acces-lot', '/__admin/accounts', '/__admin/audit', '/__admin/code', '/__admin/revoke',
   '/__admin/compte-ouvrir', '/__admin/compte-supprimer', '/__admin/bannis', '/__admin/debannir', '/__admin/attendus', '/__demandes',
@@ -5678,10 +5678,10 @@ async function handleAdmin(request, url, env, ctx) {   // ctx : la route /__admi
     const io = intentionOuvrir(q, new Set(Object.keys(ROUTES)), APPS);
     return io ? J({ ok: true, url: io.url, libelle: io.libelle, texte: io.texte }) : J({ ok: false, reason: 'pas_une_ouverture' });
   }
-  /* PROPOSER UNE ACTION POUR APEX AI (parité Bee, javis-bee 3016 / 3031 : arbre_info, arbre_champ, arbre_commentaire, arbre_lien, message_direct) — Kevin seul (session admin prouvée) :
+  /* PROPOSER UNE ACTION POUR APEX AI (parité Bee, javis-bee 3016 / 3031 : arbre_info, arbre_champ, arbre_commentaire, arbre_renommer, arbre_lien, message_direct) — Kevin seul (session admin prouvée) :
      POST { action, personne?, personne2?, …champs } → { ok:true, proposition:{ action, titre, icone, risque, resume, jeton } } : EXACTEMENT la proposition signée de Bee (`proposer` de bee-agir.js :
      champs contrôlés, résumé FABRIQUÉ par le domaine, signature 5 min, une seule fois). RIEN n'est écrit ici : la page montre la carte ✅ / ✖, et seul `POST /__javis/agir` (session admin, origine du domaine,
-     confirme:true, signature) exécute — même porte que Bee. Liste blanche : ces 5 actions seulement. `personne` / `personne2` (arbre) : le domaine trouve la fiche (une seule correspondance exigée), l'IA ne voit jamais l'identifiant. */
+     confirme:true, signature) exécute — même porte que Bee. Liste blanche : ces 6 actions seulement. `personne` / `personne2` (arbre) : le domaine trouve la fiche (une seule correspondance exigée), l'IA ne voit jamais l'identifiant. */
   if (path === '/__admin/proposer' && request.method === 'POST') {
     const ob = outilsBee(env, ctx);
     if (!(await ob.qui(request))) return J({ ok: false, reason: 'kevin_seulement' }, undefined, 403);

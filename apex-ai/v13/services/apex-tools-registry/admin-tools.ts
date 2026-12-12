@@ -29,6 +29,13 @@ export const ADMIN_TOOLS: readonly ApexTool[] = [
     impactLevel: 'A',
   },
   {
+    name: 'arbre_renommer',
+    description: 'PROPOSE de renommer une fiche de l\'arbre (nouveau prénom et/ou nouveau nom). Tu ne fais RIEN : carte ✅ Confirmer à Kevin ; l\'ancien nom reste dans la fiche (« Ancien nom »), rien n\'est supprimé.',
+    inputSchema: { type: 'object', properties: { personne: { type: 'string', description: 'prénom ET nom ACTUELS de la fiche' }, prenom: { type: 'string', description: 'le nouveau prénom (40 signes au plus)' }, nom: { type: 'string', description: 'le nouveau nom (60 signes au plus)' } }, required: ['personne', 'prenom', 'nom'] },
+    minTier: 'admin',
+    impactLevel: 'A',
+  },
+  {
     name: 'arbre_lien',
     description: 'PROPOSE de relier deux personnes de l\'arbre (père, mère, conjoint, enfant) ou de CRÉER un proche. Tu ne fais RIEN : carte ✅ Confirmer à Kevin.',
     inputSchema: { type: 'object', properties: { personne: { type: 'string', description: 'prénom ET nom de la fiche de départ' }, lien: { type: 'string', enum: ['pere', 'mere', 'conjoint', 'enfant'] }, personne2: { type: 'string', description: 'une fiche EXISTANTE à relier (prénom ET nom)' }, prenom: { type: 'string', description: 'pour CRÉER la personne : son prénom' }, nom: { type: 'string', description: 'pour CRÉER la personne : son nom' }, sexe: { type: 'string' }, naissance_date: { type: 'string' } }, required: ['personne', 'lien'] },

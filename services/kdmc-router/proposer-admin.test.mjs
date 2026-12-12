@@ -14,7 +14,7 @@ ok(!/jeton|v1\./.test(txt), '2. aucune proposition ni signature dans le refus');
 const src = readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
 const m = /const ACTIONS_APEX_AI = \[([^\]]*)\]/.exec(src);
 const liste = m ? m[1].split(',').map((x) => x.trim().replace(/'/g, '')).filter(Boolean) : [];
-ok(liste.join() === 'arbre_info,arbre_champ,arbre_commentaire,arbre_lien,message_direct', '3. liste blanche = les 5 actions du garde de parité, rien d\'autre', liste);
+ok(liste.join() === 'arbre_info,arbre_champ,arbre_commentaire,arbre_renommer,arbre_lien,message_direct', '3. liste blanche = les 6 actions du garde de parité, rien d\'autre', liste);
 ok(liste.every((a) => ACTIONS.includes(a) && CATALOGUE[a]), '4. chacune existe dans le catalogue de Bee (même définition, mêmes champs, même résumé fabriqué par le domaine)');
 ok(!liste.some((a) => /bot_|compte_|code|bannir|supprimer|mail/.test(a)), '5. aucune action à risque (robot, comptes, code, bannissement, mail) n\'est ouverte par cette porte');
 const bloc = src.slice(src.indexOf("path === '/__admin/proposer'"), src.indexOf("path === '/__admin/ecrire-apex-chat'"));

@@ -400,6 +400,7 @@ class ApexToolsDispatcher {
       case 'arbre_info':
       case 'arbre_champ':
       case 'arbre_commentaire':
+      case 'arbre_renommer':
       case 'arbre_lien':
       case 'message_direct': {
         /* Parité Bee (Kevin 18.11) : l'IA PROPOSE, le domaine fabrique le résumé, Kevin touche ✅ ; seul /__javis/agir exécute. */

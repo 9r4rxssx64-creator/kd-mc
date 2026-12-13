@@ -74,6 +74,16 @@
             "statusMessage": "État du moment (depuis main)…"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/carte-graphify.sh",
+            "timeout": 10,
+            "statusMessage": "Carte du code (en arrière-plan)…"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [

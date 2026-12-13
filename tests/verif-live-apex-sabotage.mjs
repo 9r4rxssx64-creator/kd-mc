@@ -7,6 +7,8 @@
  *   SABOTAGE=chevauche → C (l'étiquette de version est posée PAR-DESSUS le menu ☰) rouge
  *   SABOTAGE=cle       → E (« Test » répond une erreur sans IA gratuite) rouge
  *   SABOTAGE=bulle     → D (bulle orange « Cloudflare ralenti ») rouge
+ *   SABOTAGE=ecrire    → F2 (« écris à <compte de test> sur Apex Chat » : aucun bouton, nom inconnu) rouge
+ *   SABOTAGE=nodelete  → F4 (le compte de test n'est pas supprimé) rouge
  * Sans sabotage, le robot doit rester vert (c'est test:verif-live-apex-robot, lancé à part).
  *
  * npm run test:verif-live-apex-robot-sabotage
@@ -36,6 +38,14 @@ dis(/❌ « Test »/.test(b.out), 'SABOTAGE=cle → le contrôle E (« Test » �
 const c = robot({ SABOTAGE: 'bulle' });
 dis(c.code === 1, `SABOTAGE=bulle (bulle Cloudflare affichée) → le robot sort en échec (code ${c.code})`);
 dis(/❌ aucune bulle orange/.test(c.out), 'SABOTAGE=bulle → le contrôle D (pas de bulle orange) rougit');
+
+const d = robot({ SABOTAGE: 'ecrire' });
+dis(d.code === 1, `SABOTAGE=ecrire (nom inconnu) → le robot sort en échec (code ${d.code})`);
+dis(/❌ F2\./.test(d.out), 'SABOTAGE=ecrire → le contrôle F2 (bouton « Écrire à » vers Apex Chat) rougit');
+
+const e = robot({ SABOTAGE: 'nodelete' });
+dis(e.code === 1, `SABOTAGE=nodelete (compte non supprimé) → le robot sort en échec (code ${e.code})`);
+dis(/❌ F4\./.test(e.out), 'SABOTAGE=nodelete → le contrôle F4 (compte de test supprimé puis relu) rougit');
 
 console.log(`\n${ok} ✅ / ${ko} ❌\n`);
 process.exit(ko ? 1 : 0);

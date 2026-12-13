@@ -6514,7 +6514,7 @@ async function iaTick(env, ctx, origine, force) {
   if ((!prop || !prop.ok) && env.AI && typeof env.AI.run === 'function') {
     try {
       const r3 = await Promise.race([
-        env.AI.run(IA_CONTRE_AVIS_MODELE, { instructions: system, input: prompt, reasoning: { effort: 'medium' } }),
+        workersAiRun(env, IA_CONTRE_AVIS_MODELE, { instructions: system, input: prompt, reasoning: { effort: 'medium' } }),   // 12.12 : sous le plafond journalier (avant : appel direct, hors compteur)
         new Promise((_, rej) => setTimeout(() => rej(new Error('délai')), 25000)),
       ]);
       const p3 = IA.validerProposition(IA.texteReponseIa(r3), actuels);
@@ -6537,8 +6537,8 @@ async function iaTick(env, ctx, origine, force) {
       /* Toujours une AUTRE famille que celle qui a proposé : gpt-oss relit Qwen, Qwen relit gpt-oss. */
       const r2 = await Promise.race([
         source === 'ia-relais'
-          ? env.AI.run(IA_QWEN_MODELE, { messages: [{ role: 'system', content: ca.system }, { role: 'user', content: ca.prompt + '\n/no_think' }], max_tokens: 400 })
-          : env.AI.run(IA_CONTRE_AVIS_MODELE, { instructions: ca.system, input: ca.prompt, reasoning: { effort: 'low' } }),
+          ? workersAiRun(env, IA_QWEN_MODELE, { messages: [{ role: 'system', content: ca.system }, { role: 'user', content: ca.prompt + '\n/no_think' }], max_tokens: 400 })
+          : workersAiRun(env, IA_CONTRE_AVIS_MODELE, { instructions: ca.system, input: ca.prompt, reasoning: { effort: 'low' } }),
         new Promise((_, rej) => setTimeout(() => rej(new Error('délai')), 20000)),
       ]);
       contre = IA.lireContreAvis(IA.texteReponseIa(r2));

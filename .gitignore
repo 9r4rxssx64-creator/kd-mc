@@ -81,3 +81,6 @@ services/kdmc-router/local-entree.mjs
 services/kdmc-router/wrangler.local.toml
 services/kdmc-router/.dev.vars
 services/kdmc-router/.wrangler/
+
+# Carte du code Graphify : jamais versionnée (121 Mo)
+graphify-out/

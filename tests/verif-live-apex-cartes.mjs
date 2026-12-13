@@ -73,6 +73,11 @@ try {
         noter(mt.status === 200 && mt.j && mt.j.ok === true && /^v1\./.test(String(mt.j.proposition && mt.j.proposition.jeton)), 'G2. message_direct vers un VRAI compte (le compte de test) : carte signée, jamais exécutée', 'HTTP ' + mt.status + (mt.j && mt.j.reason ? ' · ' + mt.j.reason : ''));
         const ac2 = await appel('/__admin/ecrire-apex-chat?q=' + encodeURIComponent(nomTest) + '&texte=' + encodeURIComponent('bonjour essai'), { headers: HT });
         noter(ac2.status === 200 && ac2.j && ac2.j.ok === true && ac2.j.correspondances >= 1, 'G4. écrire dans Apex Chat à un VRAI compte (le compte de test) : lien d\'écriture préparé, rien d\'envoyé', 'HTTP ' + ac2.status + ' · correspondances : ' + (ac2.j && ac2.j.correspondances));
+        /* G5. Bee (parité, tâche 142) : « écris à <compte de test> dans Apex Chat : bonjour test » → /__javis/ai (admin, lecture seule) : une carte « Écrire dans Apex Chat » prête, rien d'envoyé. */
+        const nomBee = SAB === 'bee' ? 'Inconnu Zzzz' + nomTest : nomTest;
+        const bee = await appel('/__javis/ai', { method: 'POST', headers: HT, corps: { messages: [{ role: 'user', content: 'écris à ' + nomBee + ' dans Apex Chat : bonjour test' }] } });
+        const cartesBee = (bee.j && Array.isArray(bee.j.cartes)) ? bee.j.cartes.length : 0;
+        noter(bee.status === 200 && bee.j && bee.j.ok === true && Array.isArray(bee.j.outils) && bee.j.outils.includes('message_apex_chat') && cartesBee === 1 && /rien n.est parti/i.test(String(bee.j.text || '')), 'G5. Bee « écris à <compte de test> dans Apex Chat » : 1 carte prête, rien d\'envoyé (outil message_apex_chat)', 'HTTP ' + bee.status + ' · cartes : ' + cartesBee + ' · outils : ' + JSON.stringify(bee.j && bee.j.outils));
       }
     } catch (e) { noter(false, 'G. erreur', e && e.message); }
     finally {

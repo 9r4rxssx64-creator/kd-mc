@@ -652,6 +652,25 @@ async function handleArbre(request, url, env) {
     return J({ ok: true, ...S, fini: !liste.truncated, cursor: liste.truncated ? liste.cursor : null });
   }
 
+  /* EXPORT POUR LA COPIE HORS CLOUDFLARE (13.12.2026, Kevin : « Go, branche privée ») : LECTURE SEULE, réservé à l'admin, n'écrit et ne supprime rien.
+     ?liste=1[&cursor=…] → les empreintes et tailles des images de `kdmc-arbre-medias`, 500 par page ; ?sha=<64 hex> → les octets bruts d'UNE image.
+     Le robot du coffre (tools/arbre/copie-externe.cjs) s'en sert pour ranger chaque image, une fois, dans la branche privée `arbre-medias`. */
+  if (path === '/__arbre/media-export' && request.method === 'GET') {
+    if (!(await adminSession(request, env))) return J({ ok: false, reason: 'admin_requis' }, null, 403);
+    if (!env.ARBRE_MEDIA?.get) return J({ ok: false, reason: 'stockage_absent' }, null, 503);
+    const un = url.searchParams.get('sha');
+    if (un !== null) {
+      if (!/^[a-f0-9]{64}$/.test(un)) return J({ ok: false, reason: 'empreinte_invalide' }, null, 400);
+      const o = await env.ARBRE_MEDIA.get('m/' + un);
+      if (!o) return J({ ok: false, reason: 'absente' }, null, 404);
+      return new Response(o.body, { status: 200, headers: { 'content-type': o.httpMetadata?.contentType || 'application/octet-stream', 'content-length': String(o.size), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+    }
+    const cur = url.searchParams.get('cursor') || undefined;
+    const liste = await env.ARBRE_MEDIA.list({ prefix: 'm/', limit: 500, cursor: cur });
+    const objets = liste.objects.map((o) => ({ sha: String(o.key).slice(2), taille: o.size })).filter((o) => /^[a-f0-9]{64}$/.test(o.sha));
+    return J({ ok: true, objets, fini: !liste.truncated, cursor: liste.truncated ? liste.cursor : null });
+  }
+
   if (path === '/__arbre/seed' && request.method === 'GET') {
     const hash = String(request.headers.get('x-arbre-code') || '').trim().toLowerCase();
     if (!stored) return J({ ok: false, reason: 'code_non_publie' });

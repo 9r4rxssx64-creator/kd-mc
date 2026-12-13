@@ -63,4 +63,32 @@ ok(r.status === 200 && r2.has('m/' + S3), 'une panne de la copie ne bloque pas l
 r = await mod.fetch(REQ('/__arbre/media-copie', { method: 'POST' }), { ...env, ARBRE_MEDIA_COPIE });
 ok(r.status === 403, 'le rattrapage de la copie est réservé à l’admin (403 sinon)');
 
+/* EXPORT hors Cloudflare (13.12.2026) : lecture seule, admin seulement, rien n'est écrit ni supprimé */
+r = await mod.fetch(REQ('/__arbre/media-export?liste=1'), env);
+ok(r.status === 403, "la liste d'export est réservée à l'admin (403 sinon)");
+r = await mod.fetch(REQ('/__arbre/media-export?sha=' + S), env);
+ok(r.status === 403, "le téléchargement d'une image par l'export est réservé à l'admin (403 sinon)");
+r = await mod.fetch(REQ('/__arbre/media-export?sha=' + S, { headers: { 'x-arbre-code': H } }), env);
+ok(r.status === 403, "le code famille ne donne PAS accès à l'export (admin seulement)");
+{
+  const CODE = '424242'; const HASH = createHash('sha256').update(CODE).digest('hex');
+  const envA = { ...env, KDMC_ADMIN_PIN_SHA256: HASH };
+  const login = await mod.fetch(new Request('https://kd-mc.com/__admin/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kdmc-verif': '1' }, body: JSON.stringify({ code: CODE }) }), envA);
+  const jeton = (await login.json()).token || '';
+  const AD = { authorization: 'Bearer ' + jeton, 'x-kdmc-admin': jeton };
+  const avant = r2.size; const putsAvant = puts;
+  ARBRE_MEDIA.list = async ({ prefix, limit }) => ({ objects: [...r2.entries()].filter(([k]) => k.startsWith(prefix)).slice(0, limit).map(([k, v]) => ({ key: k, size: v.buf.byteLength })), truncated: false });
+  r = await mod.fetch(REQ('/__arbre/media-export?liste=1', { headers: AD }), envA);
+  j = await r.json();
+  ok(r.status === 200 && j.ok && j.fini === true && j.objets.length === r2.size && j.objets.every((o) => /^[a-f0-9]{64}$/.test(o.sha) && o.taille > 0), "l'admin obtient la liste des empreintes et des tailles");
+  r = await mod.fetch(REQ('/__arbre/media-export?sha=' + S, { headers: AD }), envA);
+  ok(r.status === 200 && Buffer.compare(Buffer.from(await r.arrayBuffer()), jpeg) === 0 && r.headers.get('cache-control') === 'no-store', "l'admin télécharge les octets exacts de l'image");
+  r = await mod.fetch(REQ('/__arbre/media-export?sha=pas-une-empreinte', { headers: AD }), envA);
+  ok(r.status === 400, "une empreinte mal formée est refusée (400)");
+  r = await mod.fetch(REQ('/__arbre/media-export?sha=' + sha('inconnue'), { headers: AD }), envA);
+  ok(r.status === 404, 'image inconnue → 404');
+  r = await mod.fetch(REQ('/__arbre/media-export?liste=1', { method: 'POST', headers: AD }), envA);
+  ok(r.status !== 200 && r2.size === avant && puts === putsAvant, "l'export ne sait ni écrire ni supprimer");
+}
+
 console.log(`${fail ? '❌' : '✅'} arbre-media : ${pass} ok, ${fail} échec(s)`); process.exit(fail ? 1 : 0);

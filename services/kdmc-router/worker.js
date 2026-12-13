@@ -625,9 +625,31 @@ async function handleArbre(request, url, env) {
       const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf))).map((x) => x.toString(16).padStart(2, '0')).join('');
       if (sha !== mm[1]) return J({ ok: false, reason: 'empreinte_differente' }, null, 400);
       await env.ARBRE_MEDIA.put(cle, buf, { httpMetadata: { contentType: type } });
+      if (env.ARBRE_MEDIA_COPIE) { try { await env.ARBRE_MEDIA_COPIE.put(cle, buf, { httpMetadata: { contentType: type } }); } catch { /* la copie de secours ne bloque jamais l'envoi : le rattrapage la complète */ } }
       return J({ ok: true, ref: 'm:' + sha, octets: buf.byteLength });
     }
     return J({ ok: false, reason: 'methode' }, null, 405);
+  }
+
+  /* RATTRAPAGE DE LA COPIE DE SECOURS (13.12.2026) : recopie, par pages de 40, les images de `kdmc-arbre-medias` absentes de `kdmc-arbre-medias-copie`.
+     Réservé à l'admin ; ne supprime rien ; rejouable (une image déjà copiée à l'identique est comptée « deja »). Réponse : des nombres + le curseur de la page suivante. */
+  if (path === '/__arbre/media-copie' && request.method === 'POST') {
+    if (!(await adminSession(request, env))) return J({ ok: false, reason: 'admin_requis' }, null, 403);
+    if (!env.ARBRE_MEDIA || !env.ARBRE_MEDIA_COPIE) return J({ ok: false, reason: 'stockage_absent' }, null, 503);
+    const cur = url.searchParams.get('cursor') || undefined;
+    const liste = await env.ARBRE_MEDIA.list({ prefix: 'm/', limit: 40, cursor: cur });
+    const S = { vues: liste.objects.length, copiees: 0, deja: 0, echecs: 0 };
+    for (const o of liste.objects) {
+      try {
+        const d = await env.ARBRE_MEDIA_COPIE.head(o.key);
+        if (d && d.size === o.size) { S.deja++; continue; }
+        const src = await env.ARBRE_MEDIA.get(o.key);
+        if (!src) { S.echecs++; continue; }
+        await env.ARBRE_MEDIA_COPIE.put(o.key, await src.arrayBuffer(), { httpMetadata: src.httpMetadata });
+        S.copiees++;
+      } catch { S.echecs++; }
+    }
+    return J({ ok: true, ...S, fini: !liste.truncated, cursor: liste.truncated ? liste.cursor : null });
   }
 
   if (path === '/__arbre/seed' && request.method === 'GET') {

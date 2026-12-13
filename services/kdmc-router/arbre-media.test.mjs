@@ -51,4 +51,16 @@ ok(r.status !== 200, "une adresse qui n'est pas une empreinte n'est jamais servi
 r = await mod.fetch(REQ('/__arbre/media/' + S + '?c=' + H), { ...env, ARBRE_MEDIA: undefined });
 ok(r.status === 503, 'sans R2 → 503 (l’app garde alors l’image en local)');
 
+/* 2e COPIE (13.12.2026) : chaque envoi est aussi posé dans le bucket de secours ; son échec ne bloque jamais l'envoi ; le rattrapage est réservé à l'admin */
+const copie = new Map();
+const ARBRE_MEDIA_COPIE = { put: async (k, buf, o) => { copie.set(k, { buf, md: (o && o.httpMetadata) || {} }); }, head: async (k) => { const o = copie.get(k); return o ? { size: o.buf.byteLength } : null; } };
+const jpeg2 = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 9, 9, 9, 9]); const S2 = sha(jpeg2);
+r = await mod.fetch(REQ('/__arbre/media/' + S2, { method: 'PUT', headers: { 'content-type': 'image/jpeg', 'x-arbre-code': H }, body: jpeg2 }), { ...env, ARBRE_MEDIA_COPIE });
+ok(r.status === 200 && copie.has('m/' + S2) && r2.has('m/' + S2), 'un envoi est posé dans le bucket principal ET dans la copie de secours');
+const jpeg3 = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 5, 5, 5, 5]); const S3 = sha(jpeg3);
+r = await mod.fetch(REQ('/__arbre/media/' + S3, { method: 'PUT', headers: { 'content-type': 'image/jpeg', 'x-arbre-code': H }, body: jpeg3 }), { ...env, ARBRE_MEDIA_COPIE: { put: async () => { throw new Error('panne'); } } });
+ok(r.status === 200 && r2.has('m/' + S3), 'une panne de la copie ne bloque pas l’envoi');
+r = await mod.fetch(REQ('/__arbre/media-copie', { method: 'POST' }), { ...env, ARBRE_MEDIA_COPIE });
+ok(r.status === 403, 'le rattrapage de la copie est réservé à l’admin (403 sinon)');
+
 console.log(`${fail ? '❌' : '✅'} arbre-media : ${pass} ok, ${fail} échec(s)`); process.exit(fail ? 1 : 0);

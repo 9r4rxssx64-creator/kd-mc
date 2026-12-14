@@ -8,6 +8,9 @@
  *   SABOTAGE=cle       → E (« Test » répond une erreur sans IA gratuite) rouge
  *   SABOTAGE=bulle     → D (bulle orange « Cloudflare ralenti ») rouge
  *   SABOTAGE=ecrire    → F2 (« écris à <compte de test> sur Apex Chat » : aucun bouton, nom inconnu) rouge
+ *   SABOTAGE=liste     → F5 (« liste des comptes » sans CMCteams : pas de carte) rouge
+ *   SABOTAGE=lien      → F6 (adresse http refusée : pas de bouton Ouvrir) rouge
+ *   SABOTAGE=appel     → F7 (nom inconnu : pas de bouton Appeler) rouge
  *   SABOTAGE=nodelete  → F4 (le compte de test n'est pas supprimé) rouge
  * Sans sabotage, le robot doit rester vert (c'est test:verif-live-apex-robot, lancé à part).
  *
@@ -46,6 +49,12 @@ dis(/❌ F2\./.test(d.out), 'SABOTAGE=ecrire → le contrôle F2 (bouton « Écr
 const e = robot({ SABOTAGE: 'nodelete' });
 dis(e.code === 1, `SABOTAGE=nodelete (compte non supprimé) → le robot sort en échec (code ${e.code})`);
 dis(/❌ F4\./.test(e.out), 'SABOTAGE=nodelete → le contrôle F4 (compte de test supprimé puis relu) rougit');
+
+for (const [nom, re, texte] of [['liste', /❌ F5\./, 'F5 (liste des comptes CMCteams)'], ['lien', /❌ F6\./, 'F6 (bouton « Ouvrir » https)'], ['appel', /❌ F7\./, 'F7 (bouton 📞 Appeler)']]) {
+  const r = robot({ SABOTAGE: nom });
+  dis(r.code === 1, `SABOTAGE=${nom} → le robot sort en échec (code ${r.code})`);
+  dis(re.test(r.out), `SABOTAGE=${nom} → le contrôle ${texte} rougit`);
+}
 
 console.log(`\n${ok} ✅ / ${ko} ❌\n`);
 process.exit(ko ? 1 : 0);

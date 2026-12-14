@@ -7,6 +7,46 @@
 >
 > Rien ici quand tout va bien — c'est normal, et c'est bon signe.
 
+## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 14/12/2026 22:41 UTC
+
+- **Branche** : `main` · **Commit** : `465e4d00` · **Run** : `49410874027`
+- **Ce qui a lâché** : deploy › Tests du worker (voix Lingua + voix clonée d'Antonin + code famille de l'arbre + SSO)
+- **Journal complet** : https://github.com/9r4rxssx64-creator/kd-mc/actions/runs/49410874027
+- **Ce que la machine a dit** :
+
+```
+  ✅ un lien dans un message est refusé (hameçonnage)
+  ✅ 4e cadeau du jour refusé (3 max)
+=== 60 OK / 0 FAIL ===
+9 OK / 0 échec(s)
+  ✅ 2g. un mauvais code reste refusé
+  ✅ 4b. le nom seul reste refusé
+20 OK / 0 échec(s)
+  ✅ 1. PC Windows à Stockholm, nom seul → refusé, aucune session (la faille du 7.10 est fermée)
+  ✅ 3b. REFUSER : la demande disparaît, rien ne change, journal « code_refuse »
+  ✅ 4b. le code refusé par Kevin (555555), depuis Stockholm → refusé
+  ✅ 4c. et le nom seul reste refusé (compte protégé)
+  ✅ 6. SABOTAGE : coupe-circuit à 0 → le nom seul ouvre la session (l'ancien monde) ; par défaut → refusé. C'est la règle qui protège.
+  ✅ 6b. créer un compte sans code → refusé, aucune fiche (code obligatoire à l'inscription)
+38 OK / 0 échec(s)
+  ✅ 4. avec un mauvais code → refusé
+  ✅ 4c. CODE OBLIGATOIRE (Kevin 8.10) : créer un compte sans code → refusé, aucune fiche (le portail envoie toujours le code ; un script ne crée plus rien)
+  ✅ 8. mauvais code et nom inconnu → même refus (on ne confirme pas qu'un nom existe)
+  ✅ 9. après 5 mauvais codes, même le BON est refusé un moment (anti-devinette)
+  ✅ 10. registre des essais illisible → on REFUSE d'essayer (fermé, pas ouvert)
+  ✅ 11. compte ancien, appareil INCONNU, un code proposé → NI session NI code posé : la demande attend Kevin (8.10 ; avant : session sur la foi du nom = la faille Laurence)
+  ✅ 11b. compte ancien, appareil inconnu, SANS code → refusé (plus jamais une session sur un nom)
+25 OK / 0 échec(s)
+  ✅ 1. sans être admin : code-voir refusé
+  ✅ 2. sans être admin : code-poser refusé (le code ne change pas)
+  ✅ 14. jeton expiré (> 1 h) ou signé par une autre clé → refusé
+  ✅ 14b. « Code oublié ? » depuis un site étranger → refusé
+  ✅ 15. poser un code sur le compte admin → refusé
+33 OK / 0 échec(s)
+64 OK · 1 échec(s)
+##[error]Process completed with exit code 1.
+```
+
 ## ❌ Auto-merge Claude branches into main — 26/09/2026 17:12 UTC
 
 - **Branche** : `claude/persona-personnage-javis-hqd55e` · **Commit** : `efe3fc82` · **Run** : `36258082757`
@@ -528,17 +568,4 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 ^[[36;1m    echo "::warning::main rattrapé localement mais push refusé (la session a poussé entre-temps ?) — la PR tentera quand même."^[[0m
 ^[[36;1m      || echo "::warning::rattrapage fait localement mais push refusé (la session a poussé entre-temps ?) — la PR tentera quand même."^[[0m
 ##[error]Process completed with exit code 128.
-```
-
-## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 01:57 UTC
-
-- **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `2c79008a` · **Run** : `35414149149`
-- **Ce qui a lâché** : deploy › D'où viennent vraiment les pages ? (bloquant)
-- **Journal complet** : https://github.com/9r4rxssx64-creator/CMCteams/actions/runs/35414149149
-- **Ce que la machine a dit** :
-
-```
-^[[36;1m  echo "::error::le domaine sert encore package.json → les pages viennent TOUJOURS du dépôt brut, pas de $ATTENDU. Bascule NON effective."^[[0m
-##[error]le domaine sert encore package.json → les pages viennent TOUJOURS du dépôt brut, pas de https://kdmc-site-bj5.pages.dev. Bascule NON effective.
-##[error]Process completed with exit code 1.
 ```

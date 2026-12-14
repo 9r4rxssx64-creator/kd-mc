@@ -1,5 +1,12 @@
 # Pourquoi `vercel.json` est écrit comme ça (et pas commenté dedans)
 
+> **ARRÊTÉ le 14.12.2026 (Kevin : « j'utilise pas l'agent Telegram »).** Les 3 `crons` ont été retirés de
+> `vercel.json` : l'agent ne tourne plus tout seul. Raison (lue dans le code) : il relisait tout `/cmcteams` ~2 fois par jour
+> pour rien ; sa sauvegarde quotidienne est redondante (la vraie sauvegarde passe par `firebase-backup.yml`, déclenchée
+> chaque jour par le cron Cloudflare de kdmc-outlook, garde `tests/verify-sauvegarde-quotidienne.mjs`).
+> Pour le remettre : réajouter le bloc `crons` (03:00 et 08:00 UTC chaque jour, lundi 09:00 UTC) dans `tools/agent/vercel.json`.
+
+
 **Ce fichier existe parce que `vercel.json` ne supporte AUCUN commentaire.** Toute clé
 inconnue — même un `"_note"` explicatif — fait échouer la validation du schéma **avant le
 build**, donc un mail « Preview deployment failed » à chaque push, sur toutes les branches.

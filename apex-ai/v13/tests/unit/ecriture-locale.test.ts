@@ -137,3 +137,26 @@ describe('pc-connecteurs 3444 (v13.4.422) : « relie A (1979) comme père de B (
     expect(demandeEcritureArbre('relie Jean Roux comme père de Marie Dupont (2007).')).toMatchObject({ action: 'arbre_lien', champs: { personne: 'Marie Dupont 2007', personne2: 'Jean Roux' } });
   });
 });
+
+describe('pc-config 4682 / javis-bee 4600 (v13.4.427) : « renomme X en Y » → carte arbre_renommer, sans modèle', () => {
+  it('même nom de famille : seul le prénom change ; sinon premier mot = prénom, le reste = nom', () => {
+    expect(demandeEcritureArbre('renomme Jean Roux en Jean-Paul Roux')).toEqual({ action: 'arbre_renommer', champs: { personne: 'Jean Roux', prenom: 'Jean-Paul', nom: 'Roux' } });
+    expect(demandeEcritureArbre('Renomme la fiche de Marie Dupont en Marie Durand.')).toEqual({ action: 'arbre_renommer', champs: { personne: 'Marie Dupont', prenom: 'Marie', nom: 'Durand' } });
+    expect(demandeEcritureArbre('renomme Anne de la Tour en Anne de Lattre')).toMatchObject({ action: 'arbre_renommer', champs: { prenom: 'Anne', nom: 'de Lattre' } });
+    expect(demandeEcritureArbre('renomme Jean Roux (1979) en Jean Rousseau')).toMatchObject({ champs: { personne: 'Jean Roux 1979', prenom: 'Jean', nom: 'Rousseau' } });
+  });
+  it('une phrase ordinaire ou un nouveau nom d\'un seul mot ne déclenche rien (l\'aide le dit)', () => {
+    expect(demandeEcritureArbre('renomme Jean Roux en Jean')).toBeNull();
+    expect(demandeEcritureArbre('renomme ce fichier en rapport final')).toBeNull();
+    expect(demandeEcritureArbre('renomme le dossier en archives 2026')).toBeNull();
+    expect(demandeEcritureArbre('parle-moi en français')).toBeNull();
+  });
+  it('la phrase passe par la porte avec personne, prenom et nom, jamais un faux succès', async () => {
+    const appels: Array<{ url: string; corps: Record<string, unknown> }> = [];
+    const f = (async (url: string, init?: { body?: string }) => { appels.push({ url: String(url), corps: JSON.parse(String(init?.body ?? '{}')) }); return new Response(JSON.stringify({ ok: false, reason: 'introuvable', texte: 'Je ne trouve personne à ce nom dans l\'arbre.' }), { status: 404 }); }) as unknown as typeof fetch;
+    const r = await repondreLocalement('renomme Jean Roux en Jean-Paul Roux', f);
+    expect(appels[0]?.url).toContain('/__admin/proposer');
+    expect(appels[0]?.corps).toMatchObject({ action: 'arbre_renommer', personne: 'Jean Roux', prenom: 'Jean-Paul', nom: 'Roux' });
+    expect(r).toContain('🌳');
+  });
+});

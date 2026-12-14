@@ -78,7 +78,8 @@ export type EcritureArbre =
   | { action: 'arbre_commentaire'; champs: { personne: string; texte: string } }
   | { action: 'arbre_info'; champs: { personne: string; type: string; valeur: string } }
   | { action: 'arbre_champ'; champs: { personne: string; champ: string; valeur: string; remplacer: boolean } }
-  | { action: 'arbre_lien'; champs: { personne: string; personne2: string; lien: string } };
+  | { action: 'arbre_lien'; champs: { personne: string; personne2: string; lien: string } }
+  | { action: 'arbre_renommer'; champs: { personne: string; prenom: string; nom: string } };
 
 const TYPES_INFO: Record<string, string> = { 'téléphone': 'Téléphone', 'telephone': 'Téléphone', 'numéro de téléphone': 'Téléphone', 'e-mail': 'E-mail', 'email': 'E-mail', 'mail': 'E-mail', 'adresse': 'Adresse postale', 'site web': 'Site web', 'site': 'Site web', 'profession': 'Profession détaillée', 'loisir': 'Loisir' };
 const CHAMPS_FICHE: Record<string, string> = { 'date de naissance': 'naissance.date', 'lieu de naissance': 'naissance.lieu', 'date de décès': 'deces.date', 'date de deces': 'deces.date', 'lieu de décès': 'deces.lieu', 'lieu de deces': 'deces.lieu', 'métier': 'metier', 'metier': 'metier', 'sexe': 'sexe' };
@@ -94,6 +95,27 @@ function lienArbre(t: string): EcritureArbre | null {
   if (!m?.[1] || !m[2] || !m[4] || !m[5] || !VERBES_LIEN.has(m[1].toLowerCase())) return null;
   const lien = LIENS_CHAT[m[4].toLowerCase()];
   return lien ? { action: 'arbre_lien', champs: { personne: avecPrecision(m[5], m[6]), personne2: avecPrecision(m[2], m[3]), lien } } : null;
+}
+
+/* « renomme Jean Roux en Jean-Paul Roux » : renommer une fiche EXISTANTE (arbre_renommer ; l'ancien nom reste dans la fiche, rien n'est supprimé). Le nouveau nom est coupé en prénom + nom :
+   si la fin du nouveau nom est celle de l'ancien (même nom de famille) on garde ce nom, sinon le premier mot est le prénom et le reste le nom. Kevin relit le résultat sur la carte avant son ✅. */
+const VERBES_RENOMMER = new Set(['renomme', 'renommer']);
+const RE_RENOMMER = new RegExp(String.raw`${POLI}${VERBE_AJOUT}\s+(?:la\s+fiche\s+(?:de\s+|d['’]\s*|du\s+)?)?(?!(?:ce|cet|cette|ces|le|la|les|mon|ma|mes|ton|ta|tes|son|sa|ses|un|une|des)(?![\p{L}]))${NOM}${PREC}\s+en\s+${NOM}\s*[.!?]*$`, 'iu');
+export function decouperNouveauNom(ancien: string, nouveau: string): { prenom: string; nom: string } | null {
+  const n = nouveau.trim().split(/\s+/).filter(Boolean);
+  if (n.length < 2) return null;
+  const a = ancien.trim().split(/\s+/).filter(Boolean);
+  const bas = (x: string): string => x.toLocaleLowerCase('fr');
+  let k = 0;
+  while (k < n.length - 1 && k < a.length - 1 && bas(n[n.length - 1 - k]!) === bas(a[a.length - 1 - k]!)) k++;
+  const coupe = k > 0 ? n.length - k : 1;
+  return { prenom: n.slice(0, coupe).join(' '), nom: n.slice(coupe).join(' ') };
+}
+function renommerArbre(t: string): EcritureArbre | null {
+  const m = RE_RENOMMER.exec(t);
+  if (!m?.[1] || !m[2] || !m[4] || !VERBES_RENOMMER.has(m[1].toLowerCase())) return null;
+  const nv = decouperNouveauNom(m[2], m[4]);
+  return nv ? { action: 'arbre_renommer', champs: { personne: avecPrecision(m[2], m[3]), prenom: nv.prenom, nom: nv.nom } } : null;
 }
 
 const avecPrecision = (nom: string, prec?: string): string => (nom.trim() + (prec && prec.trim() ? ' ' + prec.trim() : '')).trim();
@@ -128,7 +150,7 @@ function champArbre(t: string): EcritureArbre | null {
 /** PURE : « ajoute le commentaire "…" à la fiche de X », « ajoute le téléphone … à la fiche de X », « corrige la date de naissance de X : 16/06/1880 » → l'action à PROPOSER, sinon null. */
 export function demandeEcritureArbre(texte: string): EcritureArbre | null {
   const t = String(texte ?? '').trim().slice(0, 900);
-  return commentaireArbre(t) ?? infoArbre(t) ?? champArbre(t) ?? lienArbre(t);
+  return commentaireArbre(t) ?? infoArbre(t) ?? champArbre(t) ?? lienArbre(t) ?? renommerArbre(t);
 }
 
 /** PURE : « écris à X dans CMCteams (ou la light) : <message> » → { nom, texte }, sinon null. « CMCteams » (ou la light) dit ET un séparateur (« : », « que », « - ») : jamais une phrase ordinaire. */
@@ -148,7 +170,7 @@ const RE_A_QUELQU_UN = /^\s+(?:à|a)(?=\s)/;
 const RE_UN_MESSAGE = /^(?:-moi)?\s+(?:un|le|ce)\s+(?:message|mot|sms|mail|e-?mail)\s+(?:à|a)(?=\s)/i;
 /* 28.11 (capture de Kevin : « corrige la date de naissance de X (née le …) : 16/06/1880 » → le modèle gratuit a répondu « ✅ Modification enregistrée dans le vault » : FAUX) : une demande d'écriture qui parle d'une fiche, de l'arbre OU d'un champ de fiche reçoit l'aide, jamais le modèle. */
 const RE_PARLE_ARBRE = /\b(?:fiche|arbre|(?:date|lieu)\s+de\s+(?:naissance|d[ée]c[èe]s)|m[ée]tier\s+de)\b/i;
-const AIDE_ARBRE = '🌳 Pour écrire dans l\'arbre, dis-le ainsi (je te montre une carte, rien n\'est écrit avant ton « ✅ Confirmer ») :\n• « ajoute le commentaire "…" à la fiche de Prénom Nom »\n• « ajoute le téléphone 06… à la fiche de Prénom Nom »\n• « relie Prénom Nom comme père (ou mère, conjoint, enfant) de Prénom Nom »\n• « corrige la date de naissance de Prénom Nom : 16/06/1880 »\nJe n\'ai rien modifié.';
+const AIDE_ARBRE = '🌳 Pour écrire dans l\'arbre, dis-le ainsi (je te montre une carte, rien n\'est écrit avant ton « ✅ Confirmer ») :\n• « ajoute le commentaire "…" à la fiche de Prénom Nom »\n• « ajoute le téléphone 06… à la fiche de Prénom Nom »\n• « relie Prénom Nom comme père (ou mère, conjoint, enfant) de Prénom Nom »\n• « corrige la date de naissance de Prénom Nom : 16/06/1880 »\n• « renomme Prénom Nom en Nouveau Prénom Nouveau Nom » (l\'ancien nom reste dans la fiche)\nJe n\'ai rien modifié.';
 const AIDE_MESSAGE = '✉️ Pour écrire à quelqu\'un, dis où, ainsi : « écris à Prénom Nom dans CMCteams : ton message » ou « écris à Prénom Nom sur Apex Chat : ton message ». Je te montre une carte (CMCteams) ou un bouton (Apex Chat), rien n\'est envoyé avant ton « ✅ Confirmer » ou ton « Envoyer ». Je n\'ai rien envoyé.';
 
 /** PURE : une demande d'ÉCRITURE dans l'arbre ou de message direct qui n'a pas été assez nette pour la carte : on le dit (jamais un « c'est fait » inventé par le modèle). */

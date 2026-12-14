@@ -4,7 +4,7 @@
  * notes, rendez-vous, fichiers : ajouter / lire / modifier / retirer ; limites ; origine du domaine exigée ; coût borné.
  * 9.12 : anniversaires (rappel), musique (lien https), contacts (numéro propre), famille (téléphones des fiches), ligne « clair: » chiffrée à la lecture.
  * 9.12 (refonte) : messages directs à deux (même Kevin ne lit pas ceux des autres), musique (liste, album, Deezer), recherche et titre d'un lien (sites permis seulement).
- * SABOTAGE=prouve|lien|chiffre|admin|clair|anniv|famille|message|messageLu|titre → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
+ * SABOTAGE=porte|prouve|lien|chiffre|admin|clair|anniv|famille|message|messageLu|titre → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -26,11 +26,12 @@ if (SAB) {
   if (SAB === 'message') code = code.replace("WHERE type = ? AND retire = 0 AND (auteur = ? OR pour = ?) ORDER BY", "WHERE type = ? AND retire = 0 AND (auteur = ? OR pour = ? OR 1) ORDER BY");
   if (SAB === 'messageLu') code = code.replace("if (x.pour !== qui.auteur) return J({ ok: false, reason: 'pas_destinataire' }, 403); ", '');
   if (SAB === 'titre') code = code.replace("if (!o) return J({ ok: false, reason: 'site' }, 400);", "if (!o) return J({ ok: true, titre: String(await (await f(lien)).text()).slice(0, 9) });");
+  if (SAB === 'porte') code = code.replace('return q && q.membre ? { ok: true }', 'return q ? { ok: true }');
   if (SAB === 'admin') code = code.replace("if (!qui.admin) return J({ ok: false, reason: 'admin_requis' }, 401);", '');
   if (code === avant) { console.log('SABOTAGE inconnu ou sans effet : ' + SAB); process.exit(2); }
   const f = join(mkdtempSync(join(tmpdir(), 'carnet-sab-')), 'carnet.js'); writeFileSync(f, code); chemin = pathToFileURL(f);
 }
-const { handleCarnet, cleDe, LIMITES, cleAnniv, telPropre } = await import(chemin.href);
+const { handleCarnet, cleDe, LIMITES, cleAnniv, telPropre, membreDuCarnet } = await import(chemin.href);
 
 let pass = 0, fail = 0; const ok = (c, m, d) => { if (c) pass++; else fail++; console.log(`  ${c ? '✅' : '❌'} ${m}${!c && d !== undefined ? '  → ' + JSON.stringify(d).slice(0, 300) : ''}`); };
 
@@ -207,9 +208,21 @@ ok((await ap('ana', 'titre?lien=' + encodeURIComponent('https://youtu.be/abc')))
 ok((await ap('ana', 'titre?lien=' + encodeURIComponent('https://www.deezer.com/fr/track/123'))).j.deezer === 123, 'titre d\'un lien Deezer');
 { const n = appels.length; const t = await ap('ana', 'titre?lien=' + encodeURIComponent('https://interne.example/secret')); ok(t.st === 400 && appels.length === n, 'autre site : refusé SANS que le domaine aille le lire', t.j); }
 
+console.log('6b. La PAGE elle-même : seulement l\'admin et les membres reliés (Kevin 14.12 : « personne sauf ma mère, ma sœur et moi »)');
+{ const pm = async (k) => membreDuCarnet(new Request(O + '/', { headers: { 'x-test': k } }), env, outils);
+  ok((await pm('kev')).ok && (await pm('ana')).ok && (await pm('bea')).ok, 'admin + deux membres reliés : la page s\'ouvre');
+  for (const k of ['autre', 'homo', 'att', 'faux', 'zoe', '']) { const r = await pm(k); ok(!r.ok, 'page refusée : ' + (k || 'inconnu'), r); }
+  ok((await pm('sanscode')).raison === 'code_requis', 'le vrai compte sans code : « reconnecte-toi avec ton code »');
+  ok(!(await membreDuCarnet(new Request(O + '/', { headers: { 'x-test': 'ana' } }), {}, outils)).ok, 'sans base : refus (jamais ouvert par défaut)');
+  const w = readFileSync(new URL('./worker.js', import.meta.url), 'utf8');
+  ok(/dossier: '\/CMCteams\/maman', niveau: 'fiche', membres: 'carnet'/.test(w), 'routeur : la porte du Carnet exige la liste des membres');
+  const i = w.indexOf("g.membres === 'carnet'"), j = w.indexOf('if (per.ok || estAdmin) return null;                    /* connu et ouvert ici');
+  ok(i > 0 && j > i && /membreDuCarnet\(request, env, outilsDm\(env\)\)/.test(w.slice(i, j)), 'routeur : le contrôle passe AVANT l\'entrée d\'un compte ordinaire'); }
+
 console.log('7. Kevin délie et retire');
 ok((await post('kev', 'admin/delier', { nom: 'Ana TESTEUR' })).j.ok, 'délier');
 ok((await ap('ana', 'liste?type=note')).st === 403, 'délié : Ana n\'entre plus (pas de lien automatique)');
+ok(!(await membreDuCarnet(new Request(O + '/', { headers: { 'x-test': 'ana' } }), env, outils)).ok, 'déliée : la page ne s\'ouvre plus non plus');
 ok((await post('kev', 'admin/retirer', { nom: 'Béa Essai' })).j.ok, 'retirer Béa');
 ok((await ap('bea', 'liste?type=note')).st === 403, 'Béa retirée : refusée');
 

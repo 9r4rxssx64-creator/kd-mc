@@ -109,6 +109,18 @@ async function moi(db, outils, request) {
   return { admin: false, membre: true, nom: m.nom, auteur: c };
 }
 
+/* LA PORTE DE LA PAGE (Kevin 14.12.2026 : « Personne ne doit pouvoir se connecter sauf ma mère, ma sœur et moi ») : le routeur demande ici,
+   avant de servir un fichier de carnet.kd-mc.com, si la personne est l'admin ou un membre RELIÉ de la liste. Même règle que l'API (moi) ;
+   sans base ou en cas d'erreur : refus (l'admin passe déjà avant, au routeur). Une lecture par clé primaire, jamais la table. */
+export async function membreDuCarnet(request, env, outils) {
+  const db = env && env.CERCLE_DB;
+  if (!db) return { ok: false, raison: 'pas_membre' };
+  try {
+    await schema(db); const q = await moi(db, outils, request);
+    return q && q.membre ? { ok: true } : { ok: false, raison: q && q.raison === 'code_requis' ? 'code_requis' : 'pas_membre' };
+  } catch { return { ok: false, raison: 'pas_membre' }; }
+}
+
 async function lireCorps(request) {
   const t = await request.text();
   if (t.length > LIMITES.corpsMax) return { trop: true };

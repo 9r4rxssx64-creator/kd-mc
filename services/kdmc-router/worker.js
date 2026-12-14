@@ -13,7 +13,7 @@ import { mintShopsAdminIdToken, mintShopsIdToken, mintCmcIdToken } from './fb-to
 /* 11.12 : la connexion Anonyme de Firebase est éteinte → Bee écrit dans l'arbre avec un jeton du DOMAINE (jamais un compte invité). */
 const jetonArbreDomaine = (env) => async () => { const x = await mintCmcIdToken(env, 'bee-arbre'); return x?.ok && x.id_token ? x.id_token : ''; };
 import { handleDm, cleDe as dmCleDe } from './mini-chat.js';
-import { handleCarnet } from './carnet.js';
+import { handleCarnet, membreDuCarnet } from './carnet.js';
 import { handleBoite, codeAttenteDeposer, inscriptionAdminDeposer, presenceBattre, INSCR_ADMIN_SCHEMA, FB_URL } from './boite.js';
 import { lotKV } from './lot-kv.js';
 import { envAvecSecours } from './kv-secours.js';   // KV ACCOUNTS au plafond / en panne → les écritures texte partent dans D1 (gratuit, 100 000/jour) — voir kv-secours.js   // création de compte : chaque clé KV écrite UNE fois (1 écriture/s/clé au KV) — voir lot-kv.js
@@ -2157,7 +2157,8 @@ const PORTES = [
   { dossier: '/CMCteams/kdmc-home/outils', niveau: 'fiche', app: 'outils.kd-mc.com', nom: 'Mes outils gratuits' },
   { dossier: '/CMCteams/tools/tor', niveau: 'fiche', app: 'tor.kd-mc.com', nom: 'Tor en clair' },
   { dossier: '/CMCteams/dossiers', niveau: 'fiche', app: 'dossiers.kd-mc.com', nom: 'Dossiers publics' },
-  { dossier: '/CMCteams/maman', niveau: 'fiche', app: 'carnet.kd-mc.com', nom: 'Mon Carnet' },
+  /* Carnet (Kevin 14.12.2026) : un compte du domaine ne suffit pas — seulement l'admin et les membres reliés de la liste du carnet (base, jamais de nom ici). */
+  { dossier: '/CMCteams/maman', niveau: 'fiche', membres: 'carnet', app: 'carnet.kd-mc.com', nom: 'Mon Carnet' },
 ];
 function cheminNormal(chemin) {
   let c = String(chemin || '');
@@ -2306,6 +2307,7 @@ async function porteFermee(request, url, env, cheminCMC) {
     if (!revoked(acc, s)) {
       const estAdmin = ADMIN_UIDS.indexOf(s.uid) >= 0 && !!s.verified;
       const per = perimetreS(acc, appDe(g.app), s);
+      if (!estAdmin && per.ok && g.membres === 'carnet') { const mb = await membreDuCarnet(request, env, outilsDm(env)); if (!mb.ok) return ficheRefusee(g, mb.raison); }
       if (per.ok || estAdmin) return null;                    /* connu et ouvert ici : entre */
       return ficheRefusee(g, per.raison);                     /* connu mais pas ouvert ici : pas de boucle */
     }
@@ -2467,6 +2469,8 @@ function ficheRefusee(g, raison) {
     : raison === 'en_creation' ? MSG_EN_CREATION
     : raison === 'attente_admin' ? MSG_ATTENTE_MAIL
     : raison === 'refuse_admin' ? 'L\'administrateur n\'a pas validé ce compte.'
+    : raison === 'code_requis' ? 'Pour ouvrir cet espace privé, reconnecte-toi avec ton code (ou Face ID) sur kd-mc.com, puis reviens.'
+    : raison === 'pas_membre' ? 'Cet espace est privé : seules les personnes invitées par l\'administrateur peuvent l\'ouvrir.'
     : 'Ton compte n\'est pas encore ouvert sur cette application. Demande à l\'administrateur de l\'ouvrir.';
   const html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>' + esc(g.nom) + ' — accès</title>'
     + '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1409;color:#f3f0e6;font:15px/1.5 -apple-system,sans-serif;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));text-align:center}'

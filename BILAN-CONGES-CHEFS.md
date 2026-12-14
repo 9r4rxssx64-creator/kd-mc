@@ -1,6 +1,6 @@
 # Bilan des congés des chefs américains — prévu, réel, décompte
 
-> Tenu à jour par `node tools/conges-prevus/maj.mjs` (relit les plannings importés). Mis à jour le **2026-12-11**. Gardé par `npm run test:conges-prevus`.
+> Tenu à jour par `node tools/conges-prevus/maj.mjs` (relit les plannings importés). Mis à jour le **2026-12-14**. Gardé par `npm run test:conges-prevus`.
 > Prévu = les feuilles « Congé taff » (photos du Drive, avant changements). Réel = les plannings importés. Une quinzaine est « prise » quand au moins la moitié de ses jours sont en CP. Ce n'est qu'un suivi consultatif pour l'admin.
 
 ## Ce qui manque
@@ -190,7 +190,8 @@ Quinzaines prévues → prises (feuille), puis jours réels de CP, de récup (RR
 - Plusieurs personnes portent le même nom de famille (MORRA, MANFREDI, AGLIARDI, EL MISSOURI, BONO, DESSI, MALGHERINI) : la comparaison suit le nom exact lu dans le planning (colonne « nom lu » du détail).
 - Précisé par Kevin le 11.12.2026 : MORRA Patrick (MORRA P) est à la retraite · AGLIARDI Maximilien (‹employé›), EL MISSOURI Olivier (‹employé›), BONO Franck (‹employé›) et DESSI Fabrice (‹employé›) sont chefs américains · MALGHERINI (‹employé›) est à la retraite bientôt ou déjà (date non donnée) · « Manfred René » est à la formation (la feuille liste MANFREDI J et ‹employé› : l'initiale de René n'est pas donnée, rien n'est déduit).
 - Précisé par Kevin le 11.12.2026 (soir) : MORRA C (MORRA C) est à la retraite · MANFREDI Jean René (MANFREDI J) est à la retraite depuis qu'il n'est plus sur les plannings (remplace « à la formation » : la formation de déc. 2024 était un stage passé) · ‹employé› est une autre personne, non concernée.
-- Reste à préciser : la date de départ de ‹employé›, et ce que devient ‹employé› (non précisé).
+- Dates approximatives relues dans les plannings (Kevin 14.12.2026 : « voir quand ils ne sont plus sur les plannings ») : MORRA P — dernier jour travaillé le 25.02.2026 (CP le 28.02), absent du planning de mars 2026 et de tous les suivants → retraite vers le 1er mars 2026 · ‹employé› — dernier jour travaillé le 29.11.2026, puis CP tout décembre 2026 et tout janvier 2027 (62 j), toujours listé → départ en retraite au plus tôt vers le 1er février 2027 (date exacte non donnée).
+- Reste à préciser : ce que devient ‹employé› (toujours au planning, 20 j travaillés en décembre 2026 et en janvier 2027 : pas à la retraite d'après les plannings).
 
 ## Sources
 - Photo de la feuille brouillon 2023-24 — 2023-08-24 (Drive : dossier « Congé taff », fichier 1BWlwd5YoYRTY5SyOC0FaFWgzy2ReXTWv)

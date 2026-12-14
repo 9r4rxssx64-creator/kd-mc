@@ -1,5 +1,11 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.14 : l'exercice de l'arbre reconnaît tout seul qui est connecté — 14.12.2026
+- Constat de Kevin : « Dans les exercices de l'arbre il demande partout qui on est alors que tout dépend qui est connecté, on doit savoir auto. »
+- Cause trouvée dans le code : le nom du compte n'était lu que par le carnet partagé (`famille()`), vide pour un compte qui n'en est pas membre ; et deux fiches au même nom faisaient aussi poser la question.
+- Maintenant : le nom vient d'abord du carnet partagé, sinon du domaine (`/__sso/whoami`, la session connectée). La fiche est choisie avec la même règle que l'arbre (`moiAuto`) : jamais un défunt, deuxième prénom accepté, homonymes départagés par la fiche la plus complète. Plus de question « Qui êtes-vous dans l'arbre ? ». Dernier recours seulement si AUCUNE fiche ne porte le nom du compte : un message qui le dit, et « Choisir ma fiche ».
+- Gardes : `test:maman-jeux` (5 cas neufs, rouges sans le correctif) · `verif:maman-navigateur` 680 ✓ (compte non membre → sa famille s'ouvre seule ; rouge sans le correctif).
+
 ## Mon Carnet v3.13 : Face ID sur place pour « L'exercice de l'arbre » — 14.12.2026
 - Constat de Kevin (10.12, pont 4366/4369) : en ouvrant l'exercice de l'arbre depuis le carnet avec son compte admin, l'arbre redemandait le code famille. Cause mesurée dans le code : pour l'admin, le domaine ne remet la clé de l'arbre qu'après Face ID (`face_id_requis`), et le carnet ne savait que dire « ouvrez d'abord le domaine ».
 - Le carnet propose maintenant « 🔓 Ouvrir avec Face ID » (64 px) : même vérification que la porte du domaine (`/__sso/webauthn`), la signature est vérifiée par le domaine, puis la famille s'ouvre seule. La règle de sécurité ne change pas. Le cookie posé vaut pour tout *.kd-mc.com.

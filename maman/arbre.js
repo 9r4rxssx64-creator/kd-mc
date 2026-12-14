@@ -28,17 +28,21 @@
   function annee(d) { var m = /(\d{4})/.exec(String((d && d.date) || d || '')); return m ? +m[1] : 0; }
   function annees(p) { var a = annee(p.naissance), b = annee(p.deces); return a && b ? a + ' – ' + b : a ? (p.sexe === 'M' ? 'né en ' : 'née en ') + a : b ? '† ' + b : ''; }
 
-  /* La fiche de la personne connectée : tous les mots de son nom de compte se retrouvent dans prénom + nom + nom de naissance. */
+  /* La fiche de la personne connectée (Kevin 14.12 : « tout dépend qui est connecté, on doit savoir auto »).
+     Même règle que l'arbre (moiAuto) : tous les mots du compte dans la fiche, OU tous les mots de la fiche dans le compte ;
+     jamais une fiche de défunt ; la plus complète d'abord (liens, conjoint, photos). On ne demande plus : la meilleure est prise. */
   function trouverMoi(persons, nomCompte) {
     var m = mots(nomCompte); if (m.length < 2) return [];
     var r = [];
     Object.keys(persons || {}).forEach(function (id) {
-      var p = persons[id]; if (!p) return;
+      var p = persons[id]; if (!p || p.vivant === false || (p.deces && (p.deces.date || typeof p.deces === 'string'))) return;
       var pt = mots(nomComplet(p)), tout = pt.concat(mots(p.nomNaissance));
-      if (m.every(function (x) { return tout.indexOf(x) >= 0; })) r.push({ id: id, exact: pt.length === m.length });
+      var a = m.every(function (x) { return tout.indexOf(x) >= 0; }), b = pt.length >= 2 && pt.every(function (x) { return m.indexOf(x) >= 0; });
+      if (!a && !b) return;
+      r.push({ id: id, sc: (a && b ? 10 : 5) + (pt.length === m.length ? 3 : 0) + ((p.pere || p.mere) ? 2 : 0) + ((p.conjoints || []).length ? 1 : 0) + ((p.photos || []).length || p.photoCount ? 1 : 0) });
     });
-    var ex = r.filter(function (x) { return x.exact; });
-    return (ex.length ? ex : r).map(function (x) { return x.id; });
+    r.sort(function (x, y) { return y.sc - x.sc; });
+    return r.map(function (x) { return x.id; });
   }
 
   function libelle(u, d, sexe) {
@@ -129,10 +133,15 @@
   function lit(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function ecrit(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   function entetes() { var h = {}, t = lit('kdmc_sso_token'), g = lit('kdmc_admin_grant'); if (t) h.Authorization = 'Bearer ' + t; if (g) h['x-kdmc-admin'] = g; return h; }
+  /* Le nom du compte CONNECTÉ : d'abord le carnet partagé, sinon le domaine lui-même (whoami), qui connaît toujours la session. */
+  function nomDomaine() {
+    return fetch('/__sso/whoami', { credentials: 'include', cache: 'no-store', headers: entetes() })
+      .then(function (r) { return r.json(); }).then(function (j) { return (j && j.ok && j.name) || ''; }).catch(function () { return ''; });
+  }
   function nomCompte() {
     var C = window.MonCarnetCommun;
-    if (!C || !C.famille) return Promise.resolve('');
-    return C.famille().then(function (f) { return (f && f.moi) || ''; }).catch(function () { return ''; });
+    var p = (C && C.famille) ? C.famille().then(function (f) { return (f && f.moi) || ''; }).catch(function () { return ''; }) : Promise.resolve('');
+    return p.then(function (n) { return mots(n).length >= 2 ? n : nomDomaine(); });
   }
   function charger(forcer) {
     if (ETAT.promesse && !forcer) return ETAT.promesse;
@@ -145,11 +154,12 @@
         ETAT.hash = /^[a-f0-9]{64}$/.test(j.hash || '') ? j.hash : ''; ETAT.persons = persons;
         /* Chacun avec SON compte (Kevin 10.12) : le choix gardé sur l'appareil est rangé SOUS le nom du compte connecté. */
         return nomCompte().then(function (n) {
+          ETAT.nom = n;
           ETAT.cle = CLE_MOI + '.' + norm(n).replace(/ /g, '_');
           var garde = n ? lit(ETAT.cle) : '';
           if (garde && persons[garde]) { ETAT.moi = garde; return { ok: true, moi: garde }; }
           var c = trouverMoi(persons, n);
-          if (c.length === 1) { ETAT.moi = c[0]; ecrit(ETAT.cle, c[0]); return { ok: true, moi: c[0] }; }
+          if (c.length) { ETAT.moi = c[0]; ecrit(ETAT.cle, c[0]); return { ok: true, moi: c[0] }; }
           ETAT.candidats = c; return { ok: true, moi: '', candidats: c };
         });
       });
@@ -300,9 +310,13 @@
       suite();
     });
   }
-  /* Quand le nom du compte ne désigne pas UNE fiche : on la choisit une fois (gardé sur ce téléphone). */
+  /* Dernier recours seulement (Kevin 14.12 : on ne demande plus « qui êtes-vous ») : le compte connecté n'a AUCUNE fiche
+     à son nom. On le dit, et on propose de la choisir une fois (gardé sous ce compte, sur ce téléphone). */
   function choisir(suite, retour) {
-    X.vue('<h1>🌳 Qui êtes-vous dans l’arbre ?</h1><div class="aide">Écrivez votre prénom et votre nom.</div><input id="qui" class="champ" autocomplete="off" aria-label="Votre nom"><div id="res"></div><button class="btn doux" id="r">Retour</button>');
+    var n = ETAT.nom || '';
+    X.vue('<h1>🌳 L’exercice de l’arbre</h1><div class="aide">' + (n ? 'Vous êtes connecté(e) : <b>' + esc(n) + '</b>. Aucune fiche de l’arbre ne porte encore ce nom.' : 'Le compte connecté n’a pas encore de fiche dans l’arbre.') + '</div><button class="btn gros" id="ch">Choisir ma fiche</button><div id="zone"></div><button class="btn doux" id="r">Retour</button>');
+    $('#r').onclick = retour;
+    $('#ch').onclick = function () { $('#ch').style.display = 'none'; $('#zone').innerHTML = '<input id="qui" class="champ" autocomplete="off" aria-label="Votre prénom et votre nom" placeholder="Prénom et nom"><div id="res"></div>'; $('#qui').oninput = montrer; montrer(); };
     function montrer() {
       var m = mots($('#qui').value), l = [];
       if (m.length) Object.keys(ETAT.persons).forEach(function (id) { var p = ETAT.persons[id]; if (!p) return; var t = mots(nomComplet(p) + ' ' + (p.nomNaissance || '')); if (m.every(function (x) { return t.some(function (y) { return y.indexOf(x) === 0; }); })) l.push(id); });
@@ -310,7 +324,6 @@
       $('#res').innerHTML = l.slice(0, 12).map(function (id) { var p = ETAT.persons[id]; return '<button class="btn" data-moi="' + esc(id) + '">' + esc(nomComplet(p)) + (annees(p) ? ' <span class="petit">' + esc(annees(p)) + '</span>' : '') + '</button>'; }).join('');
       Array.prototype.forEach.call(document.querySelectorAll('[data-moi]'), function (b) { b.onclick = function () { choisirMoi(b.getAttribute('data-moi')); suite(); }; });
     }
-    $('#qui').oninput = montrer; montrer(); $('#r').onclick = retour;
   }
   var GROUPES = [['proche', 'Vos proches'], ['pere', 'Côté de votre père'], ['mere', 'Côté de votre mère']];
   function ecran(outils, retour) {
@@ -394,6 +407,6 @@
     personnes: function () { return ETAT.persons || {}; }, photos: photos, proposer: proposer, lienFiche: lienFiche,
     lienValider: function () { return ARBRE + '#valider'; }, ouvrir: ouvrir,
     exLien: exLien, exParents: exParents, exAnnee: function (fam, k, alea) { return exAnnee(fam, ETAT.persons || {}, k, alea); },
-    _test: { faceId: faceId, attendreInterne: attendre, setX: function (o) { X = o; }, norm: norm, trouverMoi: trouverMoi, libelle: libelle, familleDe: familleDe, exLien: exLien, exParents: exParents, exAnnee: exAnnee, preparer: preparer, annees: annees, ETAT: ETAT }
+    _test: { faceId: faceId, attendreInterne: attendre, setX: function (o) { X = o; }, norm: norm, trouverMoi: trouverMoi, nomCompte: nomCompte, charger: charger, libelle: libelle, familleDe: familleDe, exLien: exLien, exParents: exParents, exAnnee: exAnnee, preparer: preparer, annees: annees, ETAT: ETAT }
   };
 })();

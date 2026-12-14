@@ -1,5 +1,11 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.13 : Face ID sur place pour « L'exercice de l'arbre » — 14.12.2026
+- Constat de Kevin (10.12, pont 4366/4369) : en ouvrant l'exercice de l'arbre depuis le carnet avec son compte admin, l'arbre redemandait le code famille. Cause mesurée dans le code : pour l'admin, le domaine ne remet la clé de l'arbre qu'après Face ID (`face_id_requis`), et le carnet ne savait que dire « ouvrez d'abord le domaine ».
+- Le carnet propose maintenant « 🔓 Ouvrir avec Face ID » (64 px) : même vérification que la porte du domaine (`/__sso/webauthn`), la signature est vérifiée par le domaine, puis la famille s'ouvre seule. La règle de sécurité ne change pas. Le cookie posé vaut pour tout *.kd-mc.com.
+- Test navigateur du carnet remis à jour : depuis #6001 le jeton de la base vient de `/__sso/fbtoken` (la fiche ne montrait plus ses photos dans le test).
+- Gardes : `test:maman-jeux` (bloc Face ID, rouge sous `SABOTAGE=faceid`) · `verif:maman-navigateur` 671 ✓ (bouton ≥ 44 px sur iPhone SE, iPhone 13, Android ; rouge sans le correctif).
+
 ## Bee : renommer une fiche de l'arbre derrière ✅ (`arbre_renommer`), Bee ET Apex AI — 12.12.2026
 - Tâche 144 (2) d'arbre-cloud : Kevin dit « renomme X en Y » → carte ✅ / ✖ ; le domaine écrit seulement le prénom et/ou le nom qui change, **garde l'ancien nom** dans la fiche (infos › « Ancien nom »), copie de sécurité avant, relecture après, rien n'est supprimé. Même mécanique que les 4 autres écritures de l'arbre (`bee-arbre-ecrire.js`).
 - Parité (règle du 18.11) : le même outil est porté dans Apex AI (`admin-tools.ts`, `apex-tools-dispatch.ts`, `proposer-action.ts`) et ouvert par la porte `/__admin/proposer` (liste blanche : 6 actions). Preuve réelle sur écran : à venir (mission au Lenovo, jamais Confirmer).

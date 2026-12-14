@@ -251,12 +251,50 @@
   function raison(r) { return RAISONS[r] || RAISONS.reseau; }
   function ouvrir(url) { try { window.open(url, '_blank', 'noopener'); } catch (e) { location.href = url; } }
 
+  /* Face ID sur place (Kevin 10.12, pont 4366/4369) : pour le compte admin, le domaine ne remet la clé de l'arbre qu'à une
+     session prouvée par Face ID (403 face_id_requis). Le carnet fait la même vérification que la porte du domaine
+     (/__sso/webauthn), sans rien assouplir : c'est le domaine qui vérifie la signature. Le cookie posé vaut pour tout *.kd-mc.com. */
+  function b64uBuf(s) { s = String(s || '').replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
+  function bufB64u(x) { var a = new Uint8Array(x), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function faceIdPossible() { try { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.get); } catch (e) { return false; } }
+  function faceId() {
+    if (!faceIdPossible()) return Promise.resolve({ ok: false });
+    var json = { 'content-type': 'application/json' };
+    return fetch('/__sso/webauthn/auth/options', { method: 'POST', credentials: 'include', headers: json, body: '{"uid":""}', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (o) {
+        if (!o || !o.ok) return { ok: false };
+        return navigator.credentials.get({ publicKey: { challenge: b64uBuf(o.challenge), rpId: o.rpId, userVerification: 'required', timeout: 60000 } }).then(function (c) {
+          var a = c.response, uid = ''; try { uid = new TextDecoder().decode(a.userHandle); } catch (e) { /* rien */ }
+          if (!uid) return { ok: false };
+          return fetch('/__sso/webauthn/auth/verify', { method: 'POST', credentials: 'include', headers: json, cache: 'no-store',
+            body: JSON.stringify({ uid: uid, credId: c.id, clientDataJSON: bufB64u(a.clientDataJSON), authenticatorData: bufB64u(a.authenticatorData), signature: bufB64u(a.signature) }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { if (j && j.ok && j.token) ecrit('kdmc_sso_token', String(j.token)); return { ok: !!(j && j.ok) }; });
+        });
+      })
+      .catch(function () { return { ok: false }; });
+  }
+
   function attendre(suite, retour) {
     X.vue('<div class="q">Je prépare votre famille…</div>');
     charger().then(function (r) {
       if (!r.ok) {
-        X.vue('<h1>🌳 L’exercice de l’arbre</h1><div class="notice">' + esc(raison(r.raison)) + '</div><button class="btn" id="re">Réessayer</button><button class="btn doux" id="r">Retour</button>');
-        $('#re').onclick = function () { ETAT.promesse = null; attendre(suite, retour); }; $('#r').onclick = retour; return;
+        var fid = r.raison === 'face_id_requis' && faceIdPossible();
+        X.vue('<h1>🌳 L’exercice de l’arbre</h1><div class="notice">' + esc(fid ? 'Touchez « Face ID » pour ouvrir votre famille.' : raison(r.raison)) + '</div>' +
+          (fid ? '<button class="btn gros" id="fid">🔓 Ouvrir avec Face ID</button>' : '') +
+          '<button class="btn' + (fid ? ' doux' : '') + '" id="re">Réessayer</button><button class="btn doux" id="r">Retour</button>');
+        $('#re').onclick = function () { ETAT.promesse = null; attendre(suite, retour); }; $('#r').onclick = retour;
+        if (fid) $('#fid').onclick = function () {
+          X.vue('<div class="q">Face ID…</div>');
+          faceId().then(function (f) {
+            ETAT.promesse = null;
+            if (f.ok) return attendre(suite, retour);
+            X.vue('<h1>🌳 L’exercice de l’arbre</h1><div class="notice">Face ID n’a pas abouti. Vous pouvez réessayer.</div><button class="btn gros" id="re">Réessayer</button><button class="btn doux" id="r">Retour</button>');
+            $('#re').onclick = function () { attendre(suite, retour); }; $('#r').onclick = retour;
+          });
+        };
+        return;
       }
       if (!ETAT.moi) return choisir(function () { suite(); }, retour);
       suite();
@@ -356,6 +394,6 @@
     personnes: function () { return ETAT.persons || {}; }, photos: photos, proposer: proposer, lienFiche: lienFiche,
     lienValider: function () { return ARBRE + '#valider'; }, ouvrir: ouvrir,
     exLien: exLien, exParents: exParents, exAnnee: function (fam, k, alea) { return exAnnee(fam, ETAT.persons || {}, k, alea); },
-    _test: { norm: norm, trouverMoi: trouverMoi, libelle: libelle, familleDe: familleDe, exLien: exLien, exParents: exParents, exAnnee: exAnnee, preparer: preparer, annees: annees, ETAT: ETAT }
+    _test: { faceId: faceId, attendreInterne: attendre, setX: function (o) { X = o; }, norm: norm, trouverMoi: trouverMoi, libelle: libelle, familleDe: familleDe, exLien: exLien, exParents: exParents, exAnnee: exAnnee, preparer: preparer, annees: annees, ETAT: ETAT }
   };
 })();

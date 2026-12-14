@@ -11,6 +11,7 @@
  *   SABOTAGE=liste     → F5 (« liste des comptes » sans CMCteams : pas de carte) rouge
  *   SABOTAGE=lien      → F6 (adresse http refusée : pas de bouton Ouvrir) rouge
  *   SABOTAGE=appel     → F7 (nom inconnu : pas de bouton Appeler) rouge
+ *   SABOTAGE=renommer  → F8 (« renomme ce fichier… » : aucune requête arbre_renommer) rouge
  *   SABOTAGE=nodelete  → F4 (le compte de test n'est pas supprimé) rouge
  * Sans sabotage, le robot doit rester vert (c'est test:verif-live-apex-robot, lancé à part).
  *
@@ -50,7 +51,7 @@ const e = robot({ SABOTAGE: 'nodelete' });
 dis(e.code === 1, `SABOTAGE=nodelete (compte non supprimé) → le robot sort en échec (code ${e.code})`);
 dis(/❌ F4\./.test(e.out), 'SABOTAGE=nodelete → le contrôle F4 (compte de test supprimé puis relu) rougit');
 
-for (const [nom, re, texte] of [['liste', /❌ F5\./, 'F5 (liste des comptes CMCteams)'], ['lien', /❌ F6\./, 'F6 (bouton « Ouvrir » https)'], ['appel', /❌ F7\./, 'F7 (bouton 📞 Appeler)']]) {
+for (const [nom, re, texte] of [['liste', /❌ F5\./, 'F5 (liste des comptes CMCteams)'], ['lien', /❌ F6\./, 'F6 (bouton « Ouvrir » https)'], ['appel', /❌ F7\./, 'F7 (bouton 📞 Appeler)'], ['renommer', /❌ F8\./, 'F8 (« renomme X en Y » → arbre_renommer)']]) {
   const r = robot({ SABOTAGE: nom });
   dis(r.code === 1, `SABOTAGE=${nom} → le robot sort en échec (code ${r.code})`);
   dis(re.test(r.out), `SABOTAGE=${nom} → le contrôle ${texte} rougit`);

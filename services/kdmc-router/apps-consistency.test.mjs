@@ -7,7 +7,7 @@
    - kdmc-home/admin/admin.js (repli APP_NAMES)
    + vérifie que les liens de kdmc-home/liens/liens.js ne pointent que vers des hosts connus.
    node apps-consistency.test.mjs */
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -64,9 +64,13 @@ ok(appsHosts.every((h) => apps[h].name && apps[h].icon), 'chaque app a un nom + 
   const adr = (read('tools/plateformes/verif-affichage-domaine.mjs').match(/export const ADRESSES = \[([\s\S]*?)\]/) || ['', ''])[1];
   const matrice = (adr.match(/'[^']+'/g) || []).map((x) => x.slice(1, -1)).map((h) => (h.includes('.') ? h : h + '.kd-mc.com'));
   ok(S(matrice) === S(appsHosts), 'apps.json ≡ matrice d\'affichage (verif-affichage-domaine ADRESSES) — manque : ' + JSON.stringify(appsHosts.filter((h) => !matrice.includes(h))));
-  const identite = read('tests/verify-identite-domaine.mjs');
-  const sansPorte = appsHosts.filter((h) => !identite.includes("'" + h + "'"));
-  ok(sansPorte.length === 0, 'chaque app a sa ligne dans la porte d\'identité (verify-identite-domaine) — manque : ' + JSON.stringify(sansPorte));
+  /* La porte d'identité est un test PRIVÉ (il lit des chemins du coffre) : le dépôt public ne l'a pas (16.12, run public 49797624220).
+     Au coffre (test:ci de chaque session) le contrôle tourne en entier ; au public on le dit, sans faux vert ni plantage. */
+  if (existsSync(join(ROOT, 'tests/verify-identite-domaine.mjs'))) {
+    const identite = read('tests/verify-identite-domaine.mjs');
+    const sansPorte = appsHosts.filter((h) => !identite.includes("'" + h + "'"));
+    ok(sansPorte.length === 0, 'chaque app a sa ligne dans la porte d\'identité (verify-identite-domaine) — manque : ' + JSON.stringify(sansPorte));
+  } else console.log('⏭ porte d\'identité : fichier du coffre privé, absent de cette copie publique — contrôlé au coffre (test:ci)');
   const versions = Object.keys(JSON.parse(read('kdmc-home/admin/apps-versions.json')).apps || {});
   const sansVersion = appsHosts.filter((h) => !versions.includes(h) && !versions.includes(h.replace(/\.kd-mc\.com$/, '')));
   ok(sansVersion.length === 0, 'chaque app est dans les versions du tableau de bord (apps-versions.json) — manque : ' + JSON.stringify(sansVersion));

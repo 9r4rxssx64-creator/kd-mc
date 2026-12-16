@@ -264,6 +264,7 @@
   "tests/verify-apis-clients-compte.mjs",
   "tests/verify-app-as-kevin.mjs",
   "tests/verify-arbre-copie-externe.mjs",
+  "tests/verify-arbre-export-texte-seul.mjs",
   "tests/verify-arbre-focus-commandes.mjs",
   "tests/verify-arbre-histoire.mjs",
   "tests/verify-arbre-historique-fiches.mjs",

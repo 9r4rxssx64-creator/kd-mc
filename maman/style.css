@@ -111,6 +111,7 @@ body{background:linear-gradient(180deg,#fff6e5 0%,#fffaf0 40%,#f3f8ff 100%) fixe
 .c-pochette.vide{display:flex;align-items:center;justify-content:center;font-size:30px}
 .c-lecteur{display:block;width:100%;border:0;border-radius:12px;margin-top:8px;background:#000}
 .c-plus{margin:12px 0}.c-plus summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:#35557c}
+.c-suivi summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .btn.diapo{background:#1565c0;color:#fff;border-color:#0d47a1}
 /* diaporama */
 .c-diapo{max-width:100%;max-height:68vh;object-fit:contain;border-radius:12px}

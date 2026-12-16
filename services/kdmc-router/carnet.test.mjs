@@ -4,7 +4,7 @@
  * notes, rendez-vous, fichiers : ajouter / lire / modifier / retirer ; limites ; origine du domaine exigée ; coût borné.
  * 9.12 : anniversaires (rappel), musique (lien https), contacts (numéro propre), famille (téléphones des fiches), ligne « clair: » chiffrée à la lecture.
  * 9.12 (refonte) : messages directs à deux (même Kevin ne lit pas ceux des autres), musique (liste, album, Deezer), recherche et titre d'un lien (sites permis seulement).
- * SABOTAGE=porte|prouve|lien|chiffre|admin|clair|anniv|famille|message|messageLu|titre → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
+ * SABOTAGE=porte|prouve|lien|chiffre|admin|clair|anniv|famille|message|messageLu|titre|suivi|suiviPlafond|suiviAdmin → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -27,11 +27,14 @@ if (SAB) {
   if (SAB === 'messageLu') code = code.replace("if (x.pour !== qui.auteur) return J({ ok: false, reason: 'pas_destinataire' }, 403); ", '');
   if (SAB === 'titre') code = code.replace("if (!o) return J({ ok: false, reason: 'site' }, 400);", "if (!o) return J({ ok: true, titre: String(await (await f(lien)).text()).slice(0, 9) });");
   if (SAB === 'porte') code = code.replace('return q && q.membre ? { ok: true }', 'return q ? { ok: true }');
+  if (SAB === 'suivi') code = code.replace('if (!b || !SUIVI_K.includes(b.k)) return null;', 'if (!b) return null;');
+  if (SAB === 'suiviPlafond') code = code.replace("if (r && Number(r.n) > SUIVI.jour) return J({ ok: false, reason: 'plafond' }, 429);", '');
+  if (SAB === 'suiviAdmin') code = code.replace("    if (act === 'suivi' && m === 'GET') {", "    if (false) {");
   if (SAB === 'admin') code = code.replace("if (!qui.admin) return J({ ok: false, reason: 'admin_requis' }, 401);", '');
   if (code === avant) { console.log('SABOTAGE inconnu ou sans effet : ' + SAB); process.exit(2); }
   const f = join(mkdtempSync(join(tmpdir(), 'carnet-sab-')), 'carnet.js'); writeFileSync(f, code); chemin = pathToFileURL(f);
 }
-const { handleCarnet, cleDe, LIMITES, cleAnniv, telPropre, membreDuCarnet } = await import(chemin.href);
+const { handleCarnet, cleDe, LIMITES, cleAnniv, telPropre, membreDuCarnet, SUIVI, evenementSuivi } = await import(chemin.href);
 
 let pass = 0, fail = 0; const ok = (c, m, d) => { if (c) pass++; else fail++; console.log(`  ${c ? '✅' : '❌'} ${m}${!c && d !== undefined ? '  → ' + JSON.stringify(d).slice(0, 300) : ''}`); };
 
@@ -75,7 +78,8 @@ const fauxFetch = async (u) => {
   if (String(u).startsWith('https://www.youtube.com/oembed')) return J({ title: 'Titre YouTube', author_name: 'Chaîne' });
   return new Response('SECRET-INTERNE', { status: 200 });
 };
-const outils = { qui: async (r) => gens[r.headers.get('x-test')] || null, uidDe: async (nom) => vrais[cleDe(nom)] || '', telDe: async (uid) => tels[uid] || '', now: () => 1765270800000, fetch: fauxFetch };
+const journalVu = [];
+const outils = { noter: async (ev) => { journalVu.push(ev); }, appareilDe: () => 'iPhone · Safari', qui: async (r) => gens[r.headers.get('x-test')] || null, uidDe: async (nom) => vrais[cleDe(nom)] || '', telDe: async (uid) => tels[uid] || '', now: () => 1765270800000, fetch: fauxFetch };
 const O = 'https://carnet.kd-mc.com';
 async function ap(qui, chemin, { methode = 'GET', corps, origine = O, entetes = {} } = {}) {
   const h = Object.assign({ 'x-test': qui || '', origin: origine }, entetes);
@@ -219,12 +223,59 @@ console.log('6b. La PAGE elle-même : seulement l\'admin et les membres reliés 
   const i = w.indexOf("g.membres === 'carnet'"), j = w.indexOf('if (per.ok || estAdmin) return null;                    /* connu et ouvert ici');
   ok(i > 0 && j > i && /membreDuCarnet\(request, env, outilsDm\(env\)\)/.test(w.slice(i, j)), 'routeur : le contrôle passe AVANT l\'entrée d\'un compte ordinaire'); }
 
+console.log('6c. Le SUIVI de ce que fait la personne (Kevin 16.12 : « les jeux, les scores, le temps, l\'évolution… quand elle intervient sur l\'arbre »)');
+{ const n0 = journalVu.length;
+  ok((await post('ana', 'suivi', { k: 'rep', jeu: 'sudoku', ok: 1, niv: 2 })).j.ok, 'une réponse de jeu est notée');
+  ok((await post('ana', 'suivi', { k: 'rep', jeu: 'sudoku', ok: 0, niv: 2 })).j.ok, 'une réponse ratée aussi (pour l\'évolution, jamais montrée à elle)');
+  ok((await post('ana', 'suivi', { k: 'partie', jeu: 'sudoku', duree: 125 })).j.ok, 'une partie et son temps');
+  ok((await post('ana', 'suivi', { k: 'avis', jeu: 'mots', val: 'oui' })).j.ok, 'son avis sur un jeu');
+  ok((await post('ana', 'suivi', { k: 'arbre', val: 'photo' })).j.ok && (await post('ana', 'suivi', { k: 'arbre', val: 'valider' })).j.ok, 'ses gestes sur l\'arbre (photo, À valider)');
+  ok((await post('ana', 'suivi', { k: 'ouvre', val: 'jour' })).j.ok, 'ouverture du jour');
+  for (const [c, why] of [[{ k: 'pirate' }, 'type inconnu'], [{ k: 'rep', jeu: 'Sudoku<b>' }, 'nom de jeu sale'], [{ k: 'rep' }, 'réponse sans jeu'], [{ k: 'arbre', val: 'supprimer' }, 'geste d\'arbre inconnu'], [{ k: 'avis', jeu: 'mots', val: 'texte libre' }, 'avis libre']]) {
+    const r = await post('ana', 'suivi', c); ok(r.st === 400 && r.j.reason === 'evenement', 'refusé : ' + why, r.j); }
+  ok(evenementSuivi({ k: 'partie', jeu: 'calcul', duree: 99999999 }).duree === 0 && evenementSuivi({ k: 'rep', jeu: 'calcul', ok: 7 }).ok === -1, 'durée et résultat hors bornes : remis à zéro');
+  ok((await post('homo', 'suivi', { k: 'ouvre', val: '' })).st === 403 && (await post('', 'suivi', { k: 'ouvre', val: '' })).st === 401, 'suivi : membres seulement');
+  { const r = await post('kev', 'suivi', { k: 'partie', jeu: 'sudoku', duree: 10 }); ok(r.j.ok && r.j.garde === false, 'Kevin qui essaie ne brouille pas le suivi'); }
+  const lus = journalVu.slice(n0);
+  ok(lus.length === 3 && lus.every((e) => e.type === 'modif' && e.app === 'carnet.kd-mc.com' && e.uid === 'u-ana'), 'au journal du domaine : la partie et les 2 gestes sur l\'arbre seulement', lus.map((e) => e.detail));
+  ok(lus.some((e) => e.detail === 'a joué : sudoku') && lus.some((e) => /photo à l’arbre/.test(e.detail)), 'le journal dit QUOI sans aucun contenu', lus.map((e) => e.detail));
+  const v = await ap('kev', 'admin/suivi?jours=30'); const p = v.j.personnes && v.j.personnes[0];
+  ok(v.j.ok && p && p.nom === 'Ana TESTEUR', 'Kevin lit le suivi, au nom de la personne', v.j);
+  ok(p.parties === 1 && p.temps === 125 && p.reponses === 2 && p.reussies === 1 && p.jours === 1, 'totaux : parties, temps, réponses, réussies, jours', p);
+  ok(p.jeux.sudoku && p.jeux.sudoku.niveau === 2 && p.jeux.sudoku.temps === 125, 'par jeu : niveau et temps', p.jeux);
+  ok(p.arbre.photo === 1 && p.arbre.valider === 1 && p.avis.mots.oui === 1 && p.semaines.length === 1, 'arbre, avis et semaine (évolution)', p);
+  ok((await ap('ana', 'admin/suivi')).st === 401 && (await ap('bea', 'admin/suivi')).st === 401, 'le suivi : Kevin seul le lit');
+  s.prepare("UPDATE carnet_suivi_jour SET n = ? WHERE qui = ?").run(SUIVI.jour, cleDe('Ana TESTEUR'));
+  { const r = await post('ana', 'suivi', { k: 'ouvre', val: '' }); ok(r.st === 429 && r.j.reason === 'plafond', 'plafond du jour : 429 (gratuit, jamais de débordement)', r.j); }
+  const avant = s.prepare('SELECT COUNT(*) n FROM carnet_suivi').get().n;
+  s.prepare("INSERT INTO carnet_suivi (qui, ts, k) VALUES ('vieux', ?, 'ouvre')").run(1765270800000 - SUIVI.garde - 864e5);
+  s.prepare('DELETE FROM carnet_suivi_jour').run();
+  await post('bea', 'suivi', { k: 'ouvre', val: '' });
+  ok(s.prepare("SELECT COUNT(*) n FROM carnet_suivi WHERE qui = 'vieux'").get().n === 0 && s.prepare('SELECT COUNT(*) n FROM carnet_suivi').get().n === avant + 1, 'ménage : plus de 400 jours effacé tout seul'); }
+
 console.log('7. Kevin délie et retire');
 ok((await post('kev', 'admin/delier', { nom: 'Ana TESTEUR' })).j.ok, 'délier');
 ok((await ap('ana', 'liste?type=note')).st === 403, 'délié : Ana n\'entre plus (pas de lien automatique)');
 ok(!(await membreDuCarnet(new Request(O + '/', { headers: { 'x-test': 'ana' } }), env, outils)).ok, 'déliée : la page ne s\'ouvre plus non plus');
 ok((await post('kev', 'admin/retirer', { nom: 'Béa Essai' })).j.ok, 'retirer Béa');
 ok((await ap('bea', 'liste?type=note')).st === 403, 'Béa retirée : refusée');
+
+console.log('7b. Le journal du domaine (Kevin 16.12 : « l\'historique des modifications… pour mon carnet, dans mon domaine aussi »)');
+{ const parType = (t) => journalVu.filter((e) => e.type === t);
+  ok(journalVu.length >= 8, 'les écritures sont notées au journal', journalVu.length);
+  ok(journalVu.every((e) => e.app === 'carnet.kd-mc.com' && e.uid && e.appareil === 'iPhone · Safari'), 'chaque ligne : app Carnet, compte, appareil');
+  ok(journalVu.some((e) => e.uid === 'kdmc_admin') && journalVu.some((e) => e.uid === 'u-ana'), 'Kevin ET les membres sont notés');
+  ok(parType('modif').some((e) => /a ajouté un rendez-vous|a ajouté une note/.test(e.detail)), 'un ajout est noté en « modif »', parType('modif').map((e) => e.detail));
+  ok(parType('modif').some((e) => /^a modifié /.test(e.detail)) && parType('modif').some((e) => /^a retiré /.test(e.detail)), 'modifier et retirer sont notés');
+  ok(parType('message').some((e) => /a écrit un message à (Kevin|un membre)/.test(e.detail)), 'un message est noté en « message », sans son texte');
+  const tout = JSON.stringify(journalVu);
+  const details = journalVu.map((e) => e.detail).join(' | ');
+  ok(!/Courses|Pain|Coucou|Rendez-vous|Chanson|Piég|meet\.example|spotify|Béa|TESTEUR/.test(details) && journalVu.every((e) => e.detail.length <= 40), 'AUCUN contenu ne part au journal (titres, textes)', journalVu.map((e) => e.detail));
+  ok(!/[<>]/.test(tout), 'rien d\'injectable dans le journal');
+  /* le journal en panne ne bloque jamais le Carnet */
+  const casse = Object.assign({}, outils, { noter: async () => { throw new Error('panne'); } });
+  const r = await handleCarnet(new Request(O + '/__carnet/ajouter', { method: 'POST', headers: { 'x-test': 'kev', Origin: O, 'content-type': 'application/json' }, body: JSON.stringify({ type: 'note', titre: 'x', texte: 'y' }) }), new URL(O + '/__carnet/ajouter'), env, casse);
+  ok(r.status === 200, 'journal en panne : la note est quand même enregistrée', r.status); }
 
 console.log('8. Coût borné');
 lignes = 0; await ap('ana', 'liste?type=note'); ok(lignes <= LIMITES.liste + 3, 'une liste lit peu de lignes', lignes);

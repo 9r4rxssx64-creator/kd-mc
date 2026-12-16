@@ -74,6 +74,11 @@ const SCHEMA = [
     maj INTEGER NOT NULL, auteur TEXT NOT NULL DEFAULT '', taille INTEGER NOT NULL DEFAULT 0, fichier TEXT NOT NULL DEFAULT '', retire INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS carnet_items_type ON carnet_items (type, retire, quand)`,
   `CREATE TABLE IF NOT EXISTS carnet_total (k INTEGER PRIMARY KEY, octets INTEGER NOT NULL DEFAULT 0)`,
+  /* le SUIVI (Kevin 16.12.2026) : ce que la personne fait dans son carnet (jeux, réponses, temps, avis, arbre) ; jamais un texte, jamais un nom */
+  `CREATE TABLE IF NOT EXISTS carnet_suivi (id INTEGER PRIMARY KEY AUTOINCREMENT, qui TEXT NOT NULL, ts INTEGER NOT NULL, k TEXT NOT NULL,
+    jeu TEXT NOT NULL DEFAULT '', ok INTEGER NOT NULL DEFAULT -1, niv INTEGER NOT NULL DEFAULT 0, duree INTEGER NOT NULL DEFAULT 0, val TEXT NOT NULL DEFAULT '')`,
+  `CREATE INDEX IF NOT EXISTS carnet_suivi_ts ON carnet_suivi (ts)`,
+  `CREATE TABLE IF NOT EXISTS carnet_suivi_jour (qui TEXT NOT NULL, jour TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (qui, jour))`,
 ];
 /* messages directs (9.12) : destinataire et « lu » ; colonnes ajoutées sans toucher aux lignes existantes */
 const AJOUTS = [`ALTER TABLE carnet_items ADD COLUMN pour TEXT NOT NULL DEFAULT ''`, `ALTER TABLE carnet_items ADD COLUMN lu INTEGER NOT NULL DEFAULT 0`];
@@ -97,7 +102,7 @@ async function ajouterTotal(db, n) { await faire(db, 'INSERT INTO carnet_total (
 async function moi(db, outils, request) {
   const q = await outils.qui(request);
   if (!q) return null;
-  if (q.admin) return { admin: true, membre: true, nom: 'Kevin', auteur: 'admin' };
+  if (q.admin) return { admin: true, membre: true, nom: 'Kevin', auteur: 'admin', uid: q.uid || 'kdmc_admin' };
   if (!q.prouve || q.attente) return { admin: false, membre: false, raison: q.attente ? 'compte_en_attente' : 'code_requis' };
   const c = cleDe(q.nom);
   if (!c) return { admin: false, membre: false, raison: 'pas_membre' };
@@ -106,7 +111,68 @@ async function moi(db, outils, request) {
   /* Le compte est relié par Kevin quand il ajoute la personne (jamais au premier passage) ;
      sans lien, ou avec un autre compte : même réponse que « pas sur la liste » (on ne révèle rien). */
   if (!m.uid || m.uid !== q.uid) return { admin: false, membre: false, raison: 'pas_membre' };
-  return { admin: false, membre: true, nom: m.nom, auteur: c };
+  return { admin: false, membre: true, nom: m.nom, auteur: c, uid: q.uid };
+}
+
+/* LE JOURNAL DU DOMAINE (Kevin 16.12.2026 : « les connexions, l'historique des modifications, des visites… pour mon carnet, dans mon domaine aussi ;
+   à chaque fois qu'on crée quelque chose, ça s'ajoute à mon domaine, à tout ce que j'ai comme historique ») : chaque écriture du Carnet
+   va dans le fil « Qui se connecte » (table activite) comme les autres apps. JAMAIS le contenu (texte, titre, nom, fichier) : seulement
+   ce qui a été fait et sur quel genre d'élément. Ne bloque jamais l'écriture (une panne du journal ne coûte pas une note de la maman). */
+export const APP_JOURNAL = 'carnet.kd-mc.com';
+const GENRE = { membre: 'un membre du Carnet', note: 'une note', rdv: 'un rendez-vous', anniv: 'un anniversaire', musique: 'une musique', contact: 'un contact', message: 'un message', doc: 'un document', vocal: 'un message vocal' };
+export function detailJournal(action, type, pour) {
+  const g = GENRE[type] || 'un élément';
+  if (type === 'message' && action === 'ajouté') return 'a écrit un message ' + (pour === 'admin' ? 'à Kevin' : 'à un membre');
+  if (type === 'message' && action === 'lu') return 'a lu un message';
+  return 'a ' + action + ' ' + g;
+}
+async function journal(outils, request, qui, action, type, pour) {
+  try {
+    if (!outils || typeof outils.noter !== 'function' || !qui || !qui.uid) return;
+    await outils.noter({ uid: qui.uid, nom: qui.nom || '', type: type === 'message' ? 'message' : 'modif', app: APP_JOURNAL, detail: detailJournal(action, type, pour),
+      appareil: outils.appareilDe ? outils.appareilDe(request) : '' }, request);
+  } catch { /* le journal ne fait jamais échouer le Carnet */ }
+}
+
+/* LE SUIVI DE LA PERSONNE (Kevin 16.12.2026 : « les retours et l'historique des actions, du temps de toutes les actions de ma mère, l'évolution de son
+   travail, les jeux auxquels elle joue, les scores… quand elle confirme les photos, qu'elle intervient sur l'arbre, n'importe où ») : l'appli envoie
+   en silence de petits événements fermés (pas un mot de texte) ; Kevin seul les relit (admin/suivi). Son appli à elle n'affiche rien de tout ça.
+   Gratuit : une ligne par événement, plafond par personne et par jour (compteur à clé primaire), lecture de Kevin bornée (index ts + LIMIT). */
+export const SUIVI = { jour: 400, garde: 400 * 864e5, lecture: 3000, joursMax: 120, dureeMax: 4 * 3600 };
+const SUIVI_K = ['rep', 'partie', 'avis', 'arbre', 'ouvre'];
+const SUIVI_VAL = { avis: ['oui', 'un', 'non', 'garde', 'enleve'], arbre: ['souvenir', 'photo', 'valider', 'fiche', 'exercice'], ouvre: ['', 'jour'] };
+const ARBRE_DIT = { souvenir: 'a ajouté un souvenir à l’arbre', photo: 'a envoyé une photo à l’arbre', valider: 'a ouvert « À valider » dans l’arbre', fiche: 'a ouvert une fiche de l’arbre', exercice: 'a fait un exercice de l’arbre' };
+const jourParis = (ts) => { try { return new Date(ts).toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }); } catch { return new Date(ts).toISOString().slice(0, 10); } };
+/* un événement reçu → la ligne propre, ou null si quelque chose ne va pas (rien d'inconnu ne passe) */
+export function evenementSuivi(b) {
+  if (!b || !SUIVI_K.includes(b.k)) return null;
+  const jeu = typeof b.jeu === 'string' && /^[a-z0-9]{1,24}$/.test(b.jeu) ? b.jeu : '';
+  if ((b.k === 'rep' || b.k === 'partie') && !jeu) return null;
+  const val = typeof b.val === 'string' ? b.val : '';
+  if (SUIVI_VAL[b.k] && !SUIVI_VAL[b.k].includes(val)) return null;
+  const n = (v, min, max, def) => { const x = Number(v); return Number.isInteger(x) && x >= min && x <= max ? x : def; };
+  return { k: b.k, jeu, val, ok: b.k === 'rep' ? n(b.ok, 0, 1, -1) : -1, niv: n(b.niv, 0, 5, 0), duree: b.k === 'partie' ? n(Math.round(Number(b.duree)), 0, SUIVI.dureeMax, 0) : 0 };
+}
+/* Ce que Kevin lit : par personne, par jeu, par semaine (évolution), les gestes sur l'arbre et les derniers événements. Calculé ici, rien de lourd côté page. */
+export function resumeSuivi(lignes, noms, now) {
+  const gens = {};
+  for (const e of lignes) {
+    const g = gens[e.qui] || (gens[e.qui] = { nom: noms[e.qui] || 'Un membre', jours: {}, temps: 0, parties: 0, reponses: 0, reussies: 0, jeux: {}, semaines: {}, arbre: {}, avis: {}, derniers: [], dernier: 0 });
+    const j = jourParis(e.ts); g.jours[j] = 1; if (e.ts > g.dernier) g.dernier = e.ts;
+    const sem = jourParis(e.ts - ((new Date(e.ts).getUTCDay() + 6) % 7) * 864e5);
+    const s = g.semaines[sem] || (g.semaines[sem] = { parties: 0, temps: 0, reponses: 0, reussies: 0 });
+    if (e.jeu && (e.k === 'rep' || e.k === 'partie')) {
+      const x = g.jeux[e.jeu] || (g.jeux[e.jeu] = { parties: 0, temps: 0, reponses: 0, reussies: 0, niveau: 0, dernier: 0 });
+      if (e.k === 'partie') { x.parties++; x.temps += e.duree; g.parties++; g.temps += e.duree; s.parties++; s.temps += e.duree; }
+      if (e.k === 'rep') { x.reponses++; g.reponses++; s.reponses++; if (e.ok === 1) { x.reussies++; g.reussies++; s.reussies++; } if (e.ts >= x.dernier && e.niv) x.niveau = e.niv; }
+      if (e.ts > x.dernier) x.dernier = e.ts;
+    }
+    if (e.k === 'arbre') g.arbre[e.val] = (g.arbre[e.val] || 0) + 1;
+    if (e.k === 'avis' && e.jeu) { const a = g.avis[e.jeu] || (g.avis[e.jeu] = {}); a[e.val] = (a[e.val] || 0) + 1; }
+    if (g.derniers.length < 40 && e.k !== 'rep') g.derniers.push({ ts: e.ts, k: e.k, jeu: e.jeu, val: e.val, duree: e.duree });
+  }
+  return Object.keys(gens).map((q) => { const g = gens[q]; g.jours = Object.keys(g.jours).length; g.semaines = Object.keys(g.semaines).sort().map((w) => Object.assign({ semaine: w }, g.semaines[w])); return g; })
+    .sort((a, b) => b.dernier - a.dernier);
 }
 
 /* LA PORTE DE LA PAGE (Kevin 14.12.2026 : « Personne ne doit pouvoir se connecter sauf ma mère, ma sœur et moi ») : le routeur demande ici,
@@ -181,6 +247,13 @@ export async function handleCarnet(request, url, env, outils) {
       for (const x of l) x.compte = !!x.lie || !!(outils.uidDe && await outils.uidDe(x.nom));
       return J({ ok: true, membres: l });
     }
+    /* le suivi de chacun (Kevin seul) : les N derniers jours, au plus SUIVI.lecture lignes, par l'index ts */
+    if (act === 'suivi' && m === 'GET') {
+      const jours = Math.min(Math.max(Number(url.searchParams.get('jours')) || 30, 1), SUIVI.joursMax);
+      const l = await tous(db, 'SELECT qui, ts, k, jeu, ok, niv, duree, val FROM carnet_suivi WHERE ts >= ? ORDER BY ts DESC LIMIT ?', now - jours * 864e5, SUIVI.lecture);
+      const noms = {}; for (const x of await tous(db, 'SELECT cle, nom FROM carnet_membres LIMIT ?', LIMITES.membres)) noms[x.cle] = x.nom;
+      return J({ ok: true, jours, complet: l.length < SUIVI.lecture, personnes: resumeSuivi(l, noms, now) });
+    }
     if (m !== 'POST') return J({ ok: false, reason: 'methode' }, 405);
     const b = await lireCorps(request); if (b.trop) return J({ ok: false, reason: 'trop_long' }, 413);
     const nom = propre(b.nom, 60).replace(/[<>]/g, ' ').replace(/\s+/g, ' '); const c = cleDe(nom || b.cle);
@@ -191,10 +264,11 @@ export async function handleCarnet(request, url, env, outils) {
       /* Kevin relie ici le compte du domaine qui porte ce nom (sinon : relié plus tard par « Relier ») */
       const uid = (outils.uidDe && await outils.uidDe(nom)) || '';
       await faire(db, "INSERT INTO carnet_membres (cle, nom, ajoute, uid) VALUES (?, ?, ?, ?) ON CONFLICT(cle) DO UPDATE SET nom = excluded.nom, uid = CASE WHEN excluded.uid != '' THEN excluded.uid ELSE carnet_membres.uid END", c, nom, now, uid);
+      await journal(outils, request, qui, 'ajouté', 'membre');
       return J({ ok: true, cle: c, compte: !!uid });
     }
-    if (act === 'retirer') { await faire(db, 'DELETE FROM carnet_membres WHERE cle = ?', c); return J({ ok: true }); }
-    if (act === 'delier') { await faire(db, "UPDATE carnet_membres SET uid = '' WHERE cle = ?", c); return J({ ok: true }); }
+    if (act === 'retirer') { await faire(db, 'DELETE FROM carnet_membres WHERE cle = ?', c); await journal(outils, request, qui, 'retiré', 'membre'); return J({ ok: true }); }
+    if (act === 'delier') { await faire(db, "UPDATE carnet_membres SET uid = '' WHERE cle = ?", c); await journal(outils, request, qui, 'délié', 'membre'); return J({ ok: true }); }
     return J({ ok: false, reason: 'inconnu' }, 404);
   }
 
@@ -308,10 +382,27 @@ export async function handleCarnet(request, url, env, outils) {
     const id = r.meta.last_row_id;
     await faire(db, 'UPDATE carnet_items SET data = ? WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), id);
     await ajouterTotal(db, octets.length);
+    await journal(outils, request, qui, 'envoyé', type);
     return J({ ok: true, id });
   }
 
   const b = await lireCorps(request); if (b.trop) return J({ ok: false, reason: 'trop_long' }, 413);
+  if (chemin === 'suivi') {
+    /* Kevin ne se suit pas lui-même (ses essais ne brouillent pas le suivi de sa mère) */
+    if (qui.admin) return J({ ok: true, garde: false });
+    const ev = evenementSuivi(b); if (!ev) return J({ ok: false, reason: 'evenement' }, 400);
+    const r = await un(db, 'INSERT INTO carnet_suivi_jour (qui, jour, n) VALUES (?, ?, 1) ON CONFLICT(qui, jour) DO UPDATE SET n = n + 1 RETURNING n', qui.auteur, jourParis(now));
+    if (r && Number(r.n) > SUIVI.jour) return J({ ok: false, reason: 'plafond' }, 429);
+    await faire(db, 'INSERT INTO carnet_suivi (qui, ts, k, jeu, ok, niv, duree, val) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', qui.auteur, now, ev.k, ev.jeu, ev.ok, ev.niv, ev.duree, ev.val);
+    /* au journal du domaine : une partie finie, un geste sur l'arbre (le reste n'est que dans le suivi) ; une ligne par heure et par jeu au plus */
+    if (ev.k === 'partie' || ev.k === 'arbre') {
+      try { if (outils && typeof outils.noter === 'function') await outils.noter({ uid: qui.uid, nom: qui.nom || '', type: 'modif', app: APP_JOURNAL,
+        detail: ev.k === 'partie' ? 'a joué : ' + ev.jeu : ARBRE_DIT[ev.val], appareil: outils.appareilDe ? outils.appareilDe(request) : '' }, request); } catch { /* fail-open */ }
+    }
+    /* ménage, rarement : plus de 400 jours */
+    if (r && Number(r.n) === 1) { try { await faire(db, 'DELETE FROM carnet_suivi WHERE ts < ?', now - SUIVI.garde); await faire(db, 'DELETE FROM carnet_suivi_jour WHERE jour < ?', jourParis(now - SUIVI.garde)); } catch { /* plus tard */ } }
+    return J({ ok: true });
+  }
   if (chemin === 'ajouter') {
     const type = b.type; if (!TYPES_TEXTE.includes(type)) return J({ ok: false, reason: 'type' }, 400);
     const c = contenu(type, b); const pb = manque(type, c); if (pb) return J({ ok: false, reason: pb }, 400);
@@ -329,6 +420,7 @@ export async function handleCarnet(request, url, env, outils) {
     const r = await faire(db, 'INSERT INTO carnet_items (type, quand, cree, maj, auteur, pour, data) VALUES (?, ?, ?, ?, ?, ?, ?)', type, quand, now, now, qui.auteur, pour, '');
     const id = r.meta.last_row_id;
     await faire(db, 'UPDATE carnet_items SET data = ? WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), id);
+    await journal(outils, request, qui, 'ajouté', type, pour);
     return J({ ok: true, id });
   }
   const id = Number(b.id); if (!Number.isInteger(id) || id < 1) return J({ ok: false, reason: 'id' }, 400);
@@ -337,8 +429,8 @@ export async function handleCarnet(request, url, env, outils) {
   if (x.type === 'message') {
     /* un message n'appartient qu'à ses deux personnes : lu (destinataire), retiré (l'une ou l'autre), jamais modifié */
     if (x.auteur !== qui.auteur && x.pour !== qui.auteur) return J({ ok: false, reason: 'absent' }, 404);
-    if (chemin === 'lu') { if (x.pour !== qui.auteur) return J({ ok: false, reason: 'pas_destinataire' }, 403); await faire(db, 'UPDATE carnet_items SET lu = 1 WHERE id = ?', id); return J({ ok: true }); }
-    if (chemin === 'retirer') { await faire(db, "UPDATE carnet_items SET retire = 1, data = '', maj = ? WHERE id = ?", now, id); return J({ ok: true }); }
+    if (chemin === 'lu') { if (x.pour !== qui.auteur) return J({ ok: false, reason: 'pas_destinataire' }, 403); await faire(db, 'UPDATE carnet_items SET lu = 1 WHERE id = ?', id); await journal(outils, request, qui, 'lu', 'message'); return J({ ok: true }); }
+    if (chemin === 'retirer') { await faire(db, "UPDATE carnet_items SET retire = 1, data = '', maj = ? WHERE id = ?", now, id); await journal(outils, request, qui, 'retiré', 'message'); return J({ ok: true }); }
     return J({ ok: false, reason: 'pas_auteur' }, 403);
   }
   /* seule la personne qui l'a ajouté (ou Kevin) le change ou le retire */
@@ -349,12 +441,14 @@ export async function handleCarnet(request, url, env, outils) {
     const pb = manque(x.type, c); if (pb) return J({ ok: false, reason: pb }, 400);
     const quand = x.type === 'rdv' && Number(b.quand) ? Number(b.quand) : x.type === 'anniv' ? cleAnniv(c.jour, c.mois) : null;
     await faire(db, 'UPDATE carnet_items SET data = ?, maj = ?, quand = CASE WHEN ? > 0 THEN ? ELSE quand END WHERE id = ?', b64(await chiffrer(secret, enc(JSON.stringify(c)), 'carnet:' + id)), now, quand || 0, quand || 0, id);
+    await journal(outils, request, qui, 'modifié', x.type);
     return J({ ok: true });
   }
   if (chemin === 'retirer') {
     if (x.fichier && env.ARBRE_MEDIA) { try { await env.ARBRE_MEDIA.delete(x.fichier); } catch { /* le total reste juste */ } }
     await faire(db, "UPDATE carnet_items SET retire = 1, data = '', fichier = '', maj = ? WHERE id = ?", now, id);
     if (x.taille) await ajouterTotal(db, -x.taille);
+    await journal(outils, request, qui, 'retiré', x.type);
     return J({ ok: true });
   }
   return J({ ok: false, reason: 'inconnu' }, 404);

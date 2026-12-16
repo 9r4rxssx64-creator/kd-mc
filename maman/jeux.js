@@ -164,6 +164,10 @@
     var ICO = { sudoku: '🔢', mots: '✏️', paires: '🃏', taquin: '🧩', proverbes: '📜', plusmoins: '↕️', morpion: '⭕', intrus: '🔍', retrouver: '🙂', respiration: '🌿', suite: '🎨', calcul: '➕', melange: '🔤', cherche: '👀', bataille: '🂡',
       liste: '🛒', ou: '📍', heure: '🕰️', monnaie: '💶', couleurs: '🖍️', compter: '🔢', contraires: '↔️', rimes: '🎶', ordre: '📋', quiz: '❓', seance: '⭐', bouger: '🪑', famlien: '👪', famparents: '🌳', famannee: '📅', famphoto: '🖼️' };
     function nomJeu(j) { return NOMS[j] || AUTRES_NOMS[j] || j; }
+    /* les noms des jeux, pour l'écran « Suivi » de Kevin (commun.js) */
+    try { window.MonCarnetNomsJeux = Object.assign({}, NOMS, AUTRES_NOMS); } catch (e) { /* vieux navigateur */ }
+    /* Suivi silencieux (Kevin 16.12) : la partie, son temps, son avis partent au domaine ; rien ne s'affiche pour elle */
+    function sv(ev) { try { var c = window.MonCarnetCommun; if (c && c.suivi) c.suivi(ev); } catch (e) { /* jamais bloquant */ } }
     function avisDe(j) { D.avis = D.avis || {}; return D.avis[j] || (D.avis[j] = { oui: 0, un: 0, non: 0 }); }
     function estRetire(j) { return !!(D.retires && D.retires[j]); }
     function retirer(j, oui) { D.retires = D.retires || {}; if (oui) D.retires[j] = ctx.aujourdhui(); else delete D.retires[j]; sauver(); }
@@ -183,12 +187,12 @@
       parler('Ce jeu vous a plu ?');
       Array.prototype.forEach.call(document.querySelectorAll('[data-a]'), function (b) {
         b.onclick = function () {
-          var r = b.getAttribute('data-a'); a[r]++; a.d = auj; a.dernier = r; sauver();
+          var r = b.getAttribute('data-a'); a[r]++; a.d = auj; a.dernier = r; sauver(); sv({ k: 'avis', jeu: j, val: r });
           if (r === 'oui') return merci('Merci ! On le garde.', suite);
           vue('<div class="q">On garde « ' + esc(nomJeu(j)) + ' » dans le carnet ?</div><button class="btn gros" id="g-oui">✅ Oui, on le garde</button><button class="btn" id="g-non">🗑️ Non, on l’enlève</button>');
           parler('On le garde dans le carnet ?');
-          $('#g-oui').onclick = function () { merci('Très bien, on le garde.', suite); };
-          $('#g-non').onclick = function () { retirer(j, true); merci('C’est noté : il ne sera plus proposé. On pourra le remettre plus tard.', suite); };
+          $('#g-oui').onclick = function () { sv({ k: 'avis', jeu: j, val: 'garde' }); merci('Très bien, on le garde.', suite); };
+          $('#g-non').onclick = function () { sv({ k: 'avis', jeu: j, val: 'enleve' }); retirer(j, true); merci('C’est noté : il ne sera plus proposé. On pourra le remettre plus tard.', suite); };
         };
       });
       $('#passer').onclick = function () { a.d = auj; sauver(); suite(); };
@@ -236,7 +240,7 @@
         liste: liste, ou: ou, heure: heure, monnaie: monnaie, couleurs: couleurs, compter: compter, contraires: contraires, rimes: rimes, ordre: ordre, quiz: quiz, famlien: famlien, famparents: famparents, famannee: famannee, famphoto: famphoto }[j];
       if (!f) return;
       var debut = Date.now();
-      f(function () { apresJeu(j, debut, retour); });
+      f(function () { var s = Math.round((Date.now() - debut) / 1000); if (s >= 3) sv({ k: 'partie', jeu: j, duree: Math.min(s, 4 * 3600) }); apresJeu(j, debut, retour); });
     }
 
     /* ---------- SUDOKU ---------- */

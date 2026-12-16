@@ -1,5 +1,12 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.15 : le suivi de ta maman pour Kevin ; son appli encore plus simple — 16.12.2026
+- Demande de Kevin : « les retours et l'historique des actions, du temps de toutes les actions de ma mère, l'évolution de son travail, les jeux, les scores… quand elle confirme les photos, ajoute sur l'arbre… n'importe où » ; puis « ne charge pas d'informations inutiles pour ma mère… comme pour un enfant de 5 ans ».
+- L'appli envoie en silence au domaine chaque action (réponse à un jeu juste ou non, partie et sa durée, avis sur un jeu, photo ou souvenir proposé, photo confirmée, ouverture du jour). Table `carnet_suivi` (D1 kdmc-cercle) : seulement des codes (jeu, oui/non, niveau, secondes), jamais de texte ; membres seulement, l'admin n'est pas compté ; 400 actions/jour/personne au plus, effacées après 400 jours. Une partie et un geste sur l'arbre vont aussi au journal « Qui se connecte ».
+- Kevin voit tout dans le Carnet › ⚙️ Qui a accès › 📈 Suivi (admin seul) : par personne, jours actifs, temps de jeu, parties, % de bonnes réponses ; par jeu (niveau, avis) ; évolution par semaine ; gestes sur l'arbre ; dernières actions ; 7 / 30 / 90 jours.
+- Côté maman : le bloc « Ce que mes proches voient » est retiré des réglages.
+- Gardes : `carnet.test.mjs` 140 ✓ (sabotages suivi / plafond / admin rouges) · `verif:maman-commun` 124 ✓ (écran Suivi, ≥ 44 px : titres repliables corrigés de 24 à 44 px) · `verif:maman-navigateur` 674 ✓.
+
 ## Mon Carnet v3.14 : l'exercice de l'arbre reconnaît tout seul qui est connecté — 14.12.2026
 - Constat de Kevin : « Dans les exercices de l'arbre il demande partout qui on est alors que tout dépend qui est connecté, on doit savoir auto. »
 - Cause trouvée dans le code : le nom du compte n'était lu que par le carnet partagé (`famille()`), vide pour un compte qui n'en est pas membre ; et deux fiches au même nom faisaient aussi poser la question.

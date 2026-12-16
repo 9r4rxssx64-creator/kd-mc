@@ -81,7 +81,7 @@ Détail : `CLAUDE-HISTOIRE.md` § PERSONA.
 
 ---
 
-## 📜 Les 256 règles — le texte de Kevin, une par une
+## 📜 Les 257 règles — le texte de Kevin, une par une
 
 > Liste des **titres exacts** des règles (une ligne chacune). Le texte de Kevin, le pourquoi, les mesures
 > et les incidents sont dans **[CLAUDE-HISTOIRE.md](CLAUDE-HISTOIRE.md)** : même ordre, mêmes titres,
@@ -345,6 +345,7 @@ Détail : `CLAUDE-HISTOIRE.md` § PERSONA.
 - 🏷️ RÈGLE ABSOLUE — UN SEUL NOM PAR BRANCHE, LE MÊME PARTOUT : PONT, TÉLÉPHONE, MESSAGES (Kevin 2026-11-12, ABSOLUE, TOUTES LES BRANCHES)
 - 🤝 RÈGLE ABSOLUE — PARITÉ TOTALE : BEE ET APEX AI FONT POUR KEVIN TOUT CE QU'IL DEMANDE, DANS TOUT LE DOMAINE (Kevin 2026-11-18, ABSOLUE, TOUTES LES BRANCHES)
 - 🔗 RÈGLE ABSOLUE — LIENS UN CLIC, VÉRIFIÉS, QUI BASCULENT TOUT SEULS ; TOUT AUTOMATISER ; MISE À JOUR AUTO CHEZ TOUS (Kevin 2026-12-08, ABSOLUE, TOUTES LES APPS)
+- 📊 RÈGLE ABSOLUE — CHAQUE APP CRÉÉE S'AJOUTE TOUTE SEULE À TOUTES LES VUES ADMIN ET AU JOURNAL DU DOMAINE (Kevin 2026-12-16, ABSOLUE, TOUTES LES APPS PRÉSENTES ET FUTURES)
 
 ---
 

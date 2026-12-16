@@ -31,6 +31,14 @@
   function fichier(id) {
     return fetch('/__carnet/fichier/' + id, { credentials: 'include', cache: 'no-store', headers: entetes({}) }).then(function (r) { if (!r.ok) throw new Error('absent'); return r.blob(); });
   }
+  /* Le SUIVI (Kevin 16.12) : un petit signal silencieux vers le domaine (jeu, réponse, temps, geste sur l'arbre). Jamais un texte.
+     Rien ne s'affiche pour la personne ; une erreur ne dérange jamais. */
+  function suivi(ev) {
+    try {
+      if (!surDomaine() || !ev || !ev.k) return;
+      fetch('/__carnet/suivi', { method: 'POST', credentials: 'include', cache: 'no-store', keepalive: true, headers: entetes({ 'Content-Type': 'application/json' }), body: JSON.stringify(ev) }).catch(function () {});
+    } catch (e) { /* jamais bloquant */ }
+  }
   function raison(r) { return RAISONS[r && r.reason] || 'Ça n’a pas marché. Réessayez dans un instant.'; }
   function surDomaine() { return /^https?:$/.test(location.protocol) && typeof fetch === 'function'; }
   function $(s) { return document.querySelector(s); }
@@ -242,9 +250,47 @@
     arreter(); ETAT.ecran = 'accueil'; ETAT.depuisAccueil = false; ETAT.recharger = null;
     cadre('En famille', '<div class="tuiles">' + ['message', 'musique', 'doc', 'note', 'rdv', 'anniv', 'contact', 'vocal'].map(function (t) {
       return '<button class="tuile t-' + t + '" data-t="' + t + '"><span class="ico">' + ICONES[t] + '</span>' + NOMS[t] + '</button>';
-    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<details class="c-plus"><summary>⚙️ Qui a accès</summary><button class="btn doux" id="c-membres">👥 Voir et changer</button></details>' : ''));
+    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<details class="c-plus"><summary>⚙️ Qui a accès</summary><button class="btn doux" id="c-membres">👥 Voir et changer</button><button class="btn doux" id="c-suivi">📈 Suivi : jeux, temps, arbre</button></details>' : ''));
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { liste(b.getAttribute('data-t')); }; });
     if ($('#c-membres')) $('#c-membres').onclick = function () { membres(); };
+    if ($('#c-suivi')) $('#c-suivi').onclick = function () { suiviEcran(30); };
+  }
+
+  /* ── Admin seulement : ce que chacun fait dans son carnet (jeux, réussites, temps, évolution, arbre) ── */
+  var NOMS_JEUX = { sudoku: 'Sudoku', mots: 'Mots', paires: 'Paires', calcul: 'Calcul', famlien: 'Liens de famille' };
+  var GESTES = { souvenir: 'souvenirs ajoutés', photo: 'photos envoyées', valider: 'fois « À valider » ouvert', fiche: 'fiches ouvertes', exercice: 'exercices de l’arbre' };
+  var AVIS = { oui: '👍', un: '🙂', non: '👎', garde: 'gardé', enleve: 'enlevé' };
+  function duree(sec) { sec = Number(sec) || 0; if (sec < 60) return sec + ' s'; var m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
+  function nomJeu(j) { return (window.MonCarnetNomsJeux || {})[j] || NOMS_JEUX[j] || j; }
+  function quandCourt(ts) { try { return new Date(ts).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  function suiviEcran(jours) {
+    arreter(); ETAT.ecran = 'suivi'; ETAT.recharger = null;
+    cadre('Suivi', '<p>Un instant…</p>');
+    appel('admin/suivi?jours=' + jours).then(function (r) {
+      if (ETAT.ecran !== 'suivi') return;
+      if (!r.ok) { cadre('Suivi', ''); message(raison(r)); return; }
+      var choix = '<div class="c-actions">' + [7, 30, 90].map(function (n) { return '<button class="btn' + (n === jours ? '' : ' doux') + '" data-j="' + n + '">' + n + ' jours</button>'; }).join('') + '</div>';
+      var html = r.personnes.map(function (p) {
+        var pc = p.reponses ? Math.round(100 * p.reussies / p.reponses) : 0;
+        var jeux = Object.keys(p.jeux).sort(function (a, b) { return p.jeux[b].dernier - p.jeux[a].dernier; }).map(function (j) {
+          var x = p.jeux[j]; var t = x.reponses ? Math.round(100 * x.reussies / x.reponses) + ' % réussi' : '';
+          return '<li><b>' + esc(nomJeu(j)) + '</b> : ' + x.parties + ' partie(s), ' + duree(x.temps) + (t ? ', ' + t : '') + (x.niveau ? ', niveau ' + x.niveau : '') + (p.avis[j] ? ' · avis ' + Object.keys(p.avis[j]).map(function (a) { return (AVIS[a] || esc(a)) + '×' + p.avis[j][a]; }).join(' ') : '') + '</li>';
+        }).join('');
+        var sem = p.semaines.map(function (w) { var t = w.reponses ? Math.round(100 * w.reussies / w.reponses) + ' %' : '–'; return '<li>Semaine du ' + esc(w.semaine.slice(8, 10) + '/' + w.semaine.slice(5, 7)) + ' : ' + w.parties + ' partie(s), ' + duree(w.temps) + ', réussite ' + t + '</li>'; }).join('');
+        var arbre = Object.keys(p.arbre).map(function (g) { return '<li>' + p.arbre[g] + ' ' + esc(GESTES[g] || g) + '</li>'; }).join('');
+        var der = p.derniers.slice(0, 15).map(function (e) {
+          var q = e.k === 'partie' ? 'a joué à ' + nomJeu(e.jeu) + ' (' + duree(e.duree) + ')' : e.k === 'arbre' ? (GESTES[e.val] || e.val) : e.k === 'avis' ? 'avis sur ' + nomJeu(e.jeu) + ' : ' + (AVIS[e.val] || e.val) : 'a ouvert son carnet';
+          return '<li>' + esc(quandCourt(e.ts)) + ' — ' + esc(q) + '</li>';
+        }).join('');
+        return '<div class="carte c-suivi"><b>' + esc(p.nom) + '</b><p class="petit">' + p.jours + ' jour(s) actif(s) · ' + p.parties + ' partie(s) · ' + duree(p.temps) + ' de jeu' + (p.reponses ? ' · ' + pc + ' % de bonnes réponses' : '') + ' · vu ' + esc(quandCourt(p.dernier)) + '</p>' +
+          (jeux ? '<details open><summary>🎲 Par jeu</summary><ul>' + jeux + '</ul></details>' : '') +
+          (sem ? '<details><summary>📈 Évolution par semaine</summary><ul>' + sem + '</ul></details>' : '') +
+          (arbre ? '<details><summary>🌳 Sur l’arbre</summary><ul>' + arbre + '</ul></details>' : '') +
+          (der ? '<details><summary>🕒 Dernières actions</summary><ul>' + der + '</ul></details>' : '') + '</div>';
+      }).join('');
+      cadre('Suivi', choix + (html || '<p class="petit">Rien sur cette période.</p>') + (r.complet ? '' : '<p class="petit">Période longue : seules les actions les plus récentes sont comptées.</p>'));
+      Array.prototype.forEach.call(document.querySelectorAll('[data-j]'), function (b) { b.onclick = function () { suiviEcran(Number(b.getAttribute('data-j'))); }; });
+    });
   }
 
   /* ── Admin seulement : qui a accès (le domaine dit si un compte existe à ce nom) ── */
@@ -687,5 +733,5 @@
     });
   }
 
-  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, ajouter: ajouter, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc };
+  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, ajouter: ajouter, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc, suivi: suivi };
 })();

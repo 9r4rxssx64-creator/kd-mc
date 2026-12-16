@@ -29,6 +29,8 @@
     if (ok) { n.s++; n.e = 0; if (n.s >= 3 && n.n < 5) { n.n++; n.s = 0; } } else { n.e++; n.s = 0; if (n.e >= 2 && n.n > 1) { n.n--; n.e = 0; } }
     D.journal.push({ d: aujourdhui(), dom: dom, ok: ok ? 1 : 0, n: n.n }); if (D.journal.length > 400) D.journal = D.journal.slice(-400);
     sauver();
+    /* le suivi silencieux de Kevin (16.12) : la réponse et le niveau, jamais montrés à elle */
+    if (window.MonCarnetCommun && window.MonCarnetCommun.suivi) window.MonCarnetCommun.suivi({ k: 'rep', jeu: String(dom).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24), ok: ok ? 1 : 0, niv: n.n });
   }
 
 
@@ -233,15 +235,6 @@
     $('#r').onclick = accueil;
   }
 
-  /* ---------- « ce que mon proche voit » : lisible par elle, sans score ---------- */
-  function progres() {
-    var j = D.jours.length, dern = D.jours.slice(-7).length;
-    var par = {}; D.journal.slice(-60).forEach(function (e) { par[e.dom] = par[e.dom] || [0, 0]; par[e.dom][0] += e.ok; par[e.dom][1]++; });
-    var noms = {}; Object.keys(DOMAINES).forEach(function (d) { noms[d] = DOMAINES[d]; }); Object.keys(J.NOMS).forEach(function (d) { if (!noms[d] && par[d]) noms[d] = J.NOMS[d]; });
-    var lignes = Object.keys(noms).map(function (d) { return '<li>' + esc(noms[d]) + ' : ' + (par[d] ? 'vous avez joué ' + par[d][1] + ' fois' : 'pas encore joué') + '</li>'; }).join('');
-    return '<div class="notice">' + esc(D.aidant || 'Votre proche') + ' voit seulement : les jours où vous avez joué, et les jeux que vous avez faits. Rien d’autre. Ce n’est pas un examen et ce n’est pas une note.</div><div class="carte"><b>' + dern + ' jour(s)</b> de jeu cette semaine.<br>Au total : ' + j + ' jour(s).</div><ul>' + lignes + '</ul>';
-  }
-
   /* ---------- réglages (aidant) ---------- */
   function reduire(fichier, cb) {
     var fr = new FileReader(); fr.onload = function () { var im = new Image(); im.onload = function () { var m = 640, r = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', 0.72)); }; im.onerror = function () { alert('Cette image ne peut pas être lue.'); }; im.src = fr.result; }; fr.readAsDataURL(fichier);
@@ -260,7 +253,6 @@
       '<h2>Musique (' + D.musiques.length + ')</h2><input id="mt" placeholder="Titre (ex. Édith Piaf, La vie en rose)"><input id="mu" placeholder="Lien https:// de la chanson"><button class="btn" id="ma">Ajouter la chanson</button><div id="lm"></div>' +
       '<h2>Prêter ou sauvegarder</h2><button class="btn doux" id="ex">Sauvegarder dans un fichier</button><input type="file" id="im" accept="application/json" style="display:none"><button class="btn doux" id="imb">Reprendre un fichier</button>' +
       '<details class="c-plus" id="gouts"><summary>😍 Ses goûts</summary>' + J.goutsHtml() + '</details>' +
-      '<details class="c-plus" id="vu"><summary>👀 Ce que ' + esc(D.aidant || 'mes proches') + ' voi' + (D.aidant ? 't' : 'ent') + '</summary>' + progres() + '</details>' +
       '<h2>Données</h2><button class="btn doux" id="ef">Tout effacer sur ce téléphone</button>');
     $('#r').onclick = accueil;
     Array.prototype.forEach.call(document.querySelectorAll('[data-remettre]'), function (b) { b.onclick = function () { J.retirer(b.getAttribute('data-remettre'), false); reglages(); var g = $('#gouts'); if (g) g.open = true; }; });
@@ -292,12 +284,14 @@
     lien: function (q) {
       if (q === 'souv') souvenirs(0); else if (q === 'mus') musique();
       else if (q === 'famille' && window.MonCarnetArbre) window.MonCarnetArbre.ecran({ vue: vue, esc: esc, parler: parler, accueil: accueil }, function () { J.ouvrirCategorie('famille'); });
-      else if (q === 'confirmer' && window.MonCarnetArbre) window.MonCarnetArbre.ouvrir(window.MonCarnetArbre.lienValider());
+      else if (q === 'confirmer' && window.MonCarnetArbre) { if (window.MonCarnetCommun && window.MonCarnetCommun.suivi) window.MonCarnetCommun.suivi({ k: 'arbre', val: 'valider' }); window.MonCarnetArbre.ouvrir(window.MonCarnetArbre.lienValider()); }
     } }); }
   brancherJeux(); // à refaire quand le carnet est remplacé (import, effacement)
 
   /* ---------- mise à jour automatique (comme les autres apps du domaine) ---------- */
   if (window.MonCarnetCommun) window.MonCarnetCommun.brancher({ vue: vue, esc: esc, accueil: accueil, parler: parler });
+  /* une fois par jour : « a ouvert son carnet » (suivi de Kevin, rien à l'écran) */
+  if (window.MonCarnetCommun && window.MonCarnetCommun.suivi && D.suiviJour !== aujourdhui()) { D.suiviJour = aujourdhui(); sauver(); window.MonCarnetCommun.suivi({ k: 'ouvre', val: 'jour' }); }
   /* Réglages remplis tout seuls pour un membre du carnet : son prénom, « Kevin » qui aide, Kevin à appeler avec le numéro de son compte.
      Seulement les cases VIDES : ce que la personne a écrit n'est jamais remplacé. Rien n'est envoyé : on lit, on range sur l'appareil. */
   function remplirReglages() {

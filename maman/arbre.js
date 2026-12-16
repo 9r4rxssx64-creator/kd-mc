@@ -216,6 +216,8 @@
         licence: '', preuve: ('Souvenir de ' + (moiNom || 'la famille') + ', ajouté depuis Mon Carnet').slice(0, 400), date: String(e.date || '').slice(0, 40), par: String(moiNom || '').slice(0, 60), trouve: Date.now() } };
     });
   }
+  /* suivi silencieux de Kevin (16.12) : ce qu'elle fait sur l'arbre (jamais le texte ni la photo) */
+  function sv(val) { try { var c = window.MonCarnetCommun; if (c && c.suivi) c.suivi({ k: 'arbre', val: val }); } catch (e) { /* jamais bloquant */ } }
   function proposer(e) {
     if (!ETAT.hash) return Promise.resolve({ ok: false, raison: 'reseau' });
     var moiNom = ETAT.moi && ETAT.persons[ETAT.moi] ? nomComplet(ETAT.persons[ETAT.moi]) : '';
@@ -225,7 +227,7 @@
         var q = '.json?auth=' + encodeURIComponent(t);
         return fetch(base() + '/candidats/' + p.cid + q, { method: 'PUT', body: JSON.stringify(p.rec) })
           .then(function (r) { if (!r.ok) throw new Error('put'); return fetch(base() + '/candidats_attente/' + p.cid + q, { method: 'PUT', body: 'true' }); })
-          .then(function (r) { if (!r.ok) throw new Error('put'); return { ok: true, cid: p.cid }; });
+          .then(function (r) { if (!r.ok) throw new Error('put'); sv(e.type === 'photo' ? 'photo' : 'souvenir'); return { ok: true, cid: p.cid }; });
       }).catch(function () { return { ok: false, raison: 'reseau' }; });
     });
   }
@@ -346,7 +348,7 @@
     if (!vus.length) h += '<div class="aide">Personne de ce nom.</div>';
     X.vue(h + '<button class="btn doux" id="r">Retour</button>');
     $('#tout').onclick = function () { ouvrir(ETAT.moi ? ARBRE + '#famille=' + encodeURIComponent(ETAT.moi) : ARBRE); };
-    $('#conf').onclick = function () { ouvrir(ARBRE + '#valider'); };
+    $('#conf').onclick = function () { sv('valider'); ouvrir(ARBRE + '#valider'); };
     $('#cherche').onchange = function () { liste(retour, this.value); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (b) { b.onclick = function () { fiche(b.getAttribute('data-p'), function () { liste(retour, filtre); }); }; });
     $('#r').onclick = retour;

@@ -14,7 +14,7 @@ export function regles(wf, js) {
     'robot : les comptes de test sont supprimés dans un finally': /finally \{[^]{0,1000}?for \(const u of uids\) if \(u\) \{[^]{0,900}?await post\(H, '\/__admin\/compte-supprimer'/.test(js),
     'robot : les comptes s\'appellent « Temps Reel… »': /const noms = \['A', 'B', 'C'\]\.map\(\(x\) => 'Temps Reel' \+ x/.test(js),
     'robot : le code et le jeton ne sont jamais écrits au journal': !/(noter|annot)\([^)]*\$\{(codes|hash|d\.token)/.test(js),
-    'robot : aucune route admin hors liste (login, compte-invite, compte-supprimer)': [...js.matchAll(/'(\/__admin\/[a-z-]+)'/g)].every((m) => ['/__admin/login', '/__admin/compte-invite', '/__admin/compte-supprimer'].includes(m[1])),
+    'robot : aucune route admin hors liste (login, compte-invite, compte-supprimer)': [...js.matchAll(/'(\/__admin\/[a-z-]+)'/g)].every((m) => ['/__admin/login', '/__admin/compte-invite', '/__admin/compte-supprimer', '/__admin/accounts'].includes(m[1])),   /* 16.12 : « accounts » = LECTURE de la liste après suppression (nettoyage not_found, #5961) */
     'robot : couvre les fonctions annoncées (messages, groupe, appel, sauvegardes, push)': ['DM : arrivée chez B', 'Groupe', 'Appel audio', 'Sauvegardes', 'Notifications push', 'Réaction', 'Sondage'].every((m) => js.includes("essayer('" + m)),
   };
 }

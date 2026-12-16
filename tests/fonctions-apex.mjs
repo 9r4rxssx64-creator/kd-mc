@@ -50,6 +50,11 @@ async function entrer(browser, nomComplet, code, etiquette) {
   if (!(await p.locator('#l-nom').isVisible().catch(() => false))) { const d = p.locator('#f-deja'); if (await d.isVisible().catch(() => false)) await d.click(); }
   const etapesEntree = [];   // 20.11 : A/B/C entrent tantôt oui tantôt non (2 passes rouges sur 12) — on note où le formulaire se perd, sans nom ni code
   etapesEntree.push('avant:' + url() + ' nom' + ((await p.locator('#l-nom').isVisible().catch(() => false)) ? '✓' : '✗') + ' go' + ((await p.locator('#l-go').isVisible().catch(() => false)) ? '✓' : '✗'));
+  if (!(await p.locator('#l-nom').isVisible().catch(() => false))) {
+    /* 16.12 (2ᵉ échec isolé en 4 jours, run 49683909778 : « waiting for locator('#l-nom') », vert à la relance) : on dit OÙ le formulaire s'est perdu (adresse, titre, boutons visibles, 600 premiers signes du texte de la page ; jamais de nom ni de code) au lieu d'un délai muet de 30 s. */
+    const diag = await p.evaluate(() => ({ titre: document.title, boutons: [...document.querySelectorAll('button,a')].filter((e) => e.offsetParent).slice(0, 8).map((e) => (e.id || '') + ':' + (e.textContent || '').trim().slice(0, 24)).join(' | '), texte: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 600) })).catch(() => ({ titre: '?', boutons: '?', texte: '?' }));
+    throw new Error('formulaire de connexion absent — ' + etapesEntree.join(' ; ') + ' — titre « ' + diag.titre + ' » — boutons ' + diag.boutons + ' — texte « ' + diag.texte + ' »');
+  }
   await p.fill('#l-nom', nomComplet); await p.fill('#l-code', code); await p.click('#l-go');
   etapesEntree.push('clic OK');
   for (let tour = 1; tour <= 6; tour++) {

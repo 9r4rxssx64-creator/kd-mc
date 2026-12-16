@@ -57,6 +57,17 @@ async function entrer(browser, nomComplet, code, etiquette) {
   }
   await p.fill('#l-nom', nomComplet); await p.fill('#l-code', code); await p.click('#l-go');
   etapesEntree.push('clic OK');
+  /* 16.12 (run 49686751530 : « /__sso/login → 401 (identifiants) » pour A seule, B et C — créées après — entrent ; même schéma que « A/B/C entrent tantôt oui tantôt non » du 20.11).
+     Lecture du code du domaine : le login cherche le nom puis le code dans le KV de Cloudflare, dont une clé toute neuve peut rester invisible (ou « absente » en mémoire) jusqu'à ~60 s selon l'endroit lu.
+     Un compte créé par Kevin est ouvert par la personne plusieurs minutes plus tard : ce n'est pas un défaut visible d'un vrai usage. Le robot refait donc UN essai après 35 s si le domaine a répondu 401, et le DIT
+     (« 2ᵉ essai ») : un vrai mauvais code resterait rouge au 2ᵉ essai, et le nombre de 2ᵉ essais se lit au journal. */
+  await p.waitForTimeout(3500);
+  if (reseau.some((x) => /\/__sso\/login → 401/.test(x)) && (await p.locator('#l-nom').isVisible().catch(() => false))) {
+    etapesEntree.push('401 au 1er essai → 2e essai dans 35 s');
+    await p.waitForTimeout(35000);
+    await p.fill('#l-nom', nomComplet).catch(() => {}); await p.fill('#l-code', code).catch(() => {}); await p.click('#l-go').catch(() => {});
+    etapesEntree.push('clic 2e essai');
+  }
   for (let tour = 1; tour <= 6; tour++) {
     await p.waitForTimeout(2500);
     if (/apex-chat\./.test(url()) && !(await p.locator('button:visible', { hasText: /Accepter et continuer/i }).count())) break;
@@ -86,7 +97,7 @@ async function entrer(browser, nomComplet, code, etiquette) {
     } catch (e) { rejeu = ' · rejeu impossible : ' + String(e.message).slice(0, 60); }
     diag = `${url()} · ${JSON.stringify(d)} · étapes : ${etapesEntree.join(' > ')} · réseau : ${reseau.slice(0, 16).join(' ; ')}${rejeu}`;
   }
-  return { ctx, p, ouvert, id, etiquette, diag };
+  return { ctx, p, ouvert, id, etiquette, diag, reessai: etapesEntree.some((e) => /2e essai/.test(e)) };
 }
 
 /* ---------- petits outils ---------- */
@@ -122,7 +133,7 @@ try {
   const B = await entrer(navigateur, noms[1], codes[1], 'B'); personnes.push(B);
   const C = await entrer(navigateur, noms[2], codes[2], 'C'); personnes.push(C);
   const A = await entrer(navigateur, noms[0], codes[0], 'A'); personnes.push(A);
-  for (const x of [A, B, C]) noter(`Entrée de ${x.etiquette} dans Apex Chat (sans SMS)`, x.ouvert, x.ouvert ? 'compte du domaine reconnu, ' + x.id : 'PAS entré(e) : ' + x.diag);
+  for (const x of [A, B, C]) noter(`Entrée de ${x.etiquette} dans Apex Chat (sans SMS)`, x.ouvert, x.ouvert ? 'compte du domaine reconnu, ' + x.id + (x.reessai ? ' · ⚠ entré(e) au 2ᵉ essai (401 au 1er : clé neuve pas encore visible ?)' : '') : 'PAS entré(e) : ' + x.diag);
   if (!A.ouvert || !B.ouvert || !C.ouvert) throw new Error('une personne n\'a pas pu entrer');
   await B.p.waitForTimeout(2000);
   const wsOk = async (x) => vrai(await ev(x.p, () => !!(K.ws && K.ws.readyState === 1)));

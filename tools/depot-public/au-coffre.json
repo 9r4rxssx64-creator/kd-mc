@@ -625,6 +625,7 @@
   "tools/arbre/verify-relecture-modifs.mjs",
   "tools/arbre/verify-relier.mjs",
   "tools/arbre/verify-sans-invite.mjs",
+  "tools/arbre/verify-selecteur-familles.mjs",
   "tools/arbre/verify-statut-conjoints.mjs",
   "tools/arbre/verify-suivi-ailleurs.mjs",
   "tools/arbre/verify-superpositions.mjs",

@@ -10,6 +10,7 @@ const DOMAINE = 'https://kd-mc.com';
 const UID_DE_TEST = /^(?:(?:testparcours-|testmail-|testvitesse-|testdecoupe-|testsecours-|testrapide-|testlot-|testlecture-|testfinal-|testcache-|testpass-|testsecurite-|testinscription-|temps-reel|parcours-robot|probe-)[a-z0-9-]*|ci_smoke|marie-curie)$/;   // + 4.11 : « CI Smoke » (robot de CI) et « Marie Curie » (essai) : identifiants exacts, jamais une vraie personne
 const TOUS = 'TOUS-LES-TESTS';
 const VIDER = 'VIDER-JOURNAL';   // 31.10 (Kevin : « oui journal ») : vide le journal des alertes
+const PROBE = 'PROBE-17-12';   // 17.12 (Kevin : « efface tout ») : les 4 comptes « Probe … » non revendiqués ; refuse si plus de 4 correspondent, jamais un admin
 const ATTENTE = 'ATTENTE-DU-26-10';   // 31.10 (Kevin : « Refuser les 6 en attente ») : inscriptions jamais validées, reçues le 26.10.2026 seulement, jamais un admin ni un compte déjà validé   // un seul appel nettoie tous les comptes de test présents (essai à blanc sans confirmer=oui)
 const ADMIN_UIDS = new Set(['kdmc_admin', 'kevin-desarzens', 'U11804']);
 const annot = (n, t, m) => console.log(`::${n} title=${t}::${m}`);
@@ -18,7 +19,7 @@ const uid = String(args.find((a) => !a.startsWith('--')) || '').trim();
 const confirmer = /^--confirmer=(oui|1|true)$/i.test(args.find((a) => a.startsWith('--confirmer=')) || '');
 const hash = String(process.env.KDMC_ADMIN_PIN_SHA256 || '').trim().toLowerCase();
 
-if ((uid !== TOUS && uid !== ATTENTE && uid !== VIDER && !UID_DE_TEST.test(uid)) || ADMIN_UIDS.has(uid)) { annot('error', 'Supprimer un compte de test', 'refus : ce n\'est pas un compte de test de nos robots'); process.exit(2); }
+if ((uid !== TOUS && uid !== ATTENTE && uid !== VIDER && uid !== PROBE && !UID_DE_TEST.test(uid)) || ADMIN_UIDS.has(uid)) { annot('error', 'Supprimer un compte de test', 'refus : ce n\'est pas un compte de test de nos robots'); process.exit(2); }
 if (!/^[0-9a-f]{64}$/.test(hash)) { annot('error', 'Supprimer un compte de test', 'code admin absent (secret CI)'); process.exit(1); }
 const r0 = await fetch(DOMAINE + '/__admin/login', { method: 'POST', headers: { 'content-type': 'application/json', origin: DOMAINE, 'x-kdmc-sonde': 'supprimer-compte-test' }, body: JSON.stringify({ hash }) });
 const d0 = await r0.json().catch(() => ({}));
@@ -36,6 +37,21 @@ if (uid === VIDER) {
   const apres = ((await (await fetch(`${DOMAINE}/__admin/audit`, { headers: H })).json().catch(() => ({}))).log || []).length;
   annot('notice', 'Journal des alertes', `effacées : ${jj.efface} — reste ${apres} ligne (la trace du vidage)`);
   process.exit(0);
+}
+if (uid === PROBE) {
+  const liste = avant.filter((a) => /probe/i.test(JSON.stringify(a)) && !ADMIN_UIDS.has(a.uid));
+  annot('notice', 'Comptes Probe', `${liste.length} correspondance(s) sur ${avant.length} fiches : ${liste.map((a) => `${a.uid} (attente_admin=${a.attente_admin === true}, ${a.hits || 0} connexion(s))`).join(' ; ') || 'aucune'} — champs d'une fiche : ${Object.keys(avant[0] || {}).join(',')}`);
+  if (liste.length > 4) { annot('error', 'Comptes Probe', `refus : ${liste.length} correspondances, plus que les 4 attendus`); process.exit(2); }
+  if (!confirmer) process.exit(0);
+  let ko = 0;
+  for (const c of liste) {
+    const rr = await fetch(`${DOMAINE}/__admin/compte-supprimer`, { method: 'POST', headers: H, body: JSON.stringify({ uid: c.uid, confirmer: true }) });
+    const jj = await rr.json().catch(() => ({}));
+    if (!rr.ok || !jj.ok) { ko++; annot('error', 'Comptes Probe', `${c.uid} refusé : HTTP ${rr.status}`); }
+  }
+  const reste = (await lire()).filter((a) => /probe/i.test(JSON.stringify(a)) && !ADMIN_UIDS.has(a.uid));
+  annot(reste.length ? 'error' : 'notice', 'Comptes Probe', `supprimés : ${liste.length - ko} — restent : ${reste.length}`);
+  process.exit(reste.length ? 1 : 0);
 }
 if (uid === ATTENTE) {
   const jour = (t) => (t ? new Date(t).toISOString().slice(0, 10) : '');

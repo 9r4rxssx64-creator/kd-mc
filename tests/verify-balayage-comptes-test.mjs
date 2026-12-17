@@ -9,6 +9,7 @@ const sc = fs.readFileSync(new URL('../tools/smoke/supprimer-compte-test.mjs', i
 const re = new RegExp((sc.match(/const UID_DE_TEST = \/(.*)\/;/) || [])[1] || '$^');
 for (const v of ['testfinal-linguaabc', 'parcours-robotxyz', 'ci_smoke', 'marie-curie', 'probe-test', 'probe-three', 'probe-four', 'probe-testb']) ok(re.test(v), 'liste de test : ' + v + ' est balayé');
 for (const v of ['kevin-desarzens', 'kdmc_admin', 'carla-scarlot', 'mathieu-adelli', 'theo-bruno', 'marie-curie-vraie', 'ci_smoke2', 'probeur-martin', 'jean-probe', 'probe']) ok(!re.test(v), 'liste de test : ' + v + ' n\'est JAMAIS balayé');
+ok(/uid === PROBE/.test(sc) && /liste\.length > 4/.test(sc) && /!ADMIN_UIDS\.has\(a\.uid\)/.test(sc), 'mode PROBE-17-12 : refuse plus de 4 correspondances, jamais un admin');
 const wf = fs.readFileSync(new URL('../.github/workflows/comptes-test-balayage.yml', import.meta.url), 'utf8');
 ok(!/^\s*-\s*cron\s*:/m.test(wf) && /workflow_dispatch/.test(wf) && /TOUS-LES-TESTS --confirmer=oui/.test(wf), 'balayage à la demande : sans cron (règle), TOUS-LES-TESTS');
 const dep = fs.readFileSync(new URL('../.github/workflows/deploy-kdmc-router.yml', import.meta.url), 'utf8');

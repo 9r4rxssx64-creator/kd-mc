@@ -7,6 +7,46 @@
 >
 > Rien ici quand tout va bien — c'est normal, et c'est bon signe.
 
+## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 17/12/2026 15:14 UTC
+
+- **Branche** : `main` · **Commit** : `6d2629f5` · **Run** : `50085167297`
+- **Ce qui a lâché** : deploy › Tests du worker (voix Lingua + voix clonée d'Antonin + code famille de l'arbre + SSO)
+- **Journal complet** : https://github.com/9r4rxssx64-creator/kd-mc/actions/runs/50085167297
+- **Ce que la machine a dit** :
+
+```
+  ✅ 2f. même identifiant sous un autre nom → refusé
+✅ bannir : 21 ok, 0 échec(s)
+Beatbot private-admin gate test: 5 passed, 0 failed
+Beatbot relay guard test: 17 passed, 0 failed
+=== Cerveau de Bee (/__javis/ai) : 58 contrôles OK, 0 échec(s) ===
+138 OK, 0 échec(s)
+  ✅ 1c. http, javascript:, data:, identifiants, IP, localhost, .local, .corp, sans point : tout refusé
+  ✅ 1d. adresse trop longue refusée
+  ✅ 2b. tel: invalide / injection refusés
+  ✅ 3h. lien_externe refuse http
+  ✅ 3k. porte refusée → erreur claire, aucune carte
+  ✅ 6b. autre hôte, hôte déguisé, http, identifiants, kdmc_admin, destinataire absent, fragment : tout refusé
+46 OK / 0 échec(s)
+20 OK / 0 échec(s)
+=== Bee connaît ta journée : 34 contrôles OK, 0 échec(s) ===
+  ✅ 2g. répondre à une conversation qui n'existe pas : refusé
+  ✅ 3f. clé Firebase piégée « ../cmc_secret » refusée (jamais un chemin glissé)
+  ✅ 3f. clé Firebase piégée « a/b » refusée (jamais un chemin glissé)
+  ✅ 3f. clé Firebase piégée « x.y » refusée (jamais un chemin glissé)
+  ✅ 3f. clé Firebase piégée « $k » refusée (jamais un chemin glissé)
+  ✅ 3f. clé Firebase piégée «  » refusée (jamais un chemin glissé)
+  ✅ 5e. message vide refusé
+  ✅ 5e2. sans compte : refusé (401 compte_requis), rien déposé — aucun message anonyme (Kevin 3.10)
+  ✅ 6i. 5 refus du même appareil en 4 min = UNE ligne « ×5 » (plus cinq lignes identiques)
+  ✅ 6m. le routeur note l'app d'origine et le pays d'un code refusé
+  ✅ 6t. « Codes à valider » : accepter / refuser (confirmation), caché sans demande, compté dans le bandeau
+  ✅ 10d. non connecté : refusé, rien enregistré (aucun message anonyme)
+  ✅ 12f. la CSP de la page est respectée : pas de bouton là où nos scripts seraient refusés (en-tête ou balise meta)
+98 OK · 1 échec(s)
+##[error]Process completed with exit code 1.
+```
+
 ## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 17/12/2026 15:13 UTC
 
 - **Branche** : `main` · **Commit** : `6d2629f5` · **Run** : `50085161783`
@@ -555,17 +595,4 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 ##[error]✅ cocina.kd-mc.com             200   310280 car.
 ##[error]✅ cujina.kd-mc.com             200   310280 car.
 ##[error]Process completed with exit code 1.
-```
-
-## ❌ Auto-merge Claude branches into main — 19/09/2026 02:15 UTC
-
-- **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `95d153ca` · **Run** : `35414890314`
-- **Ce qui a lâché** : auto-merge › Rattraper main avant la PR (journaux fusionnés en union, jamais bloqués)
-- **Journal complet** : https://github.com/9r4rxssx64-creator/CMCteams/actions/runs/35414890314
-- **Ce que la machine a dit** :
-
-```
-^[[36;1m    echo "::warning::main rattrapé localement mais push refusé (la session a poussé entre-temps ?) — la PR tentera quand même."^[[0m
-^[[36;1m      || echo "::warning::rattrapage fait localement mais push refusé (la session a poussé entre-temps ?) — la PR tentera quand même."^[[0m
-##[error]Process completed with exit code 128.
 ```

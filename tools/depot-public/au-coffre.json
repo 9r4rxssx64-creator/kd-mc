@@ -620,6 +620,7 @@
   "tools/arbre/verify-sans-invite.mjs",
   "tools/arbre/verify-statut-conjoints.mjs",
   "tools/arbre/verify-suivi-ailleurs.mjs",
+  "tools/arbre/verify-superpositions.mjs",
   "tools/arbre/verify-sw-cookie.mjs",
   "tools/arbre/verify-sync-photos.mjs",
   "tools/arbre/verify-synchro-appareils.mjs",

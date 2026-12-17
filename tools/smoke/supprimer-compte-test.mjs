@@ -7,7 +7,7 @@
  * Usage : KDMC_ADMIN_PIN_SHA256=… node tools/smoke/supprimer-compte-test.mjs <uid> [--confirmer=oui] */
 const DOMAINE = 'https://kd-mc.com';
 /* Comptes que NOS robots et sessions créent pour mesurer (prénom de test + nom de mesure) — liste FERMÉE de préfixes : jamais une vraie personne. */
-const UID_DE_TEST = /^(?:(?:testparcours-|testmail-|testvitesse-|testdecoupe-|testsecours-|testrapide-|testlot-|testlecture-|testfinal-|testcache-|testpass-|testsecurite-|testinscription-|temps-reel|parcours-robot|probe-)[a-z0-9-]*|ci_smoke|marie-curie)$/;   // + 4.11 : « CI Smoke » (robot de CI) et « Marie Curie » (essai) : identifiants exacts, jamais une vraie personne
+const UID_DE_TEST = /^(?:(?:testparcours-|testmail-|testvitesse-|testdecoupe-|testsecours-|testrapide-|testlot-|testlecture-|testfinal-|testcache-|testpass-|testsecurite-|testinscription-|temps-reel|parcours-robot)[a-z0-9-]*|probe[0-9][a-z0-9]*|ci_smoke|marie-curie)$/;   // + 4.11 : « CI Smoke » (robot de CI) et « Marie Curie » (essai) : identifiants exacts, jamais une vraie personne
 const TOUS = 'TOUS-LES-TESTS';
 const VIDER = 'VIDER-JOURNAL';   // 31.10 (Kevin : « oui journal ») : vide le journal des alertes
 const PROBE = 'PROBE-17-12';   // 17.12 (Kevin : « efface tout ») : les 4 comptes « Probe … » non revendiqués ; refuse si plus de 4 correspondent, jamais un admin

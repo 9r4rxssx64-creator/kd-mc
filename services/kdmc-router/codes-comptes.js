@@ -80,8 +80,8 @@ export function pageReinit({ emoji, titre, texte, formulaire, jeton, erreur, sta
   const form = formulaire
     ? '<form method="post" action="/__sso/code/reinit" autocomplete="off">'
       + '<input type="hidden" name="t" value="' + esc(jeton) + '">'
-      + '<label for="n1">Nouveau code (6 chiffres ou plus)</label><input id="n1" name="nouveau" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="64" required>'
-      + '<label for="n2">Encore une fois</label><input id="n2" name="confirme" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="64" required>'
+      + '<label for="n1">Nouveau code (6 caractères ou plus)</label><input id="n1" name="nouveau" type="password" autocomplete="new-password" minlength="6" maxlength="64" required>'
+      + '<label for="n2">Encore une fois</label><input id="n2" name="confirme" type="password" autocomplete="new-password" minlength="6" maxlength="64" required>'
       + (erreur ? '<p class="e" role="alert">' + esc(erreur) + '</p>' : '')
       + '<button type="submit">Enregistrer</button></form>'
     : '<a class="b" href="https://kd-mc.com/">Aller sur kd-mc.com</a>';

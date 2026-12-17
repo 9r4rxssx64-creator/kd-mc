@@ -550,6 +550,7 @@
   "tools/arbre/test-synchro-reelle.mjs",
   "tools/arbre/verif-profonde-arbre.mjs",
   "tools/arbre/verify-a-completer.mjs",
+  "tools/arbre/verify-accessibilite.mjs",
   "tools/arbre/verify-ajout-famille.mjs",
   "tools/arbre/verify-anniv-contact.mjs",
   "tools/arbre/verify-bee-ne-cache-rien.mjs",

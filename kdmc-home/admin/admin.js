@@ -301,7 +301,7 @@
       + '<div class="codevu" data-uid="' + u + '" hidden></div>'
       + '<div class="coderow"><button class="cbtn" data-act="voir" data-uid="' + u + '" type="button" hidden>👁 Voir le code</button>'
       + '<button class="cbtn" data-act="hasard" data-uid="' + u + '" type="button">🎲 Générer au hasard</button></div>'
-      + '<div class="coderow"><input class="codein" data-uid="' + u + '" type="text" inputmode="numeric" autocomplete="off" maxlength="64" placeholder="Nouveau code (6 caractères min.)" aria-label="Nouveau code">'
+      + '<div class="coderow"><input class="codein" data-uid="' + u + '" type="text" autocomplete="off" maxlength="64" placeholder="Nouveau code (6 caractères min.)" aria-label="Nouveau code">'
       + '<button class="cbtn" data-act="poser" data-uid="' + u + '" type="button">✍️ Poser ce code</button></div>'
       + '<div class="coderow"><button class="cbtn cdanger" data-act="effacer" data-uid="' + u + '" type="button">🧹 Effacer (la personne en choisit un)</button>'
       + '<a class="cbtn ctel" data-uid="' + u + '" hidden>📞 Appeler pour dicter le code</a></div>'
@@ -1120,7 +1120,7 @@
       + '🔒 <b>Accès administrateur</b><br><br>'
       + 'Entre ton <b>code admin</b> pour voir les fiches clients.<br>'
       + '<span style="color:var(--subtle);font-size:13px">(Le nom seul ne suffit pas — sécurité.)</span><br><br>'
-      + '<input id="acode" type="password" inputmode="numeric" autocomplete="off" placeholder="Code admin" '
+      + '<input id="acode" type="password" autocomplete="off" placeholder="Code admin" '
       + 'style="width:100%;max-width:240px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#2a2a32);background:#0a120c;color:#f3f0e6;font-size:18px;text-align:center;letter-spacing:4px">'
       + (err ? '<div style="color:#ff6b6b;font-size:13px;margin-top:8px">' + esc(err) + '</div>' : '')
       + '<br><button id="ago2" style="margin-top:12px;padding:12px 22px;border:none;border-radius:12px;background:linear-gradient(135deg,#f6d97a,#e8b830);color:#11160c;font-weight:700;font-size:15px;cursor:pointer;min-height:46px">Déverrouiller</button>'

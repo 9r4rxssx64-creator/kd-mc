@@ -3333,6 +3333,26 @@ async function canonFor(env, uid, name, opts) {
   } catch { /* fail-open : au pire on garde l'uid d'origine */ }
   return uid;
 }
+/* 16.12.2026 (vécu : Ronan Desarzens refusé « code incorrect » avec le bon code) : sa fiche et son code existaient, mais aucune clé `nm:`
+   ne menait à elle, et elle portait un renvoi `merged_into` vers le compte de l'admin, posé par l'ancienne fusion d'août qui rangeait
+   tout « Desarzens » chez Kevin. REPLI : si l'index des noms ne trouve rien, on lit la fiche dont l'uid est le nom (forme donnée à la
+   création par l'admin et par le portail) ; si son nom est bien celui tapé, on la prend et on RÉÉCRIT l'index (réparation automatique).
+   Un renvoi vers une fiche d'un AUTRE nom est une fusion erronée : on garde la fiche de la personne. Jamais pour le nom de l'admin. */
+async function compteParFiche(env, name) {
+  const n = normName(name);
+  if (!env || !env.ACCOUNTS || n.split(' ').filter(Boolean).length < 2 || isAdminName(name)) return '';
+  const uid = n.replace(/\s+/g, '-').slice(0, 60);
+  let f = null;
+  try { f = JSON.parse((await env.ACCOUNTS.get('acc:' + uid)) || 'null'); } catch { return ''; }
+  if (!f || normName(f.name) !== n) return '';
+  let cle = uid;
+  if (f.merged_into && f.merged_into !== uid) {
+    let c = null; try { c = JSON.parse((await env.ACCOUNTS.get('acc:' + f.merged_into)) || 'null'); } catch { c = null; }
+    if (c && normName(c.name) === n) cle = f.merged_into;
+  }
+  try { await env.ACCOUNTS.put('nm:' + n, cle); } catch { /* l'index sera réécrit au prochain essai */ }
+  return cle;
+}
 /* Registre des fiches clients (Cloudflare KV ACCOUNTS). Fail-open si absent. */
 async function accGet(env, uid) {
   if (!env || !env.ACCOUNTS) return null;
@@ -3875,6 +3895,8 @@ async function handleSso(request, url, env, ctx) {
         let cle = await canonFor(env, '', name, { sansCreer: true });
         if (!cle && mots.length >= 2) cle = await canonFor(env, '', mots.slice(1).join(' ') + ' ' + mots[0], { sansCreer: true });
         if (!cle && mots.length >= 2) cle = await canonFor(env, '', mots[mots.length - 1] + ' ' + mots.slice(0, -1).join(' '), { sansCreer: true });
+        if (!cle) cle = await compteParFiche(env, name);
+        if (!cle && mots.length >= 2) cle = await compteParFiche(env, mots.slice(1).join(' ') + ' ' + mots[0]);
         return cle || '';
       } });
     if (rCode) return rCode;
@@ -4467,6 +4489,8 @@ async function handleSso(request, url, env, ctx) {
     let cle = await canonFor(env, '', name, { sansCreer: true });
     if (!cle && mots.length >= 2) cle = await canonFor(env, '', mots.slice(1).join(' ') + ' ' + mots[0], { sansCreer: true });
     if (!cle && mots.length >= 2) cle = await canonFor(env, '', mots[mots.length - 1] + ' ' + mots.slice(0, -1).join(' '), { sansCreer: true });
+    if (!cle) cle = await compteParFiche(env, name);
+    if (!cle && mots.length >= 2) cle = await compteParFiche(env, mots.slice(1).join(' ') + ' ' + mots[0]);
     if (!cle) return J(NON, undefined, 401);
     /* Le nom de l'administrateur ne s'ouvre JAMAIS par un code de compte : le portail envoie alors le code tapé comme code
        ADMIN (/__admin/login, jugé ici). Remplace le bouton « Je suis l'administrateur » (Kevin 10.10 « inutile si je suis
@@ -7216,7 +7240,7 @@ function verrouAdminPage(o) {
   + '.e{color:' + o.alerte + ';font-size:13.5px;margin-top:10px;min-height:18px}</style></head><body>'
   + '<div class="c"><div class="lg">' + o.emoji + '</div><h1>' + o.h1 + '</h1><p>Réservé à l\'administrateur. Entre avec Face ID, ou avec ton code.</p>'
   + '<button id="fid" class="f" type="button">🔓 Entrer avec Face ID</button>'
-  + '<input id="pin" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" maxlength="12" style="margin-top:12px" aria-label="Ton code">'
+  + '<input id="pin" type="password" autocomplete="one-time-code" placeholder="••••••" maxlength="12" style="margin-top:12px" aria-label="Ton code">'
   + '<button id="go" class="k" type="button">Déverrouiller avec mon code</button><div class="e" id="err" role="status"></div>'
   + '<a class="r" href="https://kd-mc.com/" data-kdmc-retour="1">← Retour au portail</a></div>'
   + '<script>' + js + '</script></body></html>';

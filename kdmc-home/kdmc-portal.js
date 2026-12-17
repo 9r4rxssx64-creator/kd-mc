@@ -236,7 +236,7 @@
     if (!s || !s.uid) return;
     var box = document.createElement('div'); box.id = 'tel-oblig'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Confirme ton téléphone');
     box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#0b1409;color:#f3f0e6;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto';
-    var cases = ''; for (var i = 1; i <= 6; i++) cases += '<input class="fld to-case" type="text" inputmode="numeric" maxlength="6" aria-label="Chiffre ' + i + '" style="min-height:48px;text-align:center;font-size:20px;width:100%">';
+    var cases = ''; for (var i = 1; i <= 6; i++) cases += '<input class="fld to-case" type="text" maxlength="6" aria-label="Chiffre ' + i + '" style="min-height:48px;text-align:center;font-size:20px;width:100%">';
     box.innerHTML = '<div style="max-width:360px;width:100%"><div style="font-size:44px;text-align:center">📱</div>'
       + '<h1 style="font-size:19px;color:#f6d97a;margin:8px 0 6px;text-align:center">Confirme ton téléphone</h1>'
       + '<p style="color:#cfd8cc;margin:0 0 14px"><b>' + esc(s.name || 'Ton compte') + '</b>, pour ouvrir ton compte, confirme ton numéro par WhatsApp (gratuit) : ouvre WhatsApp et envoie le message déjà écrit. <b>C\'est tout</b> — cette page se valide toute seule. (Sinon, tape le code à 6 chiffres reçu en réponse.)</p>'
@@ -311,8 +311,8 @@
     box.innerHTML = '<div style="max-width:360px;width:100%"><div style="font-size:44px;text-align:center">🔐</div>'
       + '<h1 style="font-size:19px;color:#f6d97a;margin:8px 0 6px;text-align:center">Crée ton code</h1>'
       + '<p style="color:#cfd8cc;margin:0 0 14px"><b>' + esc(s.name || 'Ton compte') + '</b>, ton compte n\'a pas encore de code. <b>Crée ton code pour te connecter à l\'application</b> (6 caractères ou plus) : il te servira dans toutes les apps KDMC. Sans code, plus d\'accès.</p>'
-      + '<input class="fld" id="co-code" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Mon code (6 caractères ou plus)" aria-label="Mon code" style="min-height:48px;font-size:18px;width:100%;box-sizing:border-box;margin-bottom:10px">'
-      + '<input class="fld" id="co-code2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Le même code, une 2e fois" aria-label="Confirme ton code" style="min-height:48px;font-size:18px;width:100%;box-sizing:border-box;margin-bottom:10px">'
+      + '<input class="fld" id="co-code" type="password" autocomplete="new-password" placeholder="Mon code (6 caractères ou plus)" aria-label="Mon code" style="min-height:48px;font-size:18px;width:100%;box-sizing:border-box;margin-bottom:10px">'
+      + '<input class="fld" id="co-code2" type="password" autocomplete="new-password" placeholder="Le même code, une 2e fois" aria-label="Confirme ton code" style="min-height:48px;font-size:18px;width:100%;box-sizing:border-box;margin-bottom:10px">'
       + '<button class="btn" id="co-go" type="button" style="min-height:50px;width:100%">Créer mon code</button>'
       + '<p class="g-err" id="co-err" role="alert" aria-live="polite" style="min-height:22px"></p>'
       + '<p style="font-size:12.5px;color:#93a58f;text-align:center">Tu as déjà un code ? Entre-le ici (2 fois) : le domaine le reconnaît.</p>'
@@ -377,8 +377,8 @@
     var old = document.getElementById('code-nudge'); if (old) old.remove();
     if (!s || !s.uid || s.admin || s.code_pose !== false || !window.kdmcSSO || !window.kdmcSSO.issueDetail) return;
     var box = document.createElement('div'); box.id = 'code-nudge'; box.className = 'g-sub'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Protéger mon compte');
-    box.innerHTML = '<p>🔐 <b>Ton compte n\'a pas encore de code.</b> Sans code, quelqu\'un qui tape ton nom pourrait entrer à ta place. Choisis-en un maintenant (6 chiffres ou plus) — il marchera dans toutes les apps KDMC.</p>'
-      + '<input class="fld" id="cn-code" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Mon code (6 chiffres ou plus)" aria-label="Mon code">'
+    box.innerHTML = '<p>🔐 <b>Ton compte n\'a pas encore de code.</b> Sans code, quelqu\'un qui tape ton nom pourrait entrer à ta place. Choisis-en un maintenant (6 caractères ou plus) — il marchera dans toutes les apps KDMC.</p>'
+      + '<input class="fld" id="cn-code" type="password" autocomplete="new-password" placeholder="Mon code (6 caractères ou plus)" aria-label="Mon code">'
       + '<button class="btn" id="cn-go" type="button">Protéger mon compte</button>'
       + '<p class="g-err" id="cn-err" role="alert" aria-live="polite"></p>';
     var anchor = document.getElementById('self-svc');
@@ -645,7 +645,7 @@
       + '<button class="btn ghost" id="f-deja" type="button">🔑 J\'ai déjà un compte — nom + code</button>'
       + '<div id="f-deja-box" hidden>'
       +   '<input class="fld" id="l-nom" type="text" autocomplete="username" placeholder="Prénom et nom">'
-      +   '<input class="fld" id="l-code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Ton code">'
+      +   '<input class="fld" id="l-code" type="password" autocomplete="current-password" placeholder="Ton code">'
       +   '<button class="btn" id="l-go" type="button">Me connecter</button>'
       +   '<p class="g-err" id="l-err" role="alert" aria-live="polite"></p>'
       +   oublieBlock('l')
@@ -661,8 +661,8 @@
       + '<input class="fld" id="f-nom" type="text" autocomplete="family-name" placeholder="Nom">'
       + '<input class="fld" id="f-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Téléphone (ex. +377 06 12 34 56)">'
       + '<input class="fld" id="f-mail" type="email" inputmode="email" autocomplete="email" placeholder="E-mail (il confirme ton compte)">'
-      + '<input class="fld" id="f-code" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Code secret (6 chiffres min.)">'
-      + '<input class="fld" id="f-code2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Confirme le code">'
+      + '<input class="fld" id="f-code" type="password" autocomplete="new-password" placeholder="Code secret (6 caractères min.)">'
+      + '<input class="fld" id="f-code2" type="password" autocomplete="new-password" placeholder="Confirme le code">'
       + cguBlock()
       + '<button class="btn" id="f-create">Créer mon compte</button>'
       + '<p class="g-err" id="f-err" role="alert" aria-live="polite"></p>'
@@ -725,7 +725,7 @@
       '<h2 class="g-title">Bonjour ' + esc(acc.name.split(' ')[0]) + '</h2>'
       + '<p class="g-sub">' + (hasPk ? 'Déverrouille avec Face ID, ou ton code.' : 'Entre ton code pour ouvrir ton univers KDMC.') + '</p>'
       + (hasPk ? '<button class="btn" id="u-pk">🔓 Se connecter avec Face ID</button>' : '')
-      + '<input class="fld" id="u-code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Code secret"' + (hasPk ? ' style="margin-top:8px"' : '') + '>'
+      + '<input class="fld" id="u-code" type="password" autocomplete="current-password" placeholder="Code secret"' + (hasPk ? ' style="margin-top:8px"' : '') + '>'
       + '<button class="btn' + (hasPk ? ' ghost' : '') + '" id="u-go">' + (hasPk ? 'Utiliser mon code' : 'Se connecter') + '</button>'
       + '<button class="btn ghost" id="u-other">Ce n\'est pas moi</button>'
       + '<p class="g-err" id="u-err" role="alert" aria-live="polite"></p>'
@@ -980,7 +980,7 @@
      pour ne plus jamais le retaper sur cet appareil. */
   function adminBlock() {
     return '<div id="f-admin-box" hidden>'
-      + '<input class="fld" id="a-code" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="Code administrateur">'
+      + '<input class="fld" id="a-code" type="password" autocomplete="one-time-code" placeholder="Code administrateur">'
       + '<button class="btn" id="a-go" type="button">Me reconnaître partout</button>'
       + '<p class="g-err" id="a-err" role="alert" aria-live="polite"></p>'
       + '</div>';
@@ -1063,7 +1063,7 @@
     gate.innerHTML = '<h2 class="g-title">Bonjour Kevin</h2>'
       + '<p class="g-sub">' + esc(message || 'Pour être reconnu tout seul dans CMCteams, la light et toutes tes apps, prouve que c\'est toi une fois : Face ID, ou ton code admin.') + '</p>'
       + (pk ? '<button class="btn" id="pa-pk" type="button">🔓 Face ID — ma clé d\'accès</button>' : '')
-      + '<input class="fld" id="a-code" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="Code administrateur"' + (pk ? ' style="margin-top:8px"' : '') + '>'
+      + '<input class="fld" id="a-code" type="password" autocomplete="one-time-code" placeholder="Code administrateur"' + (pk ? ' style="margin-top:8px"' : '') + '>'
       + '<button class="btn' + (pk ? ' ghost' : '') + '" id="a-go" type="button">Me reconnaître partout</button>'
       + '<p class="g-err" id="a-err" role="alert" aria-live="polite"></p>'
       + '<button class="btn ghost" id="pa-plus-tard" type="button">Plus tard</button>';

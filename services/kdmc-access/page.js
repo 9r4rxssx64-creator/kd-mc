@@ -270,7 +270,7 @@ export const PAGE_HTML = `<!doctype html>
     app.innerHTML='<div class="lock"><div class="em">🔐</div>'
       +'<h1 style="margin-top:12px">Qui se connecte <span class="g">·</span> admin</h1>'
       +'<div class="sub">Réservé à Kevin. Entre ton code admin.</div>'
-      +'<input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••">'
+      +'<input class="pin" id="pin" type="password" autocomplete="off" placeholder="••••••">'
       +'<div class="err" id="err">'+(msg||'')+'</div>'
       +'<button class="btn p" id="go" style="width:100%">Déverrouiller</button>'
       +'<div style="margin-top:14px;color:var(--txt3);font-size:12.5px">Astuce : connecté sur kd-mc.com (Face ID ou code), cette page s\\'ouvre toute seule. Rien n\\'est mémorisé ici.</div></div>';

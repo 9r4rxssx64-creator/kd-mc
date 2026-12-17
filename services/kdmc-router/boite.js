@@ -29,7 +29,9 @@ export const FB_URL = 'https://cmcteams-c16ab-default-rtdb.europe-west1.firebase
 
 /* Comptes que NOS robots créent pour mesurer (liste fermée, copie de tools/smoke/supprimer-compte-test.mjs UID_DE_TEST) :
    leurs alertes « Nouvel appareil » restent dans le journal après la suppression du compte et inondaient la boîte de Kevin (11.11). */
-export const UID_DE_TEST = /^(?:(?:testparcours-|testmail-|testvitesse-|testdecoupe-|testsecours-|testrapide-|testlot-|testlecture-|testfinal-|testcache-|testpass-|testsecurite-|testinscription-|temps-reel|parcours-robot)[a-z0-9-]*|ci_smoke|marie-curie)$/;
+export const UID_PREFIXES = /^(?:test(?:parcours|mail|vitesse|decoupe|secours|rapide|lot|lecture|final|cache|pass|securite|inscription)-|temps-reel|parcours-robot)[a-z0-9-]*$/;
+export const UID_EXACTS = /^(?:probe\d[a-z0-9]*|ci_smoke|marie-curie)$/;
+export const UID_DE_TEST = { test: (u) => UID_PREFIXES.test(u) || UID_EXACTS.test(u) };
 export const estCompteDeTest = (uid) => UID_DE_TEST.test(String(uid || '').toLowerCase());
 export const SOURCES = {
   lingua:   { nom: 'Lingua',               icone: '🐝', lien: 'https://lingua.kd-mc.com/#admin' },

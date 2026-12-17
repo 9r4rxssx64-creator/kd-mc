@@ -107,6 +107,7 @@
   "tests/arbre-confidentialite.test.mjs",
   "tests/arbre-connectes.test.mjs",
   "tests/arbre-corrections.test.mjs",
+  "tests/arbre-corriger-detacher.test.mjs",
   "tests/arbre-dates-visuel.test.mjs",
   "tests/arbre-familles-noms.test.mjs",
   "tests/arbre-fond-gravure.test.mjs",

@@ -6,7 +6,7 @@
  * node services/kdmc-router/boite.test.mjs */
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { handleBoite, lireBoite, LIMITES, SOURCES, SOURCES_MESSAGES, _viderMemo, appareilDe, texteAlerte, grouperAlertes, nomDepuisUid, estCompteDeTest, UID_DE_TEST } from './boite.js';
+import { handleBoite, lireBoite, LIMITES, SOURCES, SOURCES_MESSAGES, _viderMemo, appareilDe, texteAlerte, grouperAlertes, nomDepuisUid, estCompteDeTest, UID_PREFIXES, UID_EXACTS } from './boite.js';
 import { BOUTON_JS } from './boite-bouton.js';
 import mod, { injecterBouton, BOUTON_TAG } from './worker.js';
 import { ADMIN, schema as schemaCercle } from './cercle.js';
@@ -393,8 +393,9 @@ ok(/fbToken: async/.test(W) && /mintShopsAdminIdToken\(env\)/.test(W), '9b. le r
   ok(!/temps-reel|Temps Reel/i.test(dz), '6z. aucune alerte d\'un compte de test (Temps Reel…) dans la boîte', dz.slice(0, 120));
   ok(bz.messages.some((x) => /zoe-durand/.test(x.cle || '')), '6z2. l\'alerte d\'une vraie personne reste visible');
   ok(estCompteDeTest('temps-reelaqrndf') && estCompteDeTest('parcours-robot-x') && !estCompteDeTest('zoe-durand') && !estCompteDeTest('kdmc_admin') && !estCompteDeTest(''), '6z3. estCompteDeTest : tests oui, vraies personnes et admin non');
-  const cop = readFileSync(new URL('../../tools/smoke/supprimer-compte-test.mjs', import.meta.url), 'utf8').match(/const UID_DE_TEST = (\/.*?\/);/);
-  ok(cop && cop[1] === UID_DE_TEST.toString(), '6z4. la liste de la boîte est identique à celle de l\'outil de suppression');
+  const outil = readFileSync(new URL('../../tools/smoke/supprimer-compte-test.mjs', import.meta.url), 'utf8');
+  const cop = [/const UID_PREFIXES = (\/.*?\/);/, /const UID_EXACTS = (\/.*?\/);/].map((r) => (outil.match(r) || [])[1]);
+  ok(cop[0] === UID_PREFIXES.toString() && cop[1] === UID_EXACTS.toString(), '6z4. la liste de la boîte est identique à celle de l\'outil de suppression');
   kv.set('aud:log', sauveZ); _viderMemo();
 }
 

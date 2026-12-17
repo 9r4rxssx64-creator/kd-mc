@@ -6,7 +6,8 @@ const w = fs.readFileSync(new URL('../services/kdmc-router/worker.js', import.me
 const l = (w.match(/for \(const t of \[('inscription_admin'[^\]]*)\]/) || [])[1] || '';
 for (const t of ['connexions', 'profils', 'apps_installees', 'push_domaine', 'quetes', 'activite', 'presence_domaine']) ok(l.includes("'" + t + "'") && process.env.SABOTAGE !== '1', 'compte-supprimer efface aussi la table ' + t);
 const sc = fs.readFileSync(new URL('../tools/smoke/supprimer-compte-test.mjs', import.meta.url), 'utf8');
-const re = new RegExp((sc.match(/const UID_DE_TEST = \/(.*)\/;/) || [])[1] || '$^');
+const morceaux = [/const UID_PREFIXES = \/(.*)\/;/, /const UID_EXACTS = \/(.*)\/;/].map((r) => new RegExp((sc.match(r) || [])[1] || '$^'));
+const re = { test: (v) => morceaux.some((m) => m.test(v)) };
 for (const v of ['testfinal-linguaabc', 'parcours-robotxyz', 'ci_smoke', 'marie-curie', 'probe31287', 'probe31287b', 'probe31287c', 'probe31287d']) ok(re.test(v), 'liste de test : ' + v + ' est balayé');
 for (const v of ['kevin-desarzens', 'kdmc_admin', 'carla-scarlot', 'mathieu-adelli', 'theo-bruno', 'marie-curie-vraie', 'ci_smoke2', 'probeur-martin', 'jean-probe', 'probe', 'probert', 'probe-test']) ok(!re.test(v), 'liste de test : ' + v + ' n\'est JAMAIS balayé');
 ok(/uid === PROBE/.test(sc) && /liste\.length > 4/.test(sc) && /!ADMIN_UIDS\.has\(a\.uid\)/.test(sc), 'mode PROBE-17-12 : refuse plus de 4 correspondances, jamais un admin');

@@ -76,7 +76,7 @@ async function mesure2(moteur, ap, navLog) {
   await ctx.addInitScript((a) => { localStorage.setItem('arbre_trust', '1'); localStorage.setItem('arbre_codehash', 'f'.repeat(64)); localStorage.setItem('arbre_upd_ts', String(Date.now())); localStorage.setItem('arbre_v2_text', a); }, DB);
   const p = await ctx.newPage(); const erreurs = [];
   p.on('pageerror', (e) => erreurs.push('js: ' + String(e.message).slice(0, 120)));
-  p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR|favicon|manifest|ERR_FAILED|status of 40[134]|403|NetworkError|Load failed|Cross-Origin Request Blocked|CORS request did not succeed|Fetch API cannot load|due to access control/i.test(m.text())) erreurs.push('console: ' + m.text().slice(0, 120)); });
+  p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR|favicon|manifest|ERR_FAILED|status of 40[134]|403|NetworkError|Load failed|Cross-Origin Request Blocked|CORS request did not succeed|Fetch API cannot load|due to access control/i.test(m.text())) erreurs.push('console' + (m.location()?.url ? '@' + String(m.location().url).replace(base, '').slice(0, 40) + ':' + m.location().lineNumber : '') + ': ' + m.text().slice(0, 120)); });
   let navs = 0; const tNav = Date.now(); p.on('framenavigated', (f) => { if (f === p.mainFrame()) { navs++; navLog.push(String(f.url()).replace(base, '').slice(0, 60) + '@' + (Date.now() - tNav) + 'ms'); } });
   const t0 = Date.now();
   await p.goto(base + '/index.html', { waitUntil: 'domcontentloaded' });
@@ -110,7 +110,7 @@ async function mesure2(moteur, ap, navLog) {
     try {
       const wr = document.querySelector('#stageWrap'); if (!wr || typeof VIEWST === 'undefined' || !_lay) return { err: 'pas de scène' };
       const att = (ms) => new Promise((r) => setTimeout(r, ms));
-      const cnt = (sel) => { const Q = [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0); let o = 0; for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { const a = Q[i], b = Q[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) o++; } return o; };
+      const cnt = (sel) => { const Q = [...document.querySelectorAll(sel)].filter((e) => getComputedStyle(e).visibility !== 'hidden').map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);   /* une étiquette masquée exprès (lodSansChevauchement) ne se voit pas : elle ne compte pas (Firefox 155 posait 2 étiquettes à 1 px près, la plus petite masquée = comportement voulu) */ let o = 0; for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { const a = Q[i], b = Q[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) o++; } return o; };
       const aller = async (sc) => { VIEWST.sc = sc; VIEWST.tx = wr.clientWidth / 2 - (_lay.w / 2) * sc; VIEWST.ty = wr.clientHeight / 2 - (_lay.h / 2) * sc; applyST(); await att(200); };
       const nomPx = (sc) => { const st = document.querySelector('#stage'); const ls = parseFloat(getComputedStyle(st).getPropertyValue('--ls')) || 1; const n = document.querySelector('#stage .tmed .tmn, #stage .tnode .tn, #stage .tpay b'); return n ? parseFloat(getComputedStyle(n).fontSize) * ls * sc : 0; };
       const r = {};

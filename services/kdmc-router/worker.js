@@ -423,7 +423,7 @@ async function handleDeces(request, url) {
    - GET  /__arbre/status             → {code:bool, seed:bool, count, savedAt} — aucun secret
    FAIL-OPEN côté app : l'app garde son contrôle local (empreinte mémorisée sur l'appareil)
    si le domaine est muet. FAIL-CLOSED ici : sans empreinte publiée → « code_non_publie ». */
-const ARBRE_PREFS_OK = ['arbre_voix', 'arbre_transp', 'arbre_ctl_pin', 'arbre_mini', 'arbre_viewstyle2', 'arbre_fam', 'arbre_listfam', 'arbre_liens', 'arbre_viewer', 'arbre_barre_masquee', 'arbre_vue_epingle', 'arbre_tour_vu', 'arbre_mode', 'arbre_texte', 'arbre_theme'];   /* liste fermée des réglages synchronisés par compte (voir /__arbre/prefs) */
+const ARBRE_PREFS_OK = ['arbre_voix', 'arbre_transp', 'arbre_ctl_pin', 'arbre_mini', 'arbre_viewstyle2', 'arbre_fam', 'arbre_listfam', 'arbre_liens', 'arbre_viewer', 'arbre_barre_masquee', 'arbre_vue_epingle', 'arbre_tour_vu', 'arbre_mode', 'arbre_texte', 'arbre_theme', 'arbre_conj'];   /* liste fermée des réglages synchronisés par compte (voir /__arbre/prefs) */
 const ARBRE_HEX64 = /^[a-f0-9]{64}$/;
 const ARBRE_MEDIA_MAX = 8 * 1024 * 1024;   /* 8 Mo par image : une photo réduite fait ~0,4 Mo ; un scan PDF reste sous la limite */
 function hexEq(a, b) {

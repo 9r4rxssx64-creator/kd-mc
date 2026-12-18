@@ -597,6 +597,7 @@
   "tools/arbre/verify-metier-notes.mjs",
   "tools/arbre/verify-modifs-admin.mjs",
   "tools/arbre/verify-navigation.mjs",
+  "tools/arbre/verify-nombre-personnes.mjs",
   "tools/arbre/verify-nouvelle-personne.mjs",
   "tools/arbre/verify-ordi-recouvrement.mjs",
   "tools/arbre/verify-ordinateur.mjs",

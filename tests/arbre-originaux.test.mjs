@@ -60,6 +60,56 @@ ok(/0 à ranger · 1 déjà dans la fiche/.test(s2) && (p2.a1.docs || []).length
   const l = JSON.parse(fs.readFileSync(spec, 'utf8'));
   ok(l.length === 1 && l[0].id === 'a2' && /Journal-5697/.test(l[0].url) && /ESSAI/.test(l[0].cherche), '« auto » liste les sources à original (Journal de Monaco), saute une page web et ce qui est déjà rangé', JSON.stringify(l) + ' ' + (s3.match(/📄[^\n]*/) || [''])[0]); }
 
+// 2c. Kevin 21.12.2026 — LE PASSAGE de la personne sur chaque document (cadre, voile, zoom) : doc.zones
+{
+  const d0 = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'arbre-zones-')), 'nuage.json');
+  const Z = [{ p: 1, x: 0.3361, y: 0.7133, w: 0.3056, h: 0.1227, t: 'Vu la requête… Rolleri Autunnale', s: 'auto' }];
+  fs.writeFileSync(d0, JSON.stringify({ persons: {
+    z1: { id: 'z1', prenom: 'Auto', nom: 'ESSAI', docs: [{ label: 'JdM 1925', name: 'j.jpg', type: 'image/jpeg', ref: 'rz', src: 'https://exemple.test/jdm', by: 'recherche', ts: 0 }], updatedAt: 1 },
+    z2: { id: 'z2', prenom: 'Neuf', nom: 'ESSAI', updatedAt: 1 },
+  }, meta: {} }));
+  const o2 = path.join(path.dirname(d0), 'orig.json');
+  fs.writeFileSync(o2, JSON.stringify([
+    { id: 'z1', label: 'JdM 1925', src: 'https://exemple.test/jdm', name: 'j.jpg', type: 'image/jpeg', size: 10, ref: 'rz', data: 'data:image/jpeg;base64,BB', zones: Z },
+    { id: 'z2', label: 'JdM 1926', src: 'https://exemple.test/jdm2', name: 'k.jpg', type: 'image/jpeg', size: 10, ref: 'rn', data: 'data:image/jpeg;base64,CC', zones: Z },
+  ]));
+  const lanceZ = (args, env) => { try { return execFileSync('node', [OUTIL, ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, ...env } }); } catch (e) { return 'ÉCHEC ' + (e.stdout || '') + (e.stderr || ''); } };
+  const s1 = lanceZ(['--simuler', d0, '--appliquer'], { ORIGINAUX_FILE: o2 });
+  const pz = JSON.parse(fs.readFileSync(d0, 'utf8')).persons;
+  ok((pz.z2.docs || []).some((d) => d.ref === 'rn' && JSON.stringify(d.zones) === JSON.stringify(Z)), 'un original NEUF entre dans la fiche avec son passage repéré (zones)', s1.split('\n').filter((l) => /📄|🎯|REFUS/.test(l)).join(' | '));
+  ok((pz.z1.docs || []).some((d) => d.ref === 'rz' && JSON.stringify(d.zones) === JSON.stringify(Z)) && /PASSAGES : 1/.test(s1), 'un original DÉJÀ rangé sans passage le reçoit (image et autres champs inchangés)', s1.split('\n').filter((l) => /📄|🎯/.test(l)).join(' | '));
+  const s2 = lanceZ(['--simuler', d0, '--appliquer'], { ORIGINAUX_FILE: o2 });
+  ok(!/PASSAGES :/.test(s2) && /0 à ranger/.test(s2), 'rejouer = 0 (le passage n\'est pas reposé)', s2.split('\n').filter((l) => /📄|🎯/.test(l)).join(' | '));
+  // l'opération directe zonesDocs (passage repéré par un lecteur sur une image manuscrite)
+  const pf = path.join(path.dirname(d0), 'p.json');
+  const L = [{ p: 1, x: 0.1, y: 0.4, w: 0.8, h: 0.12, t: 'Du trente mars…', s: 'lu' }];
+  fs.writeFileSync(pf, JSON.stringify({ zonesDocs: [{ id: 'z1', ref: 'rz', zones: L, pourquoi: 'repéré par deux lecteurs' }] }));
+  const s3 = lanceZ(['--simuler', d0, '--patch', pf, '--appliquer'], {});
+  const pz3 = JSON.parse(fs.readFileSync(d0, 'utf8')).persons;
+  ok(JSON.stringify(pz3.z1.docs[0].zones) === JSON.stringify(L) && pz3.z1.docs[0].src === 'https://exemple.test/jdm' && /🎯 passage repéré : z1/.test(s3), 'zonesDocs pose le passage d\'UN document d\'UNE fiche', s3.split('\n').filter((l) => /🎯|REFUS|écrire/.test(l)).join(' | '));
+  for (const [cas, op] of [
+    ['zone hors de la page', { id: 'z1', ref: 'rz', zones: [{ p: 1, x: 0.5, y: 0.5, w: 0.7, h: 0.1 }] }],
+    ['document absent de la fiche', { id: 'z2', ref: 'rz', zones: L }],
+    ['fiche inconnue', { id: 'zz', ref: 'rz', zones: L }],
+    ['plus de 4 zones', { id: 'z1', ref: 'rz', zones: [L[0], L[0], L[0], L[0], L[0]] }],
+  ]) {
+    fs.writeFileSync(pf, JSON.stringify({ zonesDocs: [op] }));
+    const avant = fs.readFileSync(d0, 'utf8');
+    const s4 = lanceZ(['--simuler', d0, '--patch', pf, '--appliquer'], {});
+    ok(/ÉCHEC/.test(s4) && /REFUSÉ/.test(s4) && fs.readFileSync(d0, 'utf8') === avant, 'refusé et rien écrit : ' + cas, s4.split('\n').filter((l) => /REFUS|· passage/.test(l)).join(' | ').slice(0, 200));
+  }
+  // le calcul AUTOMATIQUE du passage dans originaux.py (couche texte d'un PDF), sur un PDF fabriqué ici
+  const pyZ = ['import sys, json, pymupdf', 'sys.path.insert(0, sys.argv[1])', 'import originaux as o',
+    'd = pymupdf.open(); pg = d.new_page(width=600, height=800)',
+    'pg.insert_textbox(pymupdf.Rect(50, 60, 550, 160), "Avis divers sans rapport avec la famille, texte de remplissage.", fontsize=11)',
+    'pg.insert_textbox(pymupdf.Rect(50, 400, 550, 470), "Vu la requete du sieur Rolleri Autunnale, ne le 14 septembre 1852.", fontsize=11)',
+    'print(json.dumps({"z": o.zones_page(pg, o.variantes("Rolleri")), "vide": o.zones_page(pg, o.variantes("Inexistant"))}))'].join('\n');
+  let rz = null; try { rz = JSON.parse(execFileSync('python3', ['-c', pyZ, path.join(ROOT, 'tools', 'arbre')], { encoding: 'utf8' }).trim().split('\n').pop()); } catch (e) { rz = { erreur: String(e.stderr || e.message).slice(0, 200) }; }
+  const z0 = rz && rz.z && rz.z[0];
+  ok(z0 && rz.z.length === 1 && z0.y > 0.45 && z0.y < 0.55 && z0.x < 0.12 && z0.w > 0.4 && z0.h < 0.1 && z0.s === 'auto' && /Rolleri/.test(z0.t), 'originaux.py repère le PARAGRAPHE du nom (pas l\'avis voisin), en fractions de la page', JSON.stringify(rz).slice(0, 220));
+  ok(rz && Array.isArray(rz.vide) && rz.vide.length === 0, 'nom absent de la page = aucune zone (rien deviné)');
+}
+
 // 3. le workflow et le script de rendu
 ok(/originaux:\n\s+description:/.test(wf) && /python3 tools\/arbre\/originaux\.py \/tmp\/originaux\.json/.test(wf) && /ORIGINAUX_FILE:/.test(wf), 'le bouton du workflow sait rendre et ranger les originaux');
 let py = true; try { execFileSync('python3', ['-m', 'py_compile', path.join(ROOT, 'tools', 'arbre', 'originaux.py')]); } catch (e) { py = false; }

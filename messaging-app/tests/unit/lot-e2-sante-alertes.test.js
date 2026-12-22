@@ -73,7 +73,7 @@ describe('F6 — /api/health vérifie vraiment', () => {
     expect(body.checks).toMatchObject({ d1: 'ok', do: 'ko' });
   });
 
-  it('sauvegarde de plus de 26 h → « backup: stale » (le serveur reste 200 : la sonde, elle, alerte)', async () => {
+  it('sauvegarde de plus de 30 h → « backup: stale » (le serveur reste 200 : la sonde, elle, alerte)', async () => {
     const DB = d1Reel();
     noteBackup(DB, Date.now() - BACKUP_STALE_MS - 60000);
     const { status, body } = await sante({ APEX_CHAT_DB: DB, BROADCAST_DO: vraiBroadcast() });
@@ -82,6 +82,17 @@ describe('F6 — /api/health vérifie vraiment', () => {
     _resetHealthCache();
     DB.raw.prepare("UPDATE system_config SET value='pas du json' WHERE key='backup_last_ok'").run();
     expect((await checkHealth({ APEX_CHAT_DB: DB, BROADCAST_DO: vraiBroadcast() })).checks.backup).toBe('unknown');
+  });
+
+  it('22.12 : la sauvegarde de 03 h 00 UTC qui finit à 06 h 07 ne déclenche PLUS d\'alerte à 06 h (début d\'hier = 27 h)', async () => {
+    // Cas réel mesuré : backup_last_ok.ts = début (03 h 00), mise à jour seulement à la fin (≈ 06 h 07).
+    const DB = d1Reel();
+    const maintenant = Date.UTC(2026, 11, 22, 6, 0, 0);
+    noteBackup(DB, Date.UTC(2026, 11, 21, 3, 0, 2));            // dernier DÉBUT enregistré : hier 03 h 00 = 27 h
+    const body = await checkHealth({ APEX_CHAT_DB: DB, BROADCAST_DO: vraiBroadcast() }, maintenant);
+    expect(maintenant - Date.UTC(2026, 11, 21, 3, 0, 2)).toBeGreaterThan(26 * 3600 * 1000);
+    expect(body.checks.backup).toBe('ok');
+    expect(BACKUP_STALE_MS).toBeGreaterThanOrEqual(24 * 3600 * 1000 + 3.5 * 3600 * 1000);   // 24 h + durée + marge
   });
 
   it('« tout va bien » gardé 15 s (sentinelle client bon marché) ; un échec n\'est JAMAIS gardé', async () => {

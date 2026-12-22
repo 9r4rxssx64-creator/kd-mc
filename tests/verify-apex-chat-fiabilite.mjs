@@ -150,7 +150,7 @@ ok(st.down.includes(U.APEX_API_ID) && st.results.find((r) => r.id === U.APEX_API
 ok(hb().length === 1 && hb()[0].url === 'https://hc-ping.example/uuid-test/fail' && /en panne : apex-chat-api/.test(hb()[0].body), '5d. panne → battement « /fail » : alerte e-mail immédiate HORS Cloudflare');
 appels.length = 0;
 st = await U.runPass(env(api(200, { ok: true, checks: { d1: 'ok', do: 'ok', backup: 'stale' } })));
-ok(st.down.includes(U.APEX_API_ID) && hb()[0].url.endsWith('/fail'), '5e. sauvegarde de plus de 26 h → comptée comme une panne (/fail)');
+ok(st.down.includes(U.APEX_API_ID) && hb()[0].url.endsWith('/fail'), '5e. sauvegarde de plus de 30 h → comptée comme une panne (/fail)');
 appels.length = 0;
 st = await U.runPass(env({ fetch: async () => { throw new Error('binding mort'); } }));
 ok(st.down.includes(U.APEX_API_ID) && st.results.find((r) => r.id === U.APEX_API_ID).code === 'erreur', '5f. service injoignable → panne, sans faire tomber le passage');

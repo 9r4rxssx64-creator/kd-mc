@@ -198,7 +198,7 @@ export async function probe(t) {
  * les Durable Objects pouvaient être en panne sans que rien ne le dise. Une URL *.workers.dev du
  * même compte n'est pas joignable d'ici (voir WORKERS) : on passe par un SERVICE BINDING
  * (APEX_CHAT_API → apex-chat-api, voie supportée, comme Outlook → uptime). /api/health vérifie
- * D1 + Durable Object et dit si la sauvegarde a plus de 26 h : « stale » compte comme une panne
+ * D1 + Durable Object et dit si la sauvegarde a plus de 30 h (26 h jusqu'au 22.12.2026, trop court : voir api-worker.js) : « stale » compte comme une panne
  * (une sauvegarde qui ne se fait plus est une panne silencieuse). Sans le binding : non sondé.
  * ------------------------------------------------------------------ */
 export const APEX_API_ID = 'apex-chat-api (santé D1 + DO + sauvegarde)';

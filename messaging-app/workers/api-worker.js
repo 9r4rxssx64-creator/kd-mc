@@ -7775,7 +7775,11 @@ const _workerHandler = {
 //  client et la sonde ne prouvaient pas que D1 ou les Durable Objects marchaient.
 //  Maintenant : 1 lecture D1 (une ligne, par clé primaire), 1 appel à un Durable Object léger
 //  (BroadcastDO : une lecture de stockage), chacun borné à 2 s. 503 si l'un des deux tombe.
-//  La sauvegarde du jour est signalée « stale » si la dernière réussie a plus de 26 h.
+//  La sauvegarde du jour est signalée « stale » si la dernière réussie a plus de 30 h.
+//  22.12.2026 : le seuil était de 26 h ; or `backup_last_ok.ts` est l'heure de DÉBUT (cron de 03 h 00 UTC)
+//  et la sauvegarde ne finit qu'à ~06 h 07 : entre 05 h 00 et la fin, la dernière « réussie » avait
+//  27 h → « stale » → alerte DOWN d'Apex Chat tous les jours à 06 h UTC (mesuré 19, 20, 21, 22.12), UP à 08 h.
+//  30 h = 24 h + durée (≈ 3,1 h mesurée) + marge ; une nuit sautée reste vue (alerte avant 09 h le lendemain).
 //  Réponse publique : des mots (ok / ko / stale / unknown), JAMAIS un message d'erreur, un nom
 //  de table, un identifiant ou une trace. Un résultat « tout va bien » est gardé 15 s dans
 //  l'isolate : la sentinelle client (≈ 12 appels/h par client) ne coûte pas une lecture D1 + un
@@ -7783,7 +7787,7 @@ const _workerHandler = {
 // ============================================================================
 export const HEALTH_CACHE_MS = 15000;
 export const HEALTH_TIMEOUT_MS = 2000;
-export const BACKUP_STALE_MS = 26 * 3600 * 1000;
+export const BACKUP_STALE_MS = 30 * 3600 * 1000;
 let _healthCache = null;
 export function _resetHealthCache() { _healthCache = null; }
 

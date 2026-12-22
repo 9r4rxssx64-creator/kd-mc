@@ -12,6 +12,8 @@
     "Garde associée : tests/verify-code-admin-a-jour.mjs (npm run test:code-admin-a-jour)."
   ],
   "secret_github": "APEX_ADMIN_PIN_SHA256",
+  "secret_change_le": "2026-09-23T20:00:00Z",
+  "_secret_change_le": "Dernier changement du code admin (KEVIN_ACTIONS_TODO, 23.09.2026). À mettre à jour à CHAQUE changement : un service posé avant cette date garde un ancien code ; sans elle, le contrôle compare seulement les dates entre services et sonne à tort au bout de 60 jours.",
   "services": [
     {
       "id": "kdmc-router",

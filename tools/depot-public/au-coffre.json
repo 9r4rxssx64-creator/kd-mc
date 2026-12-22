@@ -645,6 +645,7 @@
   "tools/arbre/verify-vocabulaire.mjs",
   "tools/arbre/verify-voix-douce.mjs",
   "tools/arbre/verify-voix-prechauffe.mjs",
+  "tools/arbre/verify-vue-par-nom.mjs",
   "tools/arbre/visionneuse-image.mjs",
   "tools/arbre/visite-honnete.mjs",
   "tools/audit/import-noms-manquants.mjs",

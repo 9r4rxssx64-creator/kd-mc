@@ -33,8 +33,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FICHIER = process.env.ARBRE_HTML || path.join(ROOT, 'arbre', 'index.html');
 const html = fs.readFileSync(FICHIER, 'utf8');
 
-function extraire(nom) {
+function extraire(nom, facultatif = false) {
   const i = html.indexOf('function ' + nom + '(');
+  if (i < 0 && facultatif) return null;   /* l'ancienne version n'a pas _compatible : les vrais contrôles doivent rougir, pas l'extraction */
   assert.ok(i >= 0, 'fonction introuvable dans ' + FICHIER + ' : ' + nom);
   let p = 0;
   const debut = html.indexOf('{', i);
@@ -70,6 +71,10 @@ async function jouer(persons, depotOk = true) {
     cloudDelete: (id) => { efface.push(id); return true; },
   };
   vm.createContext(ctx);
+  /* v3.287 : `_compatible` vit hors de dedupePersons (Sonar : une fonction imbriquée de plus dans
+     une fonction déjà longue). Le bac à sable prend donc les DEUX. */
+  const compat = extraire('_compatible', true);
+  if (compat) vm.runInContext(compat, ctx);
   vm.runInContext(extraire('dedupePersons'), ctx);
   /* le tableau rendu vient du bac à sable : il n'a pas le prototype de l'hôte, et une comparaison
      stricte le refuserait même vide. On le recopie ici. */

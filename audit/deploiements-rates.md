@@ -7,70 +7,6 @@
 >
 > Rien ici quand tout va bien — c'est normal, et c'est bon signe.
 
-## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 23/12/2026 13:26 UTC
-
-- **Branche** : `main` · **Commit** : `2704f350` · **Run** : `51343190350`
-- **Ce qui a lâché** : deploy › Tests du worker (voix Lingua + voix clonée d'Antonin + code famille de l'arbre + SSO)
-- **Journal complet** : https://github.com/9r4rxssx64-creator/kd-mc/actions/runs/51343190350
-- **Ce que la machine a dit** :
-
-```
-20 OK / 0 échec(s)
-  ✅ 9p. une page hors du domaine est refusée (403)
-  ✅ 9q. sans compte connecté : refusé (401)
-  ✅ 9r. sans phrase : refusé (400)
-76 OK · 0 échec(s)
-  ✅ 4. registre des essais illisible → on REFUSE même le bon code (fermé, plus ouvert)
-  ✅ 8. une session NON vérifiée qui se dit admin → refus (le nom seul ne donne rien)
-  ✅ 9. une session vérifiée d'un NON-admin → refus
-11 OK / 0 échec(s)
-Vérif-login robot : 9 OK / 0 échec(s)
-Admin domaine test: 41 passed, 0 failed
-  ✅ depuis une adresse hors du domaine → refusé
-Alerte nouvelle connexion : 9 passed, 0 failed
-12 OK · 0 échec(s)
-✅ amont-404 : 6 OK / 0 FAIL
-Antonin TTS test: 13 passed, 0 failed
-✅ refus « appareil » lisible
-6 OK / 0 échec(s)
-Appel push test: 35 passed, 0 failed
-Approvals private-admin gate test: 4 passed, 0 failed
-Apps consistency test: 11 passed, 1 failed
-##[error]Process completed with exit code 1.
-```
-
-## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 23/12/2026 13:25 UTC
-
-- **Branche** : `main` · **Commit** : `4f5c7503` · **Run** : `51343110158`
-- **Ce qui a lâché** : deploy › Tests du worker (voix Lingua + voix clonée d'Antonin + code famille de l'arbre + SSO)
-- **Journal complet** : https://github.com/9r4rxssx64-creator/kd-mc/actions/runs/51343110158
-- **Ce que la machine a dit** :
-
-```
-20 OK / 0 échec(s)
-  ✅ 9p. une page hors du domaine est refusée (403)
-  ✅ 9q. sans compte connecté : refusé (401)
-  ✅ 9r. sans phrase : refusé (400)
-76 OK · 0 échec(s)
-  ✅ 4. registre des essais illisible → on REFUSE même le bon code (fermé, plus ouvert)
-  ✅ 8. une session NON vérifiée qui se dit admin → refus (le nom seul ne donne rien)
-  ✅ 9. une session vérifiée d'un NON-admin → refus
-11 OK / 0 échec(s)
-Vérif-login robot : 9 OK / 0 échec(s)
-Admin domaine test: 41 passed, 0 failed
-  ✅ depuis une adresse hors du domaine → refusé
-Alerte nouvelle connexion : 9 passed, 0 failed
-12 OK · 0 échec(s)
-✅ amont-404 : 6 OK / 0 FAIL
-Antonin TTS test: 13 passed, 0 failed
-✅ refus « appareil » lisible
-6 OK / 0 échec(s)
-Appel push test: 35 passed, 0 failed
-Approvals private-admin gate test: 4 passed, 0 failed
-Apps consistency test: 11 passed, 1 failed
-##[error]Process completed with exit code 1.
-```
-
 ## ❌ Auto-merge Claude branches into main — 26/09/2026 17:12 UTC
 
 - **Branche** : `claude/persona-personnage-javis-hqd55e` · **Commit** : `efe3fc82` · **Run** : `36258082757`
@@ -578,5 +514,31 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 ##[error]✅ cuisine.kd-mc.com            200   310280 car.
 ##[error]✅ cocina.kd-mc.com             200   310280 car.
 ##[error]✅ cujina.kd-mc.com             200   310280 car.
+##[error]Process completed with exit code 1.
+```
+
+## ❌ Auto-merge Claude branches into main — 19/09/2026 02:15 UTC
+
+- **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `95d153ca` · **Run** : `35414890314`
+- **Ce qui a lâché** : auto-merge › Rattraper main avant la PR (journaux fusionnés en union, jamais bloqués)
+- **Journal complet** : https://github.com/9r4rxssx64-creator/CMCteams/actions/runs/35414890314
+- **Ce que la machine a dit** :
+
+```
+^[[36;1m    echo "::warning::main rattrapé localement mais push refusé (la session a poussé entre-temps ?) — la PR tentera quand même."^[[0m
+^[[36;1m      || echo "::warning::rattrapage fait localement mais push refusé (la session a poussé entre-temps ?) — la PR tentera quand même."^[[0m
+##[error]Process completed with exit code 128.
+```
+
+## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 01:57 UTC
+
+- **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `2c79008a` · **Run** : `35414149149`
+- **Ce qui a lâché** : deploy › D'où viennent vraiment les pages ? (bloquant)
+- **Journal complet** : https://github.com/9r4rxssx64-creator/CMCteams/actions/runs/35414149149
+- **Ce que la machine a dit** :
+
+```
+^[[36;1m  echo "::error::le domaine sert encore package.json → les pages viennent TOUJOURS du dépôt brut, pas de $ATTENDU. Bascule NON effective."^[[0m
+##[error]le domaine sert encore package.json → les pages viennent TOUJOURS du dépôt brut, pas de https://kdmc-site-bj5.pages.dev. Bascule NON effective.
 ##[error]Process completed with exit code 1.
 ```

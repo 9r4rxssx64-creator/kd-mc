@@ -828,7 +828,7 @@ const ROUTEUR = {
     if (url.pathname.startsWith('/__boite/')) return handleBoite(request, url, env, outilsBoite(env));
     /* 💬 LE MINI-CHAT DIRECT KEVIN ⇄ CHAQUE PERSONNE (Kevin 5.11.2026, CMCteams + light) : un fil par personne, jamais entre deux employés — D1, jamais le KV. */
     if (url.pathname.startsWith('/__dm/')) return handleDm(request, url, env, outilsDm(env));
-    if (url.pathname.startsWith('/__carnet/')) { const o = outilsDm(env); return (await handleCarnetRappels(request, url, env, o)) || handleCarnet(request, url, env, o); }   /* carnet en commun, membres choisis par Kevin (carnet.js) */
+    if (url.pathname.startsWith('/__carnet/')) return (await handleCarnetRappels(request, url, env, outilsDm(env))) || handleCarnet(request, url, env, outilsDm(env));   /* carnet en commun, membres choisis par Kevin (carnet.js) */
     /* 📲 L'INSTALLATION ET LES NOTIFICATIONS DE TOUTES LES APPS (Kevin 22.10.2026) : ressources publiques (la page de connexion aussi doit pouvoir proposer l'installation) + API des abonnements (compte requis). */
     if (url.pathname.startsWith('/__installer/')) return handleInstaller(request, url);
     if (url.pathname.startsWith('/__push/')) return handlePush(request, url, env, outilsCercle(env));

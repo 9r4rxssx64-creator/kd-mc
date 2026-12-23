@@ -527,6 +527,7 @@
     "test:boutiques-version-visible": "node tests/verify-boutiques-version-visible.mjs",
     "test:affichage-cloud-poste": "node tests/verify-affichage-cloud-poste.mjs",
     "verif:maman-android": "node tests/maman-android.mjs",
+    "verif:routeur": "cd services/kdmc-router && r=0; for t in *.test.mjs; do node $t >/tmp/routeur.log 2>&1 || { r=1; echo ROUGE $t; grep -E '✗|❌' /tmp/routeur.log | head -5; }; done; echo routeur : tests finis; exit $r",
     "verif:maman-seule": "node tests/maman-seule.mjs",
     "test:maman-commun": "node tests/maman-commun.test.mjs",
     "test:carnet": "node services/kdmc-router/carnet.test.mjs",

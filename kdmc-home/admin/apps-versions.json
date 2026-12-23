@@ -4,11 +4,11 @@
  "apps": {
   "kd-mc.com": {
    "page": "kdmc-home/index.html",
-   "version": "v1.0.96"
+   "version": "v1.0.97"
   },
   "www.kd-mc.com": {
    "page": "kdmc-home/index.html",
-   "version": "v1.0.96"
+   "version": "v1.0.97"
   },
   "cmcteams.kd-mc.com": {
    "page": "index.html",

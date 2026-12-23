@@ -591,6 +591,26 @@
 
   /* `deja` (10.10, réactivité) : le résultat whoami que l'appelant vient de lire. Sans lui, l'accueil redemandait whoami EN SÉRIE
      (mesuré : 2 allers-retours avant de voir les tuiles, 3,3 s sur réseau mobile + processeur lent). */
+  /* 23.12 (oui de Kevin) : LE MINI-CHAT DIRECT SUR LE PORTAIL. Même module que CMCteams et la light, jamais une 2e messagerie.
+     Chargé seulement une fois la session reconnue (rien sur l'écran de connexion). Le domaine décide de tout (/__dm/badge) :
+     personne au code prouvé -> « 💬 Kevin » et la fenêtre s'ouvre s'il y a du nouveau ; Kevin -> « 💬 Messages » ; sinon aucun bouton.
+     Le bouton suit `hidden` (règle [hidden] !important du portail), le module, lui, règle style.display. */
+  function demarrerMiniChat() {
+    var b = document.getElementById('dmBtn'); if (!b) return;
+    var suivre = function () { b.hidden = !(window.kdmcMiniChat && window.kdmcMiniChat.role()); };
+    var pret = function () {
+      if (!window.kdmcMiniChat) return;
+      window.kdmcMiniChat.regler({ bouton: 'dmBtn' }); suivre();
+    };
+    if (window.kdmcMiniChat) { pret(); window.kdmcMiniChat.sonder(true); return; }
+    if (document.getElementById('dm-js')) return;
+    b.addEventListener('click', function () { if (window.kdmcMiniChat) window.kdmcMiniChat.ouvrir(); });
+    new MutationObserver(suivre).observe(b, { attributes: true, attributeFilter: ['style', 'title'] });
+    var s = document.createElement('script'); s.id = 'dm-js'; s.src = '/CMCteams/tools/shared/mini-chat.js'; s.onload = pret;
+    s.onerror = function () { s.remove(); };
+    document.body.appendChild(s);
+  }
+
   function showHub(name, deja) {
     var suite = function (r) {
       /* 8.10 (revue extérieure) : un compte sans code renvoyé vers l'app AVANT l'écran du code = ping-pong app ⇄ portail.
@@ -604,6 +624,7 @@
       if (hello) hello.textContent = name ? ('Bonjour ' + name) : 'Bienvenue';
       hide(gate); show(hub);
       applyAdminVisibility(r);
+      if (r && r.state === 'session') demarrerMiniChat();
       maybeOfferInstall();
       /* la tuile touchée part sans attendre : le laissez-passer est lu pendant que Kevin regarde l'accueil */
       if (r && r.state === 'session' && window.kdmcSSO && window.kdmcSSO.prechargerPorte) { try { window.kdmcSSO.prechargerPorte(); } catch (e) { /* */ } }

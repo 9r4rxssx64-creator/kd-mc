@@ -1,5 +1,10 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.286 : une série d'écritures ne fait plus retélécharger tout l'arbre toutes les 8 secondes — 23.12.2026
+
+- Facture Google : 56,71 € en décembre, 100 % base Firebase, environ 6 Go le 22.12. Cause : dès qu'une fiche changeait, chaque appareil ouvert (même un onglet caché) relisait tout le nœud au tour de 8 s suivant ; et le robot d'écriture recevait en écho chaque sauvegarde complète.
+- Page cachée : plus de lecture automatique (relue dès le retour). Après une lecture complète : 60 s de repos. Sauvegardes écrites avec `print=silent`. Aucune donnée, aucune sauvegarde retirée.
+
 ## Mon Carnet v3.18 : le réglage à distance se trouve tout de suite — 23.12.2026
 
 - Sur l'accueil de Kevin seulement : « ⚙️ Régler le carnet d'un proche ». Lien direct : carnet.kd-mc.com/#regler. Rien ne change pour les proches.
@@ -11,6 +16,11 @@
 - Carte d'installation en haut, gestes propres à Samsung Internet, « Plus tard » / « C'est fait » ; bouton « Ouvrir dans Chrome » si le lien est ouvert dans Messenger.
 - Connexion prolongée toute seule quand elle ouvre son carnet (30 jours glissants).
 - Après relecture de sécurité : rien d'écrasé si Kevin règle pendant l'envoi du téléphone, numéros courts (15, 17, 18) acceptés, 20 proches et 20 rappels, un rappel de minuit ne se perd plus, une panne du service de notifications est retentée, compte supprimé = profil, agenda et abonnements effacés.
+
+## Portail v1.0.97 : le mini-chat direct avec Kevin, aussi sur kd-mc.com — 23.12.2026
+
+- Une personne reconnue (code prouvé) voit « 💬 Kevin » sur le portail ; s'il y a du nouveau, la conversation s'ouvre seule et passe « Lu ✓✓ ». Kevin a « 💬 Messages ».
+- Même module que CMCteams et la light ; rien n'est chargé sur l'écran de connexion ; aucun accès d'application n'est modifié.
 
 ## Arbre v3.285 : l'interligne des cartes de la vue simple était effacé en silence — 23.12.2026
 - Dans la vue simple, les cartes (`.va-c`) écrivaient `line-height:1.22` AVANT le raccourci `font:inherit`. Un raccourci CSS remet à leur valeur par défaut toutes les propriétés qu'il recouvre : l'interligne demandé était donc effacé sans erreur ni avertissement, et les deux lignes d'une carte (le nom, puis les dates) se touchaient d'un peu trop près. L'interligne est passé APRÈS le raccourci, et il s'applique enfin.

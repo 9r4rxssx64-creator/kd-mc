@@ -1,5 +1,23 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.285 : l'interligne des cartes de la vue simple était effacé en silence — 23.12.2026
+- Dans la vue simple, les cartes (`.va-c`) écrivaient `line-height:1.22` AVANT le raccourci `font:inherit`. Un raccourci CSS remet à leur valeur par défaut toutes les propriétés qu'il recouvre : l'interligne demandé était donc effacé sans erreur ni avertissement, et les deux lignes d'une carte (le nom, puis les dates) se touchaient d'un peu trop près. L'interligne est passé APRÈS le raccourci, et il s'applique enfin.
+- Signalé par l'analyse SonarCloud (règle `css:S4657`) sur la PR de la vue A, pas par un test : aucun garde ne regardait l'ordre des propriétés CSS. Deux contrôles de non-régression ont été ajoutés pour que cela ne revienne pas — l'un lit le code (aucune règle n'écrit `line-height` avant `font:`), l'autre MESURE l'interligne réel dans un vrai navigateur (rapport 1,22 attendu).
+- Mesures : `test:arbre-vue-a-mobile` 99/99 (97/97 avant, plus les deux nouveaux contrôles 12 et 12b) ; Quality Gate SonarCloud passé.
+
+## Arbre v3.284 : la vue simple du téléphone, relue en adversaire — 11 défauts corrigés — 23.12.2026
+- Les feuilles de la vue simple (celle du bas, « Affichage » et son voile) restaient posées par-dessus les écrans « Personnes » et « Famille » : elles y prenaient les appuis et leurs boutons agissaient encore sur une personne qui n'était plus là. Elles se referment et se vident dès qu'on quitte l'arbre.
+- Dans la VUE COMPLÈTE sur téléphone, la barre « 👪 Vue simple / Affichage » était posée PAR-DESSUS la rangée des modes (Lignée, Arbre, Plan, Paysage, 🔦 Liens) et la barre des familles : 6 boutons sur 6 étaient intouchables. Elle passe au-dessus de la scène, dans le flux ; les 6 redeviennent atteignables.
+- L'application ne s'ouvrait plus sur un arbre du tout (ni l'ancien, ni le nouveau) mais sur la fiche-carte d'une personne, sur téléphone comme sur ordinateur : le remède précédent redessinait l'écran par-dessus l'arbre. Elle s'ouvre de nouveau sur l'arbre, avec l'onglet « 🌳 Arbre » allumé.
+- Sur ORDINATEUR, rien ne change vraiment : les commandes « 🌿 Développer les branches », « 🌳 Tout afficher », « 🎯 Lire ici », « 📂 Fiche », « ↩ Revenir à Ma famille » et les « + / ✕ » des étiquettes sont de retour, et toucher un conjoint rouvre sa fiche. Le changement du 23.12 (1er appui = sa branche) ne vaut que sur TÉLÉPHONE, et reste à faire valider par Kevin.
+- « 1re épouse » / « 2e épouse » suit maintenant la DATE du mariage, plus l'ordre de saisie (l'épouse du premier mariage pouvait être annoncée « 2e épouse ») ; sans date connue, c'est « Épouse » ou « Mari », sans rang.
+- Une union divorcée ou séparée se dit « Ex-épouse », sur la carte comme dans la feuille du bas — le même vocabulaire que le reste de l'arbre.
+- Une boucle de parenté dans la donnée (une personne qui se retrouve son propre ancêtre) laissait un écran VIDE, sans message. Elle est arrêtée net, et si le dessin échoue quand même, l'ancienne scène prend le relais avec une phrase.
+- Toucher un réglage d'affichage (loupe, zoom, mini-carte, liens, plein écran) ne fait plus perdre la vue simple pour de bon : seul un appui explicite sur « 🌳 Vue complète » est enregistré, et le message nomme la commande demandée.
+- L'œil 👁 agit enfin sur les conjoints de la vue simple (quatre crans mesurés : 35 %, 100 %, 8 %, 18 %), leur nom restant toujours net ; la ligne « Transparence des conjoints » agit sur place au lieu d'éjecter vers l'ancienne scène.
+- Le texte d'aide de la vue simple dit ce qui s'y passe vraiment (« Touche une personne : ses boutons apparaissent en bas. Touche le + d'un conjoint : sa famille s'ouvre à côté. ») ; l'ancien texte reste à l'ancienne scène, où il a été mesuré vrai.
+- Mesures : bancs de revue 14/14 et 10/10 (11 et 8 rouges sur la v3.283) ; gardes du dépôt `test:arbre-vue-a-mobile` 97/97, `verify-conjoints-toujours` 15/15, `verify-vue-par-nom` 9/9, `verify-ouverture-naissance` 17/17, `verify-barre-basse` 34/34, `test:arbre-affichage-mobile` 16/16.
+
 ## Mon Carnet v3.16 : s'installe en un toucher sur un Samsung, plusieurs proches à appeler ou écrire, agenda qui se répète — 23.12.2026
 - Demande de Kevin : audit de l'app de sa mère (Samsung / Android), installation facile, agenda branché, appels et messages aux favoris. Mesuré par `tests/maman-android.mjs` (vrai Chromium Android, 17 contrôles, rouge sur l'ancienne version).
 - Installation : icônes PNG 192 / 512 / « maskable » et identifiant dans le manifeste (Chrome Android ne proposait pas l'installation sans PNG) ; carte « Mettre Mon Carnet sur votre écran » sur l'accueil : un toucher ouvre l'invite du navigateur, sinon trois étapes simples pour Samsung Internet ; la carte disparaît une fois installée.

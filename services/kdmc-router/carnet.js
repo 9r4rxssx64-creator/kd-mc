@@ -36,7 +36,7 @@ export function cleDe(nom) {
   const cle = mots.sort().join('-');
   return cle.length <= 80 ? cle : '';
 }
-const propre = (t, max) => String(t == null ? '' : t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max);
+export const propre = (t, max) => String(t == null ? '' : t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max);
 const lienPropre = (l) => { const s = propre(l, LIMITES.lienMax); return /^https:\/\/[^\s<>"']+$/i.test(s) ? s : ''; };
 /* un numéro : chiffres, « + » et espaces seulement, au moins 6 chiffres */
 export const telPropre = (t) => { const s = propre(t, 30).replace(/[^0-9+ ]/g, '').replace(/\s+/g, ' ').trim(); return (s.match(/[0-9]/g) || []).length >= 6 ? s : ''; };
@@ -84,7 +84,7 @@ const SCHEMA = [
 const AJOUTS = [`ALTER TABLE carnet_items ADD COLUMN pour TEXT NOT NULL DEFAULT ''`, `ALTER TABLE carnet_items ADD COLUMN lu INTEGER NOT NULL DEFAULT 0`];
 const INDEX_POUR = `CREATE INDEX IF NOT EXISTS carnet_items_pour ON carnet_items (pour, lu)`;
 const _prets = new WeakSet();
-async function schema(db) {
+export async function schema(db) {
   if (_prets.has(db)) return;
   for (const s of SCHEMA) await db.prepare(s).run();
   for (const s of AJOUTS) { try { await db.prepare(s).run(); } catch { /* colonne déjà là */ } }
@@ -98,8 +98,20 @@ const faire = (db, sql, ...p) => db.prepare(sql).bind(...p).run();
 async function total(db) { const r = await un(db, 'SELECT octets FROM carnet_total WHERE k = 1'); return r ? Number(r.octets) : 0; }
 async function ajouterTotal(db, n) { await faire(db, 'INSERT INTO carnet_total (k, octets) VALUES (1, ?) ON CONFLICT(k) DO UPDATE SET octets = MAX(0, carnet_total.octets + ?)', Math.max(0, n), n); }
 
+/* Une personne retirée, déliée ou au compte supprimé : ses rappels se taisent tout de suite ; retirée ou supprimée,
+   son profil et le lien de son agenda partent aussi. Tables de carnet-rappels.js : absentes = rien à effacer. */
+async function oublier(db, cle, toutEffacer) {
+  for (const t of toutEffacer ? ['carnet_push', 'carnet_agenda', 'carnet_profil'] : ['carnet_push']) { try { await faire(db, `DELETE FROM ${t} WHERE cle = ?`, cle); } catch { /* table absente */ } }
+}
+export async function carnetCompteSupprime(env, uid) {
+  const db = env && env.CERCLE_DB; if (!db || !uid) return;
+  try {
+    for (const x of await tous(db, 'SELECT cle FROM carnet_membres WHERE uid = ? LIMIT 5', uid)) { await oublier(db, x.cle, true); await faire(db, "UPDATE carnet_membres SET uid = '' WHERE cle = ?", x.cle); }
+  } catch { /* carnet jamais ouvert */ }
+}
+
 /* Qui est-ce pour le carnet ? → { admin, membre, nom, cle } ; null = personne. */
-async function moi(db, outils, request) {
+export async function moi(db, outils, request) {
   const q = await outils.qui(request);
   if (!q) return null;
   if (q.admin) return { admin: true, membre: true, nom: 'Kevin', auteur: 'admin', uid: q.uid || 'kdmc_admin' };
@@ -126,7 +138,7 @@ export function detailJournal(action, type, pour) {
   if (type === 'message' && action === 'lu') return 'a lu un message';
   return 'a ' + action + ' ' + g;
 }
-async function journal(outils, request, qui, action, type, pour) {
+export async function journal(outils, request, qui, action, type, pour) {
   try {
     if (!outils || typeof outils.noter !== 'function' || !qui || !qui.uid) return;
     await outils.noter({ uid: qui.uid, nom: qui.nom || '', type: type === 'message' ? 'message' : 'modif', app: APP_JOURNAL, detail: detailJournal(action, type, pour),
@@ -187,7 +199,7 @@ export async function membreDuCarnet(request, env, outils) {
   } catch { return { ok: false, raison: 'pas_membre' }; }
 }
 
-async function lireCorps(request) {
+export async function lireCorps(request) {
   const t = await request.text();
   if (t.length > LIMITES.corpsMax) return { trop: true };
   try { return JSON.parse(t || '{}') || {}; } catch { return {}; }
@@ -267,8 +279,8 @@ export async function handleCarnet(request, url, env, outils) {
       await journal(outils, request, qui, 'ajouté', 'membre');
       return J({ ok: true, cle: c, compte: !!uid });
     }
-    if (act === 'retirer') { await faire(db, 'DELETE FROM carnet_membres WHERE cle = ?', c); await journal(outils, request, qui, 'retiré', 'membre'); return J({ ok: true }); }
-    if (act === 'delier') { await faire(db, "UPDATE carnet_membres SET uid = '' WHERE cle = ?", c); await journal(outils, request, qui, 'délié', 'membre'); return J({ ok: true }); }
+    if (act === 'retirer') { await faire(db, 'DELETE FROM carnet_membres WHERE cle = ?', c); await oublier(db, c, true); await journal(outils, request, qui, 'retiré', 'membre'); return J({ ok: true }); }
+    if (act === 'delier') { await faire(db, "UPDATE carnet_membres SET uid = '' WHERE cle = ?", c); await oublier(db, c, false); await journal(outils, request, qui, 'délié', 'membre'); return J({ ok: true }); }
     return J({ ok: false, reason: 'inconnu' }, 404);
   }
 

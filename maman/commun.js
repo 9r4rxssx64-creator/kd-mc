@@ -302,7 +302,7 @@
       if (!r.ok) { cadre('Qui a accès', ''); message(raison(r)); return; }
       var l = r.membres.map(function (x) {
         var etat = x.lie ? '✅ relié à son compte' : (x.compte ? '✅ compte trouvé' : '⏳ pas encore de compte à ce nom');
-        return '<div class="carte"><b>' + esc(x.nom) + '</b><p class="petit">' + etat + '</p><div class="c-actions">' + (x.compte && !x.lie ? '<button class="btn" data-m="relier" data-nom="' + esc(x.nom) + '">🔗 Relier</button>' : '') + '<button class="btn doux" data-m="retirer" data-nom="' + esc(x.nom) + '">🗑️ Retirer</button></div></div>';
+        return '<div class="carte"><b>' + esc(x.nom) + '</b><p class="petit">' + etat + '</p><div class="c-actions">' + (x.compte && !x.lie ? '<button class="btn" data-m="relier" data-nom="' + esc(x.nom) + '">🔗 Relier</button>' : '') + '<button class="btn" data-m="regler" data-nom="' + esc(x.nom) + '">⚙ Régler son carnet</button><button class="btn doux" data-m="retirer" data-nom="' + esc(x.nom) + '">🗑️ Retirer</button></div></div>';
       }).join('');
       cadre('Qui a accès', '<form id="c-form-m" data-saisie="1"><label>Prénom et nom (comme sur son compte)<input name="nom" maxlength="60" autocomplete="off" required></label><button class="btn gros" type="submit">➕ Donner l’accès</button></form><div id="c-liste">' + (l || '<p class="petit">Personne pour l’instant.</p>') + '</div>');
       if (note) message(note);
@@ -316,12 +316,48 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-m=relier]'), function (b) {
         b.onclick = function () { b.disabled = true; appel('admin/ajouter', { nom: b.getAttribute('data-nom') }).then(function (a) { if (a.ok) membres(a.compte ? 'Relié : la personne peut entrer.' : 'Aucun compte à ce nom.'); else { b.disabled = false; message(raison(a)); } }); };
       });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-m=regler]'), function (b) { b.onclick = function () { regler(b.getAttribute('data-nom')); }; });
       Array.prototype.forEach.call(document.querySelectorAll('[data-m=retirer]'), function (b) {
         b.onclick = function () {
           var nom = b.getAttribute('data-nom'); if (!window.confirm('Retirer l’accès de ' + nom + ' ?')) return;
           appel('admin/retirer', { nom: nom }).then(function (a) { if (a.ok) membres('Accès retiré.'); else message(raison(a)); });
         };
       });
+    });
+  }
+
+  /* ── Admin : préparer à distance le carnet de quelqu'un (agenda, proches, rappels). Le lien secret n'est jamais réaffiché. ── */
+  var AGENDA_ERR = { site: 'Ce lien n’est pas un lien Google, Outlook ou iCloud.', lien: 'Ce lien n’est pas valable.', pas_agenda: 'Ce lien ne donne pas un agenda : prenez « Adresse secrète au format iCal ».', redirection: 'Ce lien renvoie ailleurs : reprenez-le dans Google Agenda.', injoignable: 'L’agenda ne répond pas : réessayez dans un moment.', trop_gros: 'Cet agenda est trop gros.', aucun_appareil: 'Son téléphone n’a pas encore activé les rappels.', trop_vite: 'Un essai par minute : attendez un peu.' };
+  function regler(nom, note) {
+    arreter(); ETAT.ecran = 'regler'; ETAT.recharger = null;
+    cadre('Carnet de ' + nom, '<p>Un instant…</p>');
+    appel('admin/etat?cle=' + encodeURIComponent(nom)).then(function (r) {
+      if (ETAT.ecran !== 'regler') return;
+      if (!r.ok) { cadre('Carnet de ' + nom, ''); message(raison(r)); return; }
+      var a = r.agenda || {};
+      cadre('Carnet de ' + nom,
+        '<div class="carte"><b>🔔 Rappels sur son téléphone</b><p id="r-app">' + (r.appareils ? '✅ activés (' + Number(r.appareils) + ' téléphone' + (r.appareils > 1 ? 's' : '') + ')' : '⏳ pas encore activés : sur son téléphone, toucher « Activer mes rappels »') + '</p>' +
+          (r.appareils ? '<button class="btn" id="r-essai">Envoyer un rappel d’essai</button>' : '') + '</div>' +
+        '<form class="carte" id="r-ag" data-saisie="1"><b>📅 Son agenda</b><p>' + (a.lie ? (a.etat === 'ok' ? '✅ relié, lu le ' + esc(new Date(a.ts).toLocaleString('fr-FR')) : '⚠️ relié, mais la dernière lecture a échoué') : '⏳ pas encore relié') + '</p>' +
+          '<label>Coller ici l’adresse secrète iCal<input name="url" type="password" autocomplete="off" maxlength="1000"></label><button class="btn" type="submit">Relier l’agenda</button>' + (a.lie ? '<button class="btn doux" type="button" id="r-delier">Délier</button>' : '') + '</form>' +
+        '<form class="carte" id="r-pr" data-saisie="1"><label><b>📞 Ses proches</b> (un par ligne : nom, numéro)<textarea name="fav" rows="5">' + esc((r.favoris || []).map(function (c) { return c.nom + ', ' + c.tel; }).join('\n')) + '</textarea></label>' +
+          '<label><b>⏰ Ses rappels de chaque jour</b> (un par ligne : heure, texte)<textarea name="rap" rows="5" placeholder="08:30, Prendre le petit déjeuner">' + esc((r.rappels || []).map(function (c) { return c.heure + ', ' + c.texte; }).join('\n')) + '</textarea></label><button class="btn gros" type="submit">Enregistrer</button></form>' +
+        '<button class="btn doux" id="r-ret">← Retour</button>');
+      if (note) message(note);
+      $('#r-ret').onclick = function () { membres(); };
+      function envoyerReg(b, chemin, corps, fini) { b.disabled = true; message('Envoi…'); corps.nom = nom; appel(chemin, corps).then(function (x) { b.disabled = false; if (x.ok) fini(x); else message(AGENDA_ERR[x.reason] || (/^http_/.test(x.reason || '') ? 'L’agenda refuse ce lien : reprenez l’adresse secrète.' : raison(x))); }); }
+      if ($('#r-essai')) $('#r-essai').onclick = function () { envoyerReg(this, 'admin/push-essai', {}, function () { message('Envoyé : son téléphone doit sonner.'); }); };
+      if ($('#r-delier')) $('#r-delier').onclick = function () { if (window.confirm('Délier son agenda ?')) envoyerReg(this, 'admin/agenda', { url: '' }, function () { regler(nom, 'Agenda délié.'); }); };
+      $('#r-ag').onsubmit = function (e) { e.preventDefault(); var u = this.url.value.trim(); if (!u) { message('Collez d’abord le lien.'); return; } envoyerReg(this.querySelector('[type=submit]'), 'admin/agenda', { url: u }, function (x) { regler(nom, 'Agenda relié : ' + Number(x.evenements || 0) + ' rendez-vous lus.'); }); };
+      $('#r-pr').onsubmit = function (e) {
+        e.preventDefault(); var mauvais = [];
+        function lignes(t, faire) { return t.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var x = faire(l.trim()); if (!x) mauvais.push(l.trim()); return x; }).filter(Boolean); }
+        var fav = lignes(this.fav.value, function (l) { var m = /^(.*?)[\s,;:]+(\+?\d[\d .\-]*\d)$/.exec(l), n = m ? m[2].replace(/\D/g, '') : ''; return m && m[1].trim() && (n.length >= 6 || /^[1-9]\d{1,4}$/.test(n)) ? { nom: m[1].trim(), tel: m[2] } : null; });
+        var rap = lignes(this.rap.value, function (l) { var m = /^(\d{1,2})\s*[:hH]\s*(\d{2})?[\s,;]+(.+)$/.exec(l); return m && +m[1] < 24 && +(m[2] || 0) < 60 ? { heure: ('0' + m[1]).slice(-2) + ':' + (m[2] || '00'), texte: m[3].trim() } : null; });
+        if (mauvais.length) { message('Ligne à corriger : ' + mauvais[0]); return; }
+        if (fav.length > 20 || rap.length > 20) { message('Vingt lignes au plus dans chaque liste.'); return; }
+        envoyerReg(this.querySelector('[type=submit]'), 'admin/profil', { favoris: fav, rappels: rap }, function () { regler(nom, 'Enregistré : son carnet se met à jour à sa prochaine ouverture.'); });
+      };
     });
   }
 
@@ -733,5 +769,5 @@
     });
   }
 
-  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, ajouter: ajouter, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc, suivi: suivi };
+  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, ajouter: ajouter, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc, suivi: suivi, appel: appel };
 })();

@@ -1,5 +1,13 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.17 : elle n'a presque rien à faire, Kevin prépare à distance — 23.12.2026
+
+- « ⚙ Régler son carnet » (Kevin seul) : proches, rappels de chaque jour, lien secret de l'agenda, rappel d'essai. Tout arrive seul sur le téléphone à l'ouverture suivante.
+- Rappels et rendez-vous sonnent même application fermée (un seul bouton « Activer mes rappels »).
+- Carte d'installation en haut, gestes propres à Samsung Internet, « Plus tard » / « C'est fait » ; bouton « Ouvrir dans Chrome » si le lien est ouvert dans Messenger.
+- Connexion prolongée toute seule quand elle ouvre son carnet (30 jours glissants).
+- Après relecture de sécurité : rien d'écrasé si Kevin règle pendant l'envoi du téléphone, numéros courts (15, 17, 18) acceptés, 20 proches et 20 rappels, un rappel de minuit ne se perd plus, une panne du service de notifications est retentée, compte supprimé = profil, agenda et abonnements effacés.
+
 ## Arbre v3.285 : l'interligne des cartes de la vue simple était effacé en silence — 23.12.2026
 - Dans la vue simple, les cartes (`.va-c`) écrivaient `line-height:1.22` AVANT le raccourci `font:inherit`. Un raccourci CSS remet à leur valeur par défaut toutes les propriétés qu'il recouvre : l'interligne demandé était donc effacé sans erreur ni avertissement, et les deux lignes d'une carte (le nom, puis les dates) se touchaient d'un peu trop près. L'interligne est passé APRÈS le raccourci, et il s'applique enfin.
 - Signalé par l'analyse SonarCloud (règle `css:S4657`) sur la PR de la vue A, pas par un test : aucun garde ne regardait l'ordre des propriétés CSS. Deux contrôles de non-régression ont été ajoutés pour que cela ne revienne pas — l'un lit le code (aucune règle n'écrit `line-height` avant `font:`), l'autre MESURE l'interligne réel dans un vrai navigateur (rapport 1,22 attendu).

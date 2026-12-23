@@ -98,19 +98,23 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); invite = e; if ($('#inst')) $('#inst').hidden = false; });
   function dejaInstallee() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
   function carteInstall() {
-    if (dejaInstallee()) return '';
+    if (dejaInstallee() || D.instFait || D.instPlusTard === aujourdhui()) return '';
     return '<div class="carte" id="inst"><b>📲 Mettre Mon Carnet sur votre écran</b><br>Il s’ouvrira d’un seul toucher, comme les autres applications.' +
-      '<button class="btn" id="instb">Mettre sur mon écran</button><div id="instd" hidden></div></div>';
+      '<button class="btn" id="instb">Mettre sur mon écran</button><div id="instd" hidden></div><button class="btn doux" id="instp">Plus tard</button></div>';
   }
+  function finInstall(fait) { if (fait) D.instFait = 1; else D.instPlusTard = aujourdhui(); sauver(); var c = $('#inst'); if (c) c.remove(); if (window.MonCarnetSeule) window.MonCarnetSeule.tuile(); }
+  window.addEventListener('appinstalled', function () { finInstall(true); });
   function brancherInstall() {
     var b = $('#instb'); if (!b) return;
+    $('#instp').onclick = function () { finInstall(false); };
     b.onclick = function () {
-      if (invite) { invite.prompt(); invite.userChoice.then(function () { invite = null; var c = $('#inst'); if (c) c.hidden = true; }); return; }
+      if (invite) { invite.prompt(); invite.userChoice.then(function (r) { invite = null; if (r && r.outcome === 'accepted') finInstall(true); }); return; }
       var d = $('#instd'); d.hidden = false;
-      d.innerHTML = '<ol><li>Touchez les <b>trois petits points</b> (ou le bouton <b>≡ menu</b>) en haut ou en bas du navigateur.</li><li>Touchez <b>« Ajouter à l’écran d’accueil »</b> (ou « Installer l’application »).</li><li>Touchez <b>« Ajouter »</b>. L’icône apparaît sur votre écran.</li></ol>';
+      d.innerHTML = (/SamsungBrowser/.test(navigator.userAgent) ? '<ol><li>Touchez les <b>trois traits ☰</b> en bas à droite.</li><li>Touchez <b>« Ajouter la page à »</b>.</li><li>Touchez <b>« Écran d’accueil »</b>, puis <b>« Ajouter »</b>.</li></ol>' : '<ol><li>Touchez les <b>trois petits points</b> (ou le bouton <b>≡ menu</b>) en haut ou en bas du navigateur.</li><li>Touchez <b>« Ajouter à l’écran d’accueil »</b> (ou « Installer l’application »).</li><li>Touchez <b>« Ajouter »</b>. L’icône apparaît sur votre écran.</li></ol>') + '<button class="btn" id="instf">✅ C’est fait</button>';
+      $('#instf').onclick = function () { finInstall(true); };
     };
   }
-  function rdvAVenir() { var t = aujourdhui(); return D.rdv.filter(function (r) { return r.d >= t; }).sort(function (a, b) { return (a.d + a.h) < (b.d + b.h) ? -1 : 1; }); }
+  function rdvAVenir() { var t = aujourdhui(); var vus = {}; return D.rdv.concat(D.rdvAgenda || []).filter(function (r) { var k = r.d + r.h + r.t; if (r.d < t || vus[k]) return false; vus[k] = 1; return true; }).sort(function (a, b) { return (a.d + a.h) < (b.d + b.h) ? -1 : 1; }); }
   function libelleJour(j) { var p = j.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return j === aujourdhui() ? 'Aujourd’hui' : JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; }
   function agenda() {
     var l = rdvAVenir();
@@ -182,6 +186,7 @@
     var d = new Date(), fait = D.jours.indexOf(aujourdhui()) >= 0;
     vue('<div class="haut"><h1>' + (d.getHours() < 18 ? '☀️ Bonjour' : '🌙 Bonsoir') + (D.prenom ? ' ' + esc(D.prenom) : '') + '</h1><button class="btn doux" id="aide-btn" aria-label="Réglages">⚙</button></div>' +
       '<button class="btn gros maintenant" id="mnt"><span class="petit-titre">Maintenant</span>' + JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + '<br><small>' + moment() + '</small></button>' +
+      '<div id="seule-tuile"></div>' + carteInstall() +
       (window.MonCarnetFetes && window.MonCarnetFetes.du(d).length ? '<div class="carte fete-jour" id="fete-jour">🌸 <b>Fête du jour</b> · ' + esc(JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]) + '<br>' + esc(window.MonCarnetFetes.du(d).join(', ')) + '</div>' : '') +
       (rdvAVenir()[0] ? '<div class="carte rappel"><b>Prochain rendez-vous</b> : ' + esc(libelleJour(rdvAVenir()[0].d)) + (rdvAVenir()[0].h ? ' à ' + esc(rdvAVenir()[0].h) : '') + ' — ' + esc(rdvAVenir()[0].t) + '</div>' : '') +
       (prochainRappel() ? '<div class="carte rappel"><b>À ' + esc(prochainRappel().heure) + '</b> : ' + esc(prochainRappel().texte) + '</div>' : '') +
@@ -197,7 +202,7 @@
       '<button class="btn" id="agd">Mes rendez-vous</button>' +
       '<button class="btn" id="mus">🎵 Ma musique</button>' +
       '<button class="btn" id="arb">🌳 L’exercice de l’arbre</button>' +
-      boutonsProches() + carteInstall() +
+      boutonsProches() +
       '<a class="portail" href="https://kd-mc.com/" rel="noopener">kd-mc.com</a>');
     brancherInstall();
     $('#mnt').onclick = J.maintenant; $('#surp').onclick = J.surprise;
@@ -206,6 +211,7 @@
     if ($('#go')) $('#go').onclick = seance; if ($('#bou')) $('#bou').onclick = function () { bouger(0); };
     $('#souv').onclick = function () { souvenirs(0); }; $('#qui').onclick = quiEstQui; $('#agd').onclick = agenda; $('#mus').onclick = musique; $('#aide-btn').onclick = reglages; $('#arb').onclick = function () { J.ouvrirCategorie('famille'); };
     if (window.MonCarnetCommun) window.MonCarnetCommun.tuile(document.getElementById('commun-tuile'));
+    if (window.MonCarnetSeule) window.MonCarnetSeule.tuile();
   }
 
   /* ---------- exercices : chaque fabrique rend {dom, q, choix:[...], bon, photo?} ou un jeu spécial ---------- */
@@ -372,6 +378,8 @@
     });
   }
   remplirReglages();
+  /* rappels, agenda et proches se mettent en place tout seuls (seule.js) */
+  if (window.MonCarnetSeule) window.MonCarnetSeule.brancher({ D: function () { return D; }, sauver: sauver, lireIcs: lireIcs, rdvAVenir: rdvAVenir, accueil: accueil });
   var VERSION = document.documentElement.getAttribute('data-app-ver') || 'v3';
   var badge = document.createElement('div'); badge.className = 'version'; badge.textContent = VERSION; document.body.appendChild(badge);
   function formulaireOuvert() { return !!document.querySelector('input:focus, textarea:focus, [data-saisie]'); }

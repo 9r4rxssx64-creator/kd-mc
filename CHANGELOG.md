@@ -1,5 +1,10 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.16 : s'installe en un toucher sur un Samsung, plusieurs proches à appeler ou écrire, agenda qui se répète — 23.12.2026
+- Demande de Kevin : audit de l'app de sa mère (Samsung / Android), installation facile, agenda branché, appels et messages aux favoris. Mesuré par `tests/maman-android.mjs` (vrai Chromium Android, 17 contrôles, rouge sur l'ancienne version).
+- Installation : icônes PNG 192 / 512 / « maskable » et identifiant dans le manifeste (Chrome Android ne proposait pas l'installation sans PNG) ; carte « Mettre Mon Carnet sur votre écran » sur l'accueil : un toucher ouvre l'invite du navigateur, sinon trois étapes simples pour Samsung Internet ; la carte disparaît une fois installée.
+- Proches : jusqu'à 8, bouton « 📞 Appeler » + « 💬 Écrire » (SMS) chacun sur l'accueil ; choisis d'un coup dans les contacts du téléphone (Android) ou par fiches .vcf. Limite dite : une page web ne lit pas toute seule les « favoris » du téléphone (le navigateur exige un choix à la main).
+- Agenda : le fichier .ics gère enfin les rendez-vous qui se répètent (chaque semaine, chaque mois…) et les dates retirées ; avant, un rendez-vous Google répété n'apparaissait qu'une fois.
 ## Mon Carnet v3.15 : le suivi de ta maman pour Kevin ; son appli encore plus simple — 16.12.2026
 - Demande de Kevin : « les retours et l'historique des actions, du temps de toutes les actions de ma mère, l'évolution de son travail, les jeux, les scores… quand elle confirme les photos, ajoute sur l'arbre… n'importe où » ; puis « ne charge pas d'informations inutiles pour ma mère… comme pour un enfant de 5 ans ».
 - L'appli envoie en silence au domaine chaque action (réponse à un jeu juste ou non, partie et sa durée, avis sur un jeu, photo ou souvenir proposé, photo confirmée, ouverture du jour). Table `carnet_suivi` (D1 kdmc-cercle) : seulement des codes (jeu, oui/non, niveau, secondes), jamais de texte ; membres seulement, l'admin n'est pas compté ; 400 actions/jour/personne au plus, effacées après 400 jours. Une partie et un geste sur l'arbre vont aussi au journal « Qui se connecte ».

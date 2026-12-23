@@ -283,5 +283,13 @@ const plan = s.prepare("EXPLAIN QUERY PLAN SELECT id FROM carnet_items WHERE typ
 ok(/USING (COVERING )?INDEX carnet_items_type/.test(plan), 'la liste passe par l\'index', plan);
 ok(!/COUNT\(\*\)/i.test(readFileSync(new URL('./carnet.js', import.meta.url), 'utf8')), 'aucun COUNT(*)');
 
+console.log('9. Caractères invisibles (Sonar S6389)');
+{ const code = readFileSync(new URL('./carnet.js', import.meta.url), 'utf8') + readFileSync(new URL('./carnet-rappels.js', import.meta.url), 'utf8');
+  ok(!/[\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069]/.test(code), 'aucun caractère invisible ou qui retourne le texte écrit en dur dans le code');
+  const { propre } = await import(chemin.href || chemin);
+  const pieges = [0x200b, 0x200f, 0x202a, 0x202e, 0x2066, 0x2069, 0x00, 0x7f].map((n) => String.fromCharCode(n));
+  ok(pieges.every((c) => propre('a' + c + 'b', 9) === 'ab'), 'ces caractères sont retirés de ce que la famille écrit');
+  ok(propre('Éà – « ok » 😀\nligne', 40) === 'Éà – « ok » 😀\nligne', 'accents, tirets, émojis et retours à la ligne gardés'); }
+
 console.log(`\n${pass} ✓ · ${fail} ✗`);
 process.exit(fail ? 1 : 0);

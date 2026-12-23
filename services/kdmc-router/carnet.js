@@ -36,7 +36,7 @@ export function cleDe(nom) {
   const cle = mots.sort().join('-');
   return cle.length <= 80 ? cle : '';
 }
-export const propre = (t, max) => String(t == null ? '' : t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max);
+export const propre = (t, max) => String(t == null ? '' : t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max);
 const lienPropre = (l) => { const s = propre(l, LIMITES.lienMax); return /^https:\/\/[^\s<>"']+$/i.test(s) ? s : ''; };
 /* un numéro : chiffres, « + » et espaces seulement, au moins 6 chiffres */
 export const telPropre = (t) => { const s = propre(t, 30).replace(/[^0-9+ ]/g, '').replace(/\s+/g, ' ').trim(); return (s.match(/[0-9]/g) || []).length >= 6 ? s : ''; };

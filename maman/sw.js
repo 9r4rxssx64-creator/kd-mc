@@ -1,4 +1,4 @@
-const V='maman-v3.17';const F=['./','./index.html','./arbre.js','./jeux.js','./fetes.js','./commun.js','./seule.js','./app.js','./style.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const V='maman-v3.18';const F=['./','./index.html','./arbre.js','./jeux.js','./fetes.js','./commun.js','./seule.js','./app.js','./style.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim()});
 /* Seules les réponses réussies de l'app vont au cache (jamais une erreur ni une page de connexion). Jamais de copie des données du domaine (/__…) ni d'un envoi : seuls les fichiers de l'app vont dans le cache. */

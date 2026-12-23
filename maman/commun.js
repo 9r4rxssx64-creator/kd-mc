@@ -87,13 +87,18 @@
     if (!el) return;
     moi().then(function (r) {
       if (!r || !r.membre || !document.body.contains(el)) return;
-      el.innerHTML = '<h2>💛 Ma famille</h2><div class="tuiles c-accueil"><button class="tuile t-message" id="commun-messages"><span class="ico">💌</span>Messages<span class="c-pastille" id="commun-nonlus" hidden></span></button><button class="tuile t-musique" id="commun-musique"><span class="ico">🎵</span>Ma musique</button><button class="tuile t-photo" id="commun-photos"><span class="ico">🖼️</span>Mes photos</button><button class="tuile t-commun" id="commun-ouvrir"><span class="ico">👪</span>En famille</button></div><button class="btn c-ajouter" id="commun-ajouter">➕ Ajouter<span class="petit">anniversaire, téléphone, rendez-vous…</span></button><div id="commun-anniv"></div><div id="commun-fetes"></div><div id="commun-proche"></div>';
+      el.innerHTML = '<h2>💛 Ma famille</h2><div class="tuiles c-accueil"><button class="tuile t-message" id="commun-messages"><span class="ico">💌</span>Messages<span class="c-pastille" id="commun-nonlus" hidden></span></button><button class="tuile t-musique" id="commun-musique"><span class="ico">🎵</span>Ma musique</button><button class="tuile t-photo" id="commun-photos"><span class="ico">🖼️</span>Mes photos</button><button class="tuile t-commun" id="commun-ouvrir"><span class="ico">👪</span>En famille</button></div><button class="btn c-ajouter" id="commun-ajouter">➕ Ajouter<span class="petit">anniversaire, téléphone, rendez-vous…</span></button>' + (r.admin ? '<button class="btn gros" id="commun-regler">⚙️ Régler le carnet d’un proche</button>' : '') + '<div id="commun-anniv"></div><div id="commun-fetes"></div><div id="commun-proche"></div>';
       $('#commun-ouvrir').onclick = function () { ouvrir(); };
       var mus = document.getElementById('mus'); if (mus) mus.style.display = 'none';   /* « Ma musique » est déjà une tuile : pas de doublon */
       $('#commun-messages').onclick = function () { ETAT.depuisAccueil = true; liste('message'); };
       $('#commun-musique').onclick = function () { ETAT.depuisAccueil = true; liste('musique'); };
       $('#commun-photos').onclick = function () { ETAT.depuisAccueil = true; liste('doc'); };
       $('#commun-ajouter').onclick = function () { ajouter(); };
+      /* Kevin seul (admin prouvé par le domaine) : un bouton visible, et le lien direct carnet.kd-mc.com/#regler (23.12 : le repli « Qui a accès » n'était pas trouvé) */
+      var reg = $('#commun-regler'); if (reg) {
+        reg.onclick = function () { ETAT.depuisAccueil = true; membres(); };
+        if (location.hash === '#regler') { history.replaceState(null, '', location.pathname + location.search); reg.onclick(); return; }
+      }
       nonLus();
       annivProches().then(function (l) {
         var z = document.getElementById('commun-anniv'); var a = rappelsAnniv(l); if (!z || !a.length) return;
@@ -250,7 +255,7 @@
     arreter(); ETAT.ecran = 'accueil'; ETAT.depuisAccueil = false; ETAT.recharger = null;
     cadre('En famille', '<div class="tuiles">' + ['message', 'musique', 'doc', 'note', 'rdv', 'anniv', 'contact', 'vocal'].map(function (t) {
       return '<button class="tuile t-' + t + '" data-t="' + t + '"><span class="ico">' + ICONES[t] + '</span>' + NOMS[t] + '</button>';
-    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<details class="c-plus"><summary>⚙️ Qui a accès</summary><button class="btn doux" id="c-membres">👥 Voir et changer</button><button class="btn doux" id="c-suivi">📈 Suivi : jeux, temps, arbre</button></details>' : ''));
+    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<details class="c-plus"><summary>⚙️ Qui a accès et suivi</summary><button class="btn doux" id="c-membres">👥 Voir et changer</button><button class="btn doux" id="c-suivi">📈 Suivi : jeux, temps, arbre</button></details>' : ''));
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { liste(b.getAttribute('data-t')); }; });
     if ($('#c-membres')) $('#c-membres').onclick = function () { membres(); };
     if ($('#c-suivi')) $('#c-suivi').onclick = function () { suiviEcran(30); };

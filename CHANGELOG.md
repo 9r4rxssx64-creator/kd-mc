@@ -1,5 +1,9 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Mon Carnet v3.18 : le réglage à distance se trouve tout de suite — 23.12.2026
+
+- Sur l'accueil de Kevin seulement : « ⚙️ Régler le carnet d'un proche ». Lien direct : carnet.kd-mc.com/#regler. Rien ne change pour les proches.
+
 ## Mon Carnet v3.17 : elle n'a presque rien à faire, Kevin prépare à distance — 23.12.2026
 
 - « ⚙ Régler son carnet » (Kevin seul) : proches, rappels de chaque jour, lien secret de l'agenda, rappel d'essai. Tout arrive seul sur le téléphone à l'ouverture suivante.

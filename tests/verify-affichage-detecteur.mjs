@@ -20,7 +20,7 @@ const PROPRE = `<!doctype html><html><head><meta name="viewport" content="width=
 let ko = 0;
 const ok = (n, c, d = '') => { console.log((c ? '  ✓ ' : '  ✗ ') + n + (d ? ' — ' + d : '')); if (!c) ko++; };
 const b = await chromium.launch({ headless: true });
-const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const p = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
 await p.setContent(PIEGE); const m1 = await p.evaluate(mesurer, true);
 ok('piège : bouton recouvert repéré', m1.cache === 1 && /button#a/.test(m1.cacheEx[0]), JSON.stringify(m1.cacheEx));
 ok('piège : haut coupé repéré', m1.haut >= 1, JSON.stringify(m1.hautEx));
@@ -33,7 +33,7 @@ await p.setContent(`<!doctype html><title>t</title><button id="b" style="positio
 const m5 = await p.evaluate(mesurer, true);
 ok('toast sur un bouton : compté à part, pas « caché »', m5.cache === 0 && m5.toast === 1, JSON.stringify([m5.cache, m5.toast]));
 /* iPhone en PAYSAGE : une page propre ne « déborde » pas (25.10 : faux +360 px quand on comparait à la largeur du portrait) */
-const pl = await (await b.newContext({ viewport: { width: 750, height: 342 }, screen: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+const pl = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 750, height: 342 }, screen: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
 await pl.setContent(PROPRE); const m3 = await pl.evaluate(mesurer, true);
 ok('paysage : page propre = 0 débordement', m3.deborde === 0, String(m3.deborde));
 await pl.setContent(PIEGE); const m4 = await pl.evaluate(mesurer, true);
@@ -93,7 +93,7 @@ ok('le recouvrement par Bee est nommé : élément + positions', Array.isArray(m
   ok('l\'abeille garde la règle stricte : un bouton sous elle est caché même si la page défile', mc.cache === 1 && mc.parFlottant && mc.parFlottant.bee === 1 && mc.aDefiler === 0, JSON.stringify([mc.cache, mc.parFlottant, mc.aDefiler])); }
 /* 12.11 nuit (pont 2344, Servi après Bee v1.38) : un bouton sous une barre FIXE de l'app, qui, une fois défilé au centre, se retrouve sous le cadre de Bee (pas encore replacé,
    il attend 350 ms) est « à faire défiler », pas « caché » ; la même page avec un voile fixe de l'APP au centre reste « caché ». */
-{ const pn = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+{ const pn = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
   const PAGE = (centre) => `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>t</title><style>body{margin:0}</style><div style="height:2000px"></div><button id="bas" style="position:absolute;top:800px;left:296px;width:60px;height:50px">Ok</button><div id="barre" style="position:fixed;bottom:0;left:0;right:0;height:80px;background:#333"><span>barre</span></div>${centre}`;
   await pn.setContent(PAGE('<iframe src="/__javis/cadre" style="position:fixed;top:376px;left:296px;width:92px;height:92px;border:0"></iframe>')); const mbee = await pn.evaluate(mesurer, true);
   ok('sous la barre de l\'app puis sous le cadre de Bee juste après le défilement : à faire défiler, pas caché', mbee.cache === 0 && mbee.aDefiler === 1, JSON.stringify([mbee.cache, mbee.aDefiler, mbee.cacheEx]));
@@ -116,7 +116,7 @@ ok('le recouvrement par Bee est nommé : élément + positions', Array.isArray(m
   const n = (src.match(/for \(let k = 0; k < 3 && await page\.evaluate\(fermerAccueil\)[^\n]*\n\s*(?:const m2|m) = await page\.evaluate\(mesurer, tel\)/g) || []).length;
   ok('le grand robot ferme l\'accueil (jusqu\'à 3 écrans : bienvenue, consentement) avant ses 2 mesures', n === 2, String(n)); }
 /* 16.11 (apex-cloud 2540) : sous une fenêtre modale ouverte, la page derrière n'est pas « cachée » ; le même voile SANS aria-modal le reste. Et un écran de démarrage se laisse attendre. */
-{ const pm = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+{ const pm = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
   const page0 = (attr) => '<!doctype html><title>t</title><body style="margin:0"><button id="derriere" style="position:absolute;left:20px;top:200px;width:120px;height:48px">x</button><div ' + attr + ' style="position:fixed;inset:0;background:rgba(0,0,0,.6)"><button id="fermer" style="position:absolute;right:10px;top:10px;width:48px;height:48px">✕</button></div></body>';
   await pm.setContent(page0('role="dialog" aria-modal="true"')); const avec = await pm.evaluate(mesurer, true);
   await pm.setContent(page0('class="voile"')); const sans = await pm.evaluate(mesurer, true);
@@ -132,7 +132,7 @@ ok('le recouvrement par Bee est nommé : élément + positions', Array.isArray(m
   ok('plantage reconnu (« Page crashed », « context or browser has been closed ») ; une erreur de page ne l\'est pas', estPlantage('page.goto: Page crashed') && estPlantage(new Error('page.evaluate: Target page, context or browser has been closed')) && !estPlantage('page.goto: Timeout 30000ms exceeded') && !estPlantage('net::ERR_NAME_NOT_RESOLVED'));
   ok('le grand robot : page morte → navigateur relancé avant l\'adresse ; plantage → adresse rejouée UNE fois (2 essais au plus)', /if \(!\(await page\.evaluate\(\(\) => 1\)\.catch\(\(\) => 0\)\)\) \{ await ouvrir\(\);/.test(src) && /for \(let essai = 0; essai < 2; essai\+\+\)/.test(src) && /if \(!err \|\| essai \|\| !estPlantage\(err\)\) break;/.test(src) && /debrancher\(\); await ouvrir\(\); brancher\(\);/.test(src)); }
 /* 17.11 (apex-cloud 2592 + run 43973722309) : un bouton en pointer-events:none et le crédit d'une carte ne sont ni « cachés » ni « petits » ; les mêmes sans ces marques le restent. Et un bouton sans réaction est NOMMÉ sans son texte. */
-{ const pn = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+{ const pn = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
   const page1 = (stylePastille, classeCredit) => '<!doctype html><title>t</title><body style="margin:0"><button id="pastille" style="position:fixed;left:10px;top:300px;width:70px;height:18px;' + stylePastille + '">v1</button><div style="position:fixed;left:0;top:290px;width:200px;height:40px;background:#123"></div><div class="' + classeCredit + '" style="position:fixed;right:0;bottom:0"><a href="https://exemple.test" style="display:inline-block;width:51px;height:14px">©</a></div></body>';
   await pn.setContent(page1('pointer-events:none', 'leaflet-control-attribution')); const ign = await pn.evaluate(mesurer, true);
   await pn.setContent(page1('', 'credit')); const vu = await pn.evaluate(mesurer, true);
@@ -159,7 +159,7 @@ ok('le recouvrement par Bee est nommé : élément + positions', Array.isArray(m
 /* 17.11 (studio : « Choisir une photo » compté sans réaction) : un toucher qui ouvre le choix d'un fichier ou une boîte du navigateur est une réaction */
 { const { readFileSync } = await import('node:fs'); const src = readFileSync(new URL('../tools/plateformes/verif-affichage-domaine.mjs', import.meta.url), 'utf8');
   ok('le grand robot écoute « filechooser » et « dialog » pendant le toucher et ne compte pas ces boutons morts', /page\.on\('filechooser', surFichier\); page\.on\('dialog', surBoite\);/.test(src) && /if \(apres === avant && !hors\)/.test(src) && /page\.off\('filechooser', surFichier\); page\.off\('dialog', surBoite\);/.test(src));
-  const pf = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  const pf = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } })).newPage();
   await pf.setContent('<!doctype html><title>t</title><body><input type="file" id="f" style="display:none"><button id="choisir" onclick="document.getElementById(\'f\').click()">Choisir</button></body>');
   let vu = false; const sur = () => { vu = true; }; pf.on('filechooser', sur); await pf.click('#choisir'); await pf.waitForTimeout(300); pf.off('filechooser', sur);
   ok('vrai navigateur : un bouton « choisir un fichier » déclenche bien l\'événement écouté', vu === true); await pf.close(); }
@@ -175,7 +175,7 @@ ok('texte qui sort de sa boîte : le débordement est vu ET nommé', mt.deborde 
   ok('quitteLHote : adresse illisible = on n\'efface rien (faux)', quitteLHote('?', '??') === false);
   ok('le grand robot ne compte pas « sans retour » un bouton qui quitte l\'app', /changePage && !quitteLHote\(avant, apres\) && !\(await page\.evaluate\(aUnRetour\)\)/.test(src)); }
 /* 17.11 « toucher impossible » : le robot dit POURQUOI (raison de Playwright), avec un vrai clic raté */
-{ const pt = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+{ const pt = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } })).newPage();
   await pt.setContent('<button id="cache" style="display:none">x</button><button id="sous" style="position:absolute;top:10px;left:10px;width:80px;height:40px">y</button><div id="voile" style="position:absolute;top:0;left:0;width:200px;height:100px"></div>');
   const raison = async (sel) => { try { await pt.locator(sel).click({ timeout: 700 }); return 'ok'; } catch (e) { return raisonToucher(e.message); } };
   const r1 = await raison('#cache'), r2 = await raison('#sous');
@@ -183,7 +183,7 @@ ok('texte qui sort de sa boîte : le débordement est vu ET nommé', mt.deborde 
   ok('toucher impossible : un bouton recouvert dit par QUOI', /^recouvert par div#voile/.test(r2), r2);
   ok('toucher impossible : message inconnu → première ligne, sans numéro de 6 chiffres', raisonToucher('locator.click: Timeout 4000ms exceeded 1234567.') === 'locator.click: Timeout 4000ms exceeded ….'); }
 /* 17.11 (apex-ai) : une fenêtre modale ouverte par un toucher est refermée avant le toucher suivant */
-{ const pm = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+{ const pm = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } })).newPage();
   await pm.setContent('<button id="ouvre" onclick="document.body.insertAdjacentHTML(\'beforeend\',\'<div id=m role=dialog aria-modal=true style=position:fixed;inset:0;background:#000><button id=f aria-label=Fermer onclick=this.parentNode.remove()>x</button></div>\')">ouvrir</button><button id="apres">suite</button>');
   ok('fenêtre ouverte : rien à fermer quand rien n\'est ouvert', (await pm.evaluate(fermerFenetreOuverte)) === false);
   await pm.click('#ouvre');
@@ -198,7 +198,7 @@ ok('texte qui sort de sa boîte : le débordement est vu ET nommé', mt.deborde 
 { process.env.SANS_FILTRE = ''; ok('sans réglage, aucun hôte ne sort du filtre', sansFiltre().length === 0);
   process.env.SANS_FILTRE = 'Libre.test  autre.test'; ok('le réglage se lit : deux hôtes, en minuscules', JSON.stringify(sansFiltre()) === '["libre.test","autre.test"]');
   process.env.SANS_FILTRE = 'libre.test';
-  const cx = await b.newContext(); await lectureSeule(cx);
+  const cx = await b.newContext({ serviceWorkers: 'block' }); await lectureSeule(cx);
   /* posées APRÈS le filtre : elles passent d'abord ; r.fallback() rend la main au filtre du robot, qui absorbe l'écriture — sauf pour l'hôte sorti du filtre */
   let vuLibre = 0, vuFiltre = 0;
   await cx.route('https://libre.test/**', (r) => { if (r.request().method() === 'POST') vuLibre++; return r.fulfill({ status: 200, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'vrai' }); });

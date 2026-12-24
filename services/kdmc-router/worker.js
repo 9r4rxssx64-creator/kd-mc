@@ -13,7 +13,8 @@ import { mintShopsAdminIdToken, mintShopsIdToken, mintCmcIdToken } from './fb-to
 /* 11.12 : la connexion Anonyme de Firebase est éteinte → Bee écrit dans l'arbre avec un jeton du DOMAINE (jamais un compte invité). */
 const jetonArbreDomaine = (env) => async () => { const x = await mintCmcIdToken(env, 'bee-arbre'); return x?.ok && x.id_token ? x.id_token : ''; };
 import { handleDm, cleDe as dmCleDe } from './mini-chat.js';
-import { handleCarnet, membreDuCarnet } from './carnet.js';
+import { handleCarnet, membreDuCarnet, carnetCompteSupprime } from './carnet.js';
+import { handleCarnetRappels } from './carnet-rappels.js';
 import { handleBoite, codeAttenteDeposer, inscriptionAdminDeposer, presenceBattre, INSCR_ADMIN_SCHEMA, FB_URL } from './boite.js';
 import { lotKV } from './lot-kv.js';
 import { envAvecSecours } from './kv-secours.js';   // KV ACCOUNTS au plafond / en panne → les écritures texte partent dans D1 (gratuit, 100 000/jour) — voir kv-secours.js   // création de compte : chaque clé KV écrite UNE fois (1 écriture/s/clé au KV) — voir lot-kv.js
@@ -827,7 +828,7 @@ const ROUTEUR = {
     if (url.pathname.startsWith('/__boite/')) return handleBoite(request, url, env, outilsBoite(env));
     /* 💬 LE MINI-CHAT DIRECT KEVIN ⇄ CHAQUE PERSONNE (Kevin 5.11.2026, CMCteams + light) : un fil par personne, jamais entre deux employés — D1, jamais le KV. */
     if (url.pathname.startsWith('/__dm/')) return handleDm(request, url, env, outilsDm(env));
-    if (url.pathname.startsWith('/__carnet/')) return handleCarnet(request, url, env, outilsDm(env));   /* carnet en commun, membres choisis par Kevin (carnet.js) */
+    if (url.pathname.startsWith('/__carnet/')) return (await handleCarnetRappels(request, url, env, outilsDm(env))) || handleCarnet(request, url, env, outilsDm(env));   /* carnet en commun, membres choisis par Kevin (carnet.js) */
     /* 📲 L'INSTALLATION ET LES NOTIFICATIONS DE TOUTES LES APPS (Kevin 22.10.2026) : ressources publiques (la page de connexion aussi doit pouvoir proposer l'installation) + API des abonnements (compte requis). */
     if (url.pathname.startsWith('/__installer/')) return handleInstaller(request, url);
     if (url.pathname.startsWith('/__push/')) return handlePush(request, url, env, outilsCercle(env));
@@ -5868,6 +5869,7 @@ async function handleAdmin(request, url, env, ctx) {   // ctx : la route /__admi
       if (idx.indexOf(uid) >= 0) await env.ACCOUNTS.put('idx:uids', JSON.stringify(idx.filter((x) => x !== uid)));
       ficheOubliee(env, uid);
     } catch { return J({ ok: false, reason: 'registre indisponible' }, undefined, 503); }
+    await carnetCompteSupprime(env, uid);   /* Mon Carnet : plus de rappels, plus de lien d'agenda, plus de profil */
     /* mini-chat direct (5.11, revue sécurité) : le fil de la personne part avec son compte ; sinon le nom redevenu libre hériterait de l'historique */
     try { const dmc = dmCleDe(acc.name || ''); if (dmc && env.CERCLE_DB) { await env.CERCLE_DB.prepare('DELETE FROM dm WHERE cle = ?').bind(dmc).run(); await env.CERCLE_DB.prepare('DELETE FROM dm_fil WHERE cle = ?').bind(dmc).run(); } } catch { /* table absente : jamais de fil */ }
     try { if (env.CERCLE_DB) { for (const t of ['inscription_admin', 'code_attente', 'presence_domaine', 'activite', 'activite_dernier', 'connexions', 'profils', 'apps_installees', 'push_domaine', 'quetes']) {   /* 29.10 (Kevin : « plus d'historique de plus personne ») : le fil d'activité du compte part AVEC le compte (avant : 210 identifiants de test effacés restaient dans « qui se connecte ») ; 4.11 (Kevin : « des connexions de test dans beaucoup d'applications ») : connexions, profils, apps installées, notifications et quêtes partent AUSSI avec le compte (12 profils + 12 connexions de test restaient) */ try { await env.CERCLE_DB.prepare('DELETE FROM ' + t + ' WHERE uid = ?').bind(uid).run(); } catch { /* table absente */ } } } } catch { /* rien à vider */ }

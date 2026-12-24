@@ -13,6 +13,7 @@
  * sonnerie par jour ; pas de sonnerie le jour où l'appel est déjà fait (ou refusé) ; un abonnement mort
  * (404/410) est effacé. Seuls les services de notifications connus sont acceptés comme adresse d'envoi.
  */
+import { tickCarnet } from './carnet-rappels.js';   // les rappels du Carnet de la maman sonnent aussi, app fermée
 import { tickRappels } from './bee-agir.js';   // les rappels de Bee sonnent avec la même horloge
 export const REVEIL_MS = 3 * 60e3;
 export const FENETRE_MIN = 45;            // on sonne entre l'heure choisie et 45 min après (téléphone éteint, réveil manqué)
@@ -99,7 +100,7 @@ export async function tickAppels(env, now = Date.now()) {
       if (!env.KDMC_PUSH_URL || !env.KDMC_PUSH_TOKEN) throw new Error('push non configuré');
       const r = await fetch(env.KDMC_PUSH_URL.replace(/\/$/, '') + '/web-push', {
         method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.KDMC_PUSH_TOKEN },
-        body: JSON.stringify({ subscription: JSON.parse(l.sub), payload: messageAppel(l) }) });
+        body: JSON.stringify({ subscription: JSON.parse(l.sub), payload: messageAppel(l) }), signal: AbortSignal.timeout(8000) });
       statut = r.status;
     } catch { statut = 0; }
     if (statut === 404 || statut === 410) { await db.prepare('DELETE FROM appel_push WHERE id = ?').bind(l.id).run(); restants--; }
@@ -125,6 +126,7 @@ export class AppelReveil {
     try { restants = await tickAppels(this.env); } catch { restants = 1; }   /* une panne D1 ne doit pas arrêter l'horloge */
     /* les rappels de Bee (bee-agir.js) rejoignent la même horloge : aucun cron de plus (les 5 gratuits sont pris) */
     try { restants += await tickRappels(this.env); } catch { restants = Math.max(restants, 1); }
+    try { restants += await tickCarnet(this.env); } catch { restants = Math.max(restants, 1); }
     if (restants > 0) await this.state.storage.setAlarm(Date.now() + REVEIL_MS);
   }
 }
@@ -141,7 +143,7 @@ export async function handleAppelPush(request, url, env) {
       const cache = typeof caches !== 'undefined' ? caches.default : null, cleCache = new Request('https://cache.kd-mc.com/appel-cle');
       const deja = cache && await cache.match(cleCache); if (deja) return new Response(deja.body, { headers: { 'content-type': 'application/json' } });
       if (!env.KDMC_PUSH_URL) return J({ ok: false, reason: 'push_absent' });
-      const h = await (await fetch(env.KDMC_PUSH_URL.replace(/\/$/, '') + '/health')).json();
+      const h = await (await fetch(env.KDMC_PUSH_URL.replace(/\/$/, '') + '/health', { signal: AbortSignal.timeout(8000) })).json();
       if (!h || !h.vapidPublic) return J({ ok: false, reason: 'cle_absente' });
       const rep = J({ ok: true, cle: h.vapidPublic });
       if (cache) await cache.put(cleCache, new Response(JSON.stringify({ ok: true, cle: h.vapidPublic }), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=86400' } }));

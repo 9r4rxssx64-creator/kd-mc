@@ -7,6 +7,46 @@
 >
 > Rien ici quand tout va bien — c'est normal, et c'est bon signe.
 
+## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 24/12/2026 14:02 UTC
+
+- **Branche** : `main` · **Commit** : `5ffee5d4` · **Run** : `51600136963`
+- **Ce qui a lâché** : deploy › Tests du worker (voix Lingua + voix clonée d'Antonin + code famille de l'arbre + SSO)
+- **Journal complet** : https://github.com/9r4rxssx64-creator/kd-mc/actions/runs/51600136963
+- **Ce que la machine a dit** :
+
+```
+  ✅ 2d. sans uid → refusé
+✅ compte-supprimer : 23 ok, 0 échec(s)
+# fail 0
+10 OK / 0 échec(s)
+✅ cuisine-chemin : 3 OK / 0 FAIL
+  ✅ 1b. avant : l'app le refuse
+  ✅ 1f. un compte refusé par Kevin reste refusé tant qu'il n'agit pas
+  ✅ 1g. et l'app lui dit refusé
+  ✅ 3c. un seul mot refusé (prénom ET nom)
+  ✅ 4. la liste vient des FICHES (pas de la file) : fermés d'abord, refusés ensuite, jamais l'admin
+# Subtest: sans code → 401 (fail-closed, aucune donnée)
+ok 1 - sans code → 401 (fail-closed, aucune donnée)
+# fail 0
+27 OK · 0 échec(s)
+  ✅ 3. porte admin refusée (403) durcie  [403]
+17 OK / 0 échec(s)
+  ✅ 11. aucun lien dans le refus
+13 OK · 0 échec(s)
+5 OK · 0 échec(s)
+10 OK / 0 échec(s)
+  ✓ mintShopsAdminIdToken fail-safe si secrets absents
+  ✓ fbExchangeForIdToken renvoie null sans clé web (fail-open)
+  ✓ mintShopsAdminIdToken sans web key → custom_token, exchanged:false (fail-open)
+  ✅ 5. sonde : refusée hors du réseau du robot (même avec l'en-tête)
+  ✅ 5b. sonde : refusée sans l'en-tête du robot
+  ✅ une valeur piégée est refusée
+# fail 0
+✅ fin-ia : 12 OK / 0 échec(s)
+❌ 1 échec(s)
+##[error]Process completed with exit code 1.
+```
+
 ## ❌ Auto-merge Claude branches into main — 26/09/2026 17:12 UTC
 
 - **Branche** : `claude/persona-personnage-javis-hqd55e` · **Commit** : `efe3fc82` · **Run** : `36258082757`
@@ -528,17 +568,4 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 ^[[36;1m    echo "::warning::main rattrapé localement mais push refusé (la session a poussé entre-temps ?) — la PR tentera quand même."^[[0m
 ^[[36;1m      || echo "::warning::rattrapage fait localement mais push refusé (la session a poussé entre-temps ?) — la PR tentera quand même."^[[0m
 ##[error]Process completed with exit code 128.
-```
-
-## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 01:57 UTC
-
-- **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `2c79008a` · **Run** : `35414149149`
-- **Ce qui a lâché** : deploy › D'où viennent vraiment les pages ? (bloquant)
-- **Journal complet** : https://github.com/9r4rxssx64-creator/CMCteams/actions/runs/35414149149
-- **Ce que la machine a dit** :
-
-```
-^[[36;1m  echo "::error::le domaine sert encore package.json → les pages viennent TOUJOURS du dépôt brut, pas de $ATTENDU. Bascule NON effective."^[[0m
-##[error]le domaine sert encore package.json → les pages viennent TOUJOURS du dépôt brut, pas de https://kdmc-site-bj5.pages.dev. Bascule NON effective.
-##[error]Process completed with exit code 1.
 ```

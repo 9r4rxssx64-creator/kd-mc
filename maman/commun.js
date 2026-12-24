@@ -254,7 +254,7 @@
   /* ---------- l'espace ---------- */
   function cadre(titre, corps) {
     X.vue('<div class="haut"><button class="btn doux retour" id="c-retour">← Retour</button><h1>' + esc(titre) + '</h1></div>' + corps + '<p class="petit" id="c-msg" role="status"></p>');
-    $('#c-retour').onclick = function () { arreter(); if (ETAT.ecran === 'accueil' || ETAT.depuisAccueil) { ETAT.ecran = ''; ETAT.depuisAccueil = false; X.accueil(); } else ouvrir(); };
+    $('#c-retour').onclick = function () { arreter(); if (ETAT.ecran === 'regler') { membres(); return; } if (ETAT.ecran === 'accueil' || ETAT.depuisAccueil) { ETAT.ecran = ''; ETAT.depuisAccueil = false; X.accueil(); } else ouvrir(); };
   }
   function message(t) { var m = $('#c-msg'); if (m) m.textContent = t || ''; }
   function arreter() { if (ETAT.minuteur) { clearInterval(ETAT.minuteur); ETAT.minuteur = 0; } }

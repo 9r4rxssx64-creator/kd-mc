@@ -1,4 +1,4 @@
-const V='maman-v3.19';const F=['./','./index.html','./arbre.js','./jeux.js','./fetes.js','./commun.js','./seule.js','./app.js','./style.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const V='maman-v3.20';const F=['./','./index.html','./arbre.js','./jeux.js','./fetes.js','./commun.js','./seule.js','./app.js','./style.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(Promise.all([caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))),self.registration.navigationPreload?self.registration.navigationPreload.enable().catch(()=>{}):0]).then(()=>self.clients.claim()))});
 const garder=async(q,c)=>{try{const x=await caches.open(V);await x.put(q,c)}catch(_e){/* cache plein ou refusé : la page marche quand même */}};

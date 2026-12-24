@@ -6,7 +6,7 @@ const DIR = path.resolve(process.env.MAMAN_DIR || new URL('../maman/', import.me
 const lire = f => fs.existsSync(path.join(DIR, f)) ? fs.readFileSync(path.join(DIR, f), 'utf8') : '';
 let ok = 0, ko = 0; const v = (c, m) => { if (c) ok++; else { ko++; console.log('✗', m); } };
 const index = lire('index.html'), sw = lire('sw.js'), commun = lire('commun.js'), app = lire('app.js');
-v(/<script src="commun\.js"><\/script><script src="seule\.js"><\/script><script src="app\.js">/.test(index), 'index.html charge commun.js avant app.js');
+v(/<script src="commun\.js"><\/script><script src="app\.js">/.test(index), 'index.html charge commun.js avant app.js');
 v(/'\.\/commun\.js'/.test(sw), 'sw.js met commun.js dans le cache');
 v(/method!=='GET'/.test(sw) && /pathname\.indexOf\('\/__'\)===0/.test(sw), 'sw.js ne met jamais en cache /__ ni un envoi');
 const vp = (index.match(/data-app-ver="v([\d.]+)"/) || [])[1], vs = (sw.match(/const V='maman-v([\d.]+)'/) || [])[1];

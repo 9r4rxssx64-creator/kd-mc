@@ -83,35 +83,17 @@
   }
   /* le rappel : affiché pendant les « rappel » jours qui précèdent (1 par défaut) et le jour même ; dit à voix haute une fois par jour */
   function rappelsAnniv(l) { return (l || []).filter(function (x) { var n = joursAvant(x.jour, x.mois); return n === 0 || n <= (x.rappel == null ? 1 : x.rappel); }); }
-  /* carnet.kd-mc.com/#regler : à l'ouverture, ou touché quand le carnet est déjà ouvert (hashchange). Un membre ne voit rien. */
-  function ouvrirReglage(r) {
-    history.replaceState(null, '', location.pathname + location.search);
-    if (r && r.admin) { ETAT.depuisAccueil = true; membres(); return; }
-    if (r && r.apercu) { ETAT.direVue = true; direVue(); }
-  }
-  function direVue() {   /* redit si l'accueil se redessine */
-    var el = document.getElementById('commun-tuile'); if (!ETAT.direVue || !el || document.getElementById('commun-vue')) return;
-    el.insertAdjacentHTML('afterbegin', '<div class="notice" id="commun-vue" role="status">Vous êtes en « Vue membre ». Pour régler un carnet, touchez d’abord « 👑 Vue admin », puis rouvrez ce lien.</div>');
-  }
-  if (window.addEventListener) window.addEventListener('hashchange', function () {
-    if (location.hash === '#regler') moi(true).then(function (r) { if (location.hash === '#regler') ouvrirReglage(r); }).catch(function () {});
-  });
   function tuile(el) {
     if (!el) return;
     moi().then(function (r) {
       if (!r || !r.membre || !document.body.contains(el)) return;
-      el.innerHTML = '<h2>💛 Ma famille</h2><div class="tuiles c-accueil"><button class="tuile t-message" id="commun-messages"><span class="ico">💌</span>Messages<span class="c-pastille" id="commun-nonlus" hidden></span></button><button class="tuile t-musique" id="commun-musique"><span class="ico">🎵</span>Ma musique</button><button class="tuile t-photo" id="commun-photos"><span class="ico">🖼️</span>Mes photos</button><button class="tuile t-commun" id="commun-ouvrir"><span class="ico">👪</span>En famille</button></div><button class="btn c-ajouter" id="commun-ajouter">➕ Ajouter<span class="petit">anniversaire, téléphone, rendez-vous…</span></button>' + (r.admin ? '<button class="btn gros" id="commun-regler">⚙️ Régler le carnet d’un proche</button>' : '') + '<div id="commun-anniv"></div><div id="commun-fetes"></div><div id="commun-proche"></div>';
+      el.innerHTML = '<h2>💛 Ma famille</h2><div class="tuiles c-accueil"><button class="tuile t-message" id="commun-messages"><span class="ico">💌</span>Messages<span class="c-pastille" id="commun-nonlus" hidden></span></button><button class="tuile t-musique" id="commun-musique"><span class="ico">🎵</span>Ma musique</button><button class="tuile t-photo" id="commun-photos"><span class="ico">🖼️</span>Mes photos</button><button class="tuile t-commun" id="commun-ouvrir"><span class="ico">👪</span>En famille</button></div><button class="btn c-ajouter" id="commun-ajouter">➕ Ajouter<span class="petit">anniversaire, téléphone, rendez-vous…</span></button><div id="commun-anniv"></div><div id="commun-fetes"></div><div id="commun-proche"></div>';
       $('#commun-ouvrir').onclick = function () { ouvrir(); };
       var mus = document.getElementById('mus'); if (mus) mus.style.display = 'none';   /* « Ma musique » est déjà une tuile : pas de doublon */
       $('#commun-messages').onclick = function () { ETAT.depuisAccueil = true; liste('message'); };
       $('#commun-musique').onclick = function () { ETAT.depuisAccueil = true; liste('musique'); };
       $('#commun-photos').onclick = function () { ETAT.depuisAccueil = true; liste('doc'); };
       $('#commun-ajouter').onclick = function () { ajouter(); };
-      /* Kevin seul (admin prouvé par le domaine) : un bouton visible, et le lien direct carnet.kd-mc.com/#regler (23.12 : le repli « Qui a accès » n'était pas trouvé) */
-      var reg = $('#commun-regler'); if (reg) {
-        reg.onclick = function () { ETAT.depuisAccueil = true; membres(); };
-        if (location.hash === '#regler') { ouvrirReglage(r); return; }
-      } else if (r.apercu) { if (location.hash === '#regler') ouvrirReglage(r); else direVue(); }
       nonLus();
       annivProches().then(function (l) {
         var z = document.getElementById('commun-anniv'); var a = rappelsAnniv(l); if (!z || !a.length) return;
@@ -254,7 +236,7 @@
   /* ---------- l'espace ---------- */
   function cadre(titre, corps) {
     X.vue('<div class="haut"><button class="btn doux retour" id="c-retour">← Retour</button><h1>' + esc(titre) + '</h1></div>' + corps + '<p class="petit" id="c-msg" role="status"></p>');
-    $('#c-retour').onclick = function () { arreter(); if (ETAT.ecran === 'regler') { membres(); return; } if (ETAT.ecran === 'accueil' || ETAT.depuisAccueil) { ETAT.ecran = ''; ETAT.depuisAccueil = false; X.accueil(); } else ouvrir(); };
+    $('#c-retour').onclick = function () { arreter(); if (ETAT.ecran === 'accueil' || ETAT.depuisAccueil) { ETAT.ecran = ''; ETAT.depuisAccueil = false; X.accueil(); } else ouvrir(); };
   }
   function message(t) { var m = $('#c-msg'); if (m) m.textContent = t || ''; }
   function arreter() { if (ETAT.minuteur) { clearInterval(ETAT.minuteur); ETAT.minuteur = 0; } }
@@ -268,7 +250,7 @@
     arreter(); ETAT.ecran = 'accueil'; ETAT.depuisAccueil = false; ETAT.recharger = null;
     cadre('En famille', '<div class="tuiles">' + ['message', 'musique', 'doc', 'note', 'rdv', 'anniv', 'contact', 'vocal'].map(function (t) {
       return '<button class="tuile t-' + t + '" data-t="' + t + '"><span class="ico">' + ICONES[t] + '</span>' + NOMS[t] + '</button>';
-    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<details class="c-plus"><summary>⚙️ Qui a accès et suivi</summary><button class="btn doux" id="c-membres">👥 Voir et changer</button><button class="btn doux" id="c-suivi">📈 Suivi : jeux, temps, arbre</button></details>' : ''));
+    }).join('') + '<a class="tuile" id="c-arbre" href="' + ARBRE + '" target="_blank" rel="noopener"><span class="ico">🌳</span>L’arbre de la famille</a></div>' + (ETAT.moi && ETAT.moi.admin ? '<details class="c-plus"><summary>⚙️ Qui a accès</summary><button class="btn doux" id="c-membres">👥 Voir et changer</button><button class="btn doux" id="c-suivi">📈 Suivi : jeux, temps, arbre</button></details>' : ''));
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { liste(b.getAttribute('data-t')); }; });
     if ($('#c-membres')) $('#c-membres').onclick = function () { membres(); };
     if ($('#c-suivi')) $('#c-suivi').onclick = function () { suiviEcran(30); };
@@ -320,7 +302,7 @@
       if (!r.ok) { cadre('Qui a accès', ''); message(raison(r)); return; }
       var l = r.membres.map(function (x) {
         var etat = x.lie ? '✅ relié à son compte' : (x.compte ? '✅ compte trouvé' : '⏳ pas encore de compte à ce nom');
-        return '<div class="carte"><b>' + esc(x.nom) + '</b><p class="petit">' + etat + '</p><div class="c-actions">' + (x.compte && !x.lie ? '<button class="btn" data-m="relier" data-nom="' + esc(x.nom) + '">🔗 Relier</button>' : '') + '<button class="btn" data-m="regler" data-nom="' + esc(x.nom) + '">⚙ Régler son carnet</button><button class="btn doux" data-m="retirer" data-nom="' + esc(x.nom) + '">🗑️ Retirer</button></div></div>';
+        return '<div class="carte"><b>' + esc(x.nom) + '</b><p class="petit">' + etat + '</p><div class="c-actions">' + (x.compte && !x.lie ? '<button class="btn" data-m="relier" data-nom="' + esc(x.nom) + '">🔗 Relier</button>' : '') + '<button class="btn doux" data-m="retirer" data-nom="' + esc(x.nom) + '">🗑️ Retirer</button></div></div>';
       }).join('');
       cadre('Qui a accès', '<form id="c-form-m" data-saisie="1"><label>Prénom et nom (comme sur son compte)<input name="nom" maxlength="60" autocomplete="off" required></label><button class="btn gros" type="submit">➕ Donner l’accès</button></form><div id="c-liste">' + (l || '<p class="petit">Personne pour l’instant.</p>') + '</div>');
       if (note) message(note);
@@ -334,48 +316,12 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-m=relier]'), function (b) {
         b.onclick = function () { b.disabled = true; appel('admin/ajouter', { nom: b.getAttribute('data-nom') }).then(function (a) { if (a.ok) membres(a.compte ? 'Relié : la personne peut entrer.' : 'Aucun compte à ce nom.'); else { b.disabled = false; message(raison(a)); } }); };
       });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-m=regler]'), function (b) { b.onclick = function () { regler(b.getAttribute('data-nom')); }; });
       Array.prototype.forEach.call(document.querySelectorAll('[data-m=retirer]'), function (b) {
         b.onclick = function () {
           var nom = b.getAttribute('data-nom'); if (!window.confirm('Retirer l’accès de ' + nom + ' ?')) return;
           appel('admin/retirer', { nom: nom }).then(function (a) { if (a.ok) membres('Accès retiré.'); else message(raison(a)); });
         };
       });
-    });
-  }
-
-  /* ── Admin : préparer à distance le carnet de quelqu'un (agenda, proches, rappels). Le lien secret n'est jamais réaffiché. ── */
-  var AGENDA_ERR = { site: 'Ce lien n’est pas un lien Google, Outlook ou iCloud.', lien: 'Ce lien n’est pas valable.', pas_agenda: 'Ce lien ne donne pas un agenda : prenez « Adresse secrète au format iCal ».', redirection: 'Ce lien renvoie ailleurs : reprenez-le dans Google Agenda.', injoignable: 'L’agenda ne répond pas : réessayez dans un moment.', trop_gros: 'Cet agenda est trop gros.', aucun_appareil: 'Son téléphone n’a pas encore activé les rappels.', trop_vite: 'Un essai par minute : attendez un peu.' };
-  function regler(nom, note) {
-    arreter(); ETAT.ecran = 'regler'; ETAT.recharger = null;
-    cadre('Carnet de ' + nom, '<p>Un instant…</p>');
-    appel('admin/etat?cle=' + encodeURIComponent(nom)).then(function (r) {
-      if (ETAT.ecran !== 'regler') return;
-      if (!r.ok) { cadre('Carnet de ' + nom, ''); message(raison(r)); return; }
-      var a = r.agenda || {};
-      cadre('Carnet de ' + nom,
-        '<div class="carte"><b>🔔 Rappels sur son téléphone</b><p id="r-app">' + (r.appareils ? '✅ activés (' + Number(r.appareils) + ' téléphone' + (r.appareils > 1 ? 's' : '') + ')' : '⏳ pas encore activés : sur son téléphone, toucher « Activer mes rappels »') + '</p>' +
-          (r.appareils ? '<button class="btn" id="r-essai">Envoyer un rappel d’essai</button>' : '') + '</div>' +
-        '<form class="carte" id="r-ag" data-saisie="1"><b>📅 Son agenda</b><p>' + (a.lie ? (a.etat === 'ok' ? '✅ relié, lu le ' + esc(new Date(a.ts).toLocaleString('fr-FR')) : '⚠️ relié, mais la dernière lecture a échoué') : '⏳ pas encore relié') + '</p>' +
-          '<label>Coller ici l’adresse secrète iCal<input name="url" type="password" autocomplete="off" maxlength="1000"></label><button class="btn" type="submit">Relier l’agenda</button>' + (a.lie ? '<button class="btn doux" type="button" id="r-delier">Délier</button>' : '') + '</form>' +
-        '<form class="carte" id="r-pr" data-saisie="1"><label><b>📞 Ses proches</b> (un par ligne : nom, numéro)<textarea name="fav" rows="5">' + esc((r.favoris || []).map(function (c) { return c.nom + ', ' + c.tel; }).join('\n')) + '</textarea></label>' +
-          '<label><b>⏰ Ses rappels de chaque jour</b> (un par ligne : heure, texte)<textarea name="rap" rows="5" placeholder="08:30, Prendre le petit déjeuner">' + esc((r.rappels || []).map(function (c) { return c.heure + ', ' + c.texte; }).join('\n')) + '</textarea></label><button class="btn gros" type="submit">Enregistrer</button></form>' +
-        '<button class="btn doux" id="r-ret">← Retour</button>');
-      if (note) message(note);
-      $('#r-ret').onclick = function () { membres(); };
-      function envoyerReg(b, chemin, corps, fini) { b.disabled = true; message('Envoi…'); corps.nom = nom; appel(chemin, corps).then(function (x) { b.disabled = false; if (x.ok) fini(x); else message(AGENDA_ERR[x.reason] || (/^http_/.test(x.reason || '') ? 'L’agenda refuse ce lien : reprenez l’adresse secrète.' : raison(x))); }); }
-      if ($('#r-essai')) $('#r-essai').onclick = function () { envoyerReg(this, 'admin/push-essai', {}, function () { message('Envoyé : son téléphone doit sonner.'); }); };
-      if ($('#r-delier')) $('#r-delier').onclick = function () { if (window.confirm('Délier son agenda ?')) envoyerReg(this, 'admin/agenda', { url: '' }, function () { regler(nom, 'Agenda délié.'); }); };
-      $('#r-ag').onsubmit = function (e) { e.preventDefault(); var u = this.url.value.trim(); if (!u) { message('Collez d’abord le lien.'); return; } envoyerReg(this.querySelector('[type=submit]'), 'admin/agenda', { url: u }, function (x) { regler(nom, 'Agenda relié : ' + Number(x.evenements || 0) + ' rendez-vous lus.'); }); };
-      $('#r-pr').onsubmit = function (e) {
-        e.preventDefault(); var mauvais = [];
-        function lignes(t, faire) { return t.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var x = faire(l.trim()); if (!x) mauvais.push(l.trim()); return x; }).filter(Boolean); }
-        var fav = lignes(this.fav.value, function (l) { var m = /^(.*?)[\s,;:]+(\+?\d[\d .\-]*\d)$/.exec(l), n = m ? m[2].replace(/\D/g, '') : ''; return m && m[1].trim() && (n.length >= 6 || /^[1-9]\d{1,4}$/.test(n)) ? { nom: m[1].trim(), tel: m[2] } : null; });
-        var rap = lignes(this.rap.value, function (l) { var m = /^(\d{1,2})\s*[:hH]\s*(\d{2})?[\s,;]+(.+)$/.exec(l); return m && +m[1] < 24 && +(m[2] || 0) < 60 ? { heure: ('0' + m[1]).slice(-2) + ':' + (m[2] || '00'), texte: m[3].trim() } : null; });
-        if (mauvais.length) { message('Ligne à corriger : ' + mauvais[0]); return; }
-        if (fav.length > 20 || rap.length > 20) { message('Vingt lignes au plus dans chaque liste.'); return; }
-        envoyerReg(this.querySelector('[type=submit]'), 'admin/profil', { favoris: fav, rappels: rap }, function () { regler(nom, 'Enregistré : son carnet se met à jour à sa prochaine ouverture.'); });
-      };
     });
   }
 
@@ -787,5 +733,5 @@
     });
   }
 
-  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, ajouter: ajouter, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc, suivi: suivi, appel: appel };
+  window.MonCarnetCommun = { brancher: function (outils) { X = outils; }, tuile: tuile, ouvrir: ouvrir, liste: liste, ajouter: ajouter, moi: moi, famille: famille, lireVcard: lireVcard, lecteurSrc: lecteurSrc, suivi: suivi };
 })();

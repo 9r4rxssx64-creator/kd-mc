@@ -123,16 +123,8 @@ ok(await E(p, () => VIEW) !== 'valider', '19. #validerX (mot voisin) → ignoré
 await ctx.close();
 
 console.log('\n== 6. garde : lecture seule (aucune écriture au nuage ni au domaine) ==');
-/* 23.12.2026 : la tranche allait de « function ouvrirParLien » jusqu'à « var _lienProfondPose »,
-   qui était alors la ligne suivante. Le code a grandi entre les deux : la tranche faisait 30 Ko et
-   514 lignes, et la garde refusait un `b.innerHTML =` de bandeauFamilleNaissance (v3.275), à 500
-   lignes de là. On lit donc le CORPS de la fonction, délimité par ses accolades (673 o, 13 lignes). */
-{ const src = fs.readFileSync(path.join(ARBRE, 'index.html'), 'utf8'); const a = src.indexOf('function ouvrirParLien');
-  let prof = 0, corps = null;
-  for (let j = src.indexOf('{', a); a > 0 && j < src.length; j++) {
-    if (src[j] === '{') prof++; else if (src[j] === '}') { prof--; if (!prof) { corps = src.slice(a, j + 1); break; } }
-  }
-  ok(a > 0 && corps && !/cloudPush|cloudDelete|saveLocal|fetch\(|XMLHttpRequest|idbSet|\.innerHTML\s*=/.test(corps), '8. ouvrirParLien ne contient ni écriture, ni réseau, ni innerHTML'); }
+{ const src = fs.readFileSync(path.join(ARBRE, 'index.html'), 'utf8'); const a = src.indexOf('function ouvrirParLien'), b = src.indexOf('var _lienProfondPose');
+  const corps = src.slice(a, b); ok(a > 0 && b > a && !/cloudPush|cloudDelete|saveLocal|fetch\(|XMLHttpRequest|idbSet|\.innerHTML\s*=/.test(corps), '8. ouvrirParLien ne contient ni écriture, ni réseau, ni innerHTML'); }
 
 await br.close(); srv.close();
 console.log('\n' + (n - ko) + ' ✅ / ' + ko + ' ❌ sur ' + n + '\n');

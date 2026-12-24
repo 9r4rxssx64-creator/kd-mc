@@ -13,7 +13,7 @@ const srv = http.createServer(async (q, r) => {
   if (u.pathname === '/__sso/whoami') { S.whoami++; return json({ ok: true }); }
   if (u.pathname.startsWith('/__carnet/')) {
     const ch = u.pathname.slice(10);
-    if (ch === 'moi') return json({ ok: true, membre: true, admin: S.admin, nom: 'Essai Un' });
+    if (ch === 'moi') return json({ ok: true, membre: true, admin: S.admin, ...(S.apercu ? { apercu: 'membre' } : {}), nom: 'Essai Un' });
     if (ch === 'profil' && q.method === 'GET') return json(Object.assign({ ok: true }, S.profil));
     if (ch === 'profil') { S.envois++; S.taille = Math.max(S.taille || 0, c.length);
       if (S.pendant) { S.profil = S.pendant; S.pendant = null; }   /* Kevin règle pile à ce moment-là */

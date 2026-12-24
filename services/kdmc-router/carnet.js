@@ -246,7 +246,11 @@ export async function handleCarnet(request, url, env, outils) {
   const now = outils.now ? outils.now() : Date.now();
   const qui = await moi(db, outils, request);
 
-  if (chemin === 'moi' && m === 'GET') return J({ ok: true, connecte: !!qui, membre: !!(qui && qui.membre), admin: !!(qui && qui.admin), nom: qui && qui.membre ? qui.nom : '', raison: qui ? qui.raison || '' : 'non_connecte' });
+  if (chemin === 'moi' && m === 'GET') {
+    /* « Vue membre » (cookie d'AFFICHAGE, jamais une preuve) : l'admin voit son carnet comme un membre. Ne fait que baisser la vue ; admin/* vérifie toujours qui.admin. */
+    const apercu = !!qui?.admin && /(?:^|;\s*)kdmc_vue=membre(?:;|$)/.test(request.headers.get('cookie') || '');
+    return J({ ok: true, connecte: !!qui, membre: !!qui?.membre, admin: !!qui?.admin && !apercu, nom: qui?.membre ? qui.nom : '', raison: qui ? qui.raison || '' : 'non_connecte', ...(apercu ? { apercu: 'membre' } : {}) });
+  }
   if (!qui) return J({ ok: false, reason: 'non_connecte' }, 401);
 
   /* ── admin : la liste des membres ── */

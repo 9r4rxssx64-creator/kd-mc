@@ -5,6 +5,12 @@
 - Facture Google : 56,71 € en décembre, 100 % base Firebase, environ 6 Go le 22.12. Cause : dès qu'une fiche changeait, chaque appareil ouvert (même un onglet caché) relisait tout le nœud au tour de 8 s suivant ; et le robot d'écriture recevait en écho chaque sauvegarde complète.
 - Page cachée : plus de lecture automatique (relue dès le retour). Après une lecture complète : 60 s de repos. Sauvegardes écrites avec `print=silent`. Aucune donnée, aucune sauvegarde retirée.
 
+## Mon Carnet v3.19 : mise à jour automatique et sûre, lien #regler, « Vue membre » — 24.12.2026
+
+- Le carnet vérifie sa version à l'ouverture, au retour sur l'app et chaque minute ; il retélécharge TOUT avant de se recharger (un fichier manquant = on garde le carnet tel quel). Jamais pendant une saisie, un jeu, une musique ; jamais deux fois en 90 secondes. Bouton « 🔄 Mettre à jour le carnet » dans les Réglages.
+- Le service worker n'est jamais retiré : il porte l'abonnement aux rappels.
+- Kevin : le lien `carnet.kd-mc.com/#regler` marche aussi quand le carnet est déjà ouvert ; en « Vue membre », le bouton admin disparaît et le lien dit de repasser en « Vue admin » (affichage seulement, droits du serveur inchangés).
+
 ## Mon Carnet v3.18 : le réglage à distance se trouve tout de suite — 23.12.2026
 
 - Sur l'accueil de Kevin seulement : « ⚙️ Régler le carnet d'un proche ». Lien direct : carnet.kd-mc.com/#regler. Rien ne change pour les proches.

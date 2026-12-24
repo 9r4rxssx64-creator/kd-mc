@@ -96,7 +96,7 @@
   function demarrer() {
     if (!C() || !C().moi) return;
     C().moi().then(function (r) {
-      X.membre = !!(r && r.ok !== false && r.membre && !r.admin); tuile();
+      X.membre = !!(r && r.ok !== false && r.membre && !r.admin && !r.apercu); tuile();   /* apercu = Kevin en « Vue membre » : son téléphone n’est pas celui du carnet */
       if (!X.membre) return;
       resterConnectee();
       synchro().then(function (change) { if (change && document.getElementById('commun-tuile')) X.accueil(); }).catch(function () {});

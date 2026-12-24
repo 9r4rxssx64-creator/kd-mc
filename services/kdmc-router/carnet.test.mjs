@@ -4,7 +4,7 @@
  * notes, rendez-vous, fichiers : ajouter / lire / modifier / retirer ; limites ; origine du domaine exigée ; coût borné.
  * 9.12 : anniversaires (rappel), musique (lien https), contacts (numéro propre), famille (téléphones des fiches), ligne « clair: » chiffrée à la lecture.
  * 9.12 (refonte) : messages directs à deux (même Kevin ne lit pas ceux des autres), musique (liste, album, Deezer), recherche et titre d'un lien (sites permis seulement).
- * SABOTAGE=porte|prouve|lien|chiffre|admin|clair|anniv|famille|message|messageLu|titre|suivi|suiviPlafond|suiviAdmin → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
+ * SABOTAGE=porte|prouve|lien|chiffre|admin|clair|anniv|famille|message|messageLu|titre|suivi|suiviPlafond|suiviAdmin|apercu|apercuPreuve → le garde doit rougir.   node services/kdmc-router/carnet.test.mjs */
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -30,6 +30,8 @@ if (SAB) {
   if (SAB === 'suivi') code = code.replace('if (!b || !SUIVI_K.includes(b.k)) return null;', 'if (!b) return null;');
   if (SAB === 'suiviPlafond') code = code.replace("if (r && Number(r.n) > SUIVI.jour) return J({ ok: false, reason: 'plafond' }, 429);", '');
   if (SAB === 'suiviAdmin') code = code.replace("    if (act === 'suivi' && m === 'GET') {", "    if (false) {");
+  if (SAB === 'apercu') code = code.replace("/(?:^|;\\s*)kdmc_vue=membre(?:;|$)/.test(request.headers.get('cookie') || '')", 'false');
+  if (SAB === 'apercuPreuve') code = code.replace('const apercu = !!qui?.admin && ', 'const apercu = ');
   if (SAB === 'admin') code = code.replace("if (!qui.admin) return J({ ok: false, reason: 'admin_requis' }, 401);", '');
   if (code === avant) { console.log('SABOTAGE inconnu ou sans effet : ' + SAB); process.exit(2); }
   const f = join(mkdtempSync(join(tmpdir(), 'carnet-sab-')), 'carnet.js'); writeFileSync(f, code); chemin = pathToFileURL(f);
@@ -117,7 +119,14 @@ ok((await ap('att', 'liste?type=note')).st === 403, 'compte en attente : refusé
 { const h = await ap('homo', 'liste?type=note'); ok(h.st === 403 && h.j.reason === 'pas_membre', 'homonyme dans l\'autre ordre, autre compte : refusé, sans dire que le nom est sur la liste', h.j); }
 const m1 = await ap('ana', 'moi'); ok(m1.j.membre === true && m1.j.nom === 'Ana TESTEUR', 'Ana est membre', m1.j);
 ok((await ap('homo', 'liste?type=note')).st === 403, 'après le lien, l\'homonyme reste dehors');
-ok((await ap('kev', 'moi')).j.admin === true, 'Kevin : admin');
+ok((await ap('kev', 'moi')).j.admin === true && !('apercu' in (await ap('kev', 'moi')).j), 'Kevin : admin');
+{ /* 24.12 : « Vue membre » (cookie d'affichage) → son carnet s'affiche comme celui d'un membre ; ses droits, eux, ne bougent pas. */
+  const vue = { entetes: { cookie: 'a=1; kdmc_vue=membre; b=2' } }, k = (await ap('kev', 'moi', vue)).j;
+  ok(k.admin === false && k.apercu === 'membre' && k.membre === true, 'Vue membre : Kevin voit le carnet comme un membre');
+  ok((await ap('kev', 'moi', { entetes: { cookie: 'xkdmc_vue=membre; kdmc_vue=membres' } })).j.admin === true, 'un cookie ressemblant ne change rien');
+  ok((await ap('kev', 'admin/membres', vue)).st === 200, 'Vue membre : affichage seulement, les droits du serveur ne bougent pas');
+  const h = (await ap('homo', 'moi', vue)).j; ok(h.admin === false && !('apercu' in h), 'une autre personne avec ce cookie : ni admin, ni aperçu');
+}
 
 console.log('4. Notes et rendez-vous');
 ok((await post('ana', 'ajouter', { type: 'note', titre: 'Courses', texte: 'Pain, lait' }, { origine: 'https://pirate.example' })).st === 403, 'écriture depuis un autre site : 403');

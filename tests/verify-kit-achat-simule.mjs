@@ -19,7 +19,7 @@ await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const LOCAL = 'http://1
 let ko = 0; const ok = (m, c, d = '') => { console.log((c ? '  ✓ ' : '  ✗ ') + m + (c ? '' : ' → ' + d)); if (!c) ko++; };
 const b = await chromium.launch();
 async function essai() {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const p = await ctx.newPage();
+  const ctx = await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const p = await ctx.newPage();
   const caisse = []; const err = []; p.on('pageerror', e => err.push(String(e)));
   await p.route('https://kdmc-vente.9r4rxssx64.workers.dev/**', rt => { const rq = rt.request(); caisse.push({ url: rq.url(), auth: rq.headers()['authorization'] || '', vue: rq.headers()['x-kdmc-vue'] || '' });
     const chemin = new URL(rq.url()).pathname;

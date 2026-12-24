@@ -83,6 +83,19 @@
   }
   /* le rappel : affiché pendant les « rappel » jours qui précèdent (1 par défaut) et le jour même ; dit à voix haute une fois par jour */
   function rappelsAnniv(l) { return (l || []).filter(function (x) { var n = joursAvant(x.jour, x.mois); return n === 0 || n <= (x.rappel == null ? 1 : x.rappel); }); }
+  /* carnet.kd-mc.com/#regler : à l'ouverture, ou touché quand le carnet est déjà ouvert (hashchange). Un membre ne voit rien. */
+  function ouvrirReglage(r) {
+    history.replaceState(null, '', location.pathname + location.search);
+    if (r && r.admin) { ETAT.depuisAccueil = true; membres(); return; }
+    if (r && r.apercu) { ETAT.direVue = true; direVue(); }
+  }
+  function direVue() {   /* redit si l'accueil se redessine */
+    var el = document.getElementById('commun-tuile'); if (!ETAT.direVue || !el || document.getElementById('commun-vue')) return;
+    el.insertAdjacentHTML('afterbegin', '<div class="notice" id="commun-vue" role="status">Vous êtes en « Vue membre ». Pour régler un carnet, touchez d’abord « 👑 Vue admin », puis rouvrez ce lien.</div>');
+  }
+  if (window.addEventListener) window.addEventListener('hashchange', function () {
+    if (location.hash === '#regler') moi(true).then(function (r) { if (location.hash === '#regler') ouvrirReglage(r); }).catch(function () {});
+  });
   function tuile(el) {
     if (!el) return;
     moi().then(function (r) {
@@ -97,8 +110,8 @@
       /* Kevin seul (admin prouvé par le domaine) : un bouton visible, et le lien direct carnet.kd-mc.com/#regler (23.12 : le repli « Qui a accès » n'était pas trouvé) */
       var reg = $('#commun-regler'); if (reg) {
         reg.onclick = function () { ETAT.depuisAccueil = true; membres(); };
-        if (location.hash === '#regler') { history.replaceState(null, '', location.pathname + location.search); reg.onclick(); return; }
-      }
+        if (location.hash === '#regler') { ouvrirReglage(r); return; }
+      } else if (r.apercu) { if (location.hash === '#regler') ouvrirReglage(r); else direVue(); }
       nonLus();
       annivProches().then(function (l) {
         var z = document.getElementById('commun-anniv'); var a = rappelsAnniv(l); if (!z || !a.length) return;

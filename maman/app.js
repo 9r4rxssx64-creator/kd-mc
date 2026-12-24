@@ -318,8 +318,13 @@
       '<h2>Musique (' + D.musiques.length + ')</h2><input id="mt" placeholder="Titre (ex. Édith Piaf, La vie en rose)"><input id="mu" placeholder="Lien https:// de la chanson"><button class="btn" id="ma">Ajouter la chanson</button><div id="lm"></div>' +
       '<h2>Prêter ou sauvegarder</h2><button class="btn doux" id="ex">Sauvegarder dans un fichier</button><input type="file" id="im" accept="application/json" style="display:none"><button class="btn doux" id="imb">Reprendre un fichier</button>' +
       '<details class="c-plus" id="gouts"><summary>😍 Ses goûts</summary>' + J.goutsHtml() + '</details>' +
+      '<h2>Version ' + esc(VERSION) + '</h2><button class="btn doux" id="maj">🔄 Mettre à jour le carnet</button><p class="petit" id="maj-msg" role="status"></p>' +
       '<h2>Données</h2><button class="btn doux" id="ef">Tout effacer sur ce téléphone</button>');
     $('#r').onclick = accueil;
+    $('#maj').onclick = function () {
+      $('#maj-msg').textContent = 'Un instant…';
+      forcerMaj().then(function (fait) { var m = $('#maj-msg'); if (m && !fait) m.textContent = 'Pas possible pour l’instant. Vérifiez internet, puis réessayez.'; });
+    };
     Array.prototype.forEach.call(document.querySelectorAll('[data-remettre]'), function (b) { b.onclick = function () { J.retirer(b.getAttribute('data-remettre'), false); reglages(); var g = $('#gouts'); if (g) g.open = true; }; });
     $('#sv').onclick = function () { D.prenom = $('#pn').value.trim(); D.aidant = $('#an').value.trim(); D.contact = { nom: $('#cn').value.trim(), tel: $('#ct').value.trim() }; sauver(); reglages(); };
     $('#pa').onclick = function () { var f = $('#pf').files[0]; if (!f) { alert('Choisissez d’abord une photo.'); return; } reduire(f, function (data) { D.photos.push({ id: Date.now(), data: data, nom: $('#pnom').value.trim(), lien: $('#plien').value.trim(), legende: $('#pleg').value.trim() }); sauver(); reglages(); }); };
@@ -383,18 +388,62 @@
   var VERSION = document.documentElement.getAttribute('data-app-ver') || 'v3';
   var badge = document.createElement('div'); badge.className = 'version'; badge.textContent = VERSION; document.body.appendChild(badge);
   function formulaireOuvert() { return !!document.querySelector('input:focus, textarea:focus, [data-saisie]'); }
-  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-    var dejaControle = !!navigator.serviceWorker.controller, recharge = false;
-    navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (!dejaControle || recharge) { dejaControle = true; return; }
-      var essayer = function () { if (formulaireOuvert()) { setTimeout(essayer, 5000); return; } recharge = true; location.reload(); };
-      essayer();
-    });
-    navigator.serviceWorker.register('sw.js').then(function (reg) {
-      var verifier = function () { reg.update().catch(function () {}); };
-      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') verifier(); });
-      setInterval(function () { if (document.visibilityState === 'visible') verifier(); }, 5 * 60 * 1000);
-    }).catch(function () {});
+  /* ---------- mise à jour forcée + manuelle (contrat commun du domaine). Règle d'or : ne JAMAIS interrompre ce que la personne fait,
+     ne JAMAIS retirer le service worker (il porte l'abonnement aux rappels : le retirer les couperait sans bruit). ---------- */
+  var EN_LIGNE = location.protocol.indexOf('http') === 0, dernierGeste = Date.now(), majEnCours = false, attente = 0, pauseMaj = 0;
+  ['pointerdown', 'keydown', 'scroll'].forEach(function (t) { document.addEventListener(t, function () { dernierGeste = Date.now(); }, { capture: true, passive: true }); });
+  function plusRecente(a, b) {   /* « v3.20 » > « v3.9 » ; à égalité ou plus ancienne : non */
+    var x = String(a).match(/\d+/g) || [], y = String(b).match(/\d+/g) || [];
+    for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
+    return false;
+  }
+  function occupee() {
+    var tous = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+    if (formulaireOuvert() || document.querySelector('iframe.c-lecteur')) return true;
+    if (tous('audio,video').some(function (m) { return !m.paused && !m.ended; })) return true;
+    if (tous('input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea').some(function (i) { return i.value !== i.defaultValue; })) return true;
+    var calme = Date.now() - dernierGeste;
+    if (window.speechSynthesis && window.speechSynthesis.speaking && calme < 2 * 60 * 1000) return true;
+    if (!document.getElementById('commun-tuile') || document.querySelector('.presenter')) return calme < 10 * 60 * 1000;   /* un jeu, un souvenir : on attend son retour à l'accueil */
+    return calme < 3000;
+  }
+  function essais() { try { return JSON.parse(sessionStorage.getItem('carnet_maj') || '{}') || {}; } catch (e) { return {}; } }
+  function lireSw() {
+    return fetch('sw.js?_v=' + Date.now(), { cache: 'reload', credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('sw'); return r.text(); })
+      .then(function (t) { var m = t.match(/const V='maman-(v[\d.]+)'/); if (!m) throw new Error('version'); return { v: m[1], fichiers: (t.match(/'\.\/[^']*'/g) || []).map(function (f) { return f.slice(1, -1); }) }; });
+  }
+  /* tout est d'abord retéléchargé ; s'il manque UN fichier (réseau coupé, connexion expirée), on ne recharge pas : le carnet reste utilisable */
+  function forcerMaj() {
+    if (majEnCours) return Promise.resolve(false); majEnCours = true;
+    return lireSw().then(function (s) {
+      return Promise.all(s.fichiers.map(function (f) { return fetch(f, { cache: 'reload', credentials: 'same-origin' }).then(function (r) { if (!r.ok || r.redirected) throw new Error(f); return f === './index.html' ? r.text() : ''; }); })).then(function (l) {
+        if (l.join('').indexOf('data-app-ver="' + s.v + '"') < 0) throw new Error('page');
+        var e = essais(); try { sessionStorage.setItem('carnet_maj', JSON.stringify({ v: s.v, n: e.v === s.v ? (e.n || 0) + 1 : 1, t: Date.now() })); } catch (x) {}
+        location.replace(location.pathname + '?_upd=' + Date.now() + (location.hash === '#regler' ? '#regler' : '')); return true;
+      });
+    }).catch(function () { majEnCours = false; pauseMaj = Date.now() + 5 * 60 * 1000; return false; });
+  }
+  function verifierVersion() {
+    if (!EN_LIGNE || majEnCours || attente || Date.now() < pauseMaj) return;
+    attente = 1;
+    lireSw().then(function (s) {
+      var e = essais(); attente = 0;
+      if (!plusRecente(s.v, VERSION) || Date.now() - (e.t || 0) < 90 * 1000 || (e.v === s.v && e.n >= 3)) return;
+      attente = setInterval(function () { if (occupee()) return; clearInterval(attente); attente = 0; forcerMaj(); }, 1000);
+    }).catch(function () { attente = 0; });
+  }
+  if (/[?&]_upd=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  if (EN_LIGNE) {
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') verifierVersion(); });
+    window.addEventListener('focus', verifierVersion);
+    setInterval(function () { if (document.visibilityState === 'visible') verifierVersion(); }, 60 * 1000);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('controllerchange', verifierVersion);   /* recharge seulement si la version servie est plus récente que la page */
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reg.update().catch(function () {}); });
+      }).catch(function () {});
+    }
+    verifierVersion();
   }
   accueil();
 })();

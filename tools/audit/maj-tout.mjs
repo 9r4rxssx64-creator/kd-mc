@@ -27,7 +27,7 @@
  *   node tools/audit/maj-tout.mjs --verifier   n'écrit rien ; code 1 si quelque chose est périmé
  *   node tools/audit/maj-tout.mjs --silencieux pas d'affichage (pour le hook)
  */
-import { execSync } from 'node:child_process';
+import { execSync, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
 const A = process.argv.slice(2);
@@ -243,6 +243,26 @@ if (!indexAjour && !VERIFIER) {
 let versionsAjour = true;
 try { execSync('node tools/admin/apps-versions.mjs --verifier', { stdio: 'pipe' }); } catch { versionsAjour = false; }
 if (!versionsAjour && !VERIFIER) { try { execSync('node tools/admin/apps-versions.mjs', { stdio: 'pipe' }); versionsAjour = true; } catch { /* le garde test:apps-versions le dira */ } }
+
+/* 24.12.2026 (Kevin, capture de la page Histoire : « Tu es sûr que tout est à jour et se met à jour auto ici ? ») :
+   NON, ça ne se remettait pas à jour tout seul. Les chiffres du chantier (journées, heures, envois, versions, demandes
+   de fusion, taille du code) vivent dans `arbre/fabrication.json` et n'étaient remesurés qu'à la main : son écran
+   affichait ceux du 18 décembre, six jours plus tard. Ils sont donc remesurés ICI, à chaque mise à jour des documents,
+   dès qu'ils ont plus de 2 jours — c'est de la lecture locale (git + fichiers), sans réseau et sans quota. Les chiffres
+   du PONT gardent leur propre date : ils demandent une lecture de la base D1, qu'une session fait avec `--pont`. */
+const FABRICATION = 'arbre/fabrication.json';
+let fabriquePerimee = false;
+try {
+  const f = JSON.parse(fs.readFileSync(FABRICATION, 'utf8'));
+  const jours = Math.floor((Date.now() - Date.parse(f.mesure + 'T12:00:00Z')) / 86400000);
+  fabriquePerimee = !(jours >= 0) || jours > 2;
+} catch { fabriquePerimee = true; }
+if (fabriquePerimee && !VERIFIER) {
+  /* `execFileSync` avec le chemin ABSOLU de node (process.execPath) : pas de shell, et l'exécutable ne dépend
+     pas du PATH de celui qui lance la commande (règle de sécurité javascript:S4036). */
+  try { execFileSync(process.execPath, ['tools/arbre/mesure-fabrication.mjs', '--ecrire'], { stdio: 'pipe', timeout: 120000 }); }
+  catch { /* sans historique git complet la mesure est impossible : verify-histoire le dira */ }
+}
 
 const { perimes, maj } = appliquer(b);
 

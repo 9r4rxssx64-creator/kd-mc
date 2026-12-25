@@ -95,3 +95,10 @@ Ouverture = **mur de grandes tuiles** (une par famille : photo de couverture, no
 
 ## Essai à faire avec de vrais utilisateurs (3 ou 4 personnes, 5 minutes)
 Tâche : « retrouve la grand-mère de ta mère » et « ajoute un petit-enfant ». On mesure le temps et les erreurs, A contre l'écran actuel. C'est ce qui tranchera entre A et B.
+
+## Décision de Kevin et contraintes à respecter (25.12, soir)
+
+- **Kevin a dit « Essaie A »** (Moi au centre + pastilles de familles).
+- **Contraintes déjà décidées par Kevin, à ne pas défaire** (relevées par arbre-cloud, pont 6256) : la vue simple sur téléphone a **3 boutons en bas** (maquette validée le 23.12, test `arbre-vue-a-mobile` dans `test:ci`) ; les mots validés le 17.12 (`verify-vocabulaire`) ; les cartes de l'écran Famille ≥ 120×44 px et ≥ 20 cartes ; un 5ᵉ onglet « Photos » ne tient pas à 375 px (« Personnes » coupé) — l'Album est donc dans « Plus ».
+- Conséquence pour A : la barre du bas « Famille · Arbre · Personnes · Photos · Plus » devient « **barre actuelle + Album dans Plus** » ; les pastilles de familles, l'ouverture centrée sur Moi, le fil d'Ariane et les jetons d'alliance restent à faire, chacun soumis à Kevin quand il change un mot ou une maquette qu'il a validés.
+

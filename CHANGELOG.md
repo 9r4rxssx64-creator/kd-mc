@@ -5,6 +5,11 @@
 - Facture Google : 56,71 € en décembre, 100 % base Firebase, environ 6 Go le 22.12. Cause : dès qu'une fiche changeait, chaque appareil ouvert (même un onglet caché) relisait tout le nœud au tour de 8 s suivant ; et le robot d'écriture recevait en écho chaque sauvegarde complète.
 - Page cachée : plus de lecture automatique (relue dès le retour). Après une lecture complète : 60 s de repos. Sauvegardes écrites avec `print=silent`. Aucune donnée, aucune sauvegarde retirée.
 
+## Mon Carnet v3.21 : répondre directement sous une question — 24.12.2026
+
+- Sous chaque message reçu : « ✍️ Répondre » (la case s'ouvre, la question reste affichée). Sous une question sans réponse : « 🤷 Je ne sais pas », envoyé en un toucher. La réponse commence par un court rappel de la question.
+- La mise à jour automatique ne remplace plus la case quand on vient de la toucher. Une marge en bas dégage le bouton « Envoyer ».
+
 ## Mon Carnet v3.20 : « Retour » ramène à la liste — 24.12.2026
 
 - Kevin seul : dans « Carnet de X », le bouton « Retour » du haut ramène à « Qui a accès », comme celui du bas (il sortait à l'accueil). Régler deux carnets de suite ne demande plus de refaire le chemin. Rien ne change pour les proches.

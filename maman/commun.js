@@ -709,13 +709,18 @@
 
   /* Kevin et les membres, avec le numéro de leur compte (pour « Appeler » et pour remplir les réglages tout seuls) */
   /* ---------- messages directs entre les membres (seules les deux personnes du message le voient) ---------- */
-  function messages(silencieux) {
-    ETAT.ecran = 'message'; ETAT.recharger = function (s) { if (ETAT.ecran === 'message') messages(s); };
+  /* Répondre SOUS le message (Kevin 24.12 : « il faut qu'elle puisse répondre après une question »). La réponse commence par un court rappel de la question,
+     pour que Kevin sache à laquelle elle répond. */
+  function rappel(t) { var l = String(t || '').replace(/\s+/g, ' ').trim().match(/[^.!?…]*\?/) || [String(t || '')]; var q = l[0].replace(/\s+/g, ' ').trim(); return '↩️ « ' + (q.length > 110 ? q.slice(0, 109).trim() + '…' : q) + ' »'; }
+  function avecRappel(t, rep) { var tout = rappel(t) + '\n' + rep; return tout.length > 1000 ? rep : tout; }
+  function messages(silencieux, seul) {
+    ETAT.ecran = 'message'; ETAT.recharger = function (s) { if (ETAT.ecran === 'message') messages(s, true); };
     if (!silencieux) cadre(NOMS.message, '<p>Un instant…</p>');
     Promise.all([appel('liste?type=message'), famille()]).then(function (t) {
       var r = t[0], f = t[1];
       if (ETAT.ecran !== 'message') return;
       if (silencieux && document.querySelector('[data-saisie]')) return;
+      if (seul && document.querySelector('textarea:focus')) return;   /* elle vient de toucher la case : on ne ferme pas son clavier */
       if (!r || !r.ok) { cadre(NOMS.message, ''); message(raison(r)); return; }
       var gens = f && f.ok ? f.personnes.filter(function (p) { return !p.moi; }) : [];
       var nonLu = {}; r.items.forEach(function (x) { if (x.pourMoi && !x.lu) nonLu[x.de] = (nonLu[x.de] || 0) + 1; });
@@ -723,28 +728,40 @@
       var avec = ETAT.pour;
       var fil = r.items.filter(function (x) { return x.mien ? x.pour === avec : x.de === avec; }).reverse();
       var choix = '<div class="c-puces">' + gens.map(function (p) { return '<button class="c-puce' + (p.nom === avec ? ' choisie' : '') + '" data-avec="' + esc(p.nom) + '">' + esc(p.nom) + (nonLu[p.nom] ? ' <span class="c-pastille">' + nonLu[p.nom] + '</span>' : '') + '</button>'; }).join('') + '</div>';
-      var bulles = fil.length ? fil.map(function (x) {
+      var bulles = fil.length ? fil.map(function (x, i) {
+        var question = !x.mien && String(x.texte || '').indexOf('?') >= 0;
+        var repondu = question && fil.slice(i + 1).some(function (y) { return y.mien && String(y.texte || '').indexOf(rappel(x.texte)) === 0; });
+        var rep = x.mien ? '' : '<div class="c-rep"><button class="btn gros" data-m="repondre" data-id="' + x.id + '">✍️ Répondre</button>' +
+          (question && !repondu ? '<button class="btn" data-m="saispas" data-id="' + x.id + '">🤷 Je ne sais pas</button>' : '') + '</div>';
         return '<div class="c-bulle ' + (x.mien ? 'moi' : 'eux') + '"><p class="c-texte">' + esc(x.texte || '') + '</p><p class="petit">' + esc(quand(x.cree, true)) + (x.mien ? (x.lu ? ' · lu ✓✓' : ' · envoyé ✓') : '') + '</p>' +
-          '<div class="c-mini"><button class="btn doux" data-m="lire" data-id="' + x.id + '" aria-label="Écouter">🔊</button><button class="btn doux" data-m="retirer" data-id="' + x.id + '" aria-label="Retirer">🗑️</button></div></div>';
+          '<div class="c-mini"><button class="btn doux" data-m="lire" data-id="' + x.id + '" aria-label="Écouter">🔊</button><button class="btn doux" data-m="retirer" data-id="' + x.id + '" aria-label="Retirer">🗑️</button></div>' + rep + '</div>';
       }).join('') : '<p class="petit c-vide">Pas encore de message avec ' + esc(avec || 'votre famille') + '. Écrivez le premier !</p>';
       cadre(NOMS.message, (gens.length ? choix : '<p class="petit">Personne d’autre dans la famille pour l’instant.</p>') + '<div id="c-fil" class="c-fil">' + bulles + '</div>' +
-        (avec ? '<form id="c-ecrire" class="c-ecrire"><label>Message pour ' + esc(avec) + '<textarea name="texte" rows="3" maxlength="1000" placeholder="Bonjour…"></textarea></label><button class="btn gros" type="submit">💌 Envoyer à ' + esc(avec) + '</button></form>' : ''));
+        (avec ? '<form id="c-ecrire" class="c-ecrire"><p id="c-cite" class="petit c-cite" hidden></p><label>Message pour ' + esc(avec) + '<textarea name="texte" rows="3" maxlength="1000" placeholder="Bonjour…"></textarea></label><button class="btn gros" type="submit">💌 Envoyer à ' + esc(avec) + '</button></form>' : ''));
+      var fe = $('#c-ecrire'), zone = fe && fe.texte, cite = null;
+      function partir(t, b) {
+        message('Envoi…');
+        appel('ajouter', { type: 'message', pour: avec, texte: t }).then(function (a) { if (a && a.ok) { fe.removeAttribute('data-saisie'); message('Envoyé ✓'); messages(true); } else { b.disabled = false; message(raison(a)); } });
+      }
       var parId = {}; r.items.forEach(function (x) { parId[x.id] = x; });
       Array.prototype.forEach.call(document.querySelectorAll('[data-avec]'), function (b) { b.onclick = function () { ETAT.pour = b.getAttribute('data-avec'); messages(true); }; });
       Array.prototype.forEach.call(document.querySelectorAll('[data-m]'), function (b) {
         b.onclick = function () {
           var x = parId[b.getAttribute('data-id')]; if (!x) return;
           if (b.getAttribute('data-m') === 'lire') { X.parler((x.mien ? 'Vous avez écrit : ' : x.de + ' vous a écrit : ') + (x.texte || '')); return; }
+          if (b.getAttribute('data-m') === 'repondre') {
+            cite = x; var c = $('#c-cite'); c.textContent = rappel(x.texte); c.hidden = false;
+            zone.focus(); fe.scrollIntoView({ block: 'center' }); return;
+          }
+          if (b.getAttribute('data-m') === 'saispas') { b.disabled = true; partir(avecRappel(x.texte, 'Je ne sais pas.'), b); return; }
           if (!confirm('Retirer ce message ?')) return;
           appel('retirer', { id: x.id }).then(function (a) { if (a.ok) messages(true); else message(raison(a)); });
         };
       });
-      var fe = $('#c-ecrire'), zone = fe && fe.texte;
       if (zone) { zone.oninput = function () { if (zone.value) fe.setAttribute('data-saisie', '1'); else fe.removeAttribute('data-saisie'); }; }
       if (fe) fe.onsubmit = function (e) {
         e.preventDefault(); var b = fe.querySelector('[type=submit]'), t = zone.value.trim(); if (!t) { message(raison({ reason: 'vide' })); return; }
-        b.disabled = true; message('Envoi…');
-        appel('ajouter', { type: 'message', pour: avec, texte: t }).then(function (a) { if (a && a.ok) { fe.removeAttribute('data-saisie'); message('Envoyé ✓'); messages(true); } else { b.disabled = false; message(raison(a)); } });
+        b.disabled = true; partir(cite ? avecRappel(cite.texte, t) : t, b);
       };
       var z = $('#c-fil'); if (z) z.scrollTop = z.scrollHeight;
       /* ce qui m'était adressé est maintenant lu (l'auteur verra « lu ✓✓ ») ; les messages lus à voix haute s'ils sont nouveaux */

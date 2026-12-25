@@ -108,11 +108,23 @@ Bien "veille désactivée sur secteur, capot fermé = la machine continue"
 #   5 ans en a rarement ; sinon ARSO ne ferait rien). La session rouverte est VERROUILLÉE :
 #   personne n'y entre sans le mot de passe. Aucun mot de passe n'est écrit nulle part.
 # Source : learn.microsoft.com → « Winlogon automatic restart sign-on (ARSO) », clés vérifiées le 25.09.2026.
+# 25.12.2026 (mesuré sur le Lenovo, pont 6369) : CE RÉGLAGE EST UN CONFORT, PAS UNE CONDITION.
+# Le script pose $ErrorActionPreference = 'Stop' (ligne 64) : sans le try/catch ci-dessous, un refus
+# sur cette clé de registre ARRÊTE TOUTE L'INSTALLATION — vingt minutes perdues ce soir-là, alors que
+# le runner n'en a pas besoin pour tourner (il n'en a besoin que pour repartir SEUL après une mise à
+# jour Windows). Un échec ici se signale et l'installation continue ; Kevin rouvrira sa session à la
+# main ce jour-là, ce qui est l'état d'avant.
 $pol = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
-New-Item -Path $pol -Force | Out-Null
-New-ItemProperty -Path $pol -Name DisableAutomaticRestartSignOn -PropertyType DWord -Value 0 -Force | Out-Null
-New-ItemProperty -Path $pol -Name AutomaticRestartSignOnConfig  -PropertyType DWord -Value 1 -Force | Out-Null
-Bien "après une mise à jour Windows, la session se rouvre toute seule (verrouillée) → le runner repart"
+try {
+  New-Item -Path $pol -Force | Out-Null
+  New-ItemProperty -Path $pol -Name DisableAutomaticRestartSignOn -PropertyType DWord -Value 0 -Force | Out-Null
+  New-ItemProperty -Path $pol -Name AutomaticRestartSignOnConfig  -PropertyType DWord -Value 1 -Force | Out-Null
+  Bien "après une mise à jour Windows, la session se rouvre toute seule (verrouillée) → le runner repart"
+} catch {
+  Write-Host "    ~   réglage de reprise après mise à jour Windows refusé ($($_.Exception.Message))" -ForegroundColor Yellow
+  Write-Host "        L'installation CONTINUE : le runner fonctionnera ; après une mise à jour nocturne," -ForegroundColor Yellow
+  Write-Host "        il faudra simplement rouvrir la session une fois pour qu'il reparte." -ForegroundColor Yellow
+}
 
 # ── 2. WSL + Ubuntu ─────────────────────────────────────────────────────────
 Dire "Installation de WSL (Linux dans Windows)"

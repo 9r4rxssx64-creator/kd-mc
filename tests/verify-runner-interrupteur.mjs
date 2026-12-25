@@ -24,6 +24,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 const DOSSIER = '.github/workflows';
 const EXPR = "runs-on: ${{ vars.KDMC_RUNNER || 'ubuntu-latest' }}";
 const EXPR_2404 = "runs-on: ${{ vars.KDMC_RUNNER || 'ubuntu-24.04' }}";
+/* 25.12.2026 (mesuré : 254 des 258 workflows lisent `vars.KDMC_RUNNER`, pont 6335) — un robot qui
+   mange la ration à lui seul peut avoir son PROPRE interrupteur, essayé AVANT le maître, pour qu'un
+   Lenovo enrôlé ne détourne pas toute la flotte (et qu'un Lenovo éteint ne mette pas 254 robots en
+   file d'attente en silence). La variable propre vient en premier, le maître reste le repli. */
+const EXPR_PROPRE = /runs-on: \$\{\{ vars\.KDMC_RUNNER_[A-Z]+ \|\| vars\.KDMC_RUNNER \|\| 'ubuntu-[a-z0-9.-]+' \}\}/;
+const PROPRES = new Map([['arbre-nuage.yml', 'KDMC_RUNNER_ARBRE']]);
 const EXCEPTIONS_DOCKER = new Set(['semgrep.yml']);
 
 let ok = 0, ko = 0;
@@ -36,7 +42,7 @@ let bascules = 0, macos = 0;
 for (const f of fichiers) {
   const s = readFileSync(`${DOSSIER}/${f}`, 'utf8');
   const enDur = (s.match(/^\s*runs-on:\s*ubuntu-[a-z0-9.-]+\s*$/gm) || []).length;
-  const avecExpr = s.includes(EXPR) || s.includes(EXPR_2404);
+  const avecExpr = s.includes(EXPR) || s.includes(EXPR_2404) || EXPR_PROPRE.test(s);
   /* 12.11.2026 (leçon 918) : Playwright ne sait pas installer ses navigateurs sur Ubuntu 26.04 (« does not support chromium on ubuntu26.04-x64 ») ;
      un robot qui installe un navigateur est donc épinglé sur 24.04, jamais sur « latest ». */
   if (/playwright install|installer-navigateurs/.test(s) && s.includes(EXPR)) dis(false, `${f} installe un navigateur sur « ubuntu-latest » (26.04 : Playwright refuse) → épingler 'ubuntu-24.04'`);
@@ -49,6 +55,21 @@ for (const f of fichiers) {
   if (avecExpr) bascules++;
 }
 dis(bascules >= 150, `${bascules} workflows portent l'interrupteur (attendu ≥ 150)`);
+
+/* 25.12.2026 — les robots qui ont leur PROPRE interrupteur. Mesure qui l'a imposé : 254 des 258
+   workflows lisent `vars.KDMC_RUNNER` ; poser cette seule variable envoie la flotte entière sur le
+   Lenovo, et un Lenovo éteint met alors chaque robot en file d'attente sans le dire. Le robot qui
+   écrit l'arbre (65 minutes facturées sur 60 le 25.12) bascule donc tout seul. */
+for (const [fichier, variable] of PROPRES) {
+  const s = readFileSync(`${DOSSIER}/${fichier}`, 'utf8');
+  const ligne = (s.match(/^\s*runs-on:.*$/gm) || []).find((l) => l.includes('KDMC_RUNNER'));
+  dis(!!ligne && ligne.includes(`vars.${variable}`),
+    `${fichier} a son propre interrupteur « ${variable} » (sinon le poser détournerait les 254 robots d'un coup)`);
+  dis(!!ligne && ligne.includes(`vars.${variable} || vars.KDMC_RUNNER`),
+    `${fichier} : « ${variable} » est essayé AVANT le maître, qui reste le repli`);
+  dis(!!ligne && /\|\| 'ubuntu-[a-z0-9.-]+' \}\}/.test(ligne),
+    `${fichier} : sans aucune variable, le robot reste sur la machine GitHub (rien ne change)`);
+}
 dis(macos === 3, `${macos} workflows macOS laissés tels quels (attendu 3 : TestFlight, ×10, à la main)`);
 
 /* Le script d'installation du Lenovo doit enrôler la MÊME étiquette que celle

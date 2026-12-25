@@ -25,13 +25,22 @@ ok(porte(30) === 0, '3. 5 min mangées : la chaîne de 30 min part');
 ok(porte(30, { GH_MODE: 'muet' }) === 0, '4. FAIL-OUVERT : si la ration ne peut pas être lue, la porte laisse partir (elle ne bloque jamais à tort)');
 
 /* les 6 gros robots portent la porte, l'entrée « forcer », le droit de lire les runs, et la porte passe AVANT l'installation des paquets */
-const ROBOTS = { 'coffre-chaine-privee': 30, 'cmc-runtime-audit': 10, 'arbre-nuage': 4, 'verif-reelle': 15, 'audit-lingua': 10, 'voir-comme-kevin': 8 };
+/* 25.12.2026 : `arbre-nuage` ne réserve plus un chiffre unique. Mesuré ce jour-là : une écriture ou une lecture
+   dure 34 à 66 s, quand la réserve en retenait 4 — à 60 minutes par jour, c'était 15 passages possibles au lieu
+   de 60. La réserve suit donc le MODE, comme le `timeout-minutes` du job : 45 pour les originaux, 10 dès qu'un
+   navigateur démarre, 1 sinon. Un chiffre FIXE remis ici doit faire rougir ce garde. */
+const BESOIN_ARBRE = "${{ inputs.originaux != '' && 45 || (inputs.visuel || inputs.synchro || inputs.visite != '') && 10 || 1 }}";
+const ROBOTS = { 'coffre-chaine-privee': 30, 'cmc-runtime-audit': 10, 'arbre-nuage': BESOIN_ARBRE, 'verif-reelle': 15, 'audit-lingua': 10, 'voir-comme-kevin': 8 };
 for (const [nom, besoin] of Object.entries(ROBOTS)) {
   let y = readFileSync(`.github/workflows/${nom}.yml`, 'utf8');
   if (SAB && nom === 'coffre-chaine-privee') y = y.replace(/\n\s*- name: Porte de ration[\s\S]*?porte-ration\.sh \d+\n/, '\n');
   const porteAt = y.indexOf('bash tools/ci/porte-ration.sh ' + besoin);
   const install = y.search(/npm (install|ci)\b/);
-  ok(porteAt > 0 && (install < 0 || porteAt < install), `5.${nom} : la porte (${besoin} min) existe et passe avant l'installation des paquets`);
+  ok(porteAt > 0 && (install < 0 || porteAt < install), `5.${nom} : la porte (${typeof besoin === 'number' ? besoin + ' min' : 'réserve selon le mode'}) existe et passe avant l'installation des paquets`);
+  if (nom === 'arbre-nuage') {
+    ok(!/porte-ration\.sh \d+\s/.test(y), `5b.${nom} : aucune réserve FIXE : elle suit le mode (1 sans navigateur, 10 avec, 45 pour les originaux)`, (y.match(/porte-ration\.sh[^\n]*/) || [''])[0]);
+    ok(/timeout-minutes: 3/.test(y), `5c.${nom} : le clone a son propre délai (un checkout bloqué a mangé 11 minutes le 25.12)`);
+  }
   ok(/forcer_ration:\s*\n\s*description:[^\n]*\n\s*type: boolean/.test(y) && /if: \$\{\{ !inputs\.forcer_ration \}\}/.test(y), `6.${nom} : l'entrée « forcer_ration » (accord de Kevin) contourne la porte`);
   ok(/actions: read/.test(y), `7.${nom} : le robot a le droit de lire la liste des runs du jour`);
 }

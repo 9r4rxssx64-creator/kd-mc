@@ -111,6 +111,7 @@
   "tests/arbre-corriger-detacher.test.mjs",
   "tests/arbre-corriger-sources.test.mjs",
   "tests/arbre-dates-visuel.test.mjs",
+  "tests/arbre-envoyer-groupe.test.mjs",
   "tests/arbre-familles-noms.test.mjs",
   "tests/arbre-fond-gravure.test.mjs",
   "tests/arbre-garde-concurrence.test.mjs",

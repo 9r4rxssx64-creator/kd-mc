@@ -40,4 +40,15 @@ ok(code === 3, '9. en ligne de commande, la ration mangée sort avec le code 3 (
   ok(ec(27, 30) === 0 && ec(27, 40) === 3, '12. en ligne de commande : 27 min tiennent avec 30 mangées, refusés avec 40 mangées (code 3)', ec(27, 30) + ' / ' + ec(27, 40));
   ok(ec(0, 59) === 0 && ec(1, 60) === 3, '13. besoin 0 passe toujours tant que la ration n\'est pas dépassée ; 1 min de plus quand tout est mangé est refusé');
 }
+/* 14-15. CHAQUE RUN EST FACTURÉ À LA MINUTE ENTAMÉE (25.12.2026) : GitHub n'additionne pas les secondes de
+   la journée, il arrondit job par job. Mesuré ce jour-là sur le coffre : 50 runs de 24 à 602 s, somme
+   2 487 s — l'ancien calcul annonçait 42 min là où la facture en porte ~70. Une sous-estimation fait
+   lancer des robots en croyant qu'il reste de la place. */
+{
+  const dix = Array.from({ length: 10 }, (_, i) => run('Arbre', String(8 + i).padStart(2, '0') + ':00:00', 30));
+  const d = ration(dix, J);
+  ok(d.minutes === 10 && d.top[0].minutes === 10, '14. dix runs de 30 s coûtent 10 minutes, pas 5 : chaque run est arrondi à la minute entamée', JSON.stringify(d));
+  const m = ration([run('A', '08:00:00', 61), run('A', '09:00:00', 61)], J);
+  ok(m.minutes === 4, '15. deux runs de 61 s coûtent 4 minutes (2 + 2), pas 3', JSON.stringify(m));
+}
 console.log(`\n${fail ? '❌' : '✅'} ration-actions : ${pass}/${pass + fail}`); process.exit(fail ? 1 : 0);

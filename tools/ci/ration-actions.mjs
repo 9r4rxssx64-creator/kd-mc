@@ -23,14 +23,18 @@ const dur = (r) => { const a = Date.parse(r.run_started_at || r.created_at), b =
 /* runs : le tableau `workflow_runs` de l'API ; jour : 'AAAA-MM-JJ' (UTC) ; → { minutes, reste, top, comptes, ignores, verdict } */
 export function ration(runs, jour, max = RATION_MIN_PAR_JOUR) {
   const liste = (Array.isArray(runs) ? runs : (runs && runs.workflow_runs) || []).filter((r) => r && String(r.run_started_at || r.created_at || '').startsWith(jour));
-  let secondes = 0, ignores = 0; const parNom = {};
+  /* 25.12.2026 — GitHub facture CHAQUE job à la minute ENTAMÉE, pas la somme des secondes de la journée.
+     Avant, on additionnait les secondes puis on arrondissait UNE fois : 50 runs de 35 s étaient comptés 30 min
+     alors que la facture en porte 50. Mesuré le 25.12 sur les vrais runs du coffre : 53 min annoncées contre
+     ~70 facturées — on se croyait sous la ration alors qu'on l'avait dépassée. On arrondit donc run par run. */
+  let minutes = 0, ignores = 0; const parNom = {};
   for (const r of liste) {
     const s = dur(r);
     if (r.status === 'completed' && s < MORT_NE_COUTE_RIEN_S) { ignores++; continue; }   /* refusé par le budget ou sauté : 0 minute */
-    secondes += s; parNom[r.name || '?'] = (parNom[r.name || '?'] || 0) + s;
+    const m = Math.max(1, Math.ceil(s / 60));
+    minutes += m; parNom[r.name || '?'] = (parNom[r.name || '?'] || 0) + m;
   }
-  const minutes = Math.ceil(secondes / 60);
-  const top = Object.entries(parNom).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([nom, s]) => ({ nom, minutes: Math.ceil(s / 60) }));
+  const top = Object.entries(parNom).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([nom, m]) => ({ nom, minutes: m }));
   const reste = Math.max(0, max - minutes);
   const verdict = minutes >= max ? 'rouge' : minutes >= max / 2 ? 'orange' : 'vert';
   return { jour, minutes, max, reste, top, comptes: liste.length - ignores, ignores, verdict };

@@ -104,6 +104,7 @@
   "tests/arbre-audit-liens.test.mjs",
   "tests/arbre-cadrage.test.mjs",
   "tests/arbre-candidats.test.mjs",
+  "tests/arbre-coherence-textes.test.mjs",
   "tests/arbre-confidentialite.test.mjs",
   "tests/arbre-connectes.test.mjs",
   "tests/arbre-corrections.test.mjs",

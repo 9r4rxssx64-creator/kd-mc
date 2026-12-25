@@ -558,6 +558,7 @@
   "tools/arbre/verify-a-completer.mjs",
   "tools/arbre/verify-accessibilite.mjs",
   "tools/arbre/verify-ajout-famille.mjs",
+  "tools/arbre/verify-album.mjs",
   "tools/arbre/verify-anniv-contact.mjs",
   "tools/arbre/verify-atterrissage-lisible.mjs",
   "tools/arbre/verify-barre-basse.mjs",

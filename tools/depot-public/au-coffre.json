@@ -603,6 +603,7 @@
   "tools/arbre/verify-famille-entiere.mjs",
   "tools/arbre/verify-famille-simple.mjs",
   "tools/arbre/verify-familles-conjoints.mjs",
+  "tools/arbre/verify-filiation-tracee.mjs",
   "tools/arbre/verify-focus-famille.mjs",
   "tools/arbre/verify-fond-arbre.mjs",
   "tools/arbre/verify-fusion-doublons-docs.mjs",

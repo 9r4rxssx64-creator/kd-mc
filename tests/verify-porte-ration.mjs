@@ -39,7 +39,17 @@ for (const [nom, besoin] of Object.entries(ROBOTS)) {
   ok(porteAt > 0 && (install < 0 || porteAt < install), `5.${nom} : la porte (${typeof besoin === 'number' ? besoin + ' min' : 'réserve selon le mode'}) existe et passe avant l'installation des paquets`);
   if (nom === 'arbre-nuage') {
     ok(!/porte-ration\.sh \d+\s/.test(y), `5b.${nom} : aucune réserve FIXE : elle suit le mode (1 sans navigateur, 10 avec, 45 pour les originaux)`, (y.match(/porte-ration\.sh[^\n]*/) || [''])[0]);
-    ok(/timeout-minutes: 3/.test(y), `5c.${nom} : le clone a son propre délai (un checkout bloqué a mangé 11 minutes le 25.12)`);
+    /* 5c. Le clone a son propre délai — un checkout bloqué a mangé 11 minutes de la ration le 25.12.
+       26.12 : ce délai SUIT LA MACHINE. Chez GitHub il protège des minutes payantes, donc il reste
+       court (3) ; sur notre runner les minutes sont gratuites et le PREMIER clone à froid dépasse
+       légitimement 3 minutes — il a d'ailleurs tué le premier run du Lenovo (« has timed out after
+       3 minutes »). La garde exige donc les deux : un délai propre au clone, et un repli GitHub court. */
+    const clone = (y.match(/^\s*timeout-minutes: [^\n]*$/gm) || []).filter((l) => !/inputs\.originaux/.test(l));
+    ok(clone.length > 0, `5c.${nom} : le clone a son propre délai (un checkout bloqué a mangé 11 minutes le 25.12)`, clone.join(' | '));
+    ok(clone.some((l) => /\|\| 3 \}\}/.test(l) || /timeout-minutes: 3\s*$/.test(l)),
+      `5c2.${nom} : chez GitHub le délai du clone reste court (3 min) — c'est la ration payante qu'il protège`, clone.join(' | '));
+    ok(clone.some((l) => /vars\.KDMC_RUNNER_ARBRE != '' && [1-9]\d/.test(l)),
+      `5c3.${nom} : sur NOTRE machine le clone a plus de temps (minutes gratuites, premier clone long)`, clone.join(' | '));
   }
   ok(/forcer_ration:\s*\n\s*description:[^\n]*\n\s*type: boolean/.test(y) && /if: \$\{\{ !inputs\.forcer_ration \}\}/.test(y), `6.${nom} : l'entrée « forcer_ration » (accord de Kevin) contourne la porte`);
   ok(/actions: read/.test(y), `7.${nom} : le robot a le droit de lire la liste des runs du jour`);

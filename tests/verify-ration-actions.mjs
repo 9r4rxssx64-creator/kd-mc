@@ -1,7 +1,7 @@
 /* GARDE — la ration des minutes Actions se lit avant de lancer un robot (Kevin 13.10.2026 : « Prévient toutes tes branches de privilégier le gratuit. Même pour les actions »)
    node tests/verify-ration-actions.mjs      (SABOTAGE=1 : un run refusé par le budget est compté comme du vrai temps → la garde doit rougir)
    La fonction est exécutée pour de vrai sur des runs fictifs (jamais l'API) : minutes bord à bord, jour UTC, refusés à 0, verdicts, top des gourmands. */
-import { ration, texte, peutDepenser, RATION_MIN_PAR_JOUR, MORT_NE_COUTE_RIEN_S } from '../tools/ci/ration-actions.mjs';
+import { ration, texte, peutDepenser, idsGratuits, RATION_MIN_PAR_JOUR, MORT_NE_COUTE_RIEN_S } from '../tools/ci/ration-actions.mjs';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -50,5 +50,32 @@ ok(code === 3, '9. en ligne de commande, la ration mangée sort avec le code 3 (
   ok(d.minutes === 10 && d.top[0].minutes === 10, '14. dix runs de 30 s coûtent 10 minutes, pas 5 : chaque run est arrondi à la minute entamée', JSON.stringify(d));
   const m = ration([run('A', '08:00:00', 61), run('A', '09:00:00', 61)], J);
   ok(m.minutes === 4, '15. deux runs de 61 s coûtent 4 minutes (2 + 2), pas 3', JSON.stringify(m));
+}
+/* 16-20. UN RUN SUR LA MACHINE DE KEVIN NE COÛTE RIEN (26.12.2026). Mesuré ce matin-là : l'outil annonçait
+   « 16 min consommées sur 60 » alors que les QUATRE runs de l'arbre avaient tous tourné sur `lenovo-kdmc`
+   (vérifié par /actions/runs/<id>/jobs : machine=lenovo-kdmc, labels=kdmc-lenovo). Une SURESTIMATION fait
+   renoncer à du travail gratuit — ici l'écriture de l'arbre, qui attendait depuis la veille. */
+{
+  const L = (nom, debut, secondes, id) => run(nom, debut, secondes, { id });
+  const quatre = [L('Arbre', '00:11:00', 170, 101), L('Arbre', '00:20:00', 379, 102), L('Arbre', '00:27:00', 56, 103), L('Chaîne privée', '01:00:00', 600, 104)];
+  const libres = idsGratuits([{ id: 101, labels: ['kdmc-lenovo'] }, { id: 102, labels: ['kdmc-lenovo'] }, { id: 103, labels: ['self-hosted', 'Linux'] }]);
+  ok(libres.size === 3 && libres.has('101') && libres.has('103'), '16. `idsGratuits` reconnaît une machine à nous par son étiquette (kdmc-… ou self-hosted)', JSON.stringify([...libres]));
+  const g = ration(quatre, J, RATION_MIN_PAR_JOUR, libres);
+  ok(g.minutes === 10 && g.gratuits === 3 && g.minutesGratuites === 11 && g.comptes === 1,
+    '17. trois runs sur le Lenovo (11 min de travail réel) sortent de la ration : 10 min facturées, pas 21', JSON.stringify(g));
+  ok(g.top.length === 1 && g.top[0].nom === 'Chaîne privée', '18. un run gratuit ne figure pas parmi les gourmands de la ration', JSON.stringify(g.top));
+  ok(/machine à nous/.test(texte(g)) && /11 min de travail réel/.test(texte(g)), '19. le texte dit combien de travail a été fait gratuitement');
+  /* sans la liste des jobs, on reste PRUDENT : tout est compté (c'est l'état d'avant le 26.12) */
+  const sans = ration(quatre, J);
+  ok(sans.minutes === 21 && sans.gratuits === 0, '20. sans la liste des jobs, tout est compté comme facturé : 21 min (prudent, jamais sous-estimé)', JSON.stringify(sans));
+  /* une étiquette de machine GitHub ne rend jamais un run gratuit */
+  const faux = idsGratuits([{ id: 200, labels: ['ubuntu-24.04'] }, { id: 201, labels: ['ubuntu-latest'] }]);
+  ok(faux.size === (SAB ? 2 : 0), '21. `ubuntu-24.04` et `ubuntu-latest` sont des machines GitHub : facturées, jamais gratuites', JSON.stringify([...faux]));
+  /* en ligne de commande, --jobs change le verdict */
+  const fr = join(dossier, 'r.json'), fj = join(dossier, 'j.json');
+  writeFileSync(fr, JSON.stringify({ workflow_runs: [L('Arbre', '01:00:00', 61 * 60, 301)] }));
+  writeFileSync(fj, JSON.stringify([{ id: 301, labels: ['kdmc-lenovo'] }]));
+  const code = (args) => { try { execFileSync(process.execPath, ['tools/ci/ration-actions.mjs', '--runs', fr, '--jour', J, ...args], { stdio: 'pipe' }); return 0; } catch (e) { return e.status; } };
+  ok(code([]) === 3 && code(['--jobs', fj]) === 0, '22. un run de 61 min rougit la ration, mais passe au vert quand --jobs montre qu\'il a tourné sur le Lenovo', code([]) + ' / ' + code(['--jobs', fj]));
 }
 console.log(`\n${fail ? '❌' : '✅'} ration-actions : ${pass}/${pass + fail}`); process.exit(fail ? 1 : 0);

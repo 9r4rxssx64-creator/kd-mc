@@ -569,6 +569,7 @@
   "tools/arbre/verify-album-tri-recherche.mjs",
   "tools/arbre/verify-album.mjs",
   "tools/arbre/verify-anniv-contact.mjs",
+  "tools/arbre/verify-arrivee-nommee.mjs",
   "tools/arbre/verify-atterrissage-lisible.mjs",
   "tools/arbre/verify-audit-lot1.mjs",
   "tools/arbre/verify-barre-basse.mjs",

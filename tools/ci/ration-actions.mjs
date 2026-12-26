@@ -42,7 +42,7 @@ export const ETIQUETTES_GRATUITES = [/^self-hosted$/i, /^kdmc-/i];
 export function idsGratuits(jobs) {
   const out = new Set();
   const gratuite = (l) => ETIQUETTES_GRATUITES.some((m) => m.test(String(l || '')));
-  const ajoute = (id, labels) => { if (id !== undefined && id !== null && [].concat(labels || []).some(gratuite)) out.add(String(id)); };
+  const ajoute = (id, labels) => { if (id !== undefined && id !== null && [labels ?? []].flat().some(gratuite)) out.add(String(id)); };
   if (Array.isArray(jobs)) for (const j of jobs) ajoute(j?.id ?? j?.run_id, j?.labels);
   else if (jobs && typeof jobs === 'object') {
     if (Array.isArray(jobs.jobs)) for (const j of jobs.jobs) ajoute(j?.run_id ?? j?.id, j?.labels);
@@ -56,13 +56,13 @@ const dur = (r) => { const a = Date.parse(r.run_started_at || r.created_at), b =
 /* runs : le tableau `workflow_runs` de l'API ; jour : 'AAAA-MM-JJ' (UTC) ;
    gratuits : ids des runs passés sur une machine à nous (voir `idsGratuits`) — ils ne sont PAS facturés ;
    → { minutes, reste, top, comptes, ignores, gratuits, minutesGratuites, verdict } */
-export function ration(runs, jour, max = RATION_MIN_PAR_JOUR, gratuits) {
+export function ration(runs, jour, max = RATION_MIN_PAR_JOUR, gratuits = []) {
   const liste = (Array.isArray(runs) ? runs : (runs && runs.workflow_runs) || []).filter((r) => r && String(r.run_started_at || r.created_at || '').startsWith(jour));
   /* 25.12.2026 — GitHub facture CHAQUE job à la minute ENTAMÉE, pas la somme des secondes de la journée.
      Avant, on additionnait les secondes puis on arrondissait UNE fois : 50 runs de 35 s étaient comptés 30 min
      alors que la facture en porte 50. Mesuré le 25.12 sur les vrais runs du coffre : 53 min annoncées contre
      ~70 facturées — on se croyait sous la ration alors qu'on l'avait dépassée. On arrondit donc run par run. */
-  const libres = gratuits instanceof Set ? gratuits : new Set([].concat(gratuits || []).map(String));
+  const libres = gratuits instanceof Set ? gratuits : new Set([gratuits ?? []].flat().map(String));
   let minutes = 0, ignores = 0, nGratuits = 0, minutesGratuites = 0; const parNom = {};
   for (const r of liste) {
     const s = dur(r);

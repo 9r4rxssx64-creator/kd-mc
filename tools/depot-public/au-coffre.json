@@ -636,6 +636,7 @@
   "tools/arbre/verify-parent-ajoute.mjs",
   "tools/arbre/verify-parents-relies.mjs",
   "tools/arbre/verify-passage-zone.mjs",
+  "tools/arbre/verify-pastille-persiste.mjs",
   "tools/arbre/verify-pastille-union.mjs",
   "tools/arbre/verify-pastilles-admin.mjs",
   "tools/arbre/verify-photo-ameliorer.mjs",

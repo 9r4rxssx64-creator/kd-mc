@@ -124,6 +124,7 @@
   "tests/arbre-liens-casses.test.mjs",
   "tests/arbre-liens-par-nom.test.mjs",
   "tests/arbre-lignes-non-ecrites.test.mjs",
+  "tests/arbre-lire-etag.test.mjs",
   "tests/arbre-ma-vue.test.mjs",
   "tests/arbre-maj-auto.test.mjs",
   "tests/arbre-message-kevin.test.mjs",

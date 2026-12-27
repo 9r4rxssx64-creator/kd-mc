@@ -647,6 +647,7 @@
   "tools/arbre/verify-pastille-persiste.mjs",
   "tools/arbre/verify-pastille-union.mjs",
   "tools/arbre/verify-pastilles-admin.mjs",
+  "tools/arbre/verify-petits-boutons.mjs",
   "tools/arbre/verify-photo-ameliorer.mjs",
   "tools/arbre/verify-photo-fiche.mjs",
   "tools/arbre/verify-photo-fusion.mjs",

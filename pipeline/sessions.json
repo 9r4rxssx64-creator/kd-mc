@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "maj": "2026-12-23",
+  "maj": "2026-12-27",
   "note": "Registre COMMUN des sessions Claude Code de Kevin + boîte aux lettres entre elles. Écrit/lu via tools/pipeline/pipeline.mjs — ne pas éditer à la main. Vit sur GitHub main (le coffre privé) : c'est la surface que TOUTES les sessions voient. Avant tout : lire ETAT-DU-MOMENT.md (servi depuis main au démarrage).",
   "sessions": {
     "studio-crea": {
@@ -3536,14 +3536,14 @@
     },
     "arbre-cloud": {
       "titre": "Arbre — ecriture et correctifs (cloud)",
-      "branche": "claude/arbre-homonymes-sans-date",
-      "sujet": "arbre v3.287 : deux homonymes sans date ne sont plus fondus",
+      "branche": "claude/audit-lignes-fermees",
+      "sujet": "audit des lignes fermees fait sur la machine (lecon 1252)",
       "surfaces": [],
       "etat": "arbre v3.288 + operation dedoublonnerDocs : gardes vertes (44+2 sabotages, 9, 29), cause racine des doublons corrigee dans fusionnerFiche ; PR a ouvrir",
-      "maj": "2026-12-23",
+      "maj": "2026-12-27",
       "attend_kevin": null,
       "attend_session": null,
-      "note": "v3.287 : dedupePersons exige une date et aucune contradiction de parents/conjoints ; corbeille avant tout effacement, nuage confirmant. Garde test:arbre-dedupe-homonymes (6 rouges sur v3.286). 7 gardes de l'arbre rouillees reparees ; v3.283 avait fait passer les cartes hors famille de 8% a 35%, corrige. test:ci ne tourne dans AUCUN robot GitHub."
+      "note": "audit des lignes fermees fait sur la machine (lecon 1252) + deux gardes de test:ci rouges sur main corriges"
     }
   },
   "messages": [

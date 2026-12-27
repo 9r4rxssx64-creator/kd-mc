@@ -34,7 +34,14 @@ const ROBOTS = { 'coffre-chaine-privee': 30, 'cmc-runtime-audit': 10, 'arbre-nua
 for (const [nom, besoin] of Object.entries(ROBOTS)) {
   let y = readFileSync(`.github/workflows/${nom}.yml`, 'utf8');
   if (SAB && nom === 'coffre-chaine-privee') y = y.replace(/\n\s*- name: Porte de ration[\s\S]*?porte-ration\.sh \d+\n/, '\n');
-  const porteAt = y.indexOf('bash tools/ci/porte-ration.sh ' + besoin);
+  /* 27.12.2026 : la reserve d'arbre-nuage arrive par une variable d'environnement (RESERVE), plus
+     interpolee dans la commande — sinon `test:workflows-shell` rougit (aucune entree du dispatch dans un
+     shell). On accepte donc les DEUX formes, et on exige, pour la forme par environnement, que l'expression
+     du mode soit bien celle-la : sans ce second controle on pourrait y mettre n'importe quel chiffre. */
+  const parEnv = typeof besoin === 'string' && y.includes('RESERVE: ' + besoin) && y.includes('porte-ration.sh "$RESERVE"');
+  const porteAt = parEnv
+    ? y.indexOf('bash tools/ci/porte-ration.sh "$RESERVE"')
+    : y.indexOf('bash tools/ci/porte-ration.sh ' + besoin);
   const install = y.search(/npm (install|ci)\b/);
   ok(porteAt > 0 && (install < 0 || porteAt < install), `5.${nom} : la porte (${typeof besoin === 'number' ? besoin + ' min' : 'réserve selon le mode'}) existe et passe avant l'installation des paquets`);
   if (nom === 'arbre-nuage') {

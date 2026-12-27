@@ -13,8 +13,10 @@ const { getAccessToken } = require('./sa-token.cjs');
   console.log('::add-mask::' + t);
   fs.appendFileSync(sortie, 'ARBRE_FB_TOKEN=' + t + '\n');
   console.log('✅ jeton du compte de service prêt (masqué, jamais affiché)');
-})().catch(() => {
-  // Message fixe : rien venu de l'extérieur n'est écrit dans le journal (le détail utile — clé lue ou non — est déjà affiché par sa-token.cjs).
-  console.error('❌ jeton du compte de service indisponible : vérifier les secrets FIREBASE_CLIENT_EMAIL / FIREBASE_PRIVATE_KEY');
+})().catch((e) => {
+  /* 27.12.2026 (leçon 1253) : rien venu de l'extérieur n'est écrit dans le journal — mais l'erreur est
+     CLASSÉE, et la phrase imprimée est la nôtre. L'ancien message fixe accusait les secrets alors que la
+     ligne d'avant disait « clé: OK » et que la vraie cause était le réseau de la machine. */
+  console.error(require('./cause-jeton.cjs').causeDuRefus(e).message);
   process.exit(1);
 });

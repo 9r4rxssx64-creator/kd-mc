@@ -67,8 +67,23 @@ for (const [fichier, variable] of PROPRES) {
     `${fichier} a son propre interrupteur « ${variable} » (sinon le poser détournerait les 254 robots d'un coup)`);
   dis(!!ligne && ligne.includes(`vars.${variable} || vars.KDMC_RUNNER`),
     `${fichier} : « ${variable} » est essayé AVANT le maître, qui reste le repli`);
-  dis(!!ligne && /\|\| 'ubuntu-[a-z0-9.-]+' \}\}/.test(ligne),
+  /* 27.12.2026 : la ligne peut maintenant porter une MACHINE DE SECOURS pour un seul run (voir plus
+     bas), donc le repli GitHub finit par « ) }} » au lieu de « }} ». Ce qui est exigé n'a pas changé :
+     sans aucune variable ni entrée, le robot reste sur une machine GitHub. */
+  dis(!!ligne && /\|\| 'ubuntu-[a-z0-9.-]+'\)? \}\}/.test(ligne),
     `${fichier} : sans aucune variable, le robot reste sur la machine GitHub (rien ne change)`);
+  /* MACHINE DE SECOURS POUR UN SEUL RUN (27.12.2026) — quatre écritures de l'arbre ont été perdues
+     d'affilée parce que la machine de Kevin n'atteignait plus Firebase (ETIMEDOUT puis ENETUNREACH
+     en IPv6) pendant que les lectures passaient, et une session cloud ne peut PAS changer les
+     variables du dépôt (`gh api actions/variables` = 403 par le proxy) : elle n'avait donc aucun
+     moyen de contourner. L'entrée `machine` en donne un, pour un run, sans toucher à l'interrupteur
+     — et elle garde le plafond de minutes SERRÉ, parce que c'est la ration payante qu'il protège. */
+  dis(/^\s{6}machine:$/m.test(s), `${fichier} a une entrée « machine » (machine de secours pour un seul run)`);
+  dis(!!ligne && /inputs\.machine != '' && inputs\.machine \|\| \(vars\./.test(ligne),
+    `${fichier} : l'entrée du run passe AVANT l'interrupteur, et l'interrupteur reste le repli`);
+  const tmo = (s.match(/^\s*timeout-minutes:.*$/m) || [''])[0];
+  dis(/inputs\.machine != '' && (1[0-9]|[1-9]) \|\|/.test(tmo),
+    `${fichier} : une machine de secours garde un plafond de minutes serré (la ration payante)`);
 }
 dis(macos === 3, `${macos} workflows macOS laissés tels quels (attendu 3 : TestFlight, ×10, à la main)`);
 

@@ -587,6 +587,7 @@
   "tools/arbre/verify-copier-photo.mjs",
   "tools/arbre/verify-corbeille.mjs",
   "tools/arbre/verify-dedoublonner-docs.mjs",
+  "tools/arbre/verify-defauts-affichage.mjs",
   "tools/arbre/verify-deplacement.mjs",
   "tools/arbre/verify-deux-ex.mjs",
   "tools/arbre/verify-diaporama-original.mjs",

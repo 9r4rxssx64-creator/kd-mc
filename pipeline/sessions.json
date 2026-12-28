@@ -3535,9 +3535,9 @@
       "attend_session": null
     },
     "arbre-cloud": {
-      "titre": "Arbre — ecriture et correctifs (cloud)",
-      "branche": "claude/noms-a-proteger-complet-179843046731308",
-      "sujet": "le garde de la perte est vert de nouveau (lecon 1256)",
+      "titre": "Arbre (cloud) — seul écrivain des données de l'arbre",
+      "branche": "claude/registre-branches-179845262126215",
+      "sujet": "registre : mes 9 branches du 28.12 inscrites à la carte, deux états de PR corrigés",
       "surfaces": [],
       "etat": "arbre v3.288 + operation dedoublonnerDocs : gardes vertes (44+2 sabotages, 9, 29), cause racine des doublons corrigee dans fusionnerFiche ; PR a ouvrir",
       "maj": "2026-12-28",

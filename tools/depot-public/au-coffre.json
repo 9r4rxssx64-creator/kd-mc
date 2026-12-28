@@ -386,6 +386,7 @@
   "tests/verify-janvier-pdf-independant.mjs",
   "tests/verify-javis-bee.mjs",
   "tests/verify-journal-domaine.mjs",
+  "tests/verify-lanceurs-hors-npm.mjs",
   "tests/verify-lessons-numeros.mjs",
   "tests/verify-lg-liste-firebase.mjs",
   "tests/verify-lien-personne.mjs",

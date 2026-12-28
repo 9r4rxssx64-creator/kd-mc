@@ -145,7 +145,7 @@ pay near-zero on re-runs (until you bump PROMPT_VERSION).
 ## See also
 
 - Plan: `~/.claude/plans/system-instruction-you-are-working-hashed-dewdrop.md`
-- ‹employé›: `## [0.32.6]` entry covers the whole release.
+- CHANGELOG: `## [0.32.6]` entry covers the whole release.
 - Cost discipline: `docs/eval-bench.md` for the recommended nightly cadence
   + trend-tracking workflow.
 - **Temporal axis follow-on (v0.35.3.1 + v0.35.7):** v0.35.3.1 added a

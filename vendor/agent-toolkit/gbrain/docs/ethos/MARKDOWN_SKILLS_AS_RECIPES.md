@@ -74,7 +74,7 @@ Here's how it works:
 
 4. **Someone else's agent pulls the recipe.** Reads the markdown. Says: "New recipe available: AI voice agent with caller screening. Want it?" User says yes. The agent reads the spec and builds it.
 
-No installation. No configuration wizard. No ‹employé›. The agent read a document and figured it out.
+No installation. No configuration wizard. No README. The agent read a document and figured it out.
 
 ## Why this works now
 
@@ -171,7 +171,7 @@ Three layers, same as the talk:
 
 **Deterministic foundation** on the bottom. Databases, APIs, CLIs. Same input, same output, every time. SQL queries, HTTP calls, file reads. The skills describe WHEN to call these; the harness executes them.
 
-Push intelligence UP into skills. Push execution ‹employé› into deterministic tooling. Distribute the skills. That's the whole system.
+Push intelligence UP into skills. Push execution DOWN into deterministic tooling. Distribute the skills. That's the whole system.
 
 ## What this means
 

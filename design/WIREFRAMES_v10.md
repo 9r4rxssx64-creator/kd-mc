@@ -55,7 +55,7 @@ La nav passe de 7-8 onglets à 5 onglets stables.
 │ 📥 Plannings Apex  │                                                   │
 │ 📊 Crossteam stats │   ┌───────────────────────────────────────────┐  │
 │                    │   │ ▼ Identités                  212/258 OK   │  │
-│                    │   │   Compléter · Reset compte · Export ‹employé›  │  │
+│                    │   │   Compléter · Reset compte · Export RGPD  │  │
 │                    │   └───────────────────────────────────────────┘  │
 │                    │                                                   │
 │                    │   Actions urgentes  (⚠ 2 conflits, 3 retard.)    │
@@ -81,7 +81,7 @@ La nav passe de 7-8 onglets à 5 onglets stables.
    - Journal sécurité admin
    - Journal modifications
    - Statistiques de connexion
-   - Vie privée & ‹employé›
+   - Vie privée & RGPD
    - PIN admin & sessions
 4. **⚙ Système & Configuration**
    - Toggles features (groupés visuellement)
@@ -167,7 +167,7 @@ Tap → page détail de la catégorie. Pas de scroll de 67 items.
 │   ─── Activité récente ────────────────────────────             │
 │   · 14:32  DUPONT J  signalé absence ce soir                   │
 │   · 13:50  Import PDF Mai 2026 — 23 modifs                      │
-│   · 12:15  ‹employé› C demande échange 22/05                       │
+│   · 12:15  MARTIN C demande échange 22/05                       │
 │                                          [Voir tout l'audit ›] │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -239,7 +239,7 @@ Trois sous-vues groupées dans un seul onglet avec tabs en haut :
 │ ┌─NOM─────┬─19─20─21─22─23─┐ │
 │ │ MOI ★   │ T  T  R  T  T  │ │  ← row sticky
 │ │ DUPONT  │ T  T  R  R  T  │ │
-│ │ ‹employé›  │ R  T  T  T  R  │ │
+│ │ MARTIN  │ R  T  T  T  R  │ │
 │ │ DUBOIS  │ T  T  T  R  T  │ │
 │ └─────────┴────────────────┘ │
 │  ↔ scroll horizontal inertiel │

@@ -25,7 +25,7 @@ Runtime endpoints:
 
 ```text
 GET  /local-runtime/status
-‹employé› /local-runtime/kimi/chat
+POST /local-runtime/kimi/chat
 ```
 
 Current protections:
@@ -50,8 +50,8 @@ Security expectations for changes:
 OAuth endpoints:
 
 ```text
-‹employé› /kimi-oauth/device
-‹employé› /kimi-oauth/token
+POST /kimi-oauth/device
+POST /kimi-oauth/token
 ```
 
 The OAuth path follows RFC 8628 through a Vite proxy to `auth.kimi.com`. The client id follows the public opencode integration and lives in the Vite middleware rather than the browser bundle.

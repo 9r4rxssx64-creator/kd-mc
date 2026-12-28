@@ -103,7 +103,7 @@ privacy-legal/
 ├── .claude-plugin/plugin.json
 ├── .mcp.json
 ├── CLAUDE.md
-├── ‹employé›.md
+├── README.md
 ├── skills/
 │   ├── cold-start-interview/
 │   ├── use-case-triage/

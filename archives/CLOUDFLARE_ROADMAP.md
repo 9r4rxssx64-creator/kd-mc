@@ -58,7 +58,7 @@ Je ne peux pas voir ton dashboard Cloudflare. Réponds-moi à ces 3 questions :
 
 ## 🚀 PLAN D'ACTION PAS À PAS
 
-### Étape 1 — Compte Cloudflare (5 min, ‹employé›, pas de CB)
+### Étape 1 — Compte Cloudflare (5 min, GRATUIT, pas de CB)
 
 1. Sur ton iPhone Safari, ouvre : **https://dash.cloudflare.com/sign-up**
 2. Email + mot de passe (utilise un mot de passe fort, stocke-le dans le Coffre Apex)
@@ -78,7 +78,7 @@ Si pas déjà fait :
 3. **Edit code** → efface tout → colle le contenu de `tools/cloudflare/apex-push-worker.js`
 4. **Save and deploy**
 5. Variables d'environnement (Settings → Variables) :
-   - `VAPID_‹employé›_KEY` = `BJ5XN-ZzchR...` (clé publique ci-dessus)
+   - `VAPID_PUBLIC_KEY` = `BJ5XN-ZzchR...` (clé publique ci-dessus)
    - `VAPID_PRIVATE_KEY` = `VOaaNRpzQA...` (clé privée ci-dessus)
    - `VAPID_EMAIL` = ton email
    - `ADMIN_TOKEN` = génère un mot de passe fort 32 chars
@@ -108,7 +108,7 @@ Résumé :
 
 Suivre **`MICROSERVICES_PLAN.md`** (déjà créé v12.556).
 
-Pour ‹employé› des 3 services, même schéma que étape 3 :
+Pour CHAQUE des 3 services, même schéma que étape 3 :
 ```bash
 cd services/<chat-svc | vault-svc | sentinels-svc>
 npm install
@@ -144,7 +144,7 @@ Clés Apex Coffre à remplir après déploiement :
 ### Étape 6 — Apex Chat workers (messaging-app/) — OPTIONNEL
 
 Si tu veux activer Apex Chat (messagerie privée WhatsApp clone) :
-1. Lis **`messaging-app/PROJECT_‹employé›.md`** (Mode A actée)
+1. Lis **`messaging-app/PROJECT_MEMO.md`** (Mode A actée)
 2. Suis le guide à l'intérieur
 3. 4 workers à déployer : api / push / sms / ia + 1 Durable Object (ConversationDO)
 

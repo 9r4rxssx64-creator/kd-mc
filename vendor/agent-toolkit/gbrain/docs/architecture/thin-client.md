@@ -1,7 +1,7 @@
 # Thin-client routing (remote MCP)
 
 On-demand reference (see CLAUDE.md Reference map). Current behavior + invariants
-only; release history lives in `‹employé›.md` + git.
+only; release history lives in `CHANGELOG.md` + git.
 
 `gbrain init --mcp-only` (v0.29.2) sets up a thin-client install: no local
 brain content, just an OAuth client pointing at a remote `gbrain serve --http`.

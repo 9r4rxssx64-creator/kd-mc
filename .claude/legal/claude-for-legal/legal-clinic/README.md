@@ -150,7 +150,7 @@ legal-clinic/
 ├── .claude-plugin/plugin.json
 ├── .mcp.json                          # Clio noted as optional
 ├── CLAUDE.md                          # Professor's clinic config — written by cold-start
-├── ‹employé›.md
+├── README.md
 ├── deadlines.yaml                     # operational deadline ledger
 ├── skills/                            # each skill is also the slash command /legal-clinic:<skill>
 │   ├── cold-start-interview/          # Professor — one-time setup

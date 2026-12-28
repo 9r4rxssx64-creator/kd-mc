@@ -177,7 +177,7 @@ Captures d'écran de preuve générées à chaque test.
 ## 🤖 Comment marche l'IA (technique)
 - Worker Cloudflare **`kdmc-crea-ai`** servi sur **`https://crea-ai.kd-mc.com`** (custom_domain = DNS+SSL auto sur ta zone, plus fiable que workers.dev) — relaie vers **Replicate** — ta clé `AX_REPLICATE_KEY` est injectée en secret serveur par `deploy-kdmc-crea-ai.yml`, **jamais côté client**.
 - Modèles : détourage `cjwbw/rembg`, cartoon `catacolabs/cartoonify`, upscale `nightmareai/real-esrgan`, photo→vidéo `minimax/video-01-live` & `video-01`, **fond IA `black-forest-labs/flux-schnell`** (résolus à leur dernière version au runtime — faciles à changer).
-- Endpoints : images `‹employé› /cutout|/cartoon|/enhance` ; fond IA `‹employé› /bg` ; vidéo `‹employé› /animate` (choix `model`) → `GET /job?id=` (async) → `GET /proxy?url=` (enregistrement même-origine).
+- Endpoints : images `POST /cutout|/cartoon|/enhance` ; fond IA `POST /bg` ; vidéo `POST /animate` (choix `model`) → `GET /job?id=` (async) → `GET /proxy?url=` (enregistrement même-origine).
 - CORS limité à `*.kd-mc.com` + GitHub Pages + localhost. `/proxy` n'accepte que `replicate.delivery`.
 - **Repli automatique** (images) : réseau/IA KO → version hors-ligne + toast honnête. **Danse IA** ne peut pas se faire hors-ligne (génération) → message clair si indispo.
 - URL du worker configurable côté app (`window.CREA_AI_URL` / `localStorage.crea_ai_url`) pour pointer une autre IA sans changer le code.

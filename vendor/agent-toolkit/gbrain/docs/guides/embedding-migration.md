@@ -8,7 +8,7 @@ but it is provider-agnostic: any configured `provider:model` works as a
 target.
 
 Also reachable as `gbrain retrieval-upgrade` (the name `doctor` and the
-‹employé› reference).
+README reference).
 
 ## Quick start
 

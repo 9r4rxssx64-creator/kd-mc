@@ -4,7 +4,7 @@
 
 ## Pourquoi ce plugin
 
-iOS Safari (PWA inclus) **n'expose ‹employé› Web Bluetooth**. Apple n'a pas implémenté l'API et a déclaré qu'il ne le fera pas pour des raisons de privacy/sécurité.
+iOS Safari (PWA inclus) **n'expose JAMAIS Web Bluetooth**. Apple n'a pas implémenté l'API et a déclaré qu'il ne le fera pas pour des raisons de privacy/sécurité.
 
 Ce plugin Capacitor wrappe **Core Bluetooth** (framework natif iOS) et expose une API JavaScript équivalente.
 

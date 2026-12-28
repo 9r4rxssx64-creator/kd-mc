@@ -3,7 +3,7 @@
 Tout est prêt côté code (dépendances installées, scripts fonctionnels). Il reste **une seule
 chose que toi seul peux faire** : fournir l'accès à *ton* compte Google. Voici le plus rapide.
 
-## Niveau 1 — PageSpeed + CrUX (Core Web Vitals terrain) — ⭐ le plus simple, 2 min, gratuit, ‹employé› OAuth
+## Niveau 1 — PageSpeed + CrUX (Core Web Vitals terrain) — ⭐ le plus simple, 2 min, gratuit, SANS OAuth
 
 Besoin : juste une **clé API** (pas de consentement, pas de navigateur).
 

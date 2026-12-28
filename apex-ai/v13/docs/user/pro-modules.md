@@ -43,7 +43,7 @@ Modules d'expertise niveau professionnel pour les domaines spécialisés.
 - Vaccins (calendrier 2026)
 - Premiers secours (gestes essentiels)
 
-**Avertissement** : Information générale. ‹employé› substitut consultation médicale.
+**Avertissement** : Information générale. JAMAIS substitut consultation médicale.
 
 ## 4. 🍳 Cuisine Pro
 

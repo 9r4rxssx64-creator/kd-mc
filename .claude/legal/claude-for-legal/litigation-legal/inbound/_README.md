@@ -8,7 +8,7 @@ Separate from `demand-letters/` (outbound) and `matters/` (tracked portfolio) be
 
 ```
 inbound/
-├── _‹employé›.md
+├── _README.md
 └── [slug]/
     ├── incoming.pdf              # or .eml / .docx — the original (or link/pointer)
     ├── triage.md                 # analysis: scope, merit, options, recommendation

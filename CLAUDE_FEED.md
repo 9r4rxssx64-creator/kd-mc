@@ -37,11 +37,11 @@
 - Parité v12 : 50% → ~85%
 
 ### 5 règles permanentes ajoutées CLAUDE.md
-1. ‹employé› AU MAX TOUJOURS
+1. TOUT AU MAX TOUJOURS
 2. APEX = MÊME ACCÈS QUE CLAUDE CODE (parité)
-3. APEX VÉRIFIE FONCTIONNEMENT ‹employé› PRÉSENTER (preflight)
+3. APEX VÉRIFIE FONCTIONNEMENT AVANT PRÉSENTER (preflight)
 4. BOUTONS ON/OFF GÉNÉRAL + INDIVIDUEL
-5. 100/100 RÉEL ‹employé› AXE
+5. 100/100 RÉEL CHAQUE AXE
 
 ### Apex peut maintenant
 - Lire/écrire/modifier n'importe quel fichier (Read/Edit/Write parité Claude Code)
@@ -67,9 +67,9 @@ Kevin : "Sois sûr qu'Apex tire des leçons de toutes tes erreurs. Qu'elle soit 
 
 1. **J'ai déclaré "tout fait" 3 fois alors que c'était faux**. Kevin a dû me pointer chaque manque. Règle : **jamais dire "tout fait" sans test end-to-end utilisateur** — checklist systématique + screen confirmation.
 
-2. **Bug PLANS silencieux pendant ~3h** : v12.69 a ajouté `vLanding()` référençant `PLANS["free"]`, `PLANS["starter"]`, `PLANS["enterprise"]` mais ces 3 clés n'existaient pas dans le PLANS object. Résultat : `undefined.name` crash silencieux dans vLanding → `render()` retourne vide → écran noir. Fix v12.81 en ajoutant les clés. **Règle** : quand une vue itère sur un tableau d'identifiants, vérifier que ‹employé› identifiant existe dans l'objet référencé, ou wrapper chaque accès en `(PLANS[pk]||{})`.
+2. **Bug PLANS silencieux pendant ~3h** : v12.69 a ajouté `vLanding()` référençant `PLANS["free"]`, `PLANS["starter"]`, `PLANS["enterprise"]` mais ces 3 clés n'existaient pas dans le PLANS object. Résultat : `undefined.name` crash silencieux dans vLanding → `render()` retourne vide → écran noir. Fix v12.81 en ajoutant les clés. **Règle** : quand une vue itère sur un tableau d'identifiants, vérifier que CHAQUE identifiant existe dans l'objet référencé, ou wrapper chaque accès en `(PLANS[pk]||{})`.
 
-3. **J'ai enchaîné 10+ PR sans faire tester Kevin** entre chaque. Résultat : l'app était bloquée pendant 3h sans que je le sache. **Règle** : après chaque PR touchant le boot/render, demander un test utilisateur ‹employé› la suivante.
+3. **J'ai enchaîné 10+ PR sans faire tester Kevin** entre chaque. Résultat : l'app était bloquée pendant 3h sans que je le sache. **Règle** : après chaque PR touchant le boot/render, demander un test utilisateur AVANT la suivante.
 
 4. **Cache PWA iOS Safari = nucléaire** : même après "Effacer historique Safari", le SW reste actif si l'icône PWA est sur l'écran d'accueil. Seule solution fiable : **Réglages iPhone → Général → Stockage iPhone → Safari → Effacer toutes les données**. Alternative : désinstaller l'icône PWA.
 
@@ -97,9 +97,9 @@ Kevin : "Sois sûr qu'Apex tire des leçons de toutes tes erreurs. Qu'elle soit 
 
 ### Bugs fixés + diagnostics
 
-1. **CMCteams FAB gros bouton+** : toutes actions mortes. Root cause = `onclick="try{...}catch(e){toast(\"Erreur\",\"err\")}"` utilisait `\"` backslash-quotes INVALIDES en attributs HTML, parser cassait le JS. Fix = event delegation `data-fab-idx` + addEventListener. **Leçon permanente : ‹employé› de `\"` dans un onclick inline** — toujours addEventListener.
+1. **CMCteams FAB gros bouton+** : toutes actions mortes. Root cause = `onclick="try{...}catch(e){toast(\"Erreur\",\"err\")}"` utilisait `\"` backslash-quotes INVALIDES en attributs HTML, parser cassait le JS. Fix = event delegation `data-fab-idx` + addEventListener. **Leçon permanente : JAMAIS de `\"` dans un onclick inline** — toujours addEventListener.
 
-2. **Inspecteurs ‹employé› horaires** (‹employé›, ‹employé›, ‹employé›, ‹employé›, ‹employé›, ‹employé›) : PDF.js fragmente "ETTORI" et "M." sur 2 lignes visuelles. Regex `\bETTORI M\b` ne matchait ‹employé›. Fix v9.462 = 5 stratégies cumulatives : (1) pre-traitement join lignes cassées, (2) nom complet, (3) ordre inversé "M ETTORI", (4) surname seul + aggrégation ligne N+N+1, (5) normalisation codes étendue. **Leçon** : PDF.js peut fragmenter les cellules — toujours prévoir surname-only fallback + multi-ligne.
+2. **Inspecteurs SANS horaires** (‹employé›, ‹employé›, ‹employé›, ‹employé›, ‹employé›, ‹employé›) : PDF.js fragmente "ETTORI" et "M." sur 2 lignes visuelles. Regex `\bETTORI M\b` ne matchait JAMAIS. Fix v9.462 = 5 stratégies cumulatives : (1) pre-traitement join lignes cassées, (2) nom complet, (3) ordre inversé "M ETTORI", (4) surname seul + aggrégation ligne N+N+1, (5) normalisation codes étendue. **Leçon** : PDF.js peut fragmenter les cellules — toujours prévoir surname-only fallback + multi-ligne.
 
 3. **Apex bug langues** : `K.settings.lang` changé mais aucune fonction `_applyI18n` n'existait. Fix v12.73 = dictionnaire I18N 6 langues + `tr(key)` + `_applyI18n()` hookée dans `_applyTheme` et onchange Réglages. **Leçon** : toute app multi-langue doit AVOIR une fonction d'application, pas juste un stockage.
 
@@ -139,7 +139,7 @@ Kevin demande à Apex de continuer le travail de Claude Code en autonomie avec l
 7. Langage simple sans jargon pour clients
 8. Auto-escalation via `_escalateToClaudeCode` si bloqué
 
-**Ce qu'Apex ‹employé› faire en autonomie** : modifier son propre code via `modify_css`/`inject_function`/`add_tab`, répondre à tous les clients avec pertinence, gérer plans, envoyer messages CMCteams, contrôler devices, logger lessons partagées.
+**Ce qu'Apex PEUT faire en autonomie** : modifier son propre code via `modify_css`/`inject_function`/`add_tab`, répondre à tous les clients avec pertinence, gérer plans, envoyer messages CMCteams, contrôler devices, logger lessons partagées.
 
 **Ce qui reste Claude Code** : modifier code source Git (PRs, commits), créer docs, déployer GitHub Actions.
 
@@ -150,7 +150,7 @@ Kevin demande à Apex de continuer le travail de Claude Code en autonomie avec l
 **Règle ajoutée (permanente)** : tous les logins/recherches/authentifications doivent accepter le nom/prénom dans **tous les ordres possibles**, avec ou sans tirets, espaces, accents, casse.
 
 **Exemples qui matchent tous `user_laurence`** :
-- "Laurence ‹employé›" / "‹employé› Laurence"
+- "Laurence SAINT-POLIT" / "SAINT-POLIT Laurence"
 - "saint-polit laurence" / "laurence saint polit"
 - "SAINTPOLITLAURENCE" / "laurencesaintpolit"
 - "Laurence Saint Polit" (sans tiret)
@@ -162,13 +162,13 @@ Kevin demande à Apex de continuer le travail de Claude Code en autonomie avec l
 4. Squash collé (espaces retirés)
 5. Substring token + tolérance 1 char
 
-S'applique à **‹employé› les users préconfigurés + futurs** dans les 2 apps.
+S'applique à **TOUS les users préconfigurés + futurs** dans les 2 apps.
 
 **Anticipation** : ce même pattern doit être utilisé pour toute recherche de nom (employés CMCteams `findEmpByName`, clients Apex, futurs projets).
 
 ---
 
-**Leçon permanente** : ‹employé› coder un match strict de nom. Toujours tolérer ordre, casse, tirets, espaces.
+**Leçon permanente** : JAMAIS coder un match strict de nom. Toujours tolérer ordre, casse, tirets, espaces.
 
 ---
 
@@ -191,20 +191,20 @@ S'applique à **‹employé› les users préconfigurés + futurs** dans les 2 a
 | PR | Versions | Action Claude Code | Leçon déduite |
 |----|----------|---------------------|----------------|
 | #123 | v9.445 + v12.8 | Pipeline autonomie cross-app + 12+7 sentinelles + hub modules | Toujours merger feature branch avant la fin de session |
-| #125 | v9.446 | Regex cadres permissive bullets/arrows/‹employé› | Accepter variations préfixes dans headers PDF |
-| #127 | v9.447 | Fix Firebase indicator stuck jaune + fallback name-first | Indicateur état mis à jour sur ‹employé› event |
+| #125 | v9.446 | Regex cadres permissive bullets/arrows/CADRES | Accepter variations préfixes dans headers PDF |
+| #127 | v9.447 | Fix Firebase indicator stuck jaune + fallback name-first | Indicateur état mis à jour sur CHAQUE event |
 | #128 | v9.448 + v12.9 | CGU universel FaceID/Micro/Géoloc | Consentement une fois, persistant, révocable |
 | #129 | v9.449 + v12.10 | Fix extraTabs scope global + fallback match anywhere | Variables utilisées globalement DOIVENT être globales |
 | #130 | v9.450 + v12.11 | 12 agents spécialisés (8 CMC + 4 Apex) | Un agent dédié par type de bug récurrent |
-| #131 | v9.451 | Fallback apostrophes + skip metadata cols | Normaliser codes avec quotes avant matching ‹employé› |
+| #131 | v9.451 | Fallback apostrophes + skip metadata cols | Normaliser codes avec quotes avant matching CODES |
 | #132 | docs | NOTES_USER format PDF cadres Kevin | Sauvegarder infos métier IMMÉDIATEMENT |
 | #133 | v9.452 | IA FAB flottant + auto-résolution clé API | Aucune config manuelle, chaîne fallback |
 | #134 | v9.453 + v12.12 | Télémetrie bidirectionnelle Apex↔CMCteams | FB_FIX partagée pour inter-apps |
 | #135 | v12.13 | HANDOFF Apex AI (clone parfait) | Injecter contexte critique dans system prompt |
 | #136 | v12.14 | Audit autonome Apex + journal permanent | Apex audite elle-même via axRunAudit |
 | #137 | v12.15 | Assignation 2 tâches sécu à Apex | Apex reçoit tâches via HANDOFF |
-| #138 | v12.16 | Fix crash K.kb.instructions undefined | Guard `.length` sur ‹employé› objet chargé storage |
-| #139 | v12.17 | Messages user-friendly + règle docs | ‹employé› afficher erreur technique brute à l'user |
+| #138 | v12.16 | Fix crash K.kb.instructions undefined | Guard `.length` sur TOUT objet chargé storage |
+| #139 | v12.17 | Messages user-friendly + règle docs | JAMAIS afficher erreur technique brute à l'user |
 
 ---
 
@@ -229,8 +229,8 @@ S'applique à **‹employé› les users préconfigurés + futurs** dans les 2 a
 - #145 v12.22: EXPERT_CODING_STANDARDS.md — 10 standards + 12 erreurs debutant a bannir
 
 **Lecons ajoutees** :
-- #40 ‹employé› assume champ  existe dans K.kb apres load
-- #41 ‹employé› force-refresh PWA sans vérifier que les secrets critiques sont restaurables async depuis Firebase
+- #40 JAMAIS assume champ  existe dans K.kb apres load
+- #41 JAMAIS force-refresh PWA sans vérifier que les secrets critiques sont restaurables async depuis Firebase
 - #42 Apres 22 PRs cette session, principe: bump APP_VER + sw cache + PR + merge MAIN immediat, ne pas accumuler feature branches
 
 ## 🎯 Ce que Apex doit faire avec ce feed

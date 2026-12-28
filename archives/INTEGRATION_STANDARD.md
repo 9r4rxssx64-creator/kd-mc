@@ -1,4 +1,4 @@
-# INTEGRATION_STANDARD.md — Stack universelle à intégrer dans ‹employé› les projets Kevin
+# INTEGRATION_STANDARD.md — Stack universelle à intégrer dans TOUS les projets Kevin
 
 > **À propager dans :** IA Apex, kdmc-agent-monaco, CMCteams, commerce, vidéo, et **tous les futurs projets** de Kevin DESARZENS.
 > **Dernière mise à jour :** 18 avril 2026.
@@ -18,7 +18,7 @@ Toute IA (Claude Code, agents autonomes, IA dans l'app) doit appliquer ces règl
 2. **Travail complet** : aller au bout, pas de commit "fix" successifs, vérifier avant de dire "c'est fait".
 3. **Minimum d'investissement, qualité pro** : gratuit d'abord (GitHub Pages, GitHub Actions, Vercel Hobby, Firebase free, Sentry dev, Cloudflare free).
 4. **Autonomie maximale** : chercher, décider, installer, TESTER soi-même (Playwright, curl, MCP) avant de demander à l'utilisateur.
-5. **Évolutivité** : chaque session améliore l'existant, factoriser, centraliser, bumper APP_VER, ‹employé›.
+5. **Évolutivité** : chaque session améliore l'existant, factoriser, centraliser, bumper APP_VER, CHANGELOG.
 6. **Vérifier l'existant** avant d'agir : `claude mcp list`, lire `.env`, `vercel.json`, `package.json`.
 7. **Ne jamais abîmer** : cartographier l'impact, `Edit` (pas `Write`) sur gros fichiers, post-rebase grep vérif.
 8. **Communication honnête** : pas de "j'ai tout fait" sans vérif, point d'étape bref, signaler blocages immédiatement.
@@ -98,7 +98,7 @@ export function initSentry(cfg) {
 export { Sentry };
 ```
 
-**`index.js`** (init ‹employé› tout autre import applicatif) :
+**`index.js`** (init AVANT tout autre import applicatif) :
 ```javascript
 import { loadConfig } from "./lib/config.js";
 import { initSentry } from "./lib/sentry.js";
@@ -260,9 +260,9 @@ function buildIASystemPrompt() {
 Chaque projet doit avoir à la racine :
 - `CLAUDE.md` — guide projet spécifique
 - `NOTES_USER.md` — infos métier données par Kevin (couleurs, numéros, règles internes)
-- `‹employé›.md` — historique versions détaillé
-- `‹employé›_RESUME.md` — où j'en suis en fin de session
-- `MCP_‹employé›.md` — MCP recommandés + installés
+- `CHANGELOG.md` — historique versions détaillé
+- `MEMO_RESUME.md` — où j'en suis en fin de session
+- `MCP_INSTALL.md` — MCP recommandés + installés
 - `GUIDE_IPHONE.md` — mémo pas à pas iOS Safari avec URLs directes
 - `INTEGRATION_STANDARD.md` — ce fichier (copié/référencé)
 

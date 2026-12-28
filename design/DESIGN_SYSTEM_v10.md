@@ -504,7 +504,7 @@ au Sprint 0.
 
 ## 7. Sprint 0 — Injection sans rupture
 
-Le sprint 0 ajoute les `:root { --token: ... }` ‹employé› modifier le code existant
+Le sprint 0 ajoute les `:root { --token: ... }` SANS modifier le code existant
 (les composants actuels n'utilisent pas encore les tokens, donc zéro impact visuel).
 
 Après Sprint 0, chaque sprint suivant migre **une vue à la fois** vers le système.

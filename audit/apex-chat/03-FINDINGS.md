@@ -17,10 +17,10 @@
 > Ce qui suit est conservé **tel quel** comme trace de la faille d'origine — c'est ce
 > qui permet de vérifier que le correctif ferme bien *ce* trou-là, et pas un autre.
 
-### Preuve (sortie réelle, 2026-09-05, ‹employé› correctif)
+### Preuve (sortie réelle, 2026-09-05, AVANT correctif)
 
 ```
-‹employé› /api/auth/verify-otp  { phone:"‹tél. admin›", pseudo:"pirate", otp:"000000" }
+POST /api/auth/verify-otp  { phone:"‹tél. admin›", pseudo:"pirate", otp:"000000" }
 env : ALLOW_TEST_OTP='false'  (le backdoor universel est bien fermé)
 
 HTTP 200
@@ -104,7 +104,7 @@ serveur** uniquement (`user.is_admin` du Worker + JWT).
 
 ```js
 if (kevinSecret && phoneNorm === kevinSecret) {
-// v1.1.283 — FERMETURE ‹employé› ADMIN (audit 05/09, faille P0).
+// v1.1.283 — FERMETURE PORTE ADMIN (audit 05/09, faille P0).
 if (env.ADMIN_BYPASS_REQUIRE_MFA === 'true') {
   const provided = (request.headers.get('X-Apex-Admin-Token') || '').trim();
   const expected = (env.APEX_CHAT_ADMIN_TOKEN || '').trim();
@@ -139,9 +139,9 @@ jeton absent/faux → **401 `admin_mfa_required`**. Second garde : `no-admin-pho
 échoue si le numéro revient dans `index.html`.
 
 **🔴 Limite honnête — ce qui n'a PAS pu être vérifié** : je n'ai pas pu rejouer la requête
-contre le **Worker réellement déployé**. Le ‹employé› vers
+contre le **Worker réellement déployé**. Le POST vers
 `apex-chat-api.9r4rxssx64.workers.dev/api/auth/verify-otp` est refusé par la politique de sortie
-réseau de cette session (`‹employé› tunnel failed, response 403` — refus d'egress, pas du service ;
+réseau de cette session (`CONNECT tunnel failed, response 403` — refus d'egress, pas du service ;
 règle du proxy : on le signale, on ne le contourne pas). Tout ce qui précède prouve donc que
 **le code source et la configuration versionnée** ferment la porte, pas que le déploiement en
 production porte bien cette version. Ce dernier maillon se ferme par la CI, réseau ouvert :
@@ -154,7 +154,7 @@ Actions → `apex-chat-e2e.yml`, qui rejoue le parcours contre le vrai worker.
 - **Axe** : Sécurité · **Fichier** : `messaging-app/index.html:7430`
 - **Statut** : ✅ VÉRIFIÉ — corrigé v1.1.285, garde de non-régression câblée (`tests/unit/no-client-side-admin-by-name.test.js`), 1086/1086 tests verts.
 
-> **Correctif appliqué (v1.1.285)** : l'admin est décidé ‹employé› côté serveur
+> **Correctif appliqué (v1.1.285)** : l'admin est décidé UNIQUEMENT côté serveur
 > (`user.is_admin` renvoyé par le Worker + JWT). Les 3 vecteurs client par le nom
 > sont supprimés : (1) repli hors-ligne = simple utilisateur (`is_admin:false`,
 > plus de `kdmc_admin`) ; (2) plus de `K.user.is_admin=true` dérivé du nom dans
@@ -196,7 +196,7 @@ jeton en query string se retrouve dans les journaux serveur, les proxys et les r
 ### ✅ Correctif appliqué — v1.1.286 (2026-09-06)
 
 **Serveur** (`workers/api-worker.js`)
-- Nouvelle route `‹employé› /api/auth/ws-ticket` : échange le jeton de session (en-tête `Authorization`,
+- Nouvelle route `POST /api/auth/ws-ticket` : échange le jeton de session (en-tête `Authorization`,
   qui ne voyage jamais dans une URL) contre un **ticket** signé `{typ:'wstkt', jti, exp: +60 s}`.
 - `getAuthUser` accepte `?ticket=` et **consomme le `jti`** dans `ws_tickets` (`INSERT OR IGNORE`
   sur une clé primaire → la consommation est **atomique**, un rejeu insère 0 ligne et est refusé).
@@ -244,7 +244,7 @@ casser l'affichage des photos. À traiter comme une étape vérifiée à part.
 La protection d'un ticket média n'est pas l'usage unique (impossible ici) mais sa **portée** :
 
 **Serveur** (`workers/api-worker.js`)
-- `‹employé› /api/auth/media-ticket` → ticket `{typ:'mtkt', exp: +5 min}`, **réutilisable**.
+- `POST /api/auth/media-ticket` → ticket `{typ:'mtkt', exp: +5 min}`, **réutilisable**.
 - `getAuthUser(request, env, { allowMediaTicket: true })` : le paramètre n'est passé que par
   `handleMediaGet`. Un ticket média posé sur **n'importe quelle autre route** n'est même pas lu →
   il ne sert **qu'**à afficher un fichier.
@@ -324,7 +324,7 @@ Ce correctif ferme l'abus **par navigateur de visiteur**, pas l'abus direct.
 ## [P2] Les deux voies **iPhone** des tests navigateur sont rouges à chaque exécution depuis le 6 septembre — et personne ne le voyait
 
 - **Axe** : Fiabilité / fausse assurance (le test qui compte le plus pour Kevin est celui qui échoue)
-- **Fichier:ligne** : `messaging-app/workers/lib/cors.js:40` (`‹employé›_DEV = /^http:\/\/…/`) · symptôme dans `messaging-app/tests/e2e/smoke.spec.js:78`
+- **Fichier:ligne** : `messaging-app/workers/lib/cors.js:40` (`LOCAL_DEV = /^http:\/\/…/`) · symptôme dans `messaging-app/tests/e2e/smoke.spec.js:78`
 - **Statut** : ✅ **VÉRIFIÉ** (2026-09-10, mesuré sur 60 runs réels) · ✅ **CORRIGÉ** (même jour)
 
 > ⚠️ **Correction de ma propre erreur.** La première version de ce finding disait :
@@ -379,7 +379,7 @@ celle du déploiement de v1.1.287.
 
 ### Correctif (appliqué)
 
-`‹employé›_DEV = /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/` — `https?` au lieu de
+`LOCAL_DEV = /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/` — `https?` au lieu de
 `http`. Même machine, même confiance : autoriser `https://localhost` n'ouvre **rien** de plus
 que `http://localhost` déjà autorisé. Le déploiement du worker est automatique (push sur
 `claude/**` touchant `workers/**`).
@@ -414,7 +414,7 @@ est public ; n'importe qui peut lire le numéro de portable de Kevin, et un mois
 automatique le récupérera. Le risque est du démarchage et de l'hameçonnage par SMS, pas une
 intrusion dans l'app.
 
-**Traité le 10/09** : le numéro a été retiré de `messaging-app/‹employé›_KEVIN_RESTE_A_FAIRE.md`
+**Traité le 10/09** : le numéro a été retiré de `messaging-app/MEMO_KEVIN_RESTE_A_FAIRE.md`
 (le seul document en prose qui le portait — la ligne décrivait en plus un comportement
 supprimé depuis, elle a été corrigée en même temps). ✅ Vérifié : **plus aucun `.md`** du
 dépôt ne contient le numéro.
@@ -460,14 +460,14 @@ dépôt ne contient le numéro.
 
 | Document | Ce qu'il affirme | Réalité mesurée |
 |---|---|---|
-| `messaging-app/‹employé›.md:4` | « Chiffrement militaire post-quantum (PQXDH) — Serveur aveugle » | `lib/crypto-core.js` : **ECDH P-256 + HKDF-SHA256 + AES-GCM-256 + PBKDF2 100k**. Solide, mais **rien de post-quantique** : zéro Kyber, zéro ML-KEM dans tout le dépôt. Seul `0001_init.sql:30` porte un commentaire « Kyber-768 » sur une colonne remplie de `'PENDING_PQXDH'` |
-| `messaging-app/‹employé›.md` | « Serveur aveugle » | Faux en mode A : `kdmc_admin` est membre invisible de chaque conversation |
-| `messaging-app/‹employé›.md` | « Phase 1 (Foundation) en cours », fichiers « à créer » | Tout existe : **16 293** lignes de front, **6 946** lignes de workers, **834** lignes de DO (mesuré 10/09) |
-| `‹employé›_KEVIN_RESTE_A_FAIRE.md` | Daté v1.1.3, demande de fermer le backdoor `000000` | Fermé depuis v1.1.174. Le document a **285 versions de retard** — et il **contient encore le numéro admin en clair** (fichier de travail, non servi, mais à nettoyer) |
+| `messaging-app/README.md:4` | « Chiffrement militaire post-quantum (PQXDH) — Serveur aveugle » | `lib/crypto-core.js` : **ECDH P-256 + HKDF-SHA256 + AES-GCM-256 + PBKDF2 100k**. Solide, mais **rien de post-quantique** : zéro Kyber, zéro ML-KEM dans tout le dépôt. Seul `0001_init.sql:30` porte un commentaire « Kyber-768 » sur une colonne remplie de `'PENDING_PQXDH'` |
+| `messaging-app/README.md` | « Serveur aveugle » | Faux en mode A : `kdmc_admin` est membre invisible de chaque conversation |
+| `messaging-app/README.md` | « Phase 1 (Foundation) en cours », fichiers « à créer » | Tout existe : **16 293** lignes de front, **6 946** lignes de workers, **834** lignes de DO (mesuré 10/09) |
+| `MEMO_KEVIN_RESTE_A_FAIRE.md` | Daté v1.1.3, demande de fermer le backdoor `000000` | Fermé depuis v1.1.174. Le document a **285 versions de retard** — et il **contient encore le numéro admin en clair** (fichier de travail, non servi, mais à nettoyer) |
 | ~~`messaging-app/package.json:3`~~ | ~~`"version": "1.1.262"`~~ | ✅ **CORRIGÉ** : `package.json` = `1.1.288` = `index.html` (`__APEX_CHAT_VERSION__`, l. 461) |
 
 L'app livrée dit la vérité ; ce sont les documents internes qui sont périmés. C'est l'inverse
-du danger habituel, mais ça reste un risque : quelqu'un qui lit le ‹employé› croit vendre du
+du danger habituel, mais ça reste un risque : quelqu'un qui lit le README croit vendre du
 post-quantique.
 
 ---
@@ -478,7 +478,7 @@ Trois passes obligatoires de la règle « fais ton audit » n'ont pas pu tourner
 
 | Passe | Bloquant | Comment la lancer |
 |---|---|---|
-| **‹employé› réelle** (vraies pages, vrai navigateur) | Le proxy de cette session n'autorise pas `kd-mc.com`. `gh` n'est pas installé, aucun outil GitHub Actions n'est exposé ici → je ne peux pas déclencher le workflow moi-même | Actions → `audit-live.yml` et `apex-chat-e2e.yml` |
+| **LIVE réelle** (vraies pages, vrai navigateur) | Le proxy de cette session n'autorise pas `kd-mc.com`. `gh` n'est pas installé, aucun outil GitHub Actions n'est exposé ici → je ne peux pas déclencher le workflow moi-même | Actions → `audit-live.yml` et `apex-chat-e2e.yml` |
 | **Second avis indépendant (non-Claude)** | Idem | Actions → `ai-review-independent.yml` |
 | **Scan sécu outillé** (gitleaks, Semgrep, OSV, Trivy, zizmor) | Idem | Actions → `security-suite.yml` et `strix-scan.yml` |
 
@@ -659,7 +659,7 @@ avec findings ») : 2 MEDIUM, les deux confirmées dans le code et corrigées.**
 
 - **Axe** : sécurité (routeur `services/kdmc-router/worker.js`, hors app mais sur le chemin
   de toutes les apps du domaine). Strix vuln-0001, CWE-287, CVSS 6,5.
-- **Preuve (Strix, sur le vrai domaine)** : `‹employé› /__sso/issue {"uid":"x","name":"y"}` sans
+- **Preuve (Strix, sur le vrai domaine)** : `POST /__sso/issue {"uid":"x","name":"y"}` sans
   aucune preuve → `ok:true` + cookie `kdmc_sso` sur `.kd-mc.com` ; `GET /__sso/whoami` le
   reconnaît (`verified:false, admin:false`). Aussi accepté avec `Origin: https://evil.example`
   et `Content-Type: text/plain` (requête « simple » : un site tiers pose le cookie dans le
@@ -667,7 +667,7 @@ avec findings ») : 2 MEDIUM, les deux confirmées dans le code et corrigées.**
 - **Ce qui est voulu** (pas une faille) : l'émission auto-déclarée existe pour la règle
   « reconnu auto pour tous » ; `admin` exige `verified` (Face ID), c'est vérifié par `whoami`.
 - **Ce qui était une faille, trouvé en lisant les consommateurs de cette session** :
-  `GET /__sso/me/history` et `‹employé› /__sso/me/revoke` ne demandaient qu'une **session**, pas une
+  `GET /__sso/me/history` et `POST /__sso/me/revoke` ne demandaient qu'une **session**, pas une
   session **vérifiée**. Avec un token forgé sur `uid=kdmc_admin`, un inconnu lisait la fiche
   canonique de Kevin (appareils, apps, historique de connexions) et posait `revoked_at` sur
   cette fiche → **toutes** les sessions de Kevin tombaient, Face ID comprises (déconnexion
@@ -697,7 +697,7 @@ avec findings ») : 2 MEDIUM, les deux confirmées dans le code et corrigées.**
 
 - **Axe** : sécurité (client `messaging-app/index.html`). Strix vuln-0002, CWE-352, CVSS 4,3.
 - **Preuve** : au boot, `?grant_premium=<uid>&plan=<plan>` est lu et, dès que `K.user.is_admin`,
-  `K._adminGrantPremium(guid, gplan)` part **sans confirmation** (`‹employé› /api/admin/grant-premium`
+  `K._adminGrantPremium(guid, gplan)` part **sans confirmation** (`POST /api/admin/grant-premium`
   intercepté avec les valeurs de l'URL). Même chemin via le message `grant-premium` du service
   worker. Le serveur exige le jeton admin : seul Kevin peut le déclencher, mais **à son insu**.
 - **Correctif** : `K._confirmGrantPremium(uid, plan)` — une fenêtre qui **nomme** l'utilisateur
@@ -778,7 +778,7 @@ reste manuel.
 ### [P1] Interrupteurs admin décoratifs : `e2e_strict` lu nulle part, `kevin_invisible` ≠ la clé réellement lue — ✅ CORRIGÉ
 `e2e_strict` est maintenant **appliqué** par le DO (message non `E2E…:` refusé quand ON ; OFF par défaut, zéro
 régression) ; `kevin_invisible` lit/écrit `KEVIN_INVISIBLE_ADMIN`. **Mesuré en prod (D1)** : `KEVIN_INVISIBLE_ADMIN='false'`,
-`ADMIN_MODE='B'` — Kevin **n'est pas** membre invisible des conversations aujourd'hui, contrairement au ‹employé›.
+`ADMIN_MODE='B'` — Kevin **n'est pas** membre invisible des conversations aujourd'hui, contrairement au README.
 
 ### [P1] Échecs de migration D1 invisibles (`| tail || warning` sans pipefail) — ✅ CORRIGÉ
 Le déploiement échoue désormais sur toute erreur autre que « colonne/table déjà là » ; + étape de vérification live
@@ -799,7 +799,7 @@ Mesuré : 337 connexions en 5 min, 194 toasts empilés, le bouton Retour absorb�
 ### [P1 UX] Nom du contact réduit à 14 px à 375 (6 boutons) ; retour iOS quittait l'app ; 📞 de Contacts mort ; heure des bulles 1,86:1 — ✅ CORRIGÉS
 Recherche et vidéo dans le menu ⋯ sur écran étroit (nom ≥ 96 px) ; `pushState`/`popstate` (modale puis liste) ;
 `_callContact` au lieu de `_startCall` (id de contact ≠ id de conversation) ; `.msg.me .msg-time` lisible, 0.72em.
-P2 : ✕ des modales (`.modal{position:relative}`), pastille ‹employé› sous les modales, « écrit… » regroupé, quota
+P2 : ✕ des modales (`.modal{position:relative}`), pastille KDMC sous les modales, « écrit… » regroupé, quota
 localStorage tronqué au lieu d'effacé, fenêtre push avec délai maximal 3 s.
 
 ### [P2] Sécurité worker — ✅ CORRIGÉS
@@ -838,7 +838,7 @@ TextBelt (clé publique partagée, 1 SMS/jour) est encore dans le code.
 - **Axe** : stabilité / batterie · **Fichier** : `messaging-app/index.html` (`_escalateToApex`, `_safeCatch`, `_logTelemetry`)
 - **Preuve** : mesuré en vrai Chromium le 17/09 pendant un test local, Firebase refusé par le proxy → **3 636 connexions
   en ~2 min (≈ 30/s)** signalées par le proxy de session.
-- **Cause racine** : l'échec du `‹employé› …/ax_telemetry_in.json` était rattrapé par `_safeCatch('silent')`, qui appelle
+- **Cause racine** : l'échec du `POST …/ax_telemetry_in.json` était rattrapé par `_safeCatch('silent')`, qui appelle
   `_logTelemetry('err')`, qui rappelle `_escalateToApex` → récursion asynchrone infinie dès que Firebase est hors de
   portée (hors-ligne, réseau d'entreprise, CSP, panne Firebase). Le `.catch(()=>{})` posé par l'appelant ne protégeait
   de rien : la boucle passait par l'intérieur.
@@ -887,7 +887,7 @@ TextBelt (clé publique partagée, 1 SMS/jour) est encore dans le code.
   corps déjà consommé — Node (undici) et workerd refusent. Nouveau test `tests/unit/api-worker-patch-conv.test.js` en
   environnement **node** : avant correctif **500 au lieu de 200** (reproduit), après **3/3**. Garde : `api-worker.js` ne doit
   contenir **aucun** `request.clone()` — prouvée par sabotage (bug remis → 2 échecs). Suite complète avec couverture :
-  **72 fichiers · 1 350 tests verts**, planchers tenus. ✅ VÉRIFIÉ (local) · ✅ **VÉRIFIÉ EN ‹employé› (26/09)** : déployé (run 36258213403), e2e `two-clients` sur la prod → renommage **200** propriétaire / **403** membre (run 36258636519, 17 réussis / 3 sautés connus / 0 échec).
+  **72 fichiers · 1 350 tests verts**, planchers tenus. ✅ VÉRIFIÉ (local) · ✅ **VÉRIFIÉ EN PROD (26/09)** : déployé (run 36258213403), e2e `two-clients` sur la prod → renommage **200** propriétaire / **403** membre (run 36258636519, 17 réussis / 3 sautés connus / 0 échec).
 
 ### [P2] Second avis Qodo (PR #3890) : historique des modales incohérent au geste Retour — ✅ CORRIGÉ (v1.1.291)
 - **Preuve** : lecture confirmée — `K._closeModal` vidait le DOM sans retirer l'entrée `{modal:true}` ; le Retour suivant

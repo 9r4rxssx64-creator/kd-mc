@@ -13,9 +13,9 @@
 2. Va sur https://console.anthropic.com/settings/keys
 3. Connecte-toi (ton compte qui finance Claude Code)
 4. Clique **"Create Key"**
-5. Nom : `‹employé›-Agent-2026`
+5. Nom : `KDMC-Agent-2026`
 6. **COPIE IMMÉDIATEMENT** la clé (commence par `sk-ant-api03-…`)
-7. Colle-la dans tes **Notes iPhone** (verrouillage Face ID activé) — **‹employé›** elle ne sera plus jamais affichée
+7. Colle-la dans tes **Notes iPhone** (verrouillage Face ID activé) — **OBLIGATOIRE** elle ne sera plus jamais affichée
 8. Note aussi dans tes Notes :
    ```
    ANTHROPIC_API_KEY = sk-ant-api03-xxxxxxxxxxxxx
@@ -32,7 +32,7 @@
 1. Ouvre l'app **Telegram** sur ta tablette
 2. Cherche **@BotFather** → démarre la conversation
 3. Tape `/newbot`
-4. BotFather demande un nom : tape `‹employé› Agent Casino` (ou ce que tu veux)
+4. BotFather demande un nom : tape `KDMC Agent Casino` (ou ce que tu veux)
 5. Demande un username : tape `kdmc_agent_kevind_bot` (doit finir par `_bot`)
 6. **BotFather te donne le token** — c'est une chaîne du genre : `1234567890:AAEhBP3xxxxxxxxxxxxxx`
 7. **COPIE-LE dans tes Notes** :

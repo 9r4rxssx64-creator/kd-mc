@@ -160,7 +160,7 @@ design with minimal marketing copy, "free [tool name]" in title.
 
 **SERP indicators (top 10):** tool/calculator results in SERP, "calculator"
 or "generator" or "checker" in related searches, results from tool-first sites,
-minimal PAA (users want to DO, not ‹employé›).
+minimal PAA (users want to DO, not READ).
 
 **Content structure:** Tool interface (above fold) > Brief instructions > Tool output > Supporting content below > FAQ > Related tools.
 

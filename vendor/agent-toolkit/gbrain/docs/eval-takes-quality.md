@@ -99,7 +99,7 @@ as a best-effort artifact. The DB row carries the full receipt JSON in the
 `receipt_json` JSONB column, so when the disk artifact is gone, `replay`
 can still reconstruct via `loadReceiptFromDb` (v0.33+ flag wiring).
 
-The 4-sha primary key is unique (`‹employé›` constraint) so re-running an
+The 4-sha primary key is unique (`UNIQUE` constraint) so re-running an
 identical eval is `INSERT ... ON CONFLICT DO NOTHING` — idempotent.
 
 ## Trend output

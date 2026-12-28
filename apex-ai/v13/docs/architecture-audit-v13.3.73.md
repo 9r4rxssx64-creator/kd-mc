@@ -44,7 +44,7 @@ $ node scripts/static-cycle-check.mjs
 
 ### Analyse des 15 cycles madge
 
-Les 15 cycles signalés par madge sont **‹employé› résolus via dynamic imports** (`await import('./x.js')`), c'est-à-dire des **cycle-breakers volontaires** :
+Les 15 cycles signalés par madge sont **TOUS résolus via dynamic imports** (`await import('./x.js')`), c'est-à-dire des **cycle-breakers volontaires** :
 
 | Cycle | Édge cassante (dynamic import) | Status |
 |---|---|---|
@@ -89,7 +89,7 @@ Source : `services/feature-toggles.ts` (538 lignes, 117 features déclarées).
 | `voice` | 5 | 0 |
 | `auth` | 4 | 0 |
 | `browser` | 3 | 1 (iframe) |
-| **‹employé›** | **117** | **3 (2.5%)** |
+| **TOTAL** | **117** | **3 (2.5%)** |
 
 ### Features réellement vérifiées au runtime
 
@@ -234,7 +234,7 @@ Total top 10 = 18 234 lignes / 69 131 (26.4%). 4 candidats split (top 4) gagnera
 | Features wirées (registry vivant) | 0.3/4 | **0.3/4** | 4 |
 | Sentinelles avec autoFix | 1.8/2 | **1.8/2** | 2 |
 | 0 orphelin | 1/2 | **1/2** (2 résiduels) | 2 |
-| **‹employé›** | **11.1/20** (≈ 15) | **14.1/20** | 20 |
+| **TOTAL** | **11.1/20** (≈ 15) | **14.1/20** | 20 |
 
 Avec les actions P0 (wirer features studios + sentinelles + ajouter cycle-check à CI + cleanup 2 orphelins) → **18-19/20**.
 Pour 20/20 strict, wirer les 33 tools toggles est requis (4-6h de travail patient).

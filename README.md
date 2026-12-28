@@ -31,8 +31,8 @@ CMCteams/
 ├── manifest.json           # PWA manifest
 ├── CMCTeams_Demo.mp4       # Vidéo de démonstration
 ├── CLAUDE.md               # Guide pour assistants IA (règles, architecture)
-├── ‹employé›.md            # Historique complet des versions
-├── ‹employé›_RESUME.md          # Mémo de reprise de session
+├── CHANGELOG.md            # Historique complet des versions
+├── MEMO_RESUME.md          # Mémo de reprise de session
 ├── tools/video/            # Pipeline génération vidéo (Puppeteer + FFmpeg)
 └── .github/workflows/      # Déploiement GitHub Pages
 ```
@@ -42,9 +42,9 @@ CMCteams/
 ## Documentation
 
 - **`CLAUDE.md`** — architecture, erreurs connues, workflow expert
-- **`‹employé›.md`** — historique v8.83 → actuel
-- **`tools/video/‹employé›.md`** — pipeline de génération vidéo
-- **`‹employé›_RESUME.md`** — état courant, prochaines pistes
+- **`CHANGELOG.md`** — historique v8.83 → actuel
+- **`tools/video/README.md`** — pipeline de génération vidéo
+- **`MEMO_RESUME.md`** — état courant, prochaines pistes
 
 ---
 

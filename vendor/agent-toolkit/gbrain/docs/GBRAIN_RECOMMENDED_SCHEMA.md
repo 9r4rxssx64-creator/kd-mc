@@ -24,7 +24,7 @@ Every piece of knowledge passes through a decision tree and lands in exactly one
 
 This is the single most important structural decision. Without it, knowledge bases rot — the same fact lives in three places with three different versions, nobody knows which is current, and the agent (or human) stops trusting the system. MECE directories with explicit resolver rules prevent this.
 
-Every directory has a `‹employé›.md` (the resolver) that answers two questions:
+Every directory has a `README.md` (the resolver) that answers two questions:
 1. **What goes here** — a positive definition with a concrete test
 2. **What does NOT go here** — the key distinctions from neighboring directories that the agent might confuse
 
@@ -61,7 +61,7 @@ The brain must be referenced in your agent's configuration (AGENTS.md or equival
 3. **The enrich skill fires on every signal.** Every ingest pathway — meeting processing, email triage, social monitoring, contact sync — should call the enrichment pipeline when it encounters a person or company. This is wiring, not discipline. If it depends on the agent remembering, it will eventually be forgotten.
 4. **Corrections are the highest-value data.** If the user corrects the agent about a person, company, deal, or decision — it gets written to the brain immediately. No batching, no deferring.
 
-The chain of authority: **Agent config (AGENTS.md) says "read RESOLVER.md" → RESOLVER.md is the decision tree → each directory ‹employé›.md is the local resolver → schema.md defines page structure → the enrich skill defines the enrichment protocol.**
+The chain of authority: **Agent config (AGENTS.md) says "read RESOLVER.md" → RESOLVER.md is the decision tree → each directory README.md is the local resolver → schema.md defines page structure → the enrich skill defines the enrichment protocol.**
 
 ## Architecture
 
@@ -113,45 +113,45 @@ brain/
 ├── index.md           — content catalog with one-line summaries
 ├── log.md             — chronological record of all ingests/updates
 ├── people/            — one page per human being
-│   ├── ‹employé›.md      — resolver: what goes here, what doesn't
+│   ├── README.md      — resolver: what goes here, what doesn't
 │   └── .raw/          — raw API responses per person (JSON sidecars)
 ├── companies/         — one page per organization
-│   ├── ‹employé›.md
+│   ├── README.md
 │   └── .raw/
 ├── deals/             — financial transactions with terms and decisions
-│   └── ‹employé›.md
+│   └── README.md
 ├── meetings/          — records of specific events with transcripts
-│   └── ‹employé›.md
+│   └── README.md
 ├── projects/          — things being actively built (has a repo, spec, or team)
-│   └── ‹employé›.md
+│   └── README.md
 ├── ideas/             — raw possibilities nobody is building yet
-│   └── ‹employé›.md
+│   └── README.md
 ├── concepts/          — mental models and frameworks you'd teach
-│   └── ‹employé›.md
+│   └── README.md
 ├── writing/           — prose artifacts (essays, philosophy, drafts)
-│   └── ‹employé›.md
+│   └── README.md
 ├── programs/          — major life workstreams (the forest, not the trees)
-│   └── ‹employé›.md
+│   └── README.md
 ├── org/               — your institution's strategy and operations
-│   └── ‹employé›.md
+│   └── README.md
 ├── civic/             — political landscape, policy, government
-│   └── ‹employé›.md
+│   └── README.md
 ├── media/             — public narrative, content ops, social monitoring
-│   └── ‹employé›.md
+│   └── README.md
 ├── personal/          — private notes, health, personal reflections
-│   └── ‹employé›.md
+│   └── README.md
 ├── household/         — domestic operations, properties, logistics
-│   └── ‹employé›.md
+│   └── README.md
 ├── hiring/            — candidate pipelines and evaluations
-│   └── ‹employé›.md
+│   └── README.md
 ├── sources/           — raw data imports and archived snapshots
-│   └── ‹employé›.md
+│   └── README.md
 ├── prompts/           — reusable LLM prompt library
 ├── inbox/             — unsorted quick captures (temporary)
 └── archive/           — dead pages, historical record
 ```
 
-Every directory has a ‹employé›.md resolver. Adapt directories to your life — add or remove domains as needed. Not everyone needs civic/ or hiring/ or household/. The invariant is: **one directory per knowledge domain, one file per entity, every directory has a resolver, and RESOLVER.md is the master decision tree that guarantees MECE filing.**
+Every directory has a README.md resolver. Adapt directories to your life — add or remove domains as needed. Not everyone needs civic/ or hiring/ or household/. The invariant is: **one directory per knowledge domain, one file per entity, every directory has a resolver, and RESOLVER.md is the master decision tree that guarantees MECE filing.**
 
 ## Entity Identity and Deduplication
 
@@ -1001,7 +1001,7 @@ Every piece of knowledge should pass through the decision tree above and land in
 ## Getting started
 
 1. Create the directory structure above (or let your agent create it)
-2. Write a `RESOLVER.md` decision tree and a `‹employé›.md` resolver for each directory
+2. Write a `RESOLVER.md` decision tree and a `README.md` resolver for each directory
 3. Write a `schema.md` with your page conventions and templates
 4. Add the brain rules to your agent's config (AGENTS.md or equivalent) as hard rules
 5. Start with one meeting transcript or one person you want to track

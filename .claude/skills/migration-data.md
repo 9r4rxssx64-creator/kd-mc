@@ -12,7 +12,7 @@ allowed_tools: [Read, Edit, Write, Bash, Grep]
 
 Migrer un schema localStorage / Firebase / IndexedDB sans aucune perte de donnees Kevin. Strategy obligatoire : **dual-write 30 jours** (lire ancien + nouveau, ecrire seulement nouveau, rollback possible si bug detecte).
 
-Reference Kevin : "Triple persistence : localStorage + IDB + Firebase + backup quotidien" (CLAUDE.md "RIEN PERDRE + SYNTHESE + SAUVEGARDE TEMPS ‹employé›"). Aucune donnee ne doit jamais disparaitre.
+Reference Kevin : "Triple persistence : localStorage + IDB + Firebase + backup quotidien" (CLAUDE.md "RIEN PERDRE + SYNTHESE + SAUVEGARDE TEMPS REEL"). Aucune donnee ne doit jamais disparaitre.
 
 ## Pre-requis
 
@@ -40,7 +40,7 @@ before:
   ax_user:
     type: object
     fields: [id, name, email, role, sessionTs, lastView]
-    storage: FB_‹employé›  # Apres erreur #40 fix
+    storage: FB_LOCAL  # Apres erreur #40 fix
 
 after:
   ax_user_profile:
@@ -50,7 +50,7 @@ after:
   ax_user_session:
     type: object
     fields: [sessionTs, lastView]
-    storage: FB_‹employé›  # Per-device session
+    storage: FB_LOCAL  # Per-device session
 
 migration_strategy: dual-write 30d
 read_logic: |
@@ -315,7 +315,7 @@ async function rollbackMigration(migrationId: string) {
 
 1. **Migration big-bang sans dual-read** : rename direct → si bug, donnees perdues. Toujours dual-read 30j minimum.
 2. **Pas de backup avant** : si migration corrompt, irreversible. Triple-persistence backup obligatoire.
-3. **Ecrire ancien ET nouveau** : double l'ecriture, divergence si ecriture rate. Toujours WRITE NEW seulement, ‹employé› NEW + FALLBACK OLD.
+3. **Ecrire ancien ET nouveau** : double l'ecriture, divergence si ecriture rate. Toujours WRITE NEW seulement, READ NEW + FALLBACK OLD.
 4. **Suppression immediate de l'ancien** : pas de rollback possible. Garder 30j minimum apres migration.
 5. **Oublier la version detection** : on ne sait pas qui est sur quel schema. Toujours `ax_schema_version` increment.
 6. **Migration sans tests** : la suite de tests qui couvre les 4 cas (new only, old only, both, missing) est obligatoire.
@@ -354,7 +354,7 @@ grep 'CURRENT_VERSION\s*=' apex-ai/v13/migrations/
 
 **Decoupage** :
 - `ax_user_profile` (FB_FIX) : info partagee cross-device (nom, email, role)
-- `ax_user_session` (FB_‹employé›) : etat per-device (sessionTs, lastView)
+- `ax_user_session` (FB_LOCAL) : etat per-device (sessionTs, lastView)
 
 **Migration en 30 lignes** : voir Phase 3 ci-dessus.
 

@@ -21,7 +21,7 @@ test:verify            PASS: 18 · FAIL: 0
 test:pw-noclear        8 OK / 0 KO
 TESTCI_EXIT=0
 ```
-Le gate couvre le **cœur métier critique** : import PDF SBM (fidélité, couverture, homonymes, everyone-has-planning, v2-codes, space-format, géométrie), détection équipes/miroirs (team-rule, teams-compare, validated-teams), ordres de départ (algo/render/compare/sync), auth (pin, faceid, guards), couleurs convention, seed, école roulettes, baccara-chef, ‹employé›-adjacent (pw-noclear, guards), inbox Kevin, fiche perso.
+Le gate couvre le **cœur métier critique** : import PDF SBM (fidélité, couverture, homonymes, everyone-has-planning, v2-codes, space-format, géométrie), détection équipes/miroirs (team-rule, teams-compare, validated-teams), ordres de départ (algo/render/compare/sync), auth (pin, faceid, guards), couleurs convention, seed, école roulettes, baccara-chef, RGPD-adjacent (pw-noclear, guards), inbox Kevin, fiche perso.
 
 ## Matrice fonctionnelle (référence `01-FONCTIONS.md`)
 

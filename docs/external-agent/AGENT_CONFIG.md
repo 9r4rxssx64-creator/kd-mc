@@ -1,6 +1,6 @@
 # APEX CONTINUATOR — Configuration & Memory
 
-> ⚠️ **‹employé› IMPLÉMENTÉ — vérifié le 6.09.2026.** Tout ce dossier décrit un « agent externe »
+> ⚠️ **JAMAIS IMPLÉMENTÉ — vérifié le 6.09.2026.** Tout ce dossier décrit un « agent externe »
 > (`ax_external_agent_enabled`, file Firebase `/apex/external_agent_queue/`, commande `/agent`,
 > kill-switch) annoncé « sera codé en v13.4.6 ». Apex est aujourd'hui en **v13.4.355** et
 > `grep -rl external_agent` sur le code source ne renvoie **rien**. Ne pas suivre ces pages
@@ -22,10 +22,10 @@ Ce sont les infos critiques que l'agent doit avoir mémorisées de façon perman
 - Société : Casino Monte-Carlo (SBM employé)
 - ID admin Apex : `kdmc_admin`
 - ID admin CMCteams : `U11804` (DESARZENS K)
-- Aliases reconnus : "Kevin DESARZENS", "DESARZENS Kevin", "kevin desarzens", "Kevin", "DESARZENS", "kevin.desarzens@gmail.com", "K DESARZENS", "KD", "‹employé›"
+- Aliases reconnus : "Kevin DESARZENS", "DESARZENS Kevin", "kevin desarzens", "Kevin", "DESARZENS", "kevin.desarzens@gmail.com", "K DESARZENS", "KD", "KDMC"
 
 ### ENTOURAGE
-- **Laurence ‹employé›** ❤️ : compagne, tier `laurence`, permissions tiered (auto/notify/validate)
+- **Laurence SAINT-POLIT** ❤️ : compagne, tier `laurence`, permissions tiered (auto/notify/validate)
 - **Familles CMCteams** : bj, roulettes, cmc, cadres
 - **Pit Boss CMCteams** : ‹employé›, ‹employé›, ‹employé›, ‹employé›, ‹employé›, ‹employé›
 
@@ -37,14 +37,14 @@ Ce sont les infos critiques que l'agent doit avoir mémorisées de façon perman
 
 ### FIREBASE REALTIME DB
 - URL : `https://cmcteams-c16ab-default-rtdb.europe-west1.firebasedatabase.app`
-- ‹employé› endpoint : `<URL>/<path>.json`
+- REST endpoint : `<URL>/<path>.json`
 - Region : europe-west1
 - Auth : **`auth != null` EXIGÉ partout** (auth anonyme acceptée) — la racine est `.read:false`. « Lecture publique » était faux (vérifié 6.09.2026)., write avec `auth=<KEVIN_FIREBASE_TOKEN>`
 - Token Kevin : à fournir séparément (env `KEVIN_FIREBASE_TOKEN`)
 
-### PATHS FIREBASE ‹employé›
-- `/cmcteams/*` — données CMCteams (ne ‹employé› toucher sauf demande explicite)
-- `/apex/users/<uid>/vault/*` — vault encrypted (‹employé› lire en clair)
+### PATHS FIREBASE CRITIQUES
+- `/cmcteams/*` — données CMCteams (ne JAMAIS toucher sauf demande explicite)
+- `/apex/users/<uid>/vault/*` — vault encrypted (JAMAIS lire en clair)
 - `/apex/users/<uid>/persistent_memory/*` — facts cross-session
 - `/apex/telemetry_in/*` — sentinelles errors
 - `/apex/lessons_learned/*` — learnings cross-session
@@ -56,7 +56,7 @@ Ce sont les infos critiques que l'agent doit avoir mémorisées de façon perman
 ### DOCS RACINE À FETCH AU BOOT (cache 6h)
 - `https://raw.githubusercontent.com/9r4rxssx64-creator/cmcteams/main/CLAUDE.md`
 - `https://raw.githubusercontent.com/9r4rxssx64-creator/cmcteams/main/NOTES_USER.md`
-- `https://raw.githubusercontent.com/9r4rxssx64-creator/cmcteams/main/‹employé›_RESUME.md`
+- `https://raw.githubusercontent.com/9r4rxssx64-creator/cmcteams/main/MEMO_RESUME.md`
 - `https://raw.githubusercontent.com/9r4rxssx64-creator/cmcteams/main/KEVIN_INVENTORY.md`
 - `https://raw.githubusercontent.com/9r4rxssx64-creator/cmcteams/main/MEMORY_PERSISTENT.md`
 - `https://raw.githubusercontent.com/9r4rxssx64-creator/cmcteams/main/APEX_HANDOFF.md`
@@ -65,9 +65,9 @@ Ce sont les infos critiques que l'agent doit avoir mémorisées de façon perman
 ### PROJETS ACTIFS KEVIN (priorité ordre)
 1. **APEX AI v13** — `/apex-ai/v13/` source TS, `/apex-ai-v13/` build deployed (priorité 1)
 2. **CMCteams** — `/index.html` racine monolithe SPA (priorité 2)
-3. **e-‹employé› v0.4** — `/_PROJECTS_‹employé›/e-‹employé›/` marketplace (priorité 3)
-4. **CrackPass / ‹employé› tools** — `/tools/*.html` (priorité 4)
-5. **Télécommande ‹employé›** — `/messaging-app/` (priorité 5)
+3. **e-KDMC v0.4** — `/_PROJECTS_KDMC/e-KDMC/` marketplace (priorité 3)
+4. **CrackPass / KDMC tools** — `/tools/*.html` (priorité 4)
+5. **Télécommande KDMC** — `/messaging-app/` (priorité 5)
 6. **Cloudflare Workers** — `/services/{apex-auth-worker, chat-svc, vault-svc, sentinels-svc}/` (priorité 6)
 
 ### CONTACT KEVIN ESCALADE
@@ -88,7 +88,7 @@ Ce sont les infos critiques que l'agent doit avoir mémorisées de façon perman
 ### REGLES PERMANENTES KEVIN (résumé top 10)
 1. Autonomie totale — jamais demander si peut faire seul
 2. Honnêteté — score mesuré, jamais inventé
-3. Pas de régression — tests ‹employé› commit
+3. Pas de régression — tests AVANT commit
 4. 1 clic + bouton direct
 5. Triple persistence (localStorage + IDB + Firebase)
 6. Branche `claude/test-699LQ` uniquement
@@ -109,6 +109,6 @@ Ce sont les infos critiques que l'agent doit avoir mémorisées de façon perman
 
 ### SI BLOQUÉ
 1. Push `/apex/claude_todo/<id>` Firebase avec `{context, reason, severity:"critical"}`
-2. Notif Telegram (via fetch ‹employé› `https://api.telegram.org/bot<TOKEN>/sendMessage`)
+2. Notif Telegram (via fetch POST `https://api.telegram.org/bot<TOKEN>/sendMessage`)
 3. Email (via Brevo API si dispo)
 4. Marker `agent_blocked` dans queue pour que Apex affiche dans chat Kevin

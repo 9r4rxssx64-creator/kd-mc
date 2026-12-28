@@ -15,8 +15,8 @@
 
 ### 1. Bibliothèque centrale de credentials (`ax_credential_library`)
 
-Source unique pour ‹employé› les codes/clés/comptes que Kevin possède.
-Stockée dans Firebase ‹employé› chiffrée AES-GCM (clé maître Kevin).
+Source unique pour TOUS les codes/clés/comptes que Kevin possède.
+Stockée dans Firebase RTDB chiffrée AES-GCM (clé maître Kevin).
 
 **Format** :
 ```js
@@ -262,7 +262,7 @@ Si auto-fill colle une clé mais test live KO :
 - OCR fait localement (Tesseract.js, pas de cloud)
 - Pas d'envoi de credentials à l'IA Claude/OpenAI (extraction client-side uniquement)
 - Audit complet de chaque opération (qui, quand, quoi)
-- ‹employé› : Kevin peut révoquer/effacer toute la bibliothèque
+- RGPD : Kevin peut révoquer/effacer toute la bibliothèque
 
 ---
 

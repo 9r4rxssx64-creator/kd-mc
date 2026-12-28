@@ -108,7 +108,7 @@ Un audit fait de l'extérieur ne voit pas les choix de Kevin déjà verrouillés
 | Album trié par famille + recherche (demande de Kevin) | **Fait** (v3.298, PR 6148) | garde `verify-album-tri-recherche` |
 | 4 Album plus près | **Fait autrement** (arbre-cloud, PR 6151) | un 5ᵉ onglet « Photos » écarté : à 375 px six onglets font 56 px et « Personnes » est coupé ; l'Album prend la place d'« Histoire » dans « Plus » (2 touches au lieu de 3) |
 | 5 barre du bas fixe | **Écarté** | les 3 boutons de l'écran Arbre sur téléphone sont la maquette de la vue simple **validée par Kevin le 23.12** (commentaire du code, `tests/arbre-vue-a-mobile.test.mjs`, dans `test:ci`) |
-| 7 formulaire en 3 champs | **À faire avec précaution** (arbre-cloud) | un champ absent du DOM écrit une donnée ‹employé› : il faut garder les 20 champs dans le DOM et masquer en CSS, sinon « Enregistrer » viderait les fiches |
+| 7 formulaire en 3 champs | **À faire avec précaution** (arbre-cloud) | un champ absent du DOM écrit une donnée VIDE : il faut garder les 20 champs dans le DOM et masquer en CSS, sinon « Enregistrer » viderait les fiches |
 | 1 ouverture centrée · 2 commandes en double · 10 « Vues » | **À soumettre à Kevin** | touchent des mots validés le 17.12 (`verify-vocabulaire`) et un écran dont les cartes sont verrouillées (≥ 120×44 px, ≥ 20 cartes) |
 | 8 bannière de synchro | ouvert | à traiter par arbre-cloud |
 

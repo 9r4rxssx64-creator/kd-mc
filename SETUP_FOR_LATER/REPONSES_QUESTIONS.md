@@ -41,40 +41,40 @@
 
 ### État actuel
 Les 2 projets existent **localement sur le sandbox** mais **pas encore sur GitHub** :
-- `/home/user/IA-‹employé›/CLAUDE.md` — créé ✅
-- `/home/user/e-‹employé›/CLAUDE.md` — créé ✅
+- `/home/user/IA-KDMC/CLAUDE.md` — créé ✅
+- `/home/user/e-KDMC/CLAUDE.md` — créé ✅
 
 ### Pourquoi tu ne les vois PAS dans Claude Code iOS
 L'app iOS ne montre que les **repos GitHub connectés** à ton compte. Comme je n'ai pas pu créer de nouveaux repos depuis cette conversation (mes droits MCP GitHub sont restreints à `cmcteams` uniquement), les 2 projets ne sont pas encore sur GitHub.
 
 ### Pour les rendre visibles dans iOS (3 minutes par projet)
 
-**Étape 1** — Créer le repo `IA-‹employé›` sur GitHub :
+**Étape 1** — Créer le repo `IA-KDMC` sur GitHub :
 1. Ouvre **https://github.com/new** dans Chrome
-2. Repository name : `IA-‹employé›`
+2. Repository name : `IA-KDMC`
 3. Visibilité : **Private** (recommandé)
-4. Coche "Add a ‹employé›"
+4. Coche "Add a README"
 5. Clique **Create repository**
 
 **Étape 2** — Importer le CLAUDE.md (web-only, sans ordi) :
-1. Sur ton repo `IA-‹employé›` fraîchement créé
+1. Sur ton repo `IA-KDMC` fraîchement créé
 2. Clique **Add file → Upload files**
 3. Je te génère le contenu du CLAUDE.md ci-dessous (à copier-coller dans un fichier)
 4. Commit
 
 **Étape 3** — Refresh Claude Code iOS :
 1. Tire-pour-rafraîchir la liste des projets
-2. `IA-‹employé›` apparaît !
+2. `IA-KDMC` apparaît !
 
-**Idem pour e-‹employé›** (mêmes 3 étapes).
+**Idem pour e-KDMC** (mêmes 3 étapes).
 
 ### En attendant, où voir les CLAUDE.md
 J'ai mirroré les 2 fichiers dans le repo CMCteams sous :
 ```
-CMCteams/_PROJECTS_‹employé›/
-├── ‹employé›.md
-├── IA-‹employé›/CLAUDE.md
-└── e-‹employé›/CLAUDE.md
+CMCteams/_PROJECTS_KDMC/
+├── README.md
+├── IA-KDMC/CLAUDE.md
+└── e-KDMC/CLAUDE.md
 ```
 Tu peux les consulter directement dans Claude Code iOS depuis CMCteams.
 
@@ -98,8 +98,8 @@ Pas besoin d'en créer une nouvelle. La clé Anthropic est **multi-usage** :
 ### Si tu as perdu la valeur complète de la clé
 Tu DOIS en créer une nouvelle :
 1. https://console.anthropic.com/settings/keys
-2. **Supprimer l'ancienne** (`‹employé›` ou son nom)
-3. **Create Key** → nom `‹employé›-2026`
+2. **Supprimer l'ancienne** (`KDMC` ou son nom)
+3. **Create Key** → nom `KDMC-2026`
 4. Copie IMMÉDIATEMENT → Notes iPhone (Face ID)
 5. Mets à jour :
    - L'app CMC Teams (mode IA → 🔑 → coller)
@@ -145,7 +145,7 @@ Keep your token secure and store it safely, it can be used by anyone to control 
 2. Telegram s'ouvre sur la conversation BotFather
 3. Tape `/start` puis Envoyer
 4. Tape `/newbot` puis Envoyer
-5. BotFather demande un nom : tape `‹employé› Agent Casino` (ou ce que tu veux)
+5. BotFather demande un nom : tape `KDMC Agent Casino` (ou ce que tu veux)
 6. BotFather demande un username : tape un nom unique finissant par `_bot` (ex: `kdmc_kevind_2026_bot`)
 7. **BotFather t'envoie le TOKEN** → COPIE-LE dans tes Notes 🔐
 8. Tape sur `t.me/<ton-username-bot>` (lien fourni par BotFather) → Démarre la conversation avec ton bot

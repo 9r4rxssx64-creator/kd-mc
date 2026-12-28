@@ -16,9 +16,9 @@
 │  ├─ 23 agents métier + 7 sentinelles  ├─ 16 sentinelles │
 │  ├─ Planning casino 258 emp           ├─ Chat IA Claude │
 │  ├─ Import PDF multi-strategies       ├─ 40+ modules    │
-│  └─ Sync Firebase ‹employé› SSE            └─ Vault + tools  │
+│  └─ Sync Firebase RTDB SSE            └─ Vault + tools  │
 └──────────────────────────────────────────────────────────┘
-                    ↓ ↑  Firebase ‹employé› (shared)
+                    ↓ ↑  Firebase RTDB (shared)
 ┌──────────────────────────────────────────────────────────┐
 │  PIPELINE AUTONOMIE (bout-en-bout)                       │
 │                                                          │
@@ -71,7 +71,7 @@
 | **Agent Business** | ❌ Absent | Pas d'analyse revenus/ARPU auto |
 | **CrewAI / AutoGen / LangGraph** | ❌ Absent | Multi-agent orchestration en JSON tool_use seulement |
 | **Pinecone / Weaviate** (vector DB) | ❌ Absent | Mémoire long-terme = simple array `ax_persistent_memory` (pas de recherche sémantique) |
-| **Supabase** | ❌ Absent (Firebase ‹employé› à la place) | OK pour MVP mais pas Postgres pour analytics |
+| **Supabase** | ❌ Absent (Firebase RTDB à la place) | OK pour MVP mais pas Postgres pour analytics |
 | **FastAPI backend** | ❌ Absent | Cloudflare Workers à la place (light mais pas orchestré) |
 | **Stripe** | ✅ Webhook déployé, produits créés | OK |
 
@@ -131,7 +131,7 @@ Détails :
 | Poste | Coût mensuel |
 |-------|--------------|
 | Anthropic API Sonnet 4.6 (50 users × 100 msg/mois) | ~50-100 € |
-| Firebase ‹employé› (Spark tier gratuit) | 0 € |
+| Firebase RTDB (Spark tier gratuit) | 0 € |
 | GitHub Pages + Actions | 0 € |
 | Cloudflare Workers (free tier) | 0 € |
 | Vercel (option) | 0 € |

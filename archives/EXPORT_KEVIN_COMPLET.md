@@ -21,7 +21,7 @@ https://github.com/9r4rxssx64-creator/cmcteams
 | `CLAUDE_HANDOFF.json` | Communication bidirectionnelle Apex ↔ Claude Code |
 | `CLAUDE_ACTIVITY.json` | Historique 385+ commits récents |
 | `NOTES_USER.md` | Infos métier (couleurs PDF SBM, codes, etc.) |
-| `‹employé›_RESUME.md` | État courant entre sessions |
+| `MEMO_RESUME.md` | État courant entre sessions |
 | `KEVIN_INVENTORY.md` | Liste fichiers + liens directs |
 | `KEVIN_ACTIONS_TODO.md` | Tâches Kevin en attente |
 | `IPHONE_SETUP_PASSERELLE.md` | Guide passerelle iPhone-only |

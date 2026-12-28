@@ -29,8 +29,8 @@
 
 ### 1.2 Communication marketing
 - ✅ "Chiffré de bout en bout par défaut (ECDH P-256 + AES-GCM-256)"
-- ❌ ‹employé› "chiffrement militaire", "serveur aveugle", "post-quantum" — le code ne le tient pas
-- ❌ ‹employé› "inviolable" (mensonge en Option A car Kevin lit côté client)
+- ❌ JAMAIS "chiffrement militaire", "serveur aveugle", "post-quantum" — le code ne le tient pas
+- ❌ JAMAIS "inviolable" (mensonge en Option A car Kevin lit côté client)
 - ⚠ Mention discrète CGU : "modération admin pour la sécurité du service privé"
 
 ---
@@ -157,7 +157,7 @@ Tools `kickUser`, `banUser`, `deleteConv`, `exportConv` → exigent `confirm_tok
 
 ---
 
-## 6. Données collectées (‹employé›)
+## 6. Données collectées (RGPD)
 
 ### 6.1 Obligatoires (fonctionnement)
 - Numéro téléphone vérifié SMS (auth)
@@ -178,7 +178,7 @@ Tools `kickUser`, `banUser`, `deleteConv`, `exportConv` → exigent `confirm_tok
 
 ---
 
-## 7. Droits utilisateur ‹employé›
+## 7. Droits utilisateur RGPD
 
 | Droit | Endpoint | Délai |
 |-------|----------|-------|
@@ -190,9 +190,9 @@ Tools `kickUser`, `banUser`, `deleteConv`, `exportConv` → exigent `confirm_tok
 
 ---
 
-## 8. Sous-traitants (‹employé› article 28)
+## 8. Sous-traitants (RGPD article 28)
 
-- **Cloudflare Inc.** : hébergement Workers + D1 + R2 + Queues. SCCs ‹employé›-compliant. Région UE par défaut.
+- **Cloudflare Inc.** : hébergement Workers + D1 + R2 + Queues. SCCs RGPD-compliant. Région UE par défaut.
 - **Firebase / Google** : Auth Phone (numéro + token) uniquement. SCCs.
 - **Vonage** : SMS invitations + OTP fallback (numéros uniquement, pas de contenu).
 - **Anthropic** : requêtes IA (uniquement si user demande explicitement).
@@ -204,7 +204,7 @@ DPA contractuel signé avec chaque sous-traitant. Aucun ne reçoit de contenu ch
 
 ## 9. Failles de sécurité (notification 72h)
 
-En cas de breach affectant données personnelles (numéros, pseudos), notification users sous 72h conformément ‹employé› article 33.
+En cas de breach affectant données personnelles (numéros, pseudos), notification users sous 72h conformément RGPD article 33.
 
 Plan d'incident :
 1. Containment (couper accès)
@@ -224,8 +224,8 @@ Plan d'incident :
 3. Pas d'`AbortController` → fetch zombie
 
 **Règles permanentes Apex Chat** :
-- ✅ Lire `apex_proxy_url` ‹employé› de hardcoder
-- ✅ ‹employé› filter content array par `typeof === "string"`
+- ✅ Lire `apex_proxy_url` AVANT de hardcoder
+- ✅ JAMAIS filter content array par `typeof === "string"`
 - ✅ TOUJOURS `AbortController` + `signal.abort()` dans timeout
 - ✅ Pre-commit hook detect `catch(_){}` patterns vides
 
@@ -238,8 +238,8 @@ Bug connu : Firebase SSE peut écraser localStorage avec `null`. Règle : si `d.
 ### 10.4 ax_pin per-user vs global
 Stockage PIN strictement scopé : `ax_pin_<userId>` (per-user) vs `ax_pin` (global admin Kevin réservé). Audit boot strict.
 
-### 10.5 ax_user dans FB_‹employé› strict
-L'objet `user/session/identity` ‹employé› sync Firebase (cross-device pollution). Validation au boot : `K.user.id === ax_uid`, sinon force logout + audit.
+### 10.5 ax_user dans FB_LOCAL strict
+L'objet `user/session/identity` JAMAIS sync Firebase (cross-device pollution). Validation au boot : `K.user.id === ax_uid`, sinon force logout + audit.
 
 ---
 
@@ -254,7 +254,7 @@ L'objet `user/session/identity` ‹employé› sync Firebase (cross-device pollu
 1. **Pentest webapp** : OWASP Top 10 + auth bypass + injection + XSS + CSRF
 2. **Crypto review** : implémentation PQXDH + ratchet + key storage
 3. **Threat model** : attaquants externes + admin malveillant + supply chain
-4. **Privacy audit** : conformité ‹employé›, sous-traitants, transferts internationaux
+4. **Privacy audit** : conformité RGPD, sous-traitants, transferts internationaux
 5. **Code review** : workers + ConversationDO + crypto inline
 
 ### 11.3 Budget estimé
@@ -277,7 +277,7 @@ L'objet `user/session/identity` ‹employé› sync Firebase (cross-device pollu
 
 ## 12. Conformité légale
 
-- **‹employé›** (UE) — articles 5, 6, 7, 13, 25, 28, 32, 33
+- **RGPD** (UE) — articles 5, 6, 7, 13, 25, 28, 32, 33
 - **Loi 1.165** Monaco (données personnelles)
 - **Code pénal FR art. 226-15** (interception correspondance privée)
 - **DSA** (Digital Services Act) si > 50 users en UE

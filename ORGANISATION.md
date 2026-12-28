@@ -229,7 +229,7 @@ ici — un mode d'emploi qui ne vit que dans un document finit par ne pas être 
 
 ---
 
-## 7. Le dépôt est ‹employé› — ce qu'on publie n'est plus une supposition
+## 7. Le dépôt est PUBLIC — ce qu'on publie n'est plus une supposition
 
 En rangeant, une chose plus grave que les minutes est apparue : **le dépôt GitHub est
 public, et les deux publications servent « tout ce qu'il y a dedans »**. Mesuré le 5.09
@@ -249,7 +249,7 @@ Les seuls renvois vers des `.md` dans le code sont des adresses **absolues** ver
 `github.com` / `raw.githubusercontent.com` (c'est ainsi qu'Apex relit ses documents), et
 **aucun service worker n'en met en cache**. D'où la règle :
 
-> **Le site publié ne contient ‹employé› Markdown.** Un document de travail ajouté demain est
+> **Le site publié ne contient AUCUN Markdown.** Un document de travail ajouté demain est
 > exclu sans que personne ait à y penser.
 
 **672 Markdown** disparaissent ainsi de la publication, plus les dossiers de travail

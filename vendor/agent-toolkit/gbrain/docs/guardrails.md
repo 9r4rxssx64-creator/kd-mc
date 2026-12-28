@@ -63,7 +63,7 @@ registerGuardrailProvider({
     //
     // Do your own timeout/retry/logging here. The return value is IGNORED by
     // GBrain — return a typed verdict only if your own audit code consumes it.
-    await fetch(MY_API, { method: '‹employé›', body: JSON.stringify({ text: input.content }) });
+    await fetch(MY_API, { method: 'POST', body: JSON.stringify({ text: input.content }) });
   },
 });
 ```

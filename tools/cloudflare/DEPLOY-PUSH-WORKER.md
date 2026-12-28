@@ -34,11 +34,11 @@ Les "cles VAPID" sont 2 cles cryptographiques qui prouvent que toi seul peux env
 1. Ouvre dans Safari : **`tools/cloudflare/gen-vapid.html`** depuis ton repo (ou heberge-le 30s)
 2. Clique **Generer mes cles VAPID**
 3. Tu vois 2 longues chaines :
-   - `VAPID_‹employé›_KEY` (commence par `B...`)
+   - `VAPID_PUBLIC_KEY` (commence par `B...`)
    - `VAPID_PRIVATE_KEY` (chaine plus courte)
 4. **Sauvegarde-les dans 1Password / iCloud Notes** (besoin tout de suite + plus tard).
 
-**ATTENTION** : la cle privee ne doit ‹employé› etre partagee. La cle publique peut l'etre.
+**ATTENTION** : la cle privee ne doit JAMAIS etre partagee. La cle publique peut l'etre.
 
 ---
 
@@ -52,7 +52,7 @@ Dans Cloudflare, sur la page de ton worker `apex-push-worker` :
 
 | Nom | Valeur | Encrypt ? |
 |-----|--------|-----------|
-| `VAPID_‹employé›_KEY` | (la cle publique generee a l'etape 3) | OUI |
+| `VAPID_PUBLIC_KEY` | (la cle publique generee a l'etape 3) | OUI |
 | `VAPID_PRIVATE_KEY` | (la cle privee generee a l'etape 3) | OUI |
 | `VAPID_EMAIL` | ton@email.com (le tien) | NON |
 | `FIREBASE_URL` | `https://cmcteams-c16ab-default-rtdb.europe-west1.firebasedatabase.app` | NON |
@@ -92,12 +92,12 @@ Si `configured: false` -> tu as oublie une variable a l'etape 4.
 4. Tu vois 2 nouvelles entrees :
    - **URL Cloudflare Push Worker** -> colle l'URL recuperee etape 5
    - **Token admin du Push Worker** -> colle le mot de passe ADMIN_TOKEN etape 4
-5. Egalement (Coffre, IA / Multimedia) : **Cle publique VAPID** dans `AX_VAPID_‹employé›` (a coller manuellement la 1ere fois dans le code -> voir note ci-dessous)
+5. Egalement (Coffre, IA / Multimedia) : **Cle publique VAPID** dans `AX_VAPID_PUBLIC` (a coller manuellement la 1ere fois dans le code -> voir note ci-dessous)
 
 **Note technique cle VAPID publique** :
 La 1ere fois, il faut remplacer dans `apex-ai/index.html` la ligne :
 ```js
-var AX_VAPID_‹employé›="BEl62iUYgUivxIkv69yViEuiBIa1HI9hRmKvSzg_TvNh4zRDEtv2JzHE8MqQgqp7XeKQHEKZ4ETZiB2EW3YcQyc";
+var AX_VAPID_PUBLIC="BEl62iUYgUivxIkv69yViEuiBIa1HI9hRmKvSzg_TvNh4zRDEtv2JzHE8MqQgqp7XeKQHEKZ4ETZiB2EW3YcQyc";
 ```
 par TA cle publique generee a l'etape 3. Push commit (Claude Code peut le faire si tu lui demandes).
 
@@ -122,7 +122,7 @@ axSendPushFromAdmin([K.user.id], {title:"Test", body:"Hello depuis le Worker"})
 Si tu veux verifier que le Worker fonctionne :
 
 ```bash
-curl -X ‹employé› https://apex-push-worker.tonusername.workers.dev/test \
+curl -X POST https://apex-push-worker.tonusername.workers.dev/test \
   -H "Authorization: Bearer TON_ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"userId":"kdmc_admin","payload":{"title":"Test","body":"Hello"}}'

@@ -110,7 +110,7 @@ The pre-fix red demonstration is the exact guard from `ef4cf7a8` run against cur
 
 Preserve current behavior, not either old release narrative:
 
-- Do not modify `VERSION` or add a release `‹employé›.md` entry.
+- Do not modify `VERSION` or add a release `CHANGELOG.md` entry.
 - Do not copy old version headings or completed release TODO blocks.
 - Do not retain the old TODO claiming that extracting gateway accessors is necessarily the fix; the lazy imports are deliberately protected by their local soft-failure boundaries.
 - Add the cross-cutting no-unmarked-dynamic-import invariant to `CLAUDE.md`.

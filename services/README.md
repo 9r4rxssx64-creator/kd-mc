@@ -48,7 +48,7 @@ Comme PHASE5_DEPLOY.md mais multiplié par 4.
 
 ### Étapes par service
 
-Pour ‹employé› service (`apex-auth-worker`, `chat-svc`, `vault-svc`, `sentinels-svc`) :
+Pour CHAQUE service (`apex-auth-worker`, `chat-svc`, `vault-svc`, `sentinels-svc`) :
 
 ```bash
 cd services/<service-name>
@@ -89,7 +89,7 @@ configuré, Apex AI utilise le code monolithique en fallback (zero régression).
 |---------|---------|--------------|
 | apex-auth-worker | Sécurité | +15 pts (Sécurité 75 → 90) |
 | chat-svc | Performance + AI Safety | +10 pts (Perf 64 → 70, +failover server-side) |
-| vault-svc | Sécurité + Compliance | +5 pts (master key server-side, audit trail ‹employé›) |
+| vault-svc | Sécurité + Compliance | +5 pts (master key server-side, audit trail RGPD) |
 | sentinels-svc | Architecture + Observability | +12 pts (Arch 78 → 88, audit trail 24/7) |
 
 **Score global cible** : 87 → **100/100** (avec les 4 services + DPA juriste).

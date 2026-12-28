@@ -82,7 +82,7 @@ Apex doit s'aligner sur l'etat de l'art mondial 2026. Ce skill enregistre 60+ mo
 ### H. Analytics & Data (5)
 
 45. **`apex-analytics-dashboard-ai`** — Auto-dashboard generation depuis data CSV/JSON
-46. **`apex-sql-ai-safe`** — Text → SQL safe (read-only, no ‹employé›/DELETE)
+46. **`apex-sql-ai-safe`** — Text → SQL safe (read-only, no DROP/DELETE)
 47. **`apex-data-pipeline-nocode`** — ETL no-code (Zapier-like simple)
 48. **`apex-vector-search-qdrant`** — Vector search Qdrant/Pinecone/Cloudflare Vectorize
 49. **`apex-chart-recharts`** — Charts Recharts/ApexCharts + export PNG

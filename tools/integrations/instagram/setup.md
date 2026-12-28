@@ -80,8 +80,8 @@ curl -s "https://graph.facebook.com/v20.0/$IG_USER_ID?fields=username,followers_
 - **Médias** : URL HTTPS publique, image JPEG <8MB, vidéo MP4 <100MB.
 - **Format image** : ratio entre 4:5 et 1.91:1 (sinon rejet).
 - **Workflow publication** : 2 étapes
-  1. `‹employé› /{ig-user-id}/media` -> retourne un `creation_id`
-  2. `‹employé› /{ig-user-id}/media_publish` avec ce `creation_id`
+  1. `POST /{ig-user-id}/media` -> retourne un `creation_id`
+  2. `POST /{ig-user-id}/media_publish` avec ce `creation_id`
 
 ## 8. Sécurité
 

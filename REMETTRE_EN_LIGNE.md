@@ -32,7 +32,7 @@ domaine et ses 20 sous-domaines. Il ne manque que la source des pages.
 
 ---
 
-## ⚠️ ‹employé› ‹employé› : vérifie que tu es dans le BON compte Cloudflare
+## ⚠️ AVANT TOUT : vérifie que tu es dans le BON compte Cloudflare
 
 Kevin a **deux comptes Cloudflare**, et c'est ce qui a fait perdre du temps le
 16/08 : le projet Pages a été créé dans l'un, alors que le routeur vit dans
@@ -61,7 +61,7 @@ et une quinzaine d'autres. Dans le mauvais, rien (compte vidé).
 corrigé le 6.09.2026.)*
 
 1. **Créer un projet Pages** → onglet **« Upload assets »** (pas « Connect to Git ») → glisser le dossier des applications
-2. **Poser ‹employé› variables dans le routeur** (compte `9r4rxssx64` → Worker `kdmc-router` →
+2. **Poser DEUX variables dans le routeur** (compte `9r4rxssx64` → Worker `kdmc-router` →
    *Paramètres → Variables et secrets*). **Zéro ligne de code à toucher** : le routeur en ligne
    lit ces deux réglages (`env.UPSTREAM_BASE`, `env.UPSTREAM_PREFIX`) et garde son comportement
    d'avant tant qu'ils sont absents.
@@ -94,7 +94,7 @@ push** ([doc](https://developers.cloudflare.com/pages/get-started/git-integratio
 je pousse sur GitLab  →  Cloudflare construit et publie tout seul  →  kd-mc.com à jour
 ```
 
-1. **▶️ [Créer un projet GitLab vide](https://gitlab.com/projects/new#blank_project)** — nom `CMCteams`, **privé**, sans ‹employé›
+1. **▶️ [Créer un projet GitLab vide](https://gitlab.com/projects/new#blank_project)** — nom `CMCteams`, **privé**, sans README
 2. **▶️ [Créer un jeton](https://gitlab.com/-/user_settings/personal_access_tokens)** — portée **`write_repository` seule**, expiration **demain** → me le coller
    *(je pousse les 395 commits, puis tu le supprimes)*
 3. **▶️ [Créer un projet Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages)** → **« Connect to Git »** → GitLab → `CMCteams`, avec :
@@ -128,7 +128,7 @@ retire alors lui-même le `/CMCteams` avant d'aller chercher la page. (Le 17/08 
 | Adresse ouverte | Ce qui s'affiche (paquet à la racine) |
 |---|---|
 | `kdmc0.pages.dev/` | **CMCteams** — Planning Casino de Monaco ✅ normal |
-| `kdmc0.pages.dev/kdmc-home/index.html` | **‹employé› APEX — Mon univers** |
+| `kdmc0.pages.dev/kdmc-home/index.html` | **KDMC APEX — Mon univers** |
 | `kdmc0.pages.dev/tools/departs/index.html` | **CMCteams light — Départs** |
 | `kdmc0.pages.dev/coffre-fort/index.html` | **🔐 Coffre-fort perso** |
 
@@ -163,7 +163,7 @@ Total : 1 747 → 1 370 fichiers, et les 16 applications toujours complètes.
 ## Ce que je ne peux pas faire, et pourquoi
 
 Créer le projet Pages, glisser le ZIP, poser les variables : mon environnement
-n'atteint pas Cloudflare (`‹employé› 403`, mesuré plus haut). Ce sont les seuls
+n'atteint pas Cloudflare (`CONNECT 403`, mesuré plus haut). Ce sont les seuls
 gestes qui restent de ton côté.
 
 Tout le reste est fait et vérifié : le paquet, son contenu fichier par fichier,

@@ -70,7 +70,7 @@ Google is migrating CrUX field data out of PSI. For field data, prefer the CrUX 
 
 ## CrUX API (Daily)
 
-**Endpoint:** `‹employé› https://chromeuxreport.googleapis.com/v1/records:queryRecord?key={API_KEY}`
+**Endpoint:** `POST https://chromeuxreport.googleapis.com/v1/records:queryRecord?key={API_KEY}`
 
 ### Request
 
@@ -144,7 +144,7 @@ Google is migrating CrUX field data out of PSI. For field data, prefer the CrUX 
 
 ## CrUX History API (Weekly)
 
-**Endpoint:** `‹employé› https://chromeuxreport.googleapis.com/v1/records:queryHistoryRecord?key={API_KEY}`
+**Endpoint:** `POST https://chromeuxreport.googleapis.com/v1/records:queryHistoryRecord?key={API_KEY}`
 
 Same request format as CrUX API. Returns up to **25 weekly collection periods**.
 

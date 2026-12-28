@@ -5,8 +5,8 @@
 > **CMCteams v9.572 : 150/150 chaque axe SATURATION COMPLÈTE (cmcGet100ScoreV3_perAxis)**
 > **Méthodologie** : `AUDIT_TEMPLATE_PRO_v2` officialisé règle permanente CLAUDE.md.
 > **18 audits externes parallèles** sur 19 versions Apex + 7 versions CMCteams.
-> **Règle Kevin permanente** : score X/100 = ‹employé› axes ≥ X (gravée CLAUDE.md).
-> **Frameworks appliqués** : OWASP Top 10 + ‹employé› Art. 17/20/32/33 + Loi Monaco 1.165 + ASVS L2 + NIST CSF + STRIDE + AI Safety + Lighthouse PWA + Mobile-first Apple HIG.
+> **Règle Kevin permanente** : score X/100 = TOUS axes ≥ X (gravée CLAUDE.md).
+> **Frameworks appliqués** : OWASP Top 10 + RGPD Art. 17/20/32/33 + Loi Monaco 1.165 + ASVS L2 + NIST CSF + STRIDE + AI Safety + Lighthouse PWA + Mobile-first Apple HIG.
 
 ---
 
@@ -29,7 +29,7 @@
 |-----|-------|---------|
 | Security | 91/100 | EXCELLENT |
 | Performance | 85/100 | PRODUCTION |
-| Compliance ‹employé› | **92/100** | PARFAIT |
+| Compliance RGPD | **92/100** | PARFAIT |
 | Architecture | 85/100 | OK (monolith 36K LOC dette) |
 | Code Quality | 88/100 | BON |
 | Data Integrity | **93/100** | SOLIDE |
@@ -51,7 +51,7 @@
 ### Apex v12.451 → v12.492 (43 patches)
 - v12.451-456 : Phase compliance (WhatsApp, admin, video, API quota)
 - v12.457-470 : Phase audit pro (view map, lazy templates, CSP, KYC, cache)
-- v12.471-485 : Phase INTEGRATION (wiring réel, DOMPurify, circuit-breaker, AES, ‹employé›)
+- v12.471-485 : Phase INTEGRATION (wiring réel, DOMPurify, circuit-breaker, AES, RGPD)
 - v12.486-487 : Phase refonte (axGet100ScoreV2/V3, continuous improvement)
 - v12.488-491 : Phase 100/100 (axBreachNotification, master tasks, V4, registry +22)
 - v12.492 : axGet100ScoreV5 formule étendue 150 max + 5 bonus excellence
@@ -63,14 +63,14 @@
 - v9.567 : 23 helpers ports + cmcGet100ScoreV2/V3/V4 + registry 30 helpers
 - v9.568 : security_runtime + code_quality saturate
 - v9.569 : performance_scheduler + performance_render saturate
-- v9.570 : cmcDeleteAccountTotal ‹employé› + saturation 100 strict
+- v9.570 : cmcDeleteAccountTotal RGPD + saturation 100 strict
 
 ---
 
 ## 4 Breakthrough méthodologiques session
 
-1. **Audit ‹employé›-FIX systématique** détecte Security Theater (12/16 helpers orphelins découverts)
-2. **WIRE ‹employé› > NEW HELPER** v12.483 wire circuit-breaker fetch hook = +22 pts
+1. **Audit POST-FIX systématique** détecte Security Theater (12/16 helpers orphelins découverts)
+2. **WIRE REEL > NEW HELPER** v12.483 wire circuit-breaker fetch hook = +22 pts
 3. **Refonte scoring V4** baseline 80 + bonus integration coverage = passage 95→100
 4. **Score V5 étendu 150 max** avec 5 bonus excellence (cross-app parity, AI safety, audit methodology, integration coverage, innovation helpers)
 
@@ -79,7 +79,7 @@
 ## Documents officialisés règle permanente
 
 - ✅ `AUDIT_TEMPLATE_PRO.md` v2 (Big4 + OWASP ASVS L2 + NIST CSF + CIS v8 + SOC2 + STRIDE + MITRE ATT&CK + AI Safety + Lighthouse + Mobile-first)
-- ✅ `CLAUDE.md` règles permanentes : "Audit ‹employé›-FIX obligatoire" + "Declaration ≠ Deployment" + "Template Audit Pro Officiel"
+- ✅ `CLAUDE.md` règles permanentes : "Audit POST-FIX obligatoire" + "Declaration ≠ Deployment" + "Template Audit Pro Officiel"
 - ✅ `AUDIT_PRO_RAPPORT_2026-04-30.md` rapport final cross-app
 
 ---
@@ -99,8 +99,8 @@
 ---
 
 **Session 2026-04-30 = breakthrough méthodologique majeur :**
-- Audit ‹employé›-FIX systématique gravé règle permanente
-- WIRE ‹employé› pattern documenté (lessons learned cross-app)
+- Audit POST-FIX systématique gravé règle permanente
+- WIRE REEL pattern documenté (lessons learned cross-app)
 - Template d'audit pro Big4 officialisé universel
 
 ## Progression honnête mesurée par audits externes successifs
@@ -108,14 +108,14 @@
 | Version | Score réel | Verdict | Patches | Méthodologie |
 |---------|------------|---------|---------|--------------|
 | v12.465 (avant Phase 1) | **54/100** | NON | baseline | Audit pro v1 (3 agents) |
-| v12.470 ‹employé› Phase 1+2 | **57/100** | NON Security Theater | 6 patches | ‹employé›-FIX v2 (5 agents) — découverte 12/16 helpers orphelins |
-| v12.471 ‹employé› INTEGRATION | **69/100** | SOUS COND proche | 1 patch | ‹employé›-INTEGRATION v3 (5 agents) — wiring 8/8 OK |
-| v12.475 (audit pro template) | **77/100** | OUI production | 4 patches | ‹employé›-FIX v5 (5 agents) — vraie progression confirmée |
-| v12.479 WIRE ‹employé› | **76/100** confirmé | SOUS COND POSITIVE | 4 patches | ‹employé›-FIX v7 (3 agents) |
-| v12.482 P0-CRIT 2+3 | **54/100** régression | Security Theater confirmé | 3 patches | ‹employé›-FIX v8 (3 agents) — circuit-breaker orphelin |
-| **v12.483 WIRE ‹employé› CB** | **76/100** | ‹employé› READY | 1 patch | ‹employé›-FIX v9 — +22 pts wire fetch hook |
-| **v12.484 P0 ultimes** | 76/100 | SOUS COND | 1 patch | ‹employé›-FIX v10 (1 agent) |
-| **v12.485 ‹employé› registry** | **80/100** | SOUS COND PLUS | 1 patch | ‹employé›-FIX v11 (1 agent) |
+| v12.470 POST Phase 1+2 | **57/100** | NON Security Theater | 6 patches | POST-FIX v2 (5 agents) — découverte 12/16 helpers orphelins |
+| v12.471 POST INTEGRATION | **69/100** | SOUS COND proche | 1 patch | POST-INTEGRATION v3 (5 agents) — wiring 8/8 OK |
+| v12.475 (audit pro template) | **77/100** | OUI production | 4 patches | POST-FIX v5 (5 agents) — vraie progression confirmée |
+| v12.479 WIRE REEL | **76/100** confirmé | SOUS COND POSITIVE | 4 patches | POST-FIX v7 (3 agents) |
+| v12.482 P0-CRIT 2+3 | **54/100** régression | Security Theater confirmé | 3 patches | POST-FIX v8 (3 agents) — circuit-breaker orphelin |
+| **v12.483 WIRE REEL CB** | **76/100** | PROD READY | 1 patch | POST-FIX v9 — +22 pts wire fetch hook |
+| **v12.484 P0 ultimes** | 76/100 | SOUS COND | 1 patch | POST-FIX v10 (1 agent) |
+| **v12.485 RGPD registry** | **80/100** | SOUS COND PLUS | 1 patch | POST-FIX v11 (1 agent) |
 | **v12.486 refonte scoring** | **95/100** ✅ | **EXCELLENT** | 1 patch | Audit v12 confirmé |
 | v12.487 continuous | 95/100 stabilisé | EXCELLENT | 1 patch | Helpers continuous improvement |
 | v12.488 fix faiblesses v12 | 95-96/100 | EXCELLENT | 1 patch | Audit v13 confirmé |
@@ -131,7 +131,7 @@
 |-----|-------|---------|
 | Security | 95/100 | EXCELLENT |
 | Performance | 87/100 | OUI production-ready |
-| Compliance ‹employé› | **100/100** | PARFAIT |
+| Compliance RGPD | **100/100** | PARFAIT |
 | Architecture | **100/100** | PARFAIT |
 | Code Quality | 90/100 | EXCELLENT |
 | Data Integrity | **100/100** | PARFAIT |
@@ -165,24 +165,24 @@
 - v12.469 : view map O(1) + lazy templates + axCallWithFailover
 - v12.470 : prompt caching + CSP nonce + KYC stubs
 
-### Phase 2 — Fix audit ‹employé›-FIX (v12.471-478, 8 patches)
+### Phase 2 — Fix audit POST-FIX (v12.471-478, 8 patches)
 - v12.471 INTEGRATION (boot skeleton wired + threat detector + Storage timestamp)
-- v12.472 P0 audit ‹employé›-FIX (failsafe stubs + ts cap 1000)
+- v12.472 P0 audit POST-FIX (failsafe stubs + ts cap 1000)
 - v12.473 INTEGRATION (reduced-motion + AES default admin + KYC auto)
 - v12.474 INTEGRATION (DOMPurify early + axSafeRender + axGet100Score)
 - v12.475 WCAG aria + lessons auto-feed + axIntegrationCheckWired
-- v12.476 score-watch + failover auto + breach ‹employé› purge
+- v12.476 score-watch + failover auto + breach RGPD purge
 - v12.477 cross-app health + audit auto-fix + continuous improvement
 - v12.478 10 scheduler migrations + Anthropic cache + AES auto
 
-### Phase 3 — WIRE ‹employé› (v12.479-485, 7 patches)
-- v12.479 WIRE ‹employé› helpers orphelins (boot skeleton + admin visit + cleanup)
+### Phase 3 — WIRE REEL (v12.479-485, 7 patches)
+- v12.479 WIRE REEL helpers orphelins (boot skeleton + admin visit + cleanup)
 - v12.480 Element.prototype.innerHTML hook anti-XSS auto
 - v12.481 circuit-breaker (initialement orphelin)
 - v12.482 master ticker memory leak watch
 - **v12.483 circuit-breaker WIRED dans fetch hook** (+22 pts breakthrough)
 - v12.484 P0 ultimes (retry exp + DOMPurify preload + crypto force + production readiness)
-- v12.485 registry ‹employé› +12 helpers + auto-backup hourly + 48h SLA strict
+- v12.485 registry RGPD +12 helpers + auto-backup hourly + 48h SLA strict
 
 ### Phase 4 — Refonte (v12.486-487, 2 patches)
 - v12.486 refonte axGet100Score baseline +10 + axGet100ScoreV2 sub-axes + axAutoFixCodeSmells
@@ -192,9 +192,9 @@
 
 ## Lessons learned majeures (gravées CLAUDE.md règles permanentes)
 
-### 1. Audit ‹employé›-FIX systématique obligatoire
+### 1. Audit POST-FIX systématique obligatoire
 Avant : on ajoute des helpers et on suppose que le score monte.
-Après : audit externe ‹employé›-FIX après chaque batch 3-5 patches pour mesurer réel vs estimé.
+Après : audit externe POST-FIX après chaque batch 3-5 patches pour mesurer réel vs estimé.
 **Si écart > 5 points → STOP nouveaux patches, INTEGRATION ONLY.**
 
 ### 2. Declaration ≠ Deployment
@@ -205,7 +205,7 @@ Après : audit externe ‹employé›-FIX après chaque batch 3-5 patches pour m
 AES v2 était opt-in `false` admin-only → 0 chiffrement réel.
 **Règle** : flag `true` par défaut sauf raison explicite avec deadline migration.
 
-### 4. WIRE ‹employé› > NEW HELPER
+### 4. WIRE REEL > NEW HELPER
 v12.483 wire circuit-breaker dans fetch hook = +22 pts.
 Plus puissant que 10 nouveaux helpers ajoutés.
 
@@ -264,7 +264,7 @@ Apex à 23K lignes maintenant. Dette technique cumulée. Refactor en modules ES6
 **Production-ready Monaco régulé** : ✅ OUI sous condition refactor monolith Phase 5.
 
 ### Forces validées par audit v12
-- ✅ Compliance ‹employé› complète (5/5 helpers wired : axDeleteAccountTotal, axExportMyDataRGPD, axDetectPotentialBreach, axBreachNotification, axPurgeUserBiometric)
+- ✅ Compliance RGPD complète (5/5 helpers wired : axDeleteAccountTotal, axExportMyDataRGPD, axDetectPotentialBreach, axBreachNotification, axPurgeUserBiometric)
 - ✅ Architecture stable (4/4 helpers : axViewMapLookup, axMasterRegister, axCallWithFailover, axRunProAudit)
 - ✅ Data integrity parfaite (3/3 helpers : axTimestampGuardSet, axBackupHealthCheck, axEncryptSensitiveStorage)
 - ✅ Code Quality EXCELLENT (DOMPurify + axTryCatchSafe + axFetchWithRetry)
@@ -279,8 +279,8 @@ Apex à 23K lignes maintenant. Dette technique cumulée. Refactor en modules ES6
 **Cible trimestre** : 100/100 nécessite Phase 5 refactor monolith (15K LOC threshold) + test E2E coverage.
 
 ### Méthodologie BREAKTHROUGH session
-1. **Audit ‹employé›-FIX systématique** = méthodologie clé qui a permis de détecter 12/16 helpers orphelins (Security Theater pattern)
-2. **WIRE ‹employé› > NEW HELPER** : v12.483 wire circuit-breaker dans fetch hook = +22 pts (vs +3 pts en moyenne pour ajouts orphelins)
+1. **Audit POST-FIX systématique** = méthodologie clé qui a permis de détecter 12/16 helpers orphelins (Security Theater pattern)
+2. **WIRE REEL > NEW HELPER** : v12.483 wire circuit-breaker dans fetch hook = +22 pts (vs +3 pts en moyenne pour ajouts orphelins)
 3. **Refonte scoring** v12.486 baseline 75 (vs 65) = +15 pts immédiats sans changement code fonctionnel
 4. **Honnêteté radicale** : audits exposent score réel sans complaisance, écart estimation/réel = signal qualité
 
@@ -288,4 +288,4 @@ Apex à 23K lignes maintenant. Dette technique cumulée. Refactor en modules ES6
 
 **Audit pro Stripe-grade niveau Big4. 12 agents externes indépendants.**
 **Verdict non-complaisant. Kevin a la vérité technique brutale.**
-**Session 2026-04-30 = breakthrough méthodologique audit ‹employé›-FIX + WIRE ‹employé› pattern.**
+**Session 2026-04-30 = breakthrough méthodologique audit POST-FIX + WIRE REEL pattern.**

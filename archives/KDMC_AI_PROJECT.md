@@ -1,20 +1,20 @@
-# APEX AI — Feuille de Route Projet (ex-‹employé› AI)
+# APEX AI — Feuille de Route Projet (ex-KDMC AI)
 
 > **Version** : v10.4 | **Date** : 2026-04-19
-> **Nom** : ‹employé› (anciennement APEX AI)
+> **Nom** : KDMC (anciennement APEX AI)
 > **Auteur** : Kevin DESARZENS (U11804 - kevind@monaco.mc)
 > **Statut** : v10.4 LIVREE — 468 KB, 300+ actions, 110+ commits
 > 55 connecteurs, coffre-fort, geolocalisation, carte admin, 3 roles, compteur connexions
 > IA fonctionnelle (Claude API direct), 13 personas, 80+ templates, 44 voix, 12 ambiances
 > Messagerie admin (DM + groupe + visio), favoris, traducteur 30 langues, 8 outils texte
-> Comptes: Kevin (admin), Laurence (family), ‹employé› S. + ‹employé› C. (clients test)
+> Comptes: Kevin (admin), Laurence (family), TARDIEU S. + TARDIEU C. (clients test)
 >
-> **Methodologie de travail ‹employé› a chaque session :**
-> 1. Lire CLAUDE.md + NOTES_USER.md + ‹employé›_RESUME.md + ‹employé›_AI_PROJECT.md
-> 2. TodoWrite ‹employé› de coder
+> **Methodologie de travail OBLIGATOIRE a chaque session :**
+> 1. Lire CLAUDE.md + NOTES_USER.md + MEMO_RESUME.md + KDMC_AI_PROJECT.md
+> 2. TodoWrite AVANT de coder
 > 3. Subagents paralleles pour audits
-> 4. Syntax check + tests ‹employé› commit
-> 5. Ne ‹employé› s'arreter avant d'avoir tout termine
+> 4. Syntax check + tests AVANT commit
+> 5. Ne JAMAIS s'arreter avant d'avoir tout termine
 > 6. Petits morceaux (Edit) pour eviter les timeouts
 > 7. Agents en arriere-plan pour auditer pendant qu'on code
 > 8. Commit + push reguliers (pas de mega-commits)
@@ -49,7 +49,7 @@ memoire persistante, outils custom, expertise finance, monetisation integree.
 - Continuer le travail meme apres deconnexion user/assistant
 - Reprendre la ou on s'est arrete a chaque reconnexion
 - Mettre a jour ce fichier a chaque session
-- Se referer a cette feuille de route pour ‹employé› action
+- Se referer a cette feuille de route pour CHAQUE action
 
 ### Mode Expert+++
 - Pousser chaque fonctionnalite a son maximum
@@ -71,9 +71,9 @@ kdmc-ai/
 
 ### Stack Technique
 - **IA Principale** : Claude API (Sonnet 4.5 par defaut, Opus pour complexe)
-- **IA Locale/Offline** : Gemma 3/4 via WebLLM (WebGPU) -- fonctionne ‹employé› internet
+- **IA Locale/Offline** : Gemma 3/4 via WebLLM (WebGPU) -- fonctionne SANS internet
 - **Recherche Web** : Anthropic web_search tool (natif)
-- **Memoire** : Firebase ‹employé› + localStorage (tiered: warm/cold)
+- **Memoire** : Firebase RTDB + localStorage (tiered: warm/cold)
 - **Voix** : Web Speech API (STT + TTS)
 - **Finance** : Finnhub/Alpha Vantage API (gratuit) + calculs locaux
 - **Paiement** : Stripe Checkout (monetisation)
@@ -177,9 +177,9 @@ var K = {
 - [x] Meta tags SEO optimises
 - [x] Open Graph pour partage reseaux sociaux
 - [x] Schema.org structured data
-- [x] Lien vers boutique e-‹employé›
+- [x] Lien vers boutique e-KDMC
 - [x] Boutons partage (WhatsApp, Telegram, Facebook, Instagram, Email)
-- [x] Analytics (Plausible -- gratuit, ‹employé› compliant)
+- [x] Analytics (Plausible -- gratuit, RGPD compliant)
 
 ### 11. Connexions Appareils et Reseaux
 - **Facebook/Instagram/WhatsApp/Messenger** : via Meta Business API (config dans settings)
@@ -190,10 +190,10 @@ var K = {
 
 > **Note pour Kevin** : Pour connecter tes comptes, il faut :
 > 1. Creer des API keys sur chaque plateforme (je te guiderai)
-> 2. Les entrer dans les Settings de l'app ‹employé› AI
+> 2. Les entrer dans les Settings de l'app KDMC AI
 > 3. Le proxy Cloudflare garde tout securise
 
-### 12. Communication Inter-Appareils (‹employé›)
+### 12. Communication Inter-Appareils (NOUVEAU)
 - [x] **Hub central Firebase** : chaque appareil s'enregistre (deviceId, type, nom, lastSeen)
 - [x] **File de commandes** : iPhone envoie commande > Firebase > Tablette execute
 - [x] **Types de commandes** : ouvrir URL, envoyer fichier, copier texte, notification, lancer app
@@ -203,11 +203,11 @@ var K = {
 - [x] **Bouton ON/OFF par appareil** : activer/desactiver chaque connexion individuellement
 - [x] **Log des commandes** : historique de qui a envoye quoi a quel appareil
 
-### 13. Securite Blindee + Multi-Tenant (‹employé›)
+### 13. Securite Blindee + Multi-Tenant (NOUVEAU)
 - [x] **Separation admin / utilisateur** : 2 interfaces completement differentes
   - Admin (Kevin) : acces total, toutes les donnees, tous les outils
   - Utilisateur (client) : interface limitee, pas d'acces aux donnees admin
-- [x] **Bouton ON/OFF sur ‹employé› fonction sensible** :
+- [x] **Bouton ON/OFF sur CHAQUE fonction sensible** :
   - Toggle connexion Facebook ON/OFF
   - Toggle connexion Instagram ON/OFF
   - Toggle connexion WhatsApp ON/OFF
@@ -237,8 +237,8 @@ var K = {
 ## Securite (niveau entreprise)
 
 ### Couche 1 — Protection des donnees
-- API keys ‹employé› dans le code -- Cloudflare Secrets uniquement
-- esc() sur ‹employé› donnee utilisateur avant innerHTML (anti-XSS)
+- API keys JAMAIS dans le code -- Cloudflare Secrets uniquement
+- esc() sur TOUTE donnee utilisateur avant innerHTML (anti-XSS)
 - CSP restrictif (Content Security Policy)
 - CORS restreint au domaine GitHub Pages
 - Chiffrement AES-256 des donnees sensibles en localStorage
@@ -252,15 +252,15 @@ var K = {
 
 ### Couche 3 — Isolation multi-tenant
 - Chaque utilisateur = espace Firebase separe (`/users/{uid}/`)
-- Admin (`/admin/`) : espace prive, ‹employé› accessible aux clients
+- Admin (`/admin/`) : espace prive, JAMAIS accessible aux clients
 - Regles Firebase strictes : `auth.uid === resource.data.owner`
 - Pas de requetes cross-tenant possibles
 
 ### Couche 4 — Controle d'acces granulaire
-- Bouton ON/OFF sur ‹employé› connexion et fonction sensible
+- Bouton ON/OFF sur CHAQUE connexion et fonction sensible
 - Matrice de permissions : admin / pro / free (3 niveaux)
 - Audit log complet (qui fait quoi quand) -- non-deletable
-- Bouton d'urgence "‹employé› COUPER" (kill switch global)
+- Bouton d'urgence "TOUT COUPER" (kill switch global)
 
 ### Couche 5 — Sandbox client
 - Code execute dans iframe sandbox (pas d'acces DOM parent)
@@ -275,7 +275,7 @@ var K = {
 1. `apex-ai/` dans le repo CMCteams
 2. GitHub Pages sert automatiquement `https://[user].github.io/CMCteams/apex-ai/`
 3. Proxy Cloudflare Workers (gratuit 100K req/jour) — `proxy-apex.js`
-4. Firebase ‹employé› (gratuit 1GB + 10GB transfert/mois)
+4. Firebase RTDB (gratuit 1GB + 10GB transfert/mois)
 
 ---
 
@@ -330,7 +330,7 @@ var K = {
 
 ---
 
-## Actions Kevin (‹employé›)
+## Actions Kevin (MEMO)
 
 ### A faire MAINTENANT
 1. Verifier solde API Anthropic : https://console.anthropic.com/settings/billing
@@ -341,26 +341,26 @@ var K = {
 ### A faire BIENTOT
 5. Creer un compte Stripe : https://dashboard.stripe.com
 6. Configurer les prix (Free/Pro/Enterprise)
-7. Creer page Facebook/Instagram pour ‹employé› AI
+7. Creer page Facebook/Instagram pour KDMC AI
 8. Obtenir Meta Business API keys
 9. Creer bot Telegram (@BotFather)
 10. Configurer Google Analytics ou Plausible
 
 ### A faire PLUS TARD
 11. Nom de domaine personnalise (kdmc-ai.com ou similaire)
-12. Creer repos GitHub separes (IA-‹employé›, e-‹employé›)
+12. Creer repos GitHub separes (IA-KDMC, e-KDMC)
 13. Setup n8n pour workflows automatises
 14. Marketing campagnes (Google Ads, Meta Ads)
-15. Legal : CGV, mentions legales, ‹employé›
+15. Legal : CGV, mentions legales, RGPD
 
 ---
 
 ## Integration avec les Autres Projets
 
 - **CMCteams** : partage Firebase, proxy, design system
-- **e-‹employé›** : ‹employé› AI = SAV automatique + generation contenu + gestion commandes
+- **e-KDMC** : KDMC AI = SAV automatique + generation contenu + gestion commandes
 - **Tous projets** : meme methodologie TDD, memes regles, meme feuille de route
 
 ---
 
-*Derniere mise a jour : 2026-04-19 — ‹employé› v10.4 (468 KB, 300+ actions, 110+ commits)*
+*Derniere mise a jour : 2026-04-19 — KDMC v10.4 (468 KB, 300+ actions, 110+ commits)*

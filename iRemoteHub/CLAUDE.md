@@ -114,12 +114,12 @@ bridge/data/clone-library.json — bibliothèque perso (disclaimer_accepted)
 
 **Formats REFUSÉS hardcodés** (liste noire dans `clone.js`) : EMV, HID iClass SE sans clés, MIFARE DESFire, KeeLoq/Hitag2/Megamos (rolling voiture), SIM, passeports, ID eIDAS, magstripe bancaire.
 
-**Disclaimer** : l'utilisateur doit accepter via `‹employé› /clone/disclaimer` avant toute lecture/écriture.
+**Disclaimer** : l'utilisateur doit accepter via `POST /clone/disclaimer` avant toute lecture/écriture.
 
 **Endpoints** :
-- `GET /clone/disclaimer` / `‹employé› /clone/disclaimer`
-- `‹employé› /clone/read` / `‹employé› /clone/write`
-- `GET|‹employé›|DELETE /clone/library[/:id]`
+- `GET /clone/disclaimer` / `POST /clone/disclaimer`
+- `POST /clone/read` / `POST /clone/write`
+- `GET|POST|DELETE /clone/library[/:id]`
 - `GET /clone/blocked-formats`
 
 ---
@@ -156,7 +156,7 @@ bridge/data/clone-library.json — bibliothèque perso (disclaimer_accepted)
 
 ## 🏛️ Architecture APEX AI (intégration)
 
-**iRemoteHub doit fonctionner dans ‹employé› modes :**
+**iRemoteHub doit fonctionner dans DEUX modes :**
 
 ### 1. Standalone (autonome)
 - PWA déployée sur GitHub Pages → URL publique.

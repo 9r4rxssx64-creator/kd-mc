@@ -200,10 +200,10 @@ Reordonner la liste par priorite + effort estime.
 - Si v12 evolue pendant le port → re-audit
 ```
 
-### Phase 6 - Audit recurrent (bouton, ‹employé› de cron)
+### Phase 6 - Audit recurrent (bouton, JAMAIS de cron)
 
 > ⛔ **INTERDIT ABSOLU : pas de `schedule:` sur GitHub Actions.** C'est le VOLUME d'exécutions
-> programmées (~97/jour) qui a fait **suspendre le compte le 15/08/2026**. Règle « ‹employé›
+> programmées (~97/jour) qui a fait **suspendre le compte le 15/08/2026**. Règle « CHAQUE
 > AUTOMATISATION A UNE DESTINATION ÉCRITE » : ce qui produit/teste CE dépôt va sur GitHub
 > **à la main uniquement** (`workflow_dispatch`), et c'est MOI qui appuie le bouton via l'API
 > (`actions_run_trigger`) — zéro clic Kevin. *(Ce bloc proposait un cron hebdomadaire à copier ;

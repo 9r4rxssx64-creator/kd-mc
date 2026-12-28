@@ -60,7 +60,7 @@ Use the Google Maps SERP API with `location_coordinate` parameter:
 For each grid point, fire one API call with the point's lat/lng. Parse the
 `items` array to find the target business rank (position in results).
 
-**Rate optimization:** DataForSEO allows up to 100 tasks per ‹employé›. For a 7x7
+**Rate optimization:** DataForSEO allows up to 100 tasks per POST. For a 7x7
 grid, batch all 49 tasks into a single request to minimize HTTP overhead.
 
 ---

@@ -288,7 +288,7 @@ Output: `<matter-folder>/takedown/inbound/<slug>/triage.md`.
 
 # DMCA Takedown Received — Triage
 
-> **‹employé› FOR TRIAGE, NOT OPINION.** Structured intake scan, not a legal merit opinion. Every authority flagged for SME verification; every merit call is counsel's.
+> **READ FOR TRIAGE, NOT OPINION.** Structured intake scan, not a legal merit opinion. Every authority flagged for SME verification; every merit call is counsel's.
 
 **Slug:** [slug]
 **Received:** [YYYY-MM-DD]

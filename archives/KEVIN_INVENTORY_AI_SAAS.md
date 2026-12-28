@@ -1,4 +1,4 @@
-# 🧠 Inventaire Apex — IA + SaaS — Priorité ‹employé› performant
+# 🧠 Inventaire Apex — IA + SaaS — Priorité GRATUIT performant
 
 **Mise à jour** : 2026-05-04 v13.0.18  
 **Règle Kevin** : priorité gratuits sans limite gênante. Anthropic toujours OP en priorité.
@@ -18,10 +18,10 @@ Apex reconnaît automatiquement 54 patterns. Quand tu colles une clé, elle est 
 
 | Service | Pattern | Status | Free tier | Recommandation |
 |---------|---------|--------|-----------|----------------|
-| **Anthropic** | `sk-ant-api...` | 🔵 PRIORITÉ ‹employé› | Pay-as-you-go (5$ start) | À garder TOUJOURS opérationnel |
+| **Anthropic** | `sk-ant-api...` | 🔵 PRIORITÉ ABSOLUE | Pay-as-you-go (5$ start) | À garder TOUJOURS opérationnel |
 | **OpenAI** | `sk-...` / `sk-proj-...` | Configurable | Free 5$ trial | Backup pour code complexe |
-| **Groq** | `gsk_...` | Configurable | **Free 30 req/min, 6K tok/min** | ⭐ PRIORITAIRE ‹employé› (vitesse) |
-| **Google Gemini** | `AIza...` | Configurable | **Free 15 req/min, 1M tok/jour** | ⭐ PRIORITAIRE ‹employé› (vision/longueur) |
+| **Groq** | `gsk_...` | Configurable | **Free 30 req/min, 6K tok/min** | ⭐ PRIORITAIRE GRATUIT (vitesse) |
+| **Google Gemini** | `AIza...` | Configurable | **Free 15 req/min, 1M tok/jour** | ⭐ PRIORITAIRE GRATUIT (vision/longueur) |
 | **OpenRouter** | `sk-or-...` | Configurable | Modèles gratuits (Llama, Mixtral) | ⭐ Failover gratuit |
 | **Cohere** | `co_...` | Configurable | Free 100 req/min | Bon pour embeddings |
 | **Mistral** | `...` | Configurable | Free tier limité | Backup EU |
@@ -41,7 +41,7 @@ Apex reconnaît automatiquement 54 patterns. Quand tu colles une clé, elle est 
 
 | Service | Pattern | Free tier | Recommandation |
 |---------|---------|-----------|----------------|
-| **DuckDuckGo HTML** | (sans clé) | **Illimité gratuit** | ⭐ PRIORITÉ ‹employé› search |
+| **DuckDuckGo HTML** | (sans clé) | **Illimité gratuit** | ⭐ PRIORITÉ ABSOLUE search |
 | **Brave Search** | `BSA*` | 2000 req/mois | Backup search |
 | **Tavily** | `tvly-...` | 1000 req/mois | AI-native search |
 | **Google CSE** | `AIza...` | 100 req/jour | Optionnel |
@@ -79,7 +79,7 @@ Apex reconnaît automatiquement 54 patterns. Quand tu colles une clé, elle est 
 |---------|-----|-----------|
 | **Open-Meteo** | open-meteo.com | **Illimité gratuit** ⭐ |
 | **Wikipedia API** | wikipedia.org/api/rest_v1 | **Illimité gratuit** ⭐ |
-| **‹employé› APOD** | api.nasa.gov | 1000 req/heure |
+| **NASA APOD** | api.nasa.gov | 1000 req/heure |
 
 ---
 
@@ -143,7 +143,7 @@ Apex reconnaît automatiquement 54 patterns. Quand tu colles une clé, elle est 
 ### Règles automatiques (services/ai-routing-policy.ts)
 
 ```
-1. ANTHROPIC = PRIORITÉ ‹employé› par défaut
+1. ANTHROPIC = PRIORITÉ ABSOLUE par défaut
    - Si Anthropic OK + budget < 80% → utilise Anthropic Sonnet 4.6
    - Tâches admin, sécurité, raisonnement complexe → TOUJOURS Anthropic
 

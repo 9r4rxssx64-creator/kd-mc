@@ -115,7 +115,7 @@ Pour cas complexes (multi-args, escape quotes), faire en code editing manuel via
 ### Phase 3 - Implementer le delegateur global (10 min)
 
 ```javascript
-// A ajouter au boot, ‹employé› toute interaction
+// A ajouter au boot, AVANT toute interaction
 (function setupActionDelegator() {
   // Whitelist des actions autorisees (anti-injection)
   const ACTIONS = {
@@ -153,7 +153,7 @@ Pour cas complexes (multi-args, escape quotes), faire en code editing manuel via
 })();
 ```
 
-Whitelist ‹employé› : empeche `data-action="eval"` injecte par XSS de fonctionner.
+Whitelist OBLIGATOIRE : empeche `data-action="eval"` injecte par XSS de fonctionner.
 
 ### Phase 4 - Update CSP strict (5 min)
 

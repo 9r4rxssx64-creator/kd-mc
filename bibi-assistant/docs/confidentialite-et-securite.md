@@ -32,7 +32,7 @@ Le micro **ne démarre jamais tout seul** : seulement après ton geste (🎤 ou 
 - Rien n'est mémorisé sans ta confirmation.
 - Bibi **refuse** de retenir : mots de passe, numéros de carte bancaire, IBAN, clés d'API, numéro de sécurité sociale, codes secrets (détection automatique + tests). La détection est une aide, pas une garantie : ne dicte pas de secret.
 - Tu peux voir, modifier, désactiver, supprimer chaque souvenir, tout exporter, tout oublier.
-- L'interrupteur général de la mémoire est dans *Paramètres → Mémoire et confidentialité* ; l'administrateur peut aussi la couper pour tout le serveur (`ENABLE_‹employé›_MEMORY=false`).
+- L'interrupteur général de la mémoire est dans *Paramètres → Mémoire et confidentialité* ; l'administrateur peut aussi la couper pour tout le serveur (`ENABLE_LOCAL_MEMORY=false`).
 
 ## 4. La sécurité du serveur
 

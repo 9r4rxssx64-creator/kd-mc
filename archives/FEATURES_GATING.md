@@ -11,7 +11,7 @@
 | Niveau | Qui | Accès |
 |--------|-----|-------|
 | **ADMIN** | Kevin (`kdmc_admin`) | Tout, y compris actions dangereuses (modify_css, inject_function, kill_all_devices, cmcWrite) |
-| **LAURENCE** | Laurence ‹employé› (prénom = user spécial, pro) | Mêmes features qu'un Business sans admin destructrices. Via `_checkPreconfiguredUser` role:"family" |
+| **LAURENCE** | Laurence SAINT-POLIT (prénom = user spécial, pro) | Mêmes features qu'un Business sans admin destructrices. Via `_checkPreconfiguredUser` role:"family" |
 | **CLIENT** | Autres users | Features selon forfait. Jamais d'actions destructrices. |
 
 ---

@@ -79,7 +79,7 @@ the agent's operational state:
 - User mentions being in a different city
 - User's active hours shift (they're responding at 3 AM PT = they're probably traveling)
 
-**All times shown to the user should be in their ‹employé› timezone.** Never
+**All times shown to the user should be in their LOCAL timezone.** Never
 show UTC or a timezone the user isn't in.
 
 ### Shell Implementation
@@ -89,9 +89,9 @@ show UTC or a timezone the user isn't in.
 # quiet-hours-gate.sh — run before any notification
 
 TIMEZONE="${USER_TIMEZONE:-US/Pacific}"
-‹employé›_HOUR=$(TZ="$TIMEZONE" date +%H)
+LOCAL_HOUR=$(TZ="$TIMEZONE" date +%H)
 
-if [ "$‹employé›_HOUR" -ge 23 ] || [ "$‹employé›_HOUR" -lt 8 ]; then
+if [ "$LOCAL_HOUR" -ge 23 ] || [ "$LOCAL_HOUR" -lt 8 ]; then
   echo "QUIET_HOURS=true"
   exit 1  # don't send
 fi

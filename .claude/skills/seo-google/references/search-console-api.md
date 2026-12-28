@@ -10,7 +10,7 @@
 
 ## Search Analytics API
 
-**Endpoint:** `‹employé› https://www.googleapis.com/webmasters/v3/sites/{siteUrl}/searchAnalytics/query`
+**Endpoint:** `POST https://www.googleapis.com/webmasters/v3/sites/{siteUrl}/searchAnalytics/query`
 
 ### Request Body
 
@@ -75,7 +75,7 @@
 
 ## URL Inspection API
 
-**Endpoint:** `‹employé› https://searchconsole.googleapis.com/v1/urlInspection/index:inspect`
+**Endpoint:** `POST https://searchconsole.googleapis.com/v1/urlInspection/index:inspect`
 
 ### Request
 

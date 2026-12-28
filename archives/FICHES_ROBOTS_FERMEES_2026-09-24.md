@@ -308,7 +308,7 @@
 | [2266](https://github.com/9r4rxssx64-creator/CMCteams/issues/2266) | 2026-07-08 | Apex v13 deploy drift | 🚨 Apex v13 deploy drift detected (Erreur #54) |
 | [2270](https://github.com/9r4rxssx64-creator/CMCteams/issues/2270) | 2026-07-08 | APIs Health | [APIs Health] 2026-07-08T13:29 — ≥1 service KO |
 | [2289](https://github.com/9r4rxssx64-creator/CMCteams/issues/2289) | 2026-07-08 | APIs Health | [APIs Health] 2026-07-08T19:06 — ≥1 service KO |
-| [2290](https://github.com/9r4rxssx64-creator/CMCteams/issues/2290) | 2026-07-08 | Uptime | [uptime] Site ‹employé› - 2 fails consecutifs |
+| [2290](https://github.com/9r4rxssx64-creator/CMCteams/issues/2290) | 2026-07-08 | Uptime | [uptime] Site DOWN - 2 fails consecutifs |
 | [2294](https://github.com/9r4rxssx64-creator/CMCteams/issues/2294) | 2026-07-09 | APIs Health | [APIs Health] 2026-07-09T01:55 — ≥1 service KO |
 | [2296](https://github.com/9r4rxssx64-creator/CMCteams/issues/2296) | 2026-07-09 | APIs Health | [APIs Health] 2026-07-09T09:20 — ≥1 service KO |
 | [2298](https://github.com/9r4rxssx64-creator/CMCteams/issues/2298) | 2026-07-09 | Apex v13 deploy drift | 🚨 Apex v13 deploy drift detected (Erreur #54) |

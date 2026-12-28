@@ -72,7 +72,7 @@ Mix recommandé : 30 % Starter, 50 % Pro, 15 % Premium, 5 % Business + Lifetime.
 | Monitoring (Sentry + LogRocket) | 500 € |
 | Marketing (Facebook/Google ads) | 3 000 € |
 | Stripe fees (~2.9 %) | variable |
-| **‹employé›** | **~4 150 €/an** |
+| **TOTAL** | **~4 150 €/an** |
 
 ---
 

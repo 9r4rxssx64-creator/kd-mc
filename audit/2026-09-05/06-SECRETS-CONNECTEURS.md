@@ -19,11 +19,11 @@ Je ne peux pas lire la page des secrets. Pour chacun : le workflow qui l'attend.
 
 | Secret | Workflow(s) | Probable |
 |---|---|---|
-| ‹employé›_SSO_SECRET | deploy-kdmc-router, apex-chat-d1-backup, poolpilot-tuya-diag | **existe** (le SSO du routeur fonctionne) |
+| KDMC_SSO_SECRET | deploy-kdmc-router, apex-chat-d1-backup, poolpilot-tuya-diag | **existe** (le SSO du routeur fonctionne) |
 | MONACO_ENC_KEY | deploy-kdmc-monaco | optionnel |
 | CREA_FAMILLE_ADMIN_CODE | deploy-kdmc-crea-famille | rendu inutile par le SSO (CLAUDE.md règle SSO) |
 | VAULT_MASTER_KEY | configure-worker-secrets | ? |
-| COFFRE_‹employé›_TOKEN | deploy-coffre-r2 | ? |
+| COFFRE_PUBLIC_TOKEN | deploy-coffre-r2 | ? |
 | CLONE_TOKEN | deploy-kdmc-clone | ? |
 | CLOUDFLARE_ACCOUNT_SUBDOMAIN | apex-chat-auto-force-update | ? (= `9r4rxssx64`) |
 | GOOGLE_API_KEY | deploy-kdmc-apis, deploy-kdmc-crea-ai, seo-audit | ? (≠ GEMINI_API_KEY) |

@@ -9,7 +9,7 @@
 
 ### Produit 1 : Apex AI Pro
 - **Name** : Apex AI Pro
-- **Description** : Chat IA illimite + Domotique + Web Search + Vision + Finance + 10 agents autonomes + 5 devices + Voix + Offline + CGU/‹employé›
+- **Description** : Chat IA illimite + Domotique + Web Search + Vision + Finance + 10 agents autonomes + 5 devices + Voix + Offline + CGU/RGPD
 - **Statement descriptor** : APEX AI PRO
 - **Unit label** : utilisateur
 - **Tax behavior** : Inclusive (TVA incluse)
@@ -90,7 +90,7 @@ stripe listen --forward-to https://apex-stripe-webhook.xxx.workers.dev
 stripe trigger invoice.payment_succeeded
 ```
 
-Verifier dans Firebase ‹employé› console que `/apex/clients/<uid>/plan` = "pro" ou "business".
+Verifier dans Firebase RTDB console que `/apex/clients/<uid>/plan` = "pro" ou "business".
 
 ## TVA (important Monaco/France)
 

@@ -251,7 +251,7 @@ Load on-demand as needed:
 
 ## Output
 
-Generate `‹employé›-SEO-ANALYSIS-{domain}.md` with:
+Generate `LOCAL-SEO-ANALYSIS-{domain}.md` with:
 
 1. **Local SEO Score: XX/100** with dimension breakdown table
 2. **Business type**: Brick-and-mortar / SAB / Hybrid

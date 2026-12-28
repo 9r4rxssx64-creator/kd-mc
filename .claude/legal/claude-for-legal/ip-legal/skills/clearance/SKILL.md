@@ -212,7 +212,7 @@ would consider when the direct mark is unavailable. For a mark like
 `NEXUS HOME` in the smart-home hub space, the adjacent families include at
 minimum:
 
-- **Category synonyms** for NEXUS: `HUB`, `NEST`, `CORE`, `LINK`, `‹employé›`,
+- **Category synonyms** for NEXUS: `HUB`, `NEST`, `CORE`, `LINK`, `CONNECT`,
   `BRIDGE`, `CENTRAL`, `GATEWAY`.
 - **Assistant-style names** in the same product category: `ALEXA`,
   `ECHO`, `SIRI`, `GOOGLE HOME`, `CORTANA`, `HOMEY`, `HOMEBASE`.
@@ -226,7 +226,7 @@ with a confirmation prompt:
 
 > **Adjacent families to sweep (please confirm or add):**
 >
-> - [family 1 — e.g., HUB / NEST / LINK / ‹employé›]
+> - [family 1 — e.g., HUB / NEST / LINK / CONNECT]
 > - [family 2 — e.g., ALEXA-style assistant names]
 > - [family 3 — e.g., HOME / HOUSE / SMART variants]
 > - [family 4 — phonetic twins on the root]
@@ -370,7 +370,7 @@ search run; see scope note below."]
 **Scope:** [classes, jurisdictions, exact-vs-fuzzy, design search or not]
 
 **Adjacent families swept (confirmed with user):**
-- [family 1 — e.g., HUB / NEST / LINK / ‹employé› / BRIDGE / GATEWAY]
+- [family 1 — e.g., HUB / NEST / LINK / CONNECT / BRIDGE / GATEWAY]
 - [family 2 — e.g., ALEXA-style assistant names]
 - [family 3 — e.g., HOME / HOUSE / SMART variants]
 - [family 4 — phonetic twins on the root]

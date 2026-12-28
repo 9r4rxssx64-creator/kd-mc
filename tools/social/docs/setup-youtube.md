@@ -21,8 +21,8 @@
 ### 1. Créer un projet Google Cloud
 
 1. Aller sur https://console.cloud.google.com/
-2. Cliquer "Sélectionner un projet" → "‹employé› PROJET"
-3. Nom : `‹employé›-Social-Video`
+2. Cliquer "Sélectionner un projet" → "NOUVEAU PROJET"
+3. Nom : `KDMC-Social-Video`
 4. Cliquer "CRÉER"
 
 ### 2. Activer YouTube Data API v3
@@ -36,7 +36,7 @@
 1. "API et services" → "Écran de consentement OAuth"
 2. Type d'utilisateur : **Externe** → CRÉER
 3. Remplir :
-   - Nom de l'app : `‹employé› Social Video`
+   - Nom de l'app : `KDMC Social Video`
    - Email d'assistance utilisateur : votre email
    - Coordonnées du développeur : votre email
 4. ENREGISTRER ET CONTINUER
@@ -48,7 +48,7 @@
 
 1. "API et services" → "Identifiants" → "+ CRÉER DES IDENTIFIANTS" → "ID client OAuth"
 2. Type d'application : **Application de bureau**
-3. Nom : `‹employé› CLI`
+3. Nom : `KDMC CLI`
 4. CRÉER
 5. **TÉLÉCHARGER LE JSON** (ou copier Client ID + Client Secret)
 

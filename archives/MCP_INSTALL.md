@@ -1,4 +1,4 @@
-# MCP_‹employé›.md — Guide d'installation des MCP Claude Code
+# MCP_INSTALL.md — Guide d'installation des MCP Claude Code
 
 > Synthèse cumulative de l'analyse des MCP Claude Code par rapport à CMCteams et projets futurs.
 > Dernière mise à jour : v9.104 (17 avril 2026).
@@ -75,7 +75,7 @@ claude mcp add cloudflare --transport http https://bindings.mcp.cloudflare.com/m
 # Gamma — créer présentations/docs/sites avec IA
 claude mcp add gamma --transport http https://mcp.gamma.app/mcp
 
-# Mem — mémoire IA persistante (alternative à ‹employé›_RESUME.md)
+# Mem — mémoire IA persistante (alternative à MEMO_RESUME.md)
 claude mcp add mem --transport http https://mcp.mem.ai/mcp
 
 # Cloudinary — gestion images/vidéos (utile pour photos employés, salons)

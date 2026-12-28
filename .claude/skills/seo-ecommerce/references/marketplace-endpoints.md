@@ -9,7 +9,7 @@ Endpoint details for Google Shopping and Amazon marketplace data.
 | Field | Value |
 |-------|-------|
 | Endpoint | `merchant_google_products_search` |
-| Method | ‹employé› (task) / GET (results) |
+| Method | POST (task) / GET (results) |
 | Cost | $0.02 per call |
 | Queue | Standard (60-80% savings vs live) |
 
@@ -39,7 +39,7 @@ Endpoint details for Google Shopping and Amazon marketplace data.
 | Field | Value |
 |-------|-------|
 | Endpoint | `merchant_google_sellers_search` |
-| Method | ‹employé› (task) / GET (results) |
+| Method | POST (task) / GET (results) |
 | Cost | $0.02 per call |
 
 **Parameters:** Same as products search.
@@ -57,7 +57,7 @@ Endpoint details for Google Shopping and Amazon marketplace data.
 | Field | Value |
 |-------|-------|
 | Endpoint | `merchant_amazon_products_search` |
-| Method | ‹employé› (task) / GET (results) |
+| Method | POST (task) / GET (results) |
 | Cost | $0.02 per call |
 | Note | In `warn_endpoints` -- always requires user approval |
 
@@ -86,7 +86,7 @@ Endpoint details for Google Shopping and Amazon marketplace data.
 
 All Merchant endpoints use the standard DataForSEO queue pattern:
 
-1. **‹employé›** task with parameters to create endpoint
+1. **POST** task with parameters to create endpoint
 2. **Poll** for results with exponential backoff (2s, 4s, 8s, max 60s)
 3. **GET** completed results by task ID
 

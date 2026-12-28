@@ -116,7 +116,7 @@ commercial-legal/
 ├── .claude-plugin/plugin.json
 ├── .mcp.json
 ├── CLAUDE.md                    # Your team practice profile — written by cold-start, edited by you
-├── ‹employé›.md
+├── README.md
 ├── agents/
 │   ├── renewal-watcher.md
 │   ├── deal-debrief.md

@@ -30,7 +30,7 @@ Onglet **Variables** → ajoute chaque ligne du `.env.example` :
 curl https://apex-backend-production.up.railway.app/health
 # {"status":"ok"}
 
-curl https://apex-backend-production.up.railway.app/api/github/read?path=‹employé›.md
+curl https://apex-backend-production.up.railway.app/api/github/read?path=README.md
 ```
 
 ### Étape 6 — Connecter Apex

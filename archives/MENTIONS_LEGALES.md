@@ -37,7 +37,7 @@
 **Firebase Realtime Database** (Google LLC)
 - Adresse : 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA
 - Localisation données : Europe-West1 (Belgique)
-- Conformité ‹employé› : Google Cloud DPA (clauses contractuelles types)
+- Conformité RGPD : Google Cloud DPA (clauses contractuelles types)
 - Site : https://firebase.google.com/
 
 ### 2.3 Bridge API et CDN
@@ -70,13 +70,13 @@ Toute reproduction, représentation, adaptation, modification, publication, tran
 ### 5.1 Conformité réglementaire
 
 L'application respecte :
-- **‹employé›** : Règlement (UE) 2016/679 du 27 avril 2016
+- **RGPD** : Règlement (UE) 2016/679 du 27 avril 2016
 - **Loi française Informatique et Libertés** modifiée (loi 78-17 du 6 janvier 1978)
 - **Loi monégasque** sur la protection des données personnelles (loi n° 1.165 du 23 décembre 1993, modifiée)
 
 ### 5.2 Délégué à la protection des données (DPO)
 
-Pour toute question ‹employé› :
+Pour toute question RGPD :
 - Email : kevin.desarzens@gmail.com (Kevin DESARZENS, responsable de traitement)
 
 [Si > 250 employés ou traitement à grande échelle : nommer un DPO externe certifié]
@@ -96,7 +96,7 @@ L'application utilise les technologies suivantes :
 
 ### 5.5 Droits des utilisateurs
 
-Conformément aux Articles 15 à 22 du ‹employé› :
+Conformément aux Articles 15 à 22 du RGPD :
 - Droit d'accès
 - Droit de rectification
 - Droit à l'effacement (droit à l'oubli) — Article 17

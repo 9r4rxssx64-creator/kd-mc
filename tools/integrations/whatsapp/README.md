@@ -86,7 +86,7 @@ app.get("/whatsapp/webhook", (req, res) => {
   else res.sendStatus(403);
 });
 
-// Messages entrants ‹employé›
+// Messages entrants POST
 app.post("/whatsapp/webhook", (req, res) => {
   res.sendStatus(200); // ACK immédiat (sous 5s)
   const { messages, statuses } = wa.receiveWebhook(req.body);

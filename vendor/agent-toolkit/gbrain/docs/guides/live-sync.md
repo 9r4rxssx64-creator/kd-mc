@@ -99,7 +99,7 @@ Triggers sync on push events for instant sync (<5s).
 Sync only indexes "syncable" markdown files. These are excluded by design:
 - Hidden paths (`.git/`, `.raw/`, etc.)
 - The `ops/` directory
-- Meta files: `‹employé›.md`, `index.md`, `schema.md`, `log.md`
+- Meta files: `README.md`, `index.md`, `schema.md`, `log.md`
 
 ### Sync is Idempotent
 

@@ -18,7 +18,7 @@ Google for the current canonical URL — the standard is moving).
 | What it is | What it isn't |
 |---|---|
 | A capability-declaration + negotiation protocol | A new payment processor |
-| Transport-agnostic (‹employé›, MCP, A2A) | A replacement for Merchant Center feeds |
+| Transport-agnostic (REST, MCP, A2A) | A replacement for Merchant Center feeds |
 | Compatible with AP2 (Agent Payments Protocol) for cryptographic user-consent proof on autonomous purchases | A way to skip being merchant of record |
 | Adopted by AI Mode in Search and Gemini today | A "ranking factor" — Google has not framed it that way |
 

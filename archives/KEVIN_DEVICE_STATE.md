@@ -3,7 +3,7 @@
 **Dernière mise à jour** : 2026-05-16
 
 Ce fichier est lu PAR CLAUDE et PAR APEX au boot pour ne PAS redemander à Kevin
-ce qu'il a déjà confirmé. NE ‹employé› redemander une info marquée ✅.
+ce qu'il a déjà confirmé. NE JAMAIS redemander une info marquée ✅.
 
 ---
 
@@ -47,7 +47,7 @@ est sur v13.4.99 (catch-22 : il faut être sur v13.4.188+ pour bénéficier du f
 3. **Réinstaller PWA fresh**
    - Safari → https://9r4rxssx64-creator.github.io/CMCteams/apex-ai-v13/?_force_upd_NEW
    - Bouton Partager → "Sur l'écran d'accueil"
-   - Ouvre la ‹employé› icône Apex
+   - Ouvre la NOUVELLE icône Apex
 
 ---
 
@@ -66,15 +66,15 @@ est sur v13.4.99 (catch-22 : il faut être sur v13.4.188+ pour bénéficier du f
 |---|---|---|
 | Emails GitHub | Outlook (pas Gmail) | ✅ 2026-05-16 |
 | Filtre Outlook GitHub-bot | Pas encore créé | ⏳ Guide fourni dans `tools/reduce-github-emails-guide.md` |
-| Fréquence MAJ Apex | Auto-silencieuse toujours (règle ‹employé›) | ✅ 2026-05-16 |
+| Fréquence MAJ Apex | Auto-silencieuse toujours (règle ABSOLUE) | ✅ 2026-05-16 |
 | Badge version | Visible permanent tous projets | ✅ 2026-05-16 |
 
 ---
 
-## RÈGLE ‹employé› CLAUDE — Avant chaque réponse à Kevin
+## RÈGLE POUR CLAUDE — Avant chaque réponse à Kevin
 
 Test mental obligatoire :
 > *"Ai-je déjà demandé à Kevin cette info dans la session courante OU sessions
-> passées ? Si oui (✅ ici), ‹employé› redemander."*
+> passées ? Si oui (✅ ici), JAMAIS redemander."*
 
-Si je ne sais pas, je dois CHERCHER dans ce fichier ‹employé› de redemander.
+Si je ne sais pas, je dois CHERCHER dans ce fichier AVANT de redemander.

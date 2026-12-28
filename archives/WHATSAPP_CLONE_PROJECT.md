@@ -43,7 +43,7 @@ Kevin développe un clone WhatsApp en parallèle d'Apex et CMCteams. Les exigenc
 
 **À mettre en place** (pattern identique à Apex) :
 - Audit log par utilisateur : connexions, déconnexions, messages envoyés/reçus, fichiers, contacts ajoutés, paramètres modifiés
-- Historique sync Firebase ‹employé› avec FB_FIX (cross-device admin)
+- Historique sync Firebase RTDB avec FB_FIX (cross-device admin)
 - Sentinelles temps réel (admin-watch, presence-watch, anomaly-watch)
 - Triple persistence : localStorage + IndexedDB shadow + Firebase
 - Backup quotidien automatique

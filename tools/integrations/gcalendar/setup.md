@@ -31,7 +31,7 @@ export GCAL_CALENDAR_ID="primary"            # ou id d'un calendrier secondaire
 export GCAL_TIMEZONE="Europe/Monaco"         # default = Europe/Monaco
 ```
 
-> **NE ‹employé›** committer ces variables (fichier `.env` gitignored, ou export shell).
+> **NE JAMAIS** committer ces variables (fichier `.env` gitignored, ou export shell).
 
 ## 4. Obtenir GOOGLE_OAUTH_TOKEN
 

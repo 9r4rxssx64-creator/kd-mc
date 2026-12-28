@@ -18,10 +18,10 @@ Reference Kevin : "Securite avant autonomie totale - PBKDF2 100k → 200k iterat
 
 ## Pre-requis
 
-- [ ] Avoir lu CLAUDE.md "Securite avant autonomie totale" + "‹employé› STOCKER CERTAINS SECRETS"
-- [ ] Savoir distinguer ce qui est dans le vault (tokens API, IBAN) vs ce qui ne doit ‹employé› y etre (CB+CVV, seed phrase)
+- [ ] Avoir lu CLAUDE.md "Securite avant autonomie totale" + "JAMAIS STOCKER CERTAINS SECRETS"
+- [ ] Savoir distinguer ce qui est dans le vault (tokens API, IBAN) vs ce qui ne doit JAMAIS y etre (CB+CVV, seed phrase)
 - [ ] Acces a la passphrase actuelle Kevin (pour decrypter ancien)
-- [ ] Backup complet du vault ‹employé› rotation (irreversible si rate)
+- [ ] Backup complet du vault AVANT rotation (irreversible si rate)
 
 ## Etapes (workflow 7 phases)
 
@@ -156,7 +156,7 @@ async function rotateVaultToV2(oldPassphrase, newPassphrase) {
     }
   }
 
-  // 3. Si ‹employé› OK → marquer migration done. Sinon revert.
+  // 3. Si TOUTES OK → marquer migration done. Sinon revert.
   if (failed.length === 0) {
     localStorage.setItem('ax_vault_version', '2');
     return { success: true, migrated, failed: [] };
@@ -231,7 +231,7 @@ describe('Vault rotation', () => {
 3. **IV reuse** : meme IV avec meme cle sur 2 messages = compromission AES-GCM. Toujours `crypto.getRandomValues` chaque chiffrement.
 4. **Salt static** : permet rainbow tables. Toujours random unique par derivation.
 5. **Stocker passphrase en localStorage** : completement inutile (vault devient en clair). Passphrase = en RAM uniquement, redemandee chaque session.
-6. **Migrer des donnees interdites** (CB+CVV, seed phrase) : ne ‹employé› chiffrer ce qui ne doit pas etre stocke. Cf CLAUDE.md "‹employé› STOCKER CERTAINS SECRETS".
+6. **Migrer des donnees interdites** (CB+CVV, seed phrase) : ne JAMAIS chiffrer ce qui ne doit pas etre stocke. Cf CLAUDE.md "JAMAIS STOCKER CERTAINS SECRETS".
 7. **Pas de tests pre-rotation** : tester sur compte test/dev d'abord, jamais directement sur prod Kevin.
 8. **Crypto custom** : utiliser uniquement Web Crypto API (`crypto.subtle`). Pas de lib third-party non auditee.
 
@@ -291,7 +291,7 @@ cd apex-ai/v13 && npm test -- vault
 ## References
 
 - CLAUDE.md "Securite avant autonomie totale"
-- CLAUDE.md "‹employé› STOCKER CERTAINS SECRETS"
+- CLAUDE.md "JAMAIS STOCKER CERTAINS SECRETS"
 - NIST SP 800-132 PBKDF2 : https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf
 - OWASP Cryptographic Storage : https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
 - Web Crypto API : https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API

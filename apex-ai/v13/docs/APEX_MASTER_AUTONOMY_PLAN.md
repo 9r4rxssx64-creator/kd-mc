@@ -37,7 +37,7 @@
 
 ---
 
-## 🚨 PROBLÈMES ‹employé› IDENTIFIÉS
+## 🚨 PROBLÈMES CRITIQUES IDENTIFIÉS
 
 ### P0 — BLOQUANT IMMÉDIAT
 
@@ -74,7 +74,7 @@
 - backup-watch : tag ax_last_backup_ts manquant → auto-trigger backup
 - security-watch : audit log tampering (faux positif v13.3.18)
 - tools-watch : 16 orphelins (whitelist à étendre capabilities.ts)
-- compliance-watch : ‹employé› consent (admin bypass = OK)
+- compliance-watch : RGPD consent (admin bypass = OK)
 - persistence-watch : 3/4 clés (faux positif fresh boot)
 - multi-key-health : anthropic (voir P1 ci-dessus)
 - agent-watches-runner : 1 agent erreur
@@ -88,7 +88,7 @@
 
 | Action | Qui | Effort | Impact |
 |--------|-----|--------|--------|
-| Fournir `ax_brave_key` (Brave Search) | Kevin | 30s | Débloquer web search ‹employé› |
+| Fournir `ax_brave_key` (Brave Search) | Kevin | 30s | Débloquer web search TOTAL |
 | Fournir `ax_tavily_key` (Tavily failover) | Kevin | 30s | Failover search |
 | Fournir `ax_sentry_dsn` (Sentry DSN) | Kevin | 2min | Monitoring prod |
 | Fix LCP code-splitting Vite | APEX auto | 30min | LCP 85s → <2.5s |
@@ -103,7 +103,7 @@
 | Vector DB RAG mémoire | ax_pinecone_key | Mémoire illimitée cross-sessions |
 | HuggingFace 500K modèles | ax_hf_token | Modèles IA open-source |
 | Vercel déploiements | ax_vercel_token | CI/CD pro + analytics |
-| Stripe paiements e-‹employé› | ax_stripe_key | e-commerce opérationnel |
+| Stripe paiements e-KDMC | ax_stripe_key | e-commerce opérationnel |
 | Firecrawl scraping | ax_firecrawl_key | Web scraping LLM-ready |
 | Exa semantic search | ax_exa_key | Search pro sémantique |
 
@@ -155,8 +155,8 @@
 ✅ APEX AI v13          → Bug fix, feature add, version bump, deploy
 ✅ CMCteams             → Planning sync, Firebase update, bug fix
 ✅ CrackPass            → Vault update, generator update
-✅ Télécommande ‹employé›    → Device handlers, protocol updates
-⚠️  e-‹employé›              → Besoin ax_stripe_key pour paiements
+✅ Télécommande KDMC    → Device handlers, protocol updates
+⚠️  e-KDMC              → Besoin ax_stripe_key pour paiements
 ⚠️  Apex Chat           → Besoin WhatsApp OTP configuré
 ⚠️  Social Video        → Besoin YouTube API key (ax_youtube_key ✅ configuré)
 ```
@@ -180,14 +180,14 @@
 ## 🔑 CLÉS PRIORITAIRES (ordre décroissant d'impact)
 
 ```
-1. ax_brave_key      → DÉBLOQUER web search (‹employé› est cassé sans)
+1. ax_brave_key      → DÉBLOQUER web search (TOUT est cassé sans)
 2. ax_tavily_key     → Failover search
 3. ax_sentry_dsn     → Monitoring prod (service existant, attend DSN)
 4. ax_pinecone_key   → RAG mémoire vectorielle long-terme
 5. ax_firecrawl_key  → Scraping LLM-ready
 6. ax_exa_key        → Search sémantique pro
 7. ax_hf_token       → 500K modèles HuggingFace
-8. ax_stripe_key     → e-‹employé› paiements
+8. ax_stripe_key     → e-KDMC paiements
 9. ax_vercel_token   → Déploiements pro
 10. ax_twilio_token  → SMS/WhatsApp clients
 ```
@@ -199,7 +199,7 @@
 1. **Jamais delete_* sans confirm:true** — action destructive = validation obligatoire
 2. **Snapshot git auto avant batch** — toujours rollbackable
 3. **Rate limit 50 actions/h** — anti-boucle infinie
-4. **Sentinelles critiques ‹employé› désactivées** — security-watch, token-watch, sentinel-meta
+4. **Sentinelles critiques JAMAIS désactivées** — security-watch, token-watch, sentinel-meta
 5. **Tests CI obligatoires avant merge** — 0 régression possible
 6. **Audit log immutable** — chaque action tracée avec hash before/after
 7. **PII redaction** — jamais de données Kevin en clair dans logs externes

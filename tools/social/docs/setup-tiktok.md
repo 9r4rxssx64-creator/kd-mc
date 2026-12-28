@@ -27,8 +27,8 @@
 
 1. "Manage apps" → "Create new app"
 2. Remplir :
-   - App name : `‹employé› Social Video`
-   - App description : `Automated video publishing for ‹employé› content`
+   - App name : `KDMC Social Video`
+   - App description : `Automated video publishing for KDMC content`
    - Category : `Productivity` ou `Entertainment`
    - Platform : `Web`
 3. Sauvegarder → vous obtenez :

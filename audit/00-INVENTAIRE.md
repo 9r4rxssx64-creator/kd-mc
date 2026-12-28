@@ -21,7 +21,7 @@ Conséquence : les Phases 3/8 du brief (« installer vitest + RTL + Playwright +
 | Type | SPA vanilla JS, mono-fichier `index.html` (pas de framework, pas de bundler applicatif) |
 | Rendu | fonctions `vXxx()` → `innerHTML` de `#content`, routeur maison `sv('route')` |
 | Vues | **102** fonctions `v*` · **~60** routes `sv(...)` (liste exhaustive → `01-FONCTIONS.md`) |
-| Persistance | `localStorage` (**377** accès) + **Firebase ‹employé›** `cmcteams-c16ab` (sync temps réel SSE) + shadow IndexedDB |
+| Persistance | `localStorage` (**377** accès) + **Firebase RTDB** `cmcteams-c16ab` (sync temps réel SSE) + shadow IndexedDB |
 | Auth | PIN admin (`AID="U11804"`) hashé (`hashPwStrong` s1: / `hashPwV2` v2:) + WebAuthn Face ID ; **399** gardes `A.user.id===AID`/`isAdmin` |
 | IA | front → **proxy Cloudflare** (`cmc_ia_proxy`) si configuré, sinon appel direct `api.anthropic.com` avec la **clé de l'admin** lue en `localStorage` (`cmc_ia_key`→`ax_shared_api_key`→`ax_api_key`) |
 | Dépendances runtime | aucune côté app. `devDeps` = outillage : `playwright`, `pdfjs-dist`, `terser`, `@vitest/coverage-v8`, `puppeteer`, `sharp`, `canvas`, `ffmpeg` (scripts/tests uniquement) |
@@ -56,7 +56,7 @@ Conséquence : les Phases 3/8 du brief (« installer vitest + RTL + Playwright +
 - **`cmc-runtime-audit.yml`** = exécute le gate `test:ci` en CI (le harnais de test maison, ~45 scripts).
 - **`audit-live.yml`** = charge les vraies pages kd-mc.com dans un Chromium réel (passe live).
 - `sw-cache-sync.yml` = garantit `CACHE_VERSION` sw.js == APP_VER.
-- **`CLAUDE.md`** racine = règles permanentes du projet (esc(), guards AID, FB_‹employé›, mobile 44px, etc.) + 143 leçons anti-régression.
+- **`CLAUDE.md`** racine = règles permanentes du projet (esc(), guards AID, FB_LOCAL, mobile 44px, etc.) + 143 leçons anti-régression.
 - Garde erreur runtime : `window.onerror` / try-catch autour de `render()` (17 occurrences) — pas d'écran blanc silencieux.
 
 **Verdict inventaire :** app **mature, très testée, déjà durcie** — pas un greenfield. L'audit se concentre donc sur la **vérification** (le gate passe-t-il vraiment ?) et les **findings résiduels réels**, pas sur la (re)construction d'une prévention déjà présente.

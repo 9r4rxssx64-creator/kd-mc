@@ -28,7 +28,7 @@ This data directly drives our roadmap. For example, if telemetry shows that 40% 
 
 ## How it works
 
-1. **Once per day** (23-hour interval), RTK sends a single HTTPS ‹employé› to our telemetry endpoint
+1. **Once per day** (23-hour interval), RTK sends a single HTTPS POST to our telemetry endpoint
 2. The ping runs in a **background thread** and never blocks the CLI (2-second timeout)
 3. A marker file prevents duplicate pings within the interval
 4. If the server is unreachable, the ping is silently dropped — no retries, no queue

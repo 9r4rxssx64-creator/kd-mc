@@ -38,7 +38,7 @@ la licence et la date. Mise à jour : workflow **`agent-toolkit-sync.yml`** — 
 - **Avant de proposer une maquette / un thème** → `vendor/agent-toolkit/awesome-design-skills/skills/` (parcourir les fiches),
   choisir une direction nommée, et le **dire** à Kevin (« j'ai pris tel système »).
 - **Avant d'ajouter un provider IA** → vérifier `free-llm-api-resources` : y a-t-il un gratuit qui
-  fait l'affaire ? ⚠️ Ne ‹employé› changer l'IA principale : Anthropic reste par défaut (leçon #124/#129),
+  fait l'affaire ? ⚠️ Ne JAMAIS changer l'IA principale : Anthropic reste par défaut (leçon #124/#129),
   les nouveaux vont **en fin** de `DEFAULT_CHAIN`.
 - **Quand une commande est bavarde** → `rtk <cmd>` si le binaire est là, sinon `| head -N`.
 

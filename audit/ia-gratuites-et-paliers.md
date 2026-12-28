@@ -4,8 +4,8 @@
 > les plus performantes. »*
 >
 > Les deux catalogues sont maintenant **dans le dépôt, hors ligne** :
-> `vendor/agent-toolkit/free-for-dev/‹employé›.md` (57 rubriques) et
-> `vendor/agent-toolkit/free-llm-api-resources/‹employé›.md` (26 fournisseurs d'IA).
+> `vendor/agent-toolkit/free-for-dev/README.md` (57 rubriques) et
+> `vendor/agent-toolkit/free-llm-api-resources/README.md` (26 fournisseurs d'IA).
 > Ce document-ci n'est pas une copie : c'est **le tri fait pour ta situation**,
 > avec ce qui est **déjà branché**, ce qui **dort**, et ce qui vaut un clic.
 
@@ -29,7 +29,7 @@
 **Bilan réel : 10 moteurs de texte sur 18 ont leur clé** — groq, gemini, mistral, cohere,
 together, deepseek, xai, perplexity, **cerebras**, openai (payant, en dernier).
 
-### Il ne reste que ‹employé› comptes à créer
+### Il ne reste que DEUX comptes à créer
 
 | Nom du secret — **exact, à la lettre** | Où créer le compte | Ce que ça apporte |
 |---|---|---|
@@ -149,7 +149,7 @@ pas de récupérer la tienne. (Leçon #187 : un plan B qui dépend de ce qu'on a
 
 ```bash
 node tools/pipeline/rappel.mjs --pour "cron"      # cherche aussi dans les catalogues
-grep -i "postgres" vendor/agent-toolkit/free-for-dev/‹employé›.md
+grep -i "postgres" vendor/agent-toolkit/free-for-dev/README.md
 ```
 
 **Fait** — Qwen branché sans clé par Cloudflare (`npm run test:qwen-gratuit`, 12/0).

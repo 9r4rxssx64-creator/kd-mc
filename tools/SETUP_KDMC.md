@@ -1,4 +1,4 @@
-# 🚀 SETUP ‹employé› — Configuration complète de l'écosystème
+# 🚀 SETUP KDMC — Configuration complète de l'écosystème
 
 Tout ce que Kevin doit configurer pour avoir **agent 24/7 + 5 intégrations externes + 5 skills + MCP servers**.
 
@@ -9,7 +9,7 @@ Tout ce que Kevin doit configurer pour avoir **agent 24/7 + 5 intégrations exte
 ### Agent autonome 24/7 (`/tools/agent/`)
 - Node.js ES modules, compatible Vercel Cron / Railway / Fly.io / local
 - 5 tâches périodiques : health-check · conflicts-check · burnout-detect · daily-backup · weekly-report
-- Utilise Claude Haiku pour narratifs, Firebase ‹employé› pour données, Telegram/Gmail pour notifs
+- Utilise Claude Haiku pour narratifs, Firebase RTDB pour données, Telegram/Gmail pour notifs
 
 ### 7 intégrations externes (`/tools/integrations/`)
 - **Gmail** — OAuth 2.0, lire/envoyer emails, recherche
@@ -54,7 +54,7 @@ cd cmcteams
 
 ### 3. Clé API Anthropic (5 min)
 - Ouvrir https://console.anthropic.com/settings/keys
-- Créer une clé nommée `‹employé›-Agent`
+- Créer une clé nommée `KDMC-Agent`
 - La copier **IMMÉDIATEMENT** dans tes Notes iPhone (elle ne sera plus affichée après)
 
 ### 4. Telegram (10 min — priorité 1)
@@ -68,13 +68,13 @@ cd tools/integrations/telegram
 npm install
 export TELEGRAM_BOT_TOKEN="1234:ABC..."
 export TELEGRAM_CHAT_ID="1234567"
-node -e "import('./client.js').then(m => m.sendMessage('✅ Test ‹employé›'))"
+node -e "import('./client.js').then(m => m.sendMessage('✅ Test KDMC'))"
 # Tu dois recevoir le message sur Telegram
 ```
 
 ### 5. Gmail (20 min — priorité 2)
 Suivre `tools/integrations/gmail/setup.md` :
-1. Google Cloud Console → nouveau projet `‹employé›-Integrations`
+1. Google Cloud Console → nouveau projet `KDMC-Integrations`
 2. Activer Gmail API
 3. OAuth Credentials → Desktop → télécharger `credentials.json`
 4. `cd tools/integrations/gmail && npm install && node setup.js`
@@ -208,11 +208,11 @@ AGENT_SECRET=<chaîne aléatoire 32+ caractères>
 
 ## 💰 Coûts estimés (mensuel)
 
-| Service | Free tier | Usage ‹employé› typique | Coût |
+| Service | Free tier | Usage KDMC typique | Coût |
 |---|---|---|---|
 | Vercel | 100 GB bandwidth | Crons légers | **0 €** |
 | Anthropic API | - | Rapport hebdo Haiku (~500 tokens) | **~0,02 €** |
-| Firebase ‹employé› | 1 GB | CMC Teams usage normal | **0 €** |
+| Firebase RTDB | 1 GB | CMC Teams usage normal | **0 €** |
 | Telegram | illimité | N/A | **0 €** |
 | Gmail API | 1 Md requêtes/j | Quelques emails/jour | **0 €** |
 | Google Drive | 15 GB | Backups 14j | **0 €** |

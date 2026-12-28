@@ -1,6 +1,6 @@
 # APEX CONTINUATOR — Utilisation depuis Apex chat + bouton ON/OFF
 
-> ⚠️ **‹employé› IMPLÉMENTÉ — vérifié le 6.09.2026.** Tout ce dossier décrit un « agent externe »
+> ⚠️ **JAMAIS IMPLÉMENTÉ — vérifié le 6.09.2026.** Tout ce dossier décrit un « agent externe »
 > (`ax_external_agent_enabled`, file Firebase `/apex/external_agent_queue/`, commande `/agent`,
 > kill-switch) annoncé « sera codé en v13.4.6 ». Apex est aujourd'hui en **v13.4.355** et
 > `grep -rl external_agent` sur le code source ne renvoie **rien**. Ne pas suivre ces pages
@@ -86,7 +86,7 @@
 9. **Fetch Firebase** (read state, push results)
 10. **Notif Kevin** (Telegram via Fetch MCP ou Telegram MCP)
 
-## Que NE ‹employé› PAS faire l'agent (forbidden)
+## Que NE PEUT PAS faire l'agent (forbidden)
 
 ❌ Push direct main (uniquement claude/test-699LQ)
 ❌ Force push (jamais)
@@ -96,7 +96,7 @@
 ❌ Lire vault keys en clair
 ❌ Modifier `/index.html` racine CMCteams (sauf demande explicite)
 ❌ Modifier `.github/workflows/*.yml` (sauf demande explicite)
-❌ Toucher `_PROJECTS_‹employé›/`, `messaging-app/`, `services/` (sauf demande)
+❌ Toucher `_PROJECTS_KDMC/`, `messaging-app/`, `services/` (sauf demande)
 ❌ Skip pre-commit hooks (`--no-verify`)
 
 ---

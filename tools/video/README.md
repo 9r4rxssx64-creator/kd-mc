@@ -23,7 +23,7 @@ node tools/video/make-demo.js --skip-capture
 # Tous les formats (MP4 + WebM + GIF)
 node tools/video/make-demo.js --format all
 
-# GIF pour ‹employé›
+# GIF pour README
 node tools/video/make-demo.js --format gif
 ```
 
@@ -46,7 +46,7 @@ tools/video/
 ├── generate-frames.js  # Génération frames (node-canvas)
 ├── compile-video.js    # Compilation FFmpeg
 ├── make-demo.js        # Orchestrateur
-├── ‹employé›.md           # Ce fichier
+├── README.md           # Ce fichier
 ├── .gitignore          # Exclut frames/output/assets
 ├── frames/             # Frames PNG générées (gitignored)
 ├── assets/             # Screenshots capturés (gitignored)

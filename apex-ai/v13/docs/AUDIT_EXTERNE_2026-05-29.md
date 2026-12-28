@@ -5,7 +5,7 @@
 
 ## ✅ MISE À JOUR 2026-05-29 (post-corrections, MESURÉ)
 **P1-1 (tests) RÉSOLU.** Suite complète relancée 3× : **564/564 fichiers, 11 824 tests verts, 0 échec, 0 unhandled rejection, `vitest` exit 0**. `typecheck` 0 err, `lint` 0 warn. Les **84 tests rouges** ont été réparés (cause racine unique = durcissement tier v13.4.246 non répercuté dans les tests + 6 tests « stale » alignés sur le code v13.4.x + 1 flake de mock fetch rendu déterministe + 1 unhandled rejection corrigée dans `crypto-worker-client`). **Zéro régression** (aucune logique produit modifiée hormis le `clearTimeout` du crypto-worker, qui est une amélioration).
-**P1-3 FaceID/TouchID au login RÉSOLU** (câblé sur la landing : enroll opt-in après PIN + bouton déverrouillage, fallback PIN garanti, reviewer indépendant « ‹employé› RÉGRESSION LOGIN », 11/11 tests). **P1-2 proxy hardening RÉSOLU** (`proxy-apex.js` : rate-limit IP fail-open, testé node `RL_TEST_PASS` ; NB l'app v13 utilise déjà `apex-secrets-proxy` avec `x-apex-pin`). **P1-4 XSS hors chat = FAUX POSITIF** (tout `escapeHtml`).
+**P1-3 FaceID/TouchID au login RÉSOLU** (câblé sur la landing : enroll opt-in après PIN + bouton déverrouillage, fallback PIN garanti, reviewer indépendant « AUCUNE RÉGRESSION LOGIN », 11/11 tests). **P1-2 proxy hardening RÉSOLU** (`proxy-apex.js` : rate-limit IP fail-open, testé node `RL_TEST_PASS` ; NB l'app v13 utilise déjà `apex-secrets-proxy` avec `x-apex-pin`). **P1-4 XSS hors chat = FAUX POSITIF** (tout `escapeHtml`).
 Reste : **P0 Firebase** uniquement — bloqué côté chantier dédié : les `firebase-rules*.json` sont des docs publiées MANUELLEMENT par Kevin ; l'app n'utilise PAS Firebase Auth (auth maison) donc exiger `auth != null` **locktout les 258 employés**. La fix sûre (Phase 5 scopée, déjà rédigée `_phase5_after_worker`) **exige** le déploiement de `apex-auth-worker` + migration clients vers custom tokens, **non testable hors prod**. → décision + environnement Kevin requis.
 
 ## Score global pondéré ≈ **17,5/20** (après résolution P1 tests + FaceID + proxy)
@@ -26,7 +26,7 @@ Reste : **P0 Firebase** uniquement — bloqué côté chantier dédié : les `fi
 - `firebase-rules.json:16-18` et `firebase-rules-apex.json` (`cmcteams`, `apex`, `shops_admin_v1/orders`) ont `.read:true` + `.write:true` **sans aucune auth**.
 - **Impact réel :** n'importe qui sur Internet peut LIRE et MODIFIER les plannings des 258 employés, le pipeline `ax_claude_todo`, la télémétrie, et les backups vault (chiffrés mais exfiltrables). C'est l'anti-pattern interdit par CLAUDE.md (« 🟡 CMCteams Firebase rules à durcir »).
 - Le bloc durci `_phase5_after_worker` (scopé `auth.uid` / `auth.token.role`) est **déjà écrit mais NON déployé**.
-- **Fix prudent (peut casser la prod si bâclé — cf. CLAUDE.md) :** déployer d'abord l'auth worker Phase 5, migrer l'app vers Firebase Auth, ‹employé› activer les règles scopées. Intérim minimal : passer les `true` à `auth != null`. **À faire dans un chantier dédié, pas à l'aveugle.**
+- **Fix prudent (peut casser la prod si bâclé — cf. CLAUDE.md) :** déployer d'abord l'auth worker Phase 5, migrer l'app vers Firebase Auth, PUIS activer les règles scopées. Intérim minimal : passer les `true` à `auth != null`. **À faire dans un chantier dédié, pas à l'aveugle.**
 
 ---
 
@@ -64,7 +64,7 @@ Caractérisation mesurée : **80 AssertionError** (pas des timeouts — `test_ti
 - **P1-4 XSS « hors chat » = FAUX POSITIF.** Re-vérifié à la main : `features/browser`, `knowledge-bank`, `notes` échappent **toutes** les données dynamiques via `escapeHtml()` (les `innerHTML` restants sont des templates **statiques**). L'agent comptait des `innerHTML` sans voir l'échappement. Helper `safeSetHTML`/`stripDangerousHtml` (`core/html-safe.ts`) + `escapeHtml`/`escapeAttr` (`core/escape-html.ts`) disponibles. **Aucune action requise.**
 - **Dette `any` surévaluée** : mesure réelle = **8 `any` en source** (pas 205), tous légitimes (wrapper redaction `console`, `window.visualViewport`, 1 littéral dans un prompt). `@ts-ignore` = 2. **TS exemplaire confirmé.**
 - **P2 sw.js v12 figé → CORRIGÉ.** `apex-ai/sw.js` (orphelin, plus aucun HTML ne l'enregistre) réécrit en **SW tombstone** : purge ses caches + `unregister()` + `fetch` no-op → tout ancien install PWA scopé `/apex-ai/` s'auto-répare (CLAUDE.md #39 + « MAJ AUTO FORCÉE »). Isolation : n'affecte pas l'app v13 (scope distinct `/apex-ai/v13/`).
-- **P2 BI métriques mensongères → CORRIGÉ.** `business-intelligence.ts` : `avg_session_min`/`retention_7d_pct` passés `number | null` = **null** (n/d) au lieu de 12/65 inventés (règle « ‹employé› ESTIMER »). Reco rétention gardée contre null. 25/25 tests verts, typecheck 0.
+- **P2 BI métriques mensongères → CORRIGÉ.** `business-intelligence.ts` : `avg_session_min`/`retention_7d_pct` passés `number | null` = **null** (n/d) au lieu de 12/65 inventés (règle « JAMAIS ESTIMER »). Reco rétention gardée contre null. 25/25 tests verts, typecheck 0.
 
 ## 🟡 P2 — restants (mesurés, non bloquants)
 - **A11y viewport** : `maximum-scale=5` fait échouer le check meta-viewport Lighthouse (WCAG 1.4.4). Retirer `maximum-scale` → `width=device-width,initial-scale=1,viewport-fit=cover`. (⚠️ historiquement Kevin a combattu le zoom intempestif #56 — à valider avec lui.)
@@ -101,7 +101,7 @@ Caractérisation mesurée : **80 AssertionError** (pas des timeouts — `test_ti
 5. **P1 XSS** : router vision/browser/knowledge/notes via `setHTML`.
 6. **P2** : viewport a11y (valider Kevin), touch targets 44px, aria-labels, tokens couleurs, console→logger.
 
-> Aucune correction de code appliquée à l'aveugle cette session : l'outil de lecture renvoyait du contenu périmé par intermittence → risque de régression sur une app commercialisée (règle « ‹employé› RÉGRESSER »). Le P0 Firebase est explicitement « peut casser la prod si mal fait » (CLAUDE.md) → chantier dédié, pas un flip aveugle. Chaque fix se re-valide par `npm run typecheck && lint && test && build` depuis `apex-ai/v13`.
+> Aucune correction de code appliquée à l'aveugle cette session : l'outil de lecture renvoyait du contenu périmé par intermittence → risque de régression sur une app commercialisée (règle « JAMAIS RÉGRESSER »). Le P0 Firebase est explicitement « peut casser la prod si mal fait » (CLAUDE.md) → chantier dédié, pas un flip aveugle. Chaque fix se re-valide par `npm run typecheck && lint && test && build` depuis `apex-ai/v13`.
 
 ---
 
@@ -121,10 +121,10 @@ Les messages d'échec mesurés sont dominés par :
 
 ### B. P0 perf — `apex-ai/sw.js` figé à `apex-v12.785`
 - `apex-ai/sw.js:13` → `CACHE_VERSION='apex-v12.785'` alors que l'app = `v13.4.277`. `PRECACHE_ASSETS` liste des `./modules/*.js` v12 **inexistants** en v13.
-- C'est le bug « MAJ qui ne passe pas » (erreur #39 + règle ‹employé› `CACHE_VERSION='apex-'+APP_VER`). Reliquat v12 ; le SW actif v13 est `apex-ai-v13/sw.js` (`apex-v13.4.277`), mais tout ancien install PWA scope `/apex-ai/` peut encore servir du cache v12.
+- C'est le bug « MAJ qui ne passe pas » (erreur #39 + règle ABSOLUE `CACHE_VERSION='apex-'+APP_VER`). Reliquat v12 ; le SW actif v13 est `apex-ai-v13/sw.js` (`apex-v13.4.277`), mais tout ancien install PWA scope `/apex-ai/` peut encore servir du cache v12.
 - **Fix :** soit supprimer `apex-ai/sw.js` (archive v12), soit le resynchroniser ; et confirmer que la sentinelle `sw-cache-sync` couvre bien les 3 sw.js.
 
 ### C. Compléments perf (mesurés, pas de fuite massive)
-- Bundle sain : 726 KB gzip / 190 chunks, aucun > 100 KB raw, dompurify/fuse tree-shakés ; **pas** de SDK firebase monolithique (‹employé›/SSE custom ~2 KB). Boot `requestIdleCallback` + `deferredInits`.
+- Bundle sain : 726 KB gzip / 190 chunks, aucun > 100 KB raw, dompurify/fuse tree-shakés ; **pas** de SDK firebase monolithique (REST/SSE custom ~2 KB). Boot `requestIdleCallback` + `deferredInits`.
 - Timers : pas de fuite massive (2 `setInterval` sans clear), MAIS autonomous-watch/layout-inspector/SW-update non pausés sur `visibilitychange=hidden` → réveil CPU/batterie iPhone en arrière-plan (P1 léger).
 - Listeners 82 `addEventListener` vs 24 `removeEventListener` → registre de cleanup conseillé.

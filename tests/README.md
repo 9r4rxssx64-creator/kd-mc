@@ -58,7 +58,7 @@ Filtre les erreurs CDN externes (Firebase, Google Fonts) qui ne se chargent pas 
 
 ### `runtime-audit-encadres.mjs` (suite spécialisée)
 
-Injecte un texte PDF source réel (fixture) + appelle `_parseEncadresStatuts` + vérifie que les employés des sections "N CP du au" / "N M du au" / "N ‹employé› du au" sont correctement classés.
+Injecte un texte PDF source réel (fixture) + appelle `_parseEncadresStatuts` + vérifie que les employés des sections "N CP du au" / "N M du au" / "N FORMATION du au" sont correctement classés.
 
 Sortie attendue : ‹employé› → CP × 31 cells, ‹employé› → CP × 31 cells.
 

@@ -16,6 +16,6 @@
 
 ## Apres chaque session
 - Mettre a jour la feuille de route
-- Mettre a jour ‹employé›_KEVIN_ACTIONS.md
+- Mettre a jour MEMO_KEVIN_ACTIONS.md
 - Commit + push tout le travail
 - Bilan a la reconnexion

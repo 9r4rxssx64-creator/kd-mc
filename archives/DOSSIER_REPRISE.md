@@ -96,7 +96,7 @@ Kevin doit (1) **recharger l'app** (récupère v9.725, déclenche la purge auto)
 
 - Lignes 181-185 : équipes Roulettes 1/2/3 + miroirs mai 2026 (référence pour valider la détection).
 - Lignes 65-92 : liste des homonymes (frères : ‹employé›/J, ‹employé›/C, ‹employé›/J, etc.).
-- Lignes 61-63, 114 : **cadres = ‹employé› équipe**, n'existent qu'après import V2.
+- Lignes 61-63, 114 : **cadres = AUCUNE équipe**, n'existent qu'après import V2.
 - Lignes 176-177 : règle de détection équipe/miroir par jours de repos.
 - Toujours **relire NOTES_USER.md avant de toucher au parser** — ne jamais inventer de codes/mots-clés.
 
@@ -108,7 +108,7 @@ Kevin doit (1) **recharger l'app** (récupère v9.725, déclenche la purge auto)
 2. **`emp.team` ≠ équipe courante** : c'est la valeur statique DEF_EMP. L'équipe change chaque mois → toujours lire `teamHistory[YYYY-M]`.
 3. **Quand une fonction écrit une donnée déjà écrite ailleurs**, vérifier l'ordre d'exécution et qui est la source fiable. Si une source fragile tourne après une source fiable et écrase → write conditionnel (`if(!x)x=...`). C'est exactement le bug v9.725.
 4. **Tester en isolation ≠ tester en flux réel** : v9.725 a d'abord cassé `test:v719` car le test appelle `_cmcDetectTeamsByPdfColumn` seul, sans le parser de grille. Le write conditionnel marche dans les deux cas.
-5. **Matching de noms : initiale ‹employé›** pour les homonymes. Jamais matcher par nom de famille seul. ‹employé› et ‹employé› sont deux personnes différentes (frères).
+5. **Matching de noms : initiale OBLIGATOIRE** pour les homonymes. Jamais matcher par nom de famille seul. ‹employé› et ‹employé› sont deux personnes différentes (frères).
 6. **Tout fallback de matching cadre doit être gardé par `importFamily==="cadres"`** — sinon un chef d'un import V1 atterrit sur une fiche cadre et hérite d'un horaire.
 7. **Les fixes à l'import n'agissent pas rétroactivement** : toujours dire à Kevin de ré-importer après un fix parser. Sinon il voit l'ancien état et croit que rien n'a changé.
 8. **Ne jamais corriger la détection "à l'aveugle"** : exiger un export diagnostic réel post-import avant de toucher l'algo. Erreur #25 CLAUDE.md : corrections génériques et vérifiées, pas hardcodées au cas signalé.
@@ -122,7 +122,7 @@ Kevin doit (1) **recharger l'app** (récupère v9.725, déclenche la purge auto)
 ## 8. TESTS
 
 - `npm run test:all` (19 suites Playwright).
-- `npm run test:check-syntax` (syntaxe JS — combine les blocs `<script>` ‹employé› séparateur, méthode du pre-commit hook).
+- `npm run test:check-syntax` (syntaxe JS — combine les blocs `<script>` SANS séparateur, méthode du pre-commit hook).
 - `npm run test:kevin` (oracle vérité terrain).
 - `npm run test:v719` (12 checks détection par colonne).
 - Référence actuelle : **153/153 OK** sur v9.725.

@@ -68,7 +68,7 @@ Les problèmes actuels qui disparaissent avec cette archi :
 
 ```
 tools/backend/
-├── ‹employé›.md                 # Ce fichier
+├── README.md                 # Ce fichier
 ├── requirements.txt          # Dépendances Python
 ├── main.py                   # Entry point FastAPI
 ├── routes/

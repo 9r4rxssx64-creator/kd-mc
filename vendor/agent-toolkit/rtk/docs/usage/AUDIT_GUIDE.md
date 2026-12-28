@@ -85,7 +85,7 @@ Date            Cmds      Input     Output      Saved   Save%
 2026-01-29       102     894.5K      32.4K     863.7K   96.6%
 2026-01-30         5        749         55        694   92.7%
 ────────────────────────────────────────────────────────────────
-‹employé›            196       1.3M      59.2K       1.2M   95.6%
+TOTAL            196       1.3M      59.2K       1.2M   95.6%
 ```
 
 **Metrics explained:**
@@ -104,7 +104,7 @@ Week                      Cmds      Input     Output      Saved   Save%
 ────────────────────────────────────────────────────────────────────────
 01-26 → 02-01              196       1.3M      59.2K       1.2M   95.6%
 ────────────────────────────────────────────────────────────────────────
-‹employé›                      196       1.3M      59.2K       1.2M   95.6%
+TOTAL                      196       1.3M      59.2K       1.2M   95.6%
 ```
 
 **Week definition**: Sunday to Saturday (ISO week starting Sunday at 00:00)
@@ -118,7 +118,7 @@ Month         Cmds      Input     Output      Saved   Save%
 ────────────────────────────────────────────────────────────────
 2026-01        196       1.3M      59.2K       1.2M   95.6%
 ────────────────────────────────────────────────────────────────
-‹employé›          196       1.3M      59.2K       1.2M   95.6%
+TOTAL          196       1.3M      59.2K       1.2M   95.6%
 ```
 
 **Month format**: YYYY-MM (calendar month)
@@ -441,6 +441,6 @@ print(f'rtk estimate: {len(text) // 4}')
 
 ## See Also
 
-- [‹employé›.md](../‹employé›.md) - Full rtk documentation
+- [README.md](../README.md) - Full rtk documentation
 - [CLAUDE.md](../CLAUDE.md) - Claude Code integration guide
 - [ARCHITECTURE.md](../contributing/ARCHITECTURE.md) - Technical architecture

@@ -1,7 +1,7 @@
 ---
 name: stop-slop
 description: Détecte et supprime les "AI tells" — tournures robotiques prévisibles qui trahissent un texte généré par IA. Rend la prose naturelle, humaine, directe.
-when_to_use: Avant publication de tout texte généré (réponse client, email, doc, post, copy marketing) — Apex Chat, CMCteams, e-‹employé›. Quand Kevin dit "ça fait IA", "rends ça naturel", "stop slop".
+when_to_use: Avant publication de tout texte généré (réponse client, email, doc, post, copy marketing) — Apex Chat, CMCteams, e-KDMC. Quand Kevin dit "ça fait IA", "rends ça naturel", "stop slop".
 model: sonnet
 allowed_tools: [Read, Edit, Grep]
 ---
@@ -16,7 +16,7 @@ MCP Market « Stop Slop ». L'objectif est une prose **humaine, directe, sans
 tics** — niveau rédacteur pro, pas niveau chatbot.
 
 S'applique à tout texte sortant des projets Kevin : réponses Apex IA, emails
-EmailJS, contenus e-‹employé›, copy marketing, messages clients.
+EmailJS, contenus e-KDMC, copy marketing, messages clients.
 
 ## Les AI tells à traquer (et supprimer)
 

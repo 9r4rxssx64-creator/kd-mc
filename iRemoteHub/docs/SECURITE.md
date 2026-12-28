@@ -19,7 +19,7 @@ D'où les protections ci-dessous.
 ## 2. Réseau local uniquement
 
 - Le bridge refuse les connexions hors du sous-réseau local (vérifié par IP source).
-- Aucune exposition Internet — pas de port forwarding, pas de STUN/‹employé›.
+- Aucune exposition Internet — pas de port forwarding, pas de STUN/TURN.
 - Si accès distant voulu : utiliser Tailscale / WireGuard (hors scope iRemoteHub).
 
 ## 3. Clés API externes

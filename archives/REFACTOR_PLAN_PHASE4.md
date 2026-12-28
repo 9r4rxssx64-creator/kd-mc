@@ -6,10 +6,10 @@
 
 - ✅ `ax_user_chat` retiré FB_FIX
 - ✅ `ax_user_locations` retiré FB_FIX
-- ⚠️ FB_‹employé›_PREFIXES contient redondances (`ax_user_chat` + `ax_user_chat_`)
+- ⚠️ FB_LOCAL_PREFIXES contient redondances (`ax_user_chat` + `ax_user_chat_`)
 - ❌ 35 autres keys user-specific encore exposées cross-user
 
-## Catégorie B — User-specific à migrer FB_FIX → FB_‹employé›
+## Catégorie B — User-specific à migrer FB_FIX → FB_LOCAL
 
 | Key | Risque |
 |---|---|
@@ -41,11 +41,11 @@
 
 ### Étapes
 1. Bump APP_VER v12.534 → v12.535
-2. **FB_‹employé›_PREFIXES nettoyer redondances** : garder uniquement préfixes `_`, retirer `ax_user_chat` + `ax_user_locations` (déjà couverts par préfixes)
-3. **FB_‹employé› ajouter** : 35 keys catégorie B
+2. **FB_LOCAL_PREFIXES nettoyer redondances** : garder uniquement préfixes `_`, retirer `ax_user_chat` + `ax_user_locations` (déjà couverts par préfixes)
+3. **FB_LOCAL ajouter** : 35 keys catégorie B
 4. **FB_FIX retirer** : 35 keys catégorie B
 5. **Migration runtime `_axMigrate535()`** :
-   - Snapshot backup ‹employé› migration : `ax_backup_v535_pre_migration`
+   - Snapshot backup AVANT migration : `ax_backup_v535_pre_migration`
    - Pour chaque key user-specific avec format flat (ex: `ax_user_chat`) :
      - Lire `lg("ax_user_chat", {})`
      - Extraire subset `[K.user.id]`
@@ -84,7 +84,7 @@
 
 - Patch v12.535 + migration : 4h
 - Tests E2E manuels : 2h
-- Audit ‹employé›-FIX : 1h
+- Audit POST-FIX : 1h
 - **Total : 7h**
 
 ## Status

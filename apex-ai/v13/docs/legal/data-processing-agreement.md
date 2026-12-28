@@ -2,7 +2,7 @@
 
 **Version :** v13.0.82
 **Date d'effet :** 2026-05-04
-**Conformité :** ‹employé› Article 28 (Règlement (UE) 2016/679)
+**Conformité :** RGPD Article 28 (Règlement (UE) 2016/679)
 
 ---
 
@@ -13,11 +13,11 @@ Le présent Data Processing Agreement (« DPA ») est conclu entre :
 - **Le Responsable du traitement** : le Client professionnel souscrivant à un plan B2B Apex AI (Pro, Business, Enterprise), ci-après « le Client » ;
 - **Le Sous-traitant** : Apex AI, édité par Kevin DESARZENS, Monaco, ci-après « Apex AI ».
 
-Conformément à l'Article 28 du Règlement (UE) 2016/679 (‹employé›), le présent DPA encadre le traitement de données personnelles effectué par Apex AI pour le compte du Client.
+Conformément à l'Article 28 du Règlement (UE) 2016/679 (RGPD), le présent DPA encadre le traitement de données personnelles effectué par Apex AI pour le compte du Client.
 
 ## Article 1 — Définitions
 
-Les termes utilisés dans le présent DPA ont la signification qui leur est attribuée dans le ‹employé›. Notamment :
+Les termes utilisés dans le présent DPA ont la signification qui leur est attribuée dans le RGPD. Notamment :
 - **Données à caractère personnel** : toute information se rapportant à une personne physique identifiée ou identifiable.
 - **Traitement** : toute opération effectuée sur des données.
 - **Sous-traitance** : traitement effectué pour le compte du responsable du traitement.
@@ -52,7 +52,7 @@ Le présent DPA prend effet à la date de souscription au plan B2B et reste en v
 - Logs technique (IP, user-agent).
 - Données de paiement (gérées par Stripe, pas stockées par Apex AI).
 
-### 3.4 Catégories de données sensibles (Article 9 ‹employé›)
+### 3.4 Catégories de données sensibles (Article 9 RGPD)
 Par défaut, **aucune donnée sensible** n'est traitée. Si le Client souhaite traiter des données de santé, biométriques, ou autres catégories particulières, un avenant spécifique est requis.
 
 ## Article 4 — Obligations d'Apex AI
@@ -63,9 +63,9 @@ Apex AI s'engage à :
 Conformément aux finalités décrites ci-dessus et aux instructions écrites du Client.
 
 ### 4.2 Garantir la confidentialité
-Toute personne accédant aux données est tenue à un engagement de confidentialité (NDA interne, formation ‹employé›).
+Toute personne accédant aux données est tenue à un engagement de confidentialité (NDA interne, formation RGPD).
 
-### 4.3 Mesures de sécurité (Article 32 ‹employé›)
+### 4.3 Mesures de sécurité (Article 32 RGPD)
 - Chiffrement des données au repos (AES-GCM 256) et en transit (TLS 1.3).
 - Pseudonymisation quand applicable.
 - Tests réguliers d'efficacité (audits sécurité, pen-testing annuel).
@@ -102,7 +102,7 @@ Le Client peut demander à auditer Apex AI (sur place ou documentaire) une fois 
 
 ### 4.9 Rapports de conformité
 Apex AI fournit annuellement :
-- Rapport de conformité ‹employé›.
+- Rapport de conformité RGPD.
 - Liste des sous-traitants à jour.
 - Rapport d'audit sécurité.
 - Registre des activités de traitement (Article 30).
@@ -110,11 +110,11 @@ Apex AI fournit annuellement :
 ## Article 5 — Obligations du Client
 
 Le Client garantit :
-- Le respect du ‹employé› pour les données qu'il transmet à Apex AI.
+- Le respect du RGPD pour les données qu'il transmet à Apex AI.
 - L'obtention des consentements nécessaires auprès des personnes concernées.
 - La fourniture d'une politique de confidentialité aux utilisateurs finaux.
 - L'absence de données illégales ou non autorisées.
-- La désignation d'un point de contact ‹employé› interne.
+- La désignation d'un point de contact RGPD interne.
 
 ## Article 6 — Transfert hors UE
 
@@ -136,7 +136,7 @@ Pour les Clients Enterprise, Apex AI propose un hébergement strictement EU (Fir
 ## Article 8 — Responsabilité
 
 ### 8.1 Apex AI
-Responsable conformément à l'Article 82 ‹employé› pour les dommages causés par un traitement non conforme au présent DPA.
+Responsable conformément à l'Article 82 RGPD pour les dommages causés par un traitement non conforme au présent DPA.
 
 ### 8.2 Plafond
 La responsabilité d'Apex AI est plafonnée aux montants prévus dans les CGV (12 mois sommes versées), hormis cas de violations graves (négligence, faute intentionnelle).
@@ -181,4 +181,4 @@ Le présent DPA entre en vigueur dès la souscription du Client à un plan B2B A
 
 ---
 
-*DPA conforme ‹employé› Article 28 + Lignes directrices CEPD 07/2020 + CCT Décision (UE) 2021/914.*
+*DPA conforme RGPD Article 28 + Lignes directrices CEPD 07/2020 + CCT Décision (UE) 2021/914.*

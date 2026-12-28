@@ -17,7 +17,7 @@ Kevin demande : "Vérifie tout partout". Voici les checks à faire côté **runt
 ### Test 1 — Anthropic principal
 ```javascript
 fetch(lg("ax_proxy_url","") || "https://api.anthropic.com/v1/messages", {
-  method: "‹employé›",
+  method: "POST",
   headers: {
     "Content-Type": "application/json",
     "x-api-key": lg("ax_api_key","") || lg("ax_shared_api_key",""),
@@ -38,7 +38,7 @@ fetch(lg("ax_proxy_url","") || "https://api.anthropic.com/v1/messages", {
 ```javascript
 if (lg("ax_groq_key","").length > 20) {
   fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "‹employé›",
+    method: "POST",
     headers: {
       "Authorization": "Bearer " + lg("ax_groq_key",""),
       "Content-Type": "application/json"
@@ -55,7 +55,7 @@ if (lg("ax_groq_key","").length > 20) {
 ```javascript
 if (lg("ax_gemini_key","").length > 20) {
   fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(lg("ax_gemini_key","")), {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({contents:[{parts:[{text:"OK"}]}]})
   }).then(r => r.ok ? "Gemini OK" : "Gemini KO");

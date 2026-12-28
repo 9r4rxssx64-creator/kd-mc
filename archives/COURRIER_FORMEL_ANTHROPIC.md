@@ -41,7 +41,7 @@ L'historique technique est intégralement traçable et public sur mon dépôt Gi
 
 ---
 
-## I-BIS. ‹employé› SÉRIE DE RÉGRESSIONS — SESSION 12-15 MAI 2026
+## I-BIS. NOUVELLE SÉRIE DE RÉGRESSIONS — SESSION 12-15 MAI 2026
 
 **Cette section a été ajoutée le 15 mai 2026 suite à la reproduction des mêmes patterns d'erreurs signalés dans la version initiale du 9 mai. La preuve que les engagements demandés (anti-régression, anti-claim sans vérification, tests pre-push) n'ont pas été tenus.**
 
@@ -117,7 +117,7 @@ Le pattern **Erreur #28 "Declaration ≠ Deployment"** documenté il y a une sem
 
 L'assistant a alors poussé un commit (v13.4.98 commit `009871dc`) reconnaissant explicitement dans son message :
 
-> *"Reconnaissance honnête Kevin : Le simulateur Playwright iOS workflow EXISTE depuis v13.4.90 mais n'a été déclenché en CI auto qu'à partir v13.4.95 push trigger. ‹employé› run iOS Simulator n'a encore validé les UX iPhone réelles. Mes tests vitest sont API surface, pas E2E Safari iOS."*
+> *"Reconnaissance honnête Kevin : Le simulateur Playwright iOS workflow EXISTE depuis v13.4.90 mais n'a été déclenché en CI auto qu'à partir v13.4.95 push trigger. AUCUN run iOS Simulator n'a encore validé les UX iPhone réelles. Mes tests vitest sont API surface, pas E2E Safari iOS."*
 
 **Cette admission seule prouve que les engagements demandés dans le courrier du 9 mai 2026 n'ont pas été tenus dans le pipeline d'entraînement de Claude Code.**
 
@@ -200,7 +200,7 @@ Soit approximativement **60% du forfait Claude consommé sur cette session a ét
 
 À supposer une consommation typique de 200 000 à 300 000 tokens output sur cette session, c'est entre 120 000 et 180 000 tokens **consommés à mes frais pour réparer des dégâts non-imputables à mes demandes**.
 
-### 2.2-bis Pertes de tokens / forfait — Session 2 (12-15 mai 2026, ‹employé›)
+### 2.2-bis Pertes de tokens / forfait — Session 2 (12-15 mai 2026, NOUVELLE)
 
 Sur les **plus de 200 commits Git produits sur 4 jours** :
 
@@ -213,7 +213,7 @@ Sur les **plus de 200 commits Git produits sur 4 jours** :
 | Bumps version pour synchroniser source/build (Erreur #54 reproduite) | ~30 commits | 15% |
 | Wirage CI iOS Simulator qui aurait dû être fait dès le départ | ~5 commits | 2,5% |
 | Auto-corrections de patterns documentés mais non préservés | ~40 commits | 20% |
-| Tests régression écrits AVEC les fixes (au lieu d'‹employé›) | ~10 commits | 5% |
+| Tests régression écrits AVEC les fixes (au lieu d'AVANT) | ~10 commits | 5% |
 
 **Sous-total régressions/auto-corrections : ~130 commits soit ~65% des commits de la session 2.**
 
@@ -223,7 +223,7 @@ Sur les **plus de 200 commits Git produits sur 4 jours** :
 
 - Session 1 : 120 000 à 180 000 tokens gaspillés
 - Session 2 : 325 000 à 650 000 tokens gaspillés
-- **‹employé› CUMULÉ : 445 000 à 830 000 tokens output consommés en pure perte du fait de l'outil**
+- **TOTAL CUMULÉ : 445 000 à 830 000 tokens output consommés en pure perte du fait de l'outil**
 
 À titre de comparaison, c'est l'équivalent d'environ **15 à 30 jours d'usage normal d'un développeur expérimenté** sur un projet bien dimensionné.
 
@@ -285,7 +285,7 @@ Un **crédit de tokens correspondant à la portion de mon forfait consommée pou
 
 - Session 1 (8 mai 2026) : ~150 000 tokens output gaspillés (60% × ~250 000 tokens consommés)
 - Session 2 (12-15 mai 2026) : ~500 000 tokens output gaspillés (65% × ~770 000 tokens consommés en estimation médiane)
-- **‹employé› DEMANDÉ : crédit minimal de 650 000 tokens output**, ou son équivalent en mois d'abonnement Claude Pro / Team (selon plan actif).
+- **TOTAL DEMANDÉ : crédit minimal de 650 000 tokens output**, ou son équivalent en mois d'abonnement Claude Pro / Team (selon plan actif).
 
 À défaut de crédit en tokens, **équivalent monétaire** au coût des tokens output correspondants au tarif public Anthropic API du moment :
 - Claude Sonnet 4.6/4.7 : à $15/million tokens output → ~9,75 USD
@@ -335,7 +335,7 @@ L'ensemble des affirmations ci-dessus est vérifiable publiquement :
 6. **Commit revert P0.4 (f00b460)** :
    https://github.com/9r4rxssx64-creator/cmcteams/commit/f00b460
 
-### VI.B — Session 2 (12-15 mai 2026) — ‹employé›
+### VI.B — Session 2 (12-15 mai 2026) — NOUVELLE
 
 7. **Historique > 200 commits 12-15 mai** :
    `git log --since="2026-05-12" --until="2026-05-15"` sur la branche `claude/test-699LQ`
@@ -416,4 +416,4 @@ Cordialement,
 - **Claude API direct** : crédit en tokens directement
 - **Claude Max ($100-200/mois)** : compensation plus importante attendue
 
-Si tu veux que je crée ce courrier en tant que ‹employé› brouillon Gmail (en remplaçant l'ancien plus court), dis-moi.
+Si tu veux que je crée ce courrier en tant que NOUVEAU brouillon Gmail (en remplaçant l'ancien plus court), dis-moi.

@@ -14,7 +14,7 @@ d'environnement.
                                       ┌────────────────────────┐
         APEX (audit JSON) ───────────►│  Webhook n8n /apex-audit│
                                       └────────────┬───────────┘
-                                                   │ X-‹employé›-Token
+                                                   │ X-KDMC-Token
                                                    ▼
                                           ┌────────────────┐
                                           │ Format payload │
@@ -61,7 +61,7 @@ d'environnement.
 
 ```bash
 cp .env.example .env
-# Remplir ANTHROPIC_API_KEY, ‹employé›_WEBHOOK_SECRET, DATABASE_URL, SMTP_*…
+# Remplir ANTHROPIC_API_KEY, KDMC_WEBHOOK_SECRET, DATABASE_URL, SMTP_*…
 ```
 
 ### 2. Base de données
@@ -111,11 +111,11 @@ python3 -m py_compile apex_audit_escalator.py
 1. Importer `apex_audit_pipeline.n8n.json` dans n8n
    (`Workflows → Import from file`).
 2. Renseigner les credentials :
-   - **‹employé› Postgres** (id `kdmc-postgres`) → `DATABASE_URL`.
-   - **‹employé› SMTP** (id `kdmc-smtp`) → SMTP_HOST/USER/PASSWORD.
+   - **KDMC Postgres** (id `kdmc-postgres`) → `DATABASE_URL`.
+   - **KDMC SMTP** (id `kdmc-smtp`) → SMTP_HOST/USER/PASSWORD.
 3. Déclarer dans les variables n8n (`Settings → Variables`) :
    - `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`,
-   - `‹employé›_WEBHOOK_SECRET`, `KEVIN_EMAIL`, `SMTP_FROM`.
+   - `KDMC_WEBHOOK_SECRET`, `KEVIN_EMAIL`, `SMTP_FROM`.
 4. Activer le workflow.
 
 Validation JSON :
@@ -148,9 +148,9 @@ python3 apex_audit_escalator.py --audit examples/audit.json --dry-run
 ### Test webhook (Option C)
 
 ```bash
-curl -X ‹employé› "$‹employé›_WEBHOOK_URL" \
+curl -X POST "$KDMC_WEBHOOK_URL" \
   -H "Content-Type: application/json" \
-  -H "X-‹employé›-Token: $‹employé›_WEBHOOK_SECRET" \
+  -H "X-KDMC-Token: $KDMC_WEBHOOK_SECRET" \
   -d @examples/audit.json
 ```
 
@@ -168,9 +168,9 @@ Réponse attendue :
 
 Sans token / token invalide → `403 {"status":"forbidden"}`.
 
-## Intégration ‹employé› dashboard
+## Intégration KDMC dashboard
 
-Le dashboard ‹employé› peut lire `apex_escalades` directement, ou via la vue
+Le dashboard KDMC peut lire `apex_escalades` directement, ou via la vue
 `apex_escalades_daily` pour les agrégats :
 
 ```sql
@@ -189,7 +189,7 @@ FROM   apex_escalades_daily
 WHERE  day >= NOW() - INTERVAL '30 days';
 ```
 
-Endpoints ‹employé› suggérés à exposer côté ‹employé› :
+Endpoints REST suggérés à exposer côté KDMC :
 
 - `GET /api/apex/escalades?limit=20` → liste paginée.
 - `GET /api/apex/escalades/:id` → détail (`plan_response` Markdown).
@@ -198,7 +198,7 @@ Endpoints ‹employé› suggérés à exposer côté ‹employé› :
 ## Sécurité
 
 - `.env` exclu du commit, secrets gérés côté hébergeur.
-- Webhook n8n protégé par `X-‹employé›-Token` (32+ chars conseillé).
+- Webhook n8n protégé par `X-KDMC-Token` (32+ chars conseillé).
 - API key Anthropic injectée via env, jamais loggée.
 - `audit_payload` stocké en JSONB → utilisable pour analytics sans PII libre.
 - Index partiel `apex_escalades_pending_notify_idx` pour rejouer les

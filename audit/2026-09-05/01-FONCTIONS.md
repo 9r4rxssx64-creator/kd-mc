@@ -1,8 +1,8 @@
 # 01 — FONCTIONS du domaine (F01…F32) et leur couverture
 
-> Une ligne par cible surveillée. « Sonde » = kdmc-uptime (toutes les 2 h). « ‹employé› » = audit-live.yml (vrai navigateur, anonyme). « Verif » = vérification connectée (verif-reelle / verif-live-rapport). ✅ couvert · 🟡 partiel · 🔴 aucune.
+> Une ligne par cible surveillée. « Sonde » = kdmc-uptime (toutes les 2 h). « LIVE » = audit-live.yml (vrai navigateur, anonyme). « Verif » = vérification connectée (verif-reelle / verif-live-rapport). ✅ couvert · 🟡 partiel · 🔴 aucune.
 
-| ID | Surface | Ce qu'elle fait | Sonde | ‹employé› | Verif connectée |
+| ID | Surface | Ce qu'elle fait | Sonde | LIVE | Verif connectée |
 |---|---|---|---|---|---|
 | F01 | kd-mc.com / www | portail du domaine | ✅ | ✅ | 🔴 |
 | F02 | cmcteams.kd-mc.com | app planning casino (258 employés) | ✅ | ✅ | 🟡 (session Départs) |

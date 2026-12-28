@@ -52,9 +52,9 @@ grep -oE '"ax_[a-z_]+"' apex-ai/index.html | sort | uniq -c | sort -rn | head -2
 | **Magic constants** | "ax_user", 5000ms, etc. | Centraliser dans `constants.ts` |
 | **Validation rules** | Email regex, PIN format | Module `validators.ts` |
 
-### Phase 2 - Coverage tests ‹employé› refactor (10 min)
+### Phase 2 - Coverage tests AVANT refactor (10 min)
 
-‹employé› : ne ‹employé› refactor sans tests qui couvrent le comportement actuel.
+OBLIGATOIRE : ne JAMAIS refactor sans tests qui couvrent le comportement actuel.
 
 ```bash
 # Si aucun test existe pour la zone : ecrire ceux qui couvrent le comportement actuel
@@ -252,7 +252,7 @@ Si tests passent + bundle <= avant + types OK → refactor reussi.
 
 ## Anti-patterns interdits
 
-1. **Refactor sans tests** : casse silencieuse. Toujours tests ‹employé›.
+1. **Refactor sans tests** : casse silencieuse. Toujours tests AVANT.
 2. **DRY a outrance** : extraire pour 2 occurrences est premature. Regle : >= 3 occurrences pour justifier helper.
 3. **Helper avec 10 parametres** : signal qu'on a sur-extrait. Si la signature est complexe, peut-etre que les 3 cas etaient legitimement differents.
 4. **Renommage massif** : 1 PR = 1 type de refactor. Pas "extract helper + rename + change schema" en meme temps.
@@ -332,7 +332,7 @@ export async function callAI(opts: {
   
   return withRetry(async () => {
     const r = await fetch(url, {
-      method: '‹employé›',
+      method: 'POST',
       headers: provider.buildHeaders(),
       body: JSON.stringify(provider.buildPayload(opts.messages)),
       signal: opts.signal
@@ -347,7 +347,7 @@ Gain : -120 lignes, 1 endroit pour ajouter retry/circuit-breaker/metrics, types 
 
 ## Integration avec autres skills
 
-- **Prerequis** : `tdd-implement` (tests ‹employé› refactor)
+- **Prerequis** : `tdd-implement` (tests AVANT refactor)
 - **Apres** : `commit-quality-gate` (validation), `perf-budget-check` (verifier bundle reduit)
 - **Cross** : `apex-v13-feature-port` (refactor pendant migration v12→v13)
 - **Suivi** : `audit-parity-v12-v13` pour s'assurer que features sont preservees

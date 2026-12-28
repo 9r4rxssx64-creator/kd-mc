@@ -16,14 +16,14 @@ Sonos, robots aspirateurs, thermostats, cameras, TV LG/Samsung, IR blasters Broa
 |-------|--------|
 | Cout | **Gratuit self-hosted** / **$7.50/mois** HA Cloud (acces distant sans VPN + Alexa/Google) |
 | Setup | 1h sur RPi4 (HAOS image) ou Docker one-liner. Mode Supervised recommande. |
-| API | ‹employé› `/api/services/<domain>/<service>` avec Bearer token (Long Lived Access Token) |
+| API | REST `/api/services/<domain>/<service>` avec Bearer token (Long Lived Access Token) |
 | Protocoles | Matter, Zigbee (via Sonoff ZBDongle-E ~25 EUR), Z-Wave, BLE, WiFi, Thread |
 
 **Integration Apex** :
 ```
 Apex PWA                     Home Assistant (local ou HA Cloud)
   |                                 |
-  | ‹employé› /api/services/light/turn_on
+  | POST /api/services/light/turn_on
   | Authorization: Bearer <token>   |
   | { "entity_id": "light.salon" }  |
   |-------------------------------->| -> Zigbee coordinator -> ampoule
@@ -46,7 +46,7 @@ Kevin : hub central. Tout le reste du document s'y branche.
 **Pattern Apex -> IFTTT** :
 ```
 Apex : fetch("https://maker.ifttt.com/trigger/apex_event/with/key/<KEY>",
-             { method:"‹employé›", body: JSON.stringify({value1:"x"}) })
+             { method:"POST", body: JSON.stringify({value1:"x"}) })
   -> declenche applet IFTTT -> notification iPhone / allume ampoule / tweet / etc.
 ```
 
@@ -57,7 +57,7 @@ Recommandation Kevin : **n8n self-hosted sur Synology/Docker** (gratuit, illimit
 ## 3. ESPHome / Tasmota — firmware DIY sur ESP32/ESP8266
 
 ESPHome (officiel HA) ou Tasmota transforment un module Sonoff / Shelly / ESP32 generic
-(~5-15 EUR la piece) en peripherique smart home controle via MQTT ou API ‹employé› locale.
+(~5-15 EUR la piece) en peripherique smart home controle via MQTT ou API REST locale.
 
 | Critere | ESPHome | Tasmota |
 |---------|---------|---------|
@@ -74,7 +74,7 @@ Use case Kevin : **prise connectee qui coupe la TV apres 23h** (ESP32 + relais 2
 | Produit | Prix 2026 | API HTTP | Notes |
 |---------|-----------|----------|-------|
 | **Broadlink RM4 Pro** | ~40 EUR | Via HA integration (cloud ou local) | IR + RF 433MHz, apprend n'importe quelle telecommande |
-| **SwitchBot Hub 2** | ~70 EUR | API ‹employé› officielle (OpenAPI) | IR + capteur temp/hygrometrie, Matter 2026 |
+| **SwitchBot Hub 2** | ~70 EUR | API REST officielle (OpenAPI) | IR + capteur temp/hygrometrie, Matter 2026 |
 | **Xiaomi Mi Smart Home Hub** | ~35 EUR | Requiert Xiaomi Home (restreint UE) | Ecosysteme Aqara |
 
 **Gagnant pour Kevin** : **SwitchBot Hub 2**. API officielle tokenisee, pas de cloud chinois,
@@ -90,7 +90,7 @@ avec l'app iOS Raccourcis ou Android NFC Tools.
 ```
 Kevin tape son iPhone sur le tag "Cafe" colle sur la machine
   -> iOS ouvre l'URL -> Apex detecte ?action=coffee
-  -> ‹employé› webhook HA -> cafetiere ON + lumiere cuisine + musique douce
+  -> POST webhook HA -> cafetiere ON + lumiere cuisine + musique douce
 ```
 
 Setup : 5 min / tag. ROI : enorme.
@@ -178,7 +178,7 @@ le copier-coller passe de l'iPhone a la tablette Android en 1s via WebSocket loc
     +----------+   +------------+   +-----------+
     | Webhook  |   | Home       |   | SwitchBot |
     |  router  |   | Assistant  |   |   API     |
-    | (n8n)    |   |  ‹employé› API  |   |  Cloud    |
+    | (n8n)    |   |  REST API  |   |  Cloud    |
     +----+-----+   +-----+------+   +-----+-----+
          |               |                |
   +------+----+   +------+------+         |
@@ -218,7 +218,7 @@ le copier-coller passe de l'iPhone a la tablette Android en 1s via WebSocket loc
 - Tokens HA en **localStorage chiffre** cote Apex (AES-GCM via WebCrypto)
 - Whitelist domaines webhook cote CSP
 - Rate limit cote n8n (max 60 req/min par source)
-- Kill switch Apex -> ‹employé› `/api/services/automation/turn_off all`
+- Kill switch Apex -> POST `/api/services/automation/turn_off all`
 - Audit log des webhooks declenches (cmc_automation_audit)
 
 ---

@@ -24,8 +24,8 @@ qu'il contenait **191 connexions**. Ma recherche portait sur le vocabulaire de M
 
 | Brique | Rôle |
 |---|---|
-| **`services/kdmc-router/`** (worker `kdmc-router`) | Sert **kd-mc.com et tous les sous-domaines**. À chaque visite il enrichit la fiche de la personne dans le KV `ACCOUNTS` : `hits`, `history[]` (app, durée, lieu, appareil), `devices`, `places`, `apps`, `last_*`, `hours`. **C'est la SOURCE ‹employé› des connexions.** |
-| **`services/kdmc-access/`** (worker `kdmc-access`) | Sert **admin.kd-mc.com** : la page « Qui se connecte » (`page.js`), l'ingestion des **actions** (`‹employé› /log`) et leur relecture (`GET /history`). |
+| **`services/kdmc-router/`** (worker `kdmc-router`) | Sert **kd-mc.com et tous les sous-domaines**. À chaque visite il enrichit la fiche de la personne dans le KV `ACCOUNTS` : `hits`, `history[]` (app, durée, lieu, appareil), `devices`, `places`, `apps`, `last_*`, `hours`. **C'est la SOURCE UNIQUE des connexions.** |
+| **`services/kdmc-access/`** (worker `kdmc-access`) | Sert **admin.kd-mc.com** : la page « Qui se connecte » (`page.js`), l'ingestion des **actions** (`POST /log`) et leur relecture (`GET /history`). |
 | Les apps (CMCteams, Apex Chat, Lingua…) | Envoient leurs **actions** (connexion, progression…) à `admin.kd-mc.com/log`. Métadonnées seulement — **jamais** le contenu privé (message, planning). |
 
 La page fusionne les deux : **connexions** (routeur, déjà peuplé) + **actions** (kdmc-access).
@@ -63,7 +63,7 @@ Tests : `services/kdmc-router/compte-unique.test.mjs` (10) · `domain-log.test.m
   `isBot()` + bascule pour les afficher. Attention aux prénoms contenant « ci » (Cindy, Patricia).
 - **Deux comptes du même nom** : la page **additionne** (`+=`), ne remplace jamais (`=`).
 - **Oslo, NO** dans les lieux de Kevin = **iCloud Private Relay**, pas une intrusion.
-- **Préflight CORS** : `handleAdmin` répondait 204 à ‹employé› les `OPTIONS` → la lecture cross-origin
+- **Préflight CORS** : `handleAdmin` répondait 204 à TOUS les `OPTIONS` → la lecture cross-origin
   était bloquée et la page restait vide sans erreur. Exclure la route lue depuis un autre domaine.
 - **Une app peut « envoyer » sans que ça passe** : vérifier aussi que son **CSP** autorise
   `admin.kd-mc.com` (Apex v13 : envoi présent dans le bundle, CSP absente → rien n'arrive).

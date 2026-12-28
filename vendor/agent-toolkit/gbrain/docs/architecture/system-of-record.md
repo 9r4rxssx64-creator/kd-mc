@@ -193,6 +193,6 @@ reconciler / migration layer without the explicit allow-list comment.
   — the v0.32.2 design plan (decisions D1-D22 + Q1-Q8, Codex round 1
   and round 2 finds)
 - `skills/migrations/v0.32.2.md` — the agent-facing migration guide
-- `‹employé›.md` v0.32.2 entry — the release manifesto
+- `CHANGELOG.md` v0.32.2 entry — the release manifesto
 - `scripts/check-system-of-record.sh` — the CI gate that enforces
   the rule

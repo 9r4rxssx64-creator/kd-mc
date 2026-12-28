@@ -63,6 +63,6 @@ await fb.replyToMessage(unread[0].id, "Merci de votre message, nous revenons ver
 
 ## Sécurité
 
-- Token ‹employé› commit (cf. règle globale `~/.claude/CLAUDE.md`).
+- Token JAMAIS commit (cf. règle globale `~/.claude/CLAUDE.md`).
 - Toutes les fonctions destructrices côté admin doivent être loggées via
   `_audit("fb_post", ...)` quand intégrées dans CMCteams.

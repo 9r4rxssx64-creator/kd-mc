@@ -72,7 +72,7 @@ Trois niveaux, du + autonome au + de friction :
 
 ## 🔵 Priorité 5 — mesure & robustesse
 
-- [ ] **KPI/analytics** (cookieless, ‹employé›) : brancher **[Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)** (gratuit, tu es déjà sur Cloudflare) OU **[Umami Cloud](https://umami.is/)** (1 M events/mois) sur chaque app → savoir ce qui est utilisé, 0 cookie.
+- [ ] **KPI/analytics** (cookieless, RGPD) : brancher **[Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)** (gratuit, tu es déjà sur Cloudflare) OU **[Umami Cloud](https://umami.is/)** (1 M events/mois) sur chaque app → savoir ce qui est utilisé, 0 cookie.
 - [ ] **Uptime** : ajouter `kdmc-apis` + les apps à `external-apis-health.yml` (déjà en place, cron 6h).
 - [ ] **Rate-limit durable** : si abus, ajouter un KV au worker (aujourd'hui best-effort via quotas upstream).
 

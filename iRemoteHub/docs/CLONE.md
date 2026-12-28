@@ -64,7 +64,7 @@
 │  • Web NFC (NDEF)   │  ◄─── Lecture/écriture directe (Android)
 │  • Web BT (BLE adv) │
 └──────────┬──────────┘
-           │ ‹employé› /clone/read, /clone/write
+           │ POST /clone/read, /clone/write
            ▼
 ┌─────────────────────────────────────────┐
 │  Bridge Node.js                          │
@@ -99,7 +99,7 @@
 
 ### Lecture
 ```
-‹employé› /clone/read
+POST /clone/read
 Body: { type: "nfc" | "rfid125k" | "ir" | "subghz_433" | "subghz_868" | "barcode" | "ble_adv", timeout_ms?: 10000 }
 Response: {
   ok: true,
@@ -115,7 +115,7 @@ Response: {
 
 ### Écriture / ré-émission
 ```
-‹employé› /clone/write
+POST /clone/write
 Body: { source_id: "<from KB>", target_type: "ntag215" | "t5577" | "ir" | "cc1101", ... }
 Response: { ok: true, bytes_written: N, verify_passed: true }
 ```
@@ -123,10 +123,10 @@ Response: { ok: true, bytes_written: N, verify_passed: true }
 ### Bibliothèque personnelle
 ```
 GET  /clone/library                   // tes codes clonés
-‹employé› /clone/library                   // enregistre + label
+POST /clone/library                   // enregistre + label
 DELETE /clone/library/:id             // oublie
 GET  /clone/library/:id/export        // export JSON portable
-‹employé› /clone/library/import            // restaure
+POST /clone/library/import            // restaure
 ```
 
 ## Stockage local

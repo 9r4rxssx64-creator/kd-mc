@@ -65,7 +65,7 @@ async function gmailSend(to, subject, body) {
   const msg = `To: ${to}\r\nSubject: ${subject}\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n${body}`;
   const raw = btoa(unescape(encodeURIComponent(msg))).replace(/\+/g,'-').replace(/\//g,'_');
   const r = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Authorization": "Bearer "+token, "Content-Type": "application/json"},
     body: JSON.stringify({raw})
   });
@@ -111,7 +111,7 @@ async function calendarCreate(summary, start, end, description = "") {
     reminders: {useDefault: true}
   };
   const r = await fetch("https://www.googleapis.com/calendar/v3/calendars/primary/events", {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Authorization": "Bearer "+token, "Content-Type": "application/json"},
     body: JSON.stringify(event)
   });
@@ -148,7 +148,7 @@ async function driveUpload(filename, content, mimeType = "text/plain") {
   form.append("metadata", new Blob([JSON.stringify(meta)], {type: "application/json"}));
   form.append("file", new Blob([content], {type: mimeType}));
   const r = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Authorization": "Bearer "+token},
     body: form
   });
@@ -182,7 +182,7 @@ async function sheetsRead(sheetId, range) {
 async function sheetsAppend(sheetId, range, values) {
   const token = localStorage.getItem("ax_google_token");
   const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}:append?valueInputOption=USER_ENTERED`, {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Authorization": "Bearer "+token, "Content-Type": "application/json"},
     body: JSON.stringify({values})
   });
@@ -200,7 +200,7 @@ async function sheetsAppend(sheetId, range, values) {
 async function docsCreate(title) {
   const token = localStorage.getItem("ax_google_token");
   const r = await fetch("https://docs.googleapis.com/v1/documents", {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Authorization": "Bearer "+token, "Content-Type": "application/json"},
     body: JSON.stringify({title})
   });
@@ -210,7 +210,7 @@ async function docsCreate(title) {
 async function docsAppend(docId, text) {
   const token = localStorage.getItem("ax_google_token");
   return fetch(`https://docs.googleapis.com/v1/documents/${docId}:batchUpdate`, {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Authorization": "Bearer "+token, "Content-Type": "application/json"},
     body: JSON.stringify({
       requests: [{insertText: {location: {index: 1}, text}}]
@@ -229,7 +229,7 @@ async function tasksAdd(title, notes = "", due = null) {
   const task = {title, notes};
   if (due) task.due = new Date(due).toISOString();
   const r = await fetch("https://tasks.googleapis.com/tasks/v1/lists/@default/tasks", {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Authorization": "Bearer "+token, "Content-Type": "application/json"},
     body: JSON.stringify(task)
   });
@@ -271,7 +271,7 @@ autocomplete.addListener("place_changed", () => {
 ```javascript
 async function visionAnalyze(imageBase64, features = ["TEXT_DETECTION", "LABEL_DETECTION"]) {
   const r = await fetch(`https://vision.googleapis.com/v1/images:annotate?key=${API_KEY}`, {
-    method: "‹employé›",
+    method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({
       requests: [{

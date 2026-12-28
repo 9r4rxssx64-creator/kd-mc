@@ -77,7 +77,7 @@ Toutes les variables sont expliquées, une par une, dans [`.env.example`](.env.e
 | `BIBI_ACCESS_CODE` | code d'accès : sans lui, n'importe qui qui trouve l'adresse peut utiliser tes clés |
 | `ENABLE_CLOUD_SYNC` | `true` = comptes e-mail + mot de passe et synchronisation entre appareils |
 | `ALLOW_PAID_PROVIDERS` | `false` par défaut : aucun service payant |
-| `ENABLE_‹employé›_MEMORY` | `false` = coupe « Ma mémoire avec Bibi » sur tout le serveur |
+| `ENABLE_LOCAL_MEMORY` | `false` = coupe « Ma mémoire avec Bibi » sur tout le serveur |
 | `DATA_DIR` | où est la base SQLite (à sauvegarder) |
 
 En production (`NODE_ENV=production`), Bibi **refuse de démarrer** si `SESSION_SECRET` est trop court ou si rien ne protège l'accès. C'est voulu.

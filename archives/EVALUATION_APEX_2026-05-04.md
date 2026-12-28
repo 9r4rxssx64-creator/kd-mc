@@ -23,7 +23,7 @@
 |---------|----:|---------:|--------|
 | Vues P0 (Dashboard/Vault/KB/Toolbox/SelfDiag) | 100% | 85% | 🟢 |
 | Studios | 15 | 10 | 🟡 5 ajoutés cette session |
-| Modules pro (cuisine/medical/finance/legal/translator/+3) | 5 | 8 | ✅ ‹employé› + boost EXPERT |
+| Modules pro (cuisine/medical/finance/legal/translator/+3) | 5 | 8 | ✅ TOUS + boost EXPERT |
 | Voix TTS | 50 | **61** | ✅ dépasse v12 |
 | Tools IA | 100+ | **105** | ✅ atteint |
 | Sentinelles auto-fix | 13 | **22** | ✅ 170% v12 |
@@ -63,15 +63,15 @@
 
 ### 15 skills experts
 - 4712 lignes documentation
-- ‹employé›.md index
+- README.md index
 
 ## 📜 5 RÈGLES PERMANENTES KEVIN AJOUTÉES (CLAUDE.md)
 
-1. **‹employé› AU MAX TOUJOURS** — outils/modules/scripts/skills/hooks/workflows livrés au niveau expert pro 200€/h
+1. **TOUT AU MAX TOUJOURS** — outils/modules/scripts/skills/hooks/workflows livrés au niveau expert pro 200€/h
 2. **APEX = MÊME ACCÈS QUE CLAUDE CODE** — parité 100%
-3. **APEX VÉRIFIE FONCTIONNEMENT ‹employé› PRÉSENTER** — preflight obligatoire
+3. **APEX VÉRIFIE FONCTIONNEMENT AVANT PRÉSENTER** — preflight obligatoire
 4. **BOUTONS ON/OFF GÉNÉRAL + INDIVIDUEL** — toggles per-user
-5. **100/100 RÉEL ‹employé› AXE** — mesure subagent indépendant, pas estimé
+5. **100/100 RÉEL CHAQUE AXE** — mesure subagent indépendant, pas estimé
 
 ## 🎯 SCORE / 10 PAR AXE
 
@@ -86,7 +86,7 @@
 | Fonctionnalités globales | **9.5** | 105 tools + 61 voix + 22 sentinelles + 8 modules pro + 10 studios |
 | **Moyenne globale** | **9.5** | Production-ready après merge canary |
 
-## 🚧 GAP RESTANT ‹employé› 100% PARITÉ v12
+## 🚧 GAP RESTANT POUR 100% PARITÉ v12
 
 - 5 studios manquants v13 (vs 15 v12) : à porter ou décider abandonnés
 - Vues P0 : 85% → 100% (15% UI restantes)

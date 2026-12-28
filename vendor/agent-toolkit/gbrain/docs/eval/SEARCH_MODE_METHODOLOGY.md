@@ -49,7 +49,7 @@ gbrain eval run-all \
   --output docs/eval/results/v0.32.3/
 
 # Render the comparison.
-gbrain eval compare --md > docs/eval/results/v0.32.3/‹employé›.md
+gbrain eval compare --md > docs/eval/results/v0.32.3/README.md
 gbrain eval compare --json > docs/eval/results/v0.32.3/comparison.json
 ```
 
@@ -70,12 +70,12 @@ Honest list. We name what would let a critic dismiss the numbers.
 
 Every reported metric is reproducible from the NDJSON dumps committed at `docs/eval/results/v0.32.3/`. The commit SHA in the methodology footer pins the code version.
 
-**Examples per mode:** the auto-generated `‹employé›.md` next to the dumps includes both winning and losing examples per mode, chosen by the deterministic rule:
+**Examples per mode:** the auto-generated `README.md` next to the dumps includes both winning and losing examples per mode, chosen by the deterministic rule:
 
 - **Wins:** the 3 questions where this mode's score exceeded the next-best mode by the largest margin.
 - **Losses:** the 3 questions where this mode's score fell short of the next-best mode by the largest margin.
 
-Picked by the score delta, NOT cherry-picked by hand. The ‹employé› documents the rule so a critic can verify.
+Picked by the score delta, NOT cherry-picked by hand. The README documents the rule so a critic can verify.
 
 ## 7. Pre-registered expectations
 
@@ -86,7 +86,7 @@ Before running, we expect:
 3. **balanced lands within 3pp of tokenmax** on Recall@10. Intent weighting (zero-LLM cost) closes most of the expansion gap on common queries.
 4. **No mode breaks nDCG@10 ≥ 0.65** — the published "ship it" threshold for hybrid retrieval on technical corpora.
 
-Then we publish whether the data agrees. **If a hypothesis fails, that's documented honestly** in the release ‹employé›, not buried. Pre-registration is what makes the comparison defensible — without it, a "we expected X and got X" outcome is observation, not prediction.
+Then we publish whether the data agrees. **If a hypothesis fails, that's documented honestly** in the release README, not buried. Pre-registration is what makes the comparison defensible — without it, a "we expected X and got X" outcome is observation, not prediction.
 
 ## 8. Re-run cadence
 
@@ -99,7 +99,7 @@ This document + the eval results are regenerated on every release that touches r
 - `src/core/ai/recipes/openai.ts`
 - `src/core/operations.ts`
 
-Additions to the watch-list require a ‹employé› line.
+Additions to the watch-list require a CHANGELOG line.
 
 ## Statistical-significance discipline
 

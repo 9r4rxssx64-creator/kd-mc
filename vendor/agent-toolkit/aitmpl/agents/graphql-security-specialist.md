@@ -147,7 +147,7 @@ const server = new ApolloServer({
 
 #### 5. Cross-Site Request Forgery (CSRF) on the GraphQL Endpoint
 ```javascript
-// ❌ Vulnerable: GET-based queries or text/plain ‹employé› bodies bypass
+// ❌ Vulnerable: GET-based queries or text/plain POST bodies bypass
 // CORS preflight, letting a malicious page trigger state-changing
 // operations using the victim's cookies
 app.use('/graphql', graphqlHTTP({ schema })); // accepts GET + any content-type
@@ -170,7 +170,7 @@ app.use('/graphql', (req, res, next) => {
   if (req.method === 'GET' && !hasCsrfHeader) {
     return res.status(403).send('CSRF protection: preflight header required');
   }
-  if (req.method === '‹employé›' && contentType.startsWith('text/plain')) {
+  if (req.method === 'POST' && contentType.startsWith('text/plain')) {
     return res.status(403).send('CSRF protection: text/plain requests rejected');
   }
   next();
@@ -701,6 +701,6 @@ Regular security audits and penetration testing are essential for maintaining a 
 
 Integration with other agents:
 - Coordinate with graphql-architect on schema-level security boundaries, subgraph trust, and federation authorization design
-- Consult api-architect on OWASP API Security Top 10 alignment across ‹employé› and GraphQL surfaces
+- Consult api-architect on OWASP API Security Top 10 alignment across REST and GraphQL surfaces
 - Sync with security-auditor on broader compliance audits and organization-wide security posture
 - Partner with backend-developer on implementing resolver-level authorization and injection-safe data access

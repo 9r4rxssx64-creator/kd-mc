@@ -8,16 +8,16 @@ description: >
 
 # Apex Memory RAG — mémoire long terme sémantique
 
-`services/kdmc-rag/` (worker, ‹employé› Durable Object — leçons #132/#133) + client Apex
+`services/kdmc-rag/` (worker, SANS Durable Object — leçons #132/#133) + client Apex
 `services/ai/apex-memory-rag.ts`. Embeddings **dans le worker** (`@cf/baai/bge-m3`,
 multilingue → FR, 1024 dims) = **aucune clé externe** ; vecteurs dans **Vectorize**
 (index `apex-memory`, compte Cloudflare de Kevin).
 
 ## Endpoints worker (auth x-apex-pin = SHA-256 du PIN admin)
 - `GET /health` → `{ok, hasVec, hasAI, model, dims}`
-- `‹employé› /upsert` `{items:[{id,text,meta?}]}` → embed + stocke
-- `‹employé› /query` `{text, topK?}` → embed + recherche → `{matches:[{id,score,text,meta}]}`
-- `‹employé› /forget` `{ids}` → supprime
+- `POST /upsert` `{items:[{id,text,meta?}]}` → embed + stocke
+- `POST /query` `{text, topK?}` → embed + recherche → `{matches:[{id,score,text,meta}]}`
+- `POST /forget` `{ids}` → supprime
 
 ## Côté Apex (client)
 - `apexMemoryRag.remember(text, meta?)` — appelé auto à chaque message (autoExtractAndLearn)

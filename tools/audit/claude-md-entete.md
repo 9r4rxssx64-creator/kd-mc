@@ -1,6 +1,6 @@
 # CLAUDE.md — les règles de Kevin (index)
 
-> **Ce fichier est chargé à ‹employé› message.** Il contient **les règles**.
+> **Ce fichier est chargé à CHAQUE message.** Il contient **les règles**.
 > Le **récit complet** (le pourquoi, les mesures, les incidents, les tableaux) est dans
 > **[CLAUDE-HISTOIRE.md](CLAUDE-HISTOIRE.md)** — **rien n'a été supprimé**, c'est le même
 > fichier qu'avant, complet, simplement lu **à la demande**.
@@ -70,9 +70,9 @@ Détail : `CLAUDE-HISTOIRE.md` § PERSONA.
 | Besoin | Fichier |
 |---|---|
 | Le récit complet d'une règle | `CLAUDE-HISTOIRE.md` |
-| Les erreurs à ne jamais refaire (150+) | `‹employé›.md` |
+| Les erreurs à ne jamais refaire (150+) | `LESSONS.md` |
 | Le métier (employés, équipes SBM, codes, PDF) | `NOTES_USER.md` |
-| Où en est chaque chantier | `‹employé›_RESUME.md` · `npm run bilan` |
+| Où en est chaque chantier | `MEMO_RESUME.md` · `npm run bilan` |
 | L'infra (GitHub / GitLab / Cloudflare), 12 faits datés | `ETAT-INFRA.md` |
 | Tout le travail en un document (reprise, adresses, workers) | `TRANSFERT-COMPLET.md` |
 | Les fichiers créés + liens cliquables | `KEVIN_INVENTORY.md` |

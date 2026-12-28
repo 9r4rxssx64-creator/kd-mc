@@ -1,4 +1,4 @@
-# Apex iOS App Store **‹employé› Mac** (Kevin 2026-05-15)
+# Apex iOS App Store **SANS Mac** (Kevin 2026-05-15)
 
 > **Réponse à Kevin** : "Comment faire sans Mac ?" → GitHub Actions exécute un macOS runner gratuit, build l'IPA, signe avec ton certificat, upload TestFlight en autonomie. Tu ne touches jamais à Xcode.
 
@@ -120,7 +120,7 @@ Pour release TestFlight : `workflow_dispatch` manuel, choisir `testflight`.
 | TestFlight | 0€ |
 | App Store distribution | 0€ |
 | Telegram bot notif | 0€ |
-| **‹employé›** | **99 USD/an** |
+| **TOTAL** | **99 USD/an** |
 
 vs. MacInCloud (30 USD/mois = 360 USD/an) ou achat Mac (1500€+).
 

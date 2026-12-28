@@ -26,7 +26,7 @@ Apex maintient un code TypeScript strict, zéro duplication, 100% testé, patter
 }
 ```
 
-### 2. Pattern View Standard (‹employé› v13)
+### 2. Pattern View Standard (OBLIGATOIRE v13)
 ```ts
 // features/<slug>/index.ts — SEUL pattern autorisé
 export function render(rootEl: HTMLElement): void {

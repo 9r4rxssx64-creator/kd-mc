@@ -4,15 +4,15 @@
 > Objectif : feuille de route phasée, mesurée, avec rollback, pour les 3 chantiers
 > architecturaux qui restent entre l'état actuel (~4/5 sécu, monolithe 3,17 Mo) et
 > le « vrai 100/100 par axe ». Chaque phase est livrable indépendamment, testée,
-> et **ne casse jamais la prod** (no-build static deploy + Firebase ‹employé›/SSE conservés
+> et **ne casse jamais la prod** (no-build static deploy + Firebase REST/SSE conservés
 > tant que le remplacement n'est pas prouvé).
 
 ## État vérifié (mesuré le 2026-06-07)
 - `index.html` = 3 170 415 o · 47 779 lignes · 1 398 fonctions · 96 vues · ~1 162 l. CSS.
 - Déploiement : **fichier statique unique** sur GitHub Pages (aucune étape de build).
-- Firebase : ‹employé› + SSE **sans token d'auth** (`grep` : aucun `?auth=`, `idToken`, `signInWith`). DB de fait ouverte.
+- Firebase : REST + SSE **sans token d'auth** (`grep` : aucun `?auth=`, `idToken`, `signInWith`). DB de fait ouverte.
 - CSP : présente et restrictive (`default-src 'self'`, `object-src 'none'`, `form-action 'none'`) mais `script-src 'unsafe-inline'` (inhérent aux 47k lignes de handlers inline).
-- Clé IA : `cmc_ia_key` en clair dans localStorage (FB_‹employé›, device-local, admin-only).
+- Clé IA : `cmc_ia_key` en clair dans localStorage (FB_LOCAL, device-local, admin-only).
 - Sécurité actuelle ≈ **4/5** (rate-limit PIN, TTL 8h, guards admin, esc(), CSP OK ; noopener + stack-admin durcis en v9.786).
 
 ---
@@ -31,8 +31,8 @@
 
 ### Étapes (revues, sûres)
 1. Helper `cmcEncryptSecret`/`cmcDecryptSecret` WebCrypto AES-GCM-256 + PBKDF2 (passphrase = PIN admin dérivé, pas de saisie en plus).
-2. **Boot async d'abord** : au login admin, décrypter `cmc_ia_key_enc` → peupler le cache mémoire `iaApiKey` ‹employé› tout appel IA. Garde : si IA appelée avant fin du decrypt → attendre la promesse (flag `_iaKeyReady`).
-3. **Tous les fallbacks `||localStorage.getItem("cmc_ia_key")` → `||iaApiKey`** (le cache mémoire déchiffré), ‹employé› lire le localStorage chiffré directement. Migrer les 9 sites un par un.
+2. **Boot async d'abord** : au login admin, décrypter `cmc_ia_key_enc` → peupler le cache mémoire `iaApiKey` AVANT tout appel IA. Garde : si IA appelée avant fin du decrypt → attendre la promesse (flag `_iaKeyReady`).
+3. **Tous les fallbacks `||localStorage.getItem("cmc_ia_key")` → `||iaApiKey`** (le cache mémoire déchiffré), JAMAIS lire le localStorage chiffré directement. Migrer les 9 sites un par un.
 4. `_resolveIaKey` (cross-app) : chiffrer avant re-persist ; ne jamais réécrire en clair.
 5. Écriture (`43685`) : `cmc_ia_key_enc` chiffré + `iaApiKey` mémoire + supprimer `cmc_ia_key` clair.
 6. Migration boot one-shot : `cmc_ia_key` clair → chiffrer → effacer (idempotent). **Dual-read 1 version** (lire l'ancien clair si présent) avant suppression définitive.
@@ -54,23 +54,23 @@
 **Gap** : DB ouverte (n'importe qui avec l'URL lit/écrit planning, mdp hashés, chat). **C'est le vrai trou.** **Cible** : `auth.uid` requis, paths scopés, validation schéma.
 
 ### Pré-requis bloquant
-L'app DOIT s'authentifier ‹employé› de durcir les règles, sinon **prod 100% cassée** (lecture/écriture refusées). Donc séquence stricte, jamais l'inverse.
+L'app DOIT s'authentifier AVANT de durcir les règles, sinon **prod 100% cassée** (lecture/écriture refusées). Donc séquence stricte, jamais l'inverse.
 
 ### ✅ État VÉRIFIÉ (2026-06-07) — l'infra serveur est DÉJÀ construite
-- **`apex-auth-worker` expose déjà `‹employé› /login-cmc`** ({uid, password} → lit `cmcteams/cmc_pw/<uid>` en service-account → vérifie → renvoie `id_token` + `refresh_token`). Endpoint `/refresh` aussi.
+- **`apex-auth-worker` expose déjà `POST /login-cmc`** ({uid, password} → lit `cmcteams/cmc_pw/<uid>` en service-account → vérifie → renvoie `id_token` + `refresh_token`). Endpoint `/refresh` aussi.
 - **Parité hash CONFIRMÉE** : `services/apex-auth-worker/src/cmc-hash.js` = copie verbatim des 3 schémas de l'app (DJB2 legacy, `s1:` 10000 rounds sel statique, `v2:` 15000 rounds sel dynamique) + test `cmc-hash.test.mjs`. Donc tous les mots de passe employés seront vérifiés correctement.
 - **URL worker** : `https://apex-auth-worker.9r4rxssx64.workers.dev` · **CORS** `*` (github.io OK).
 - Règles actives = `firebase-rules-apex.json` (**PARTAGÉ Apex+CMCteams+Shops**) ; `/cmcteams` = `.read:true/.write:true` (PII employés `cmc_reg` + `cmc_pw` hashés lisibles par tous) ; `cmc_admin_pin`/`cmc_ia_key` déjà `.write:false`.
 
 ### ⚠️ Pièges à NE PAS rater (sinon prod cassée)
-- **Firebase ‹employé› rejette en 401 tout `?auth=<token>` invalide/expiré MÊME règles ouvertes.** Le plumbing DOIT : n'ajouter `?auth=` que si token valide non-expiré ; sur tout 401 → ‹employé› token + retry ‹employé› auth (fail-open réel) ; refresh avant expiry (1h).
+- **Firebase RTDB rejette en 401 tout `?auth=<token>` invalide/expiré MÊME règles ouvertes.** Le plumbing DOIT : n'ajouter `?auth=` que si token valide non-expiré ; sur tout 401 → DROP token + retry SANS auth (fail-open réel) ; refresh avant expiry (1h).
 - À confirmer hors sandbox (worker injoignable d'ici) : worker **déployé** + secret **`FIREBASE_WEB_API_KEY` présent** (sinon `/login-cmc` renvoie `custom_token` mais PAS d'`id_token` → pas d'auth).
 - Rules partagées → ne modifier QUE le sous-bloc `/cmcteams` ; publication MANUELLE console (Kevin) ; ancienne version en rollback.
 
 ### Étapes (ordre impératif)
 1. **Phase A — Auth transparente, FAIL-OPEN, derrière flag `cmc_fb_auth_enabled`**
-   - Au login employé réussi (check client actuel conservé), ‹employé› `{uid, password}` → `/login-cmc` → stocker `id_token`/`refresh_token` (mémoire + FB_‹employé›).
-   - Helper `_fbAuthParam()` ajoute `?auth=`/`&auth=` ‹employé› si token valide. `fbWrite` + EventSource SSE + lectures ‹employé› threadés.
+   - Au login employé réussi (check client actuel conservé), POST `{uid, password}` → `/login-cmc` → stocker `id_token`/`refresh_token` (mémoire + FB_LOCAL).
+   - Helper `_fbAuthParam()` ajoute `?auth=`/`&auth=` UNIQUEMENT si token valide. `fbWrite` + EventSource SSE + lectures REST threadés.
    - Sur 401 Firebase → drop token + retry sans auth. Refresh timer < 1h.
    - **Rules encore ouvertes → zéro impact.** Flag OFF par défaut → inerte tant que non validé en prod.
    - Validation : sur device test, flag ON → réseau montre `?auth=` + app identique ; flag OFF → comportement actuel.

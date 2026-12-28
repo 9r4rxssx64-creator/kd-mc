@@ -55,7 +55,7 @@ await shareFile(up.id, "collegue@monaco.mc", "reader");
 
 ```bash
 # Upload simple (avec access_token deja obtenu)
-curl -X ‹employé› \
+curl -X POST \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
   -F 'metadata={"name":"backup.json"};type=application/json' \
   -F "file=@/tmp/backup.json" \

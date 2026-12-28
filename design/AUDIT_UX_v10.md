@@ -38,7 +38,7 @@ Actions accessibles à plusieurs endroits → confusion, charge cognitive, code 
 🤖 IA — Kill-switch tokens          (3 items)
 📝 PASSATION & COMMUNICATION        (4 items)
 👥 DONNÉES & EFFECTIFS              (5 items + 2 sous-groupes : Export 4 + Documents 2)
-📅 PLANNING & ‹employé›              (10 items + Statistiques 3)
+📅 PLANNING & HORAIRES              (10 items + Statistiques 3)
 🔒 SÉCURITÉ & AUDIT                 (12 items)
 ⚙️ CONFIGURATION & OUTILS          (4 items + Apex 3 + Maintenance 4)
 [features list]                     (~15 toggles individuels)

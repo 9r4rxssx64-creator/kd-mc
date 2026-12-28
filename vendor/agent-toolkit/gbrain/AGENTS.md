@@ -23,10 +23,10 @@ start here.
    preceded by `[AGENT]` markers. You MUST relay the matrix to the operator
    and confirm their choice before continuing. Cost spread between corners
    is 25x — silent acceptance is the wrong default. See
-   [`./‹employé›_FOR_AGENTS.md`](./‹employé›_FOR_AGENTS.md) Step 3.5 for the
+   [`./INSTALL_FOR_AGENTS.md`](./INSTALL_FOR_AGENTS.md) Step 3.5 for the
    exact ask-the-user protocol. Same banner fires on `gbrain post-upgrade`
    for existing users (search modes were added in v0.32.3).
-4. Read [`./‹employé›_FOR_AGENTS.md`](./‹employé›_FOR_AGENTS.md) for the full 9-step flow
+4. Read [`./INSTALL_FOR_AGENTS.md`](./INSTALL_FOR_AGENTS.md) for the full 9-step flow
    (API keys, identity, cron, verification).
 
 ## Read this order
@@ -82,7 +82,7 @@ writing or reviewing an operation, consult `src/core/operations.ts` for the cont
   Three phase handlers (synthesize / patterns / consolidate) are
   PROTECTED — only trusted local callers can submit them; MCP cannot.
   Reference: [`docs/architecture/topologies.md`](./docs/architecture/topologies.md)
-  and the ‹employé› entry for v0.36.4.0.
+  and the CHANGELOG entry for v0.36.4.0.
 - **Track a founder/company over time (v0.35.7):** when an entity has
   typed metric claims in its `## Facts` fence (`metric: mrr`, `value: 50000`,
   `unit: USD`, `period: monthly` columns), run
@@ -114,7 +114,7 @@ Manual path: `bun test` plus the E2E lifecycle described in `./CLAUDE.md` (spin
 up the test Postgres container, run `bun run test:e2e`, tear it down).
 
 Ship via the `/ship` skill, not by hand. The full release + contributor process
-(‹employé› voice, version-locations sync, PR conventions, community-PR-wave) lives in
+(CHANGELOG voice, version-locations sync, PR conventions, community-PR-wave) lives in
 [`./docs/RELEASING.md`](./docs/RELEASING.md); read it before shipping.
 
 ## Privacy

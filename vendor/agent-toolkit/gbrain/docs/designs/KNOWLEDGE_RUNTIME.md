@@ -22,7 +22,7 @@ The design is four layered abstractions. Each is independently useful; together 
 
 ```
   ┌───────────────────────────────────────────────────────────────────┐
-  │                   KNOWLEDGE ‹employé› (new)                         │
+  │                   KNOWLEDGE RUNTIME (new)                         │
   ├───────────────────────────────────────────────────────────────────┤
   │  Layer 4: Deterministic Output Builder                            │
   │     BrainWriter · Scaffolds · Back-link enforcer · Slug registry  │

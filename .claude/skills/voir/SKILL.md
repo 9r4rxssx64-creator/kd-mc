@@ -40,6 +40,6 @@ un fichier (3,5 Mo pour CMCteams) : `grep -o 'var APP_VER="v[0-9.]*"'`.
 - Périmètre kd-mc.com seulement ; lecture seule ; aucun secret dans les captures ni le rapport.
 - Chaque run dépose ≈ 100-300 Ko sur une branche `claude/voir-<run_id>` (branche de relecture,
   jamais fusionnée, nettoyée par le ménage des branches).
-- Le seul moyen de voir ‹employé› passer par le runner : autoriser `kd-mc.com` dans la politique
+- Le seul moyen de voir SANS passer par le runner : autoriser `kd-mc.com` dans la politique
   réseau de l'environnement Claude Code (réglage de l'environnement, côté Kevin) — non vérifié
   d'ici, à demander une seule fois si vraiment nécessaire.

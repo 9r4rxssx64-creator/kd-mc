@@ -1,7 +1,7 @@
 # UNIVERSAL_REMOTE.md — Télécommande Universelle Apex AI (couteau suisse)
 
 > **Créé** : 2026-04-21 par Claude Code (Kevin demande : "je veux piloter n'importe quel appareil")
-> **Objectif** : Apex AI devient télécommande universelle pour ‹employé› les appareils autour de Kevin
+> **Objectif** : Apex AI devient télécommande universelle pour TOUS les appareils autour de Kevin
 
 ---
 
@@ -16,10 +16,10 @@
                                      ├─────▶ Broadlink RM4 Pro (IR/RF 433MHz)
                                      ├─────▶ Zigbee dongle Conbee II
                                      ├─────▶ Matter/Thread (natif 2026)
-                                     └─────▶ Wi-Fi devices (‹employé› direct)
+                                     └─────▶ Wi-Fi devices (REST direct)
 ```
 
-**Recommandation** : **Home Assistant est le hub central**. Apex parle HTTP ‹employé› à HA, HA gère tous les protocoles.
+**Recommandation** : **Home Assistant est le hub central**. Apex parle HTTP REST à HA, HA gère tous les protocoles.
 
 ---
 
@@ -38,7 +38,7 @@ async function samsungTVCmd(ip, key, cmd) {
     }));
   };
 }
-// Commandes : KEY_POWER, KEY_VOLUP, KEY_VOLDOWN, KEY_MUTE, KEY_HOME, KEY_NETFLIX, KEY_ENTER, KEY_UP, KEY_‹employé›...
+// Commandes : KEY_POWER, KEY_VOLUP, KEY_VOLDOWN, KEY_MUTE, KEY_HOME, KEY_NETFLIX, KEY_ENTER, KEY_UP, KEY_DOWN...
 ```
 **Pairing** : première connexion → TV affiche popup "Autoriser ?" → oui → token sauvé.
 
@@ -60,12 +60,12 @@ async function lgWebOSCmd(ip, key, cmd) {
 ```
 Lib JS : `lgtv2` (Node) → port navigateur possible.
 
-### Sony Bravia ✅ ‹employé› HTTP (PSK)
+### Sony Bravia ✅ REST HTTP (PSK)
 
 ```javascript
 async function sonyCmd(ip, psk, cmd) {
   return fetch(`http://${ip}/sony/IRCC`, {
-    method: "‹employé›",
+    method: "POST",
     headers: {"X-Auth-PSK": psk, "Content-Type": "text/xml"},
     body: `<?xml version="1.0"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><s:Body><u:X_SendIRCC xmlns:u="urn:schemas-sony-com:service:IRCC:1"><IRCCCode>${cmd}</IRCCCode></u:X_SendIRCC></s:Body></s:Envelope>`
   });
@@ -77,7 +77,7 @@ async function sonyCmd(ip, psk, cmd) {
 ```javascript
 // Le plus simple de tous
 async function rokuCmd(ip, cmd) {
-  return fetch(`http://${ip}:8060/keypress/${cmd}`, {method: "‹employé›"});
+  return fetch(`http://${ip}:8060/keypress/${cmd}`, {method: "POST"});
   // cmd: Home, Play, Select, Up, Down, Left, Right, Back, VolumeUp, Netflix
 }
 ```
@@ -85,7 +85,7 @@ async function rokuCmd(ip, cmd) {
 ### Apple TV ⚠️ AirPlay 2 (limité PWA)
 
 - AirPlay discovery via mDNS — Chrome seulement, pas Safari iOS PWA
-- Workaround : passer par Home Assistant `pyatv` intégration → HA expose ‹employé›
+- Workaround : passer par Home Assistant `pyatv` intégration → HA expose REST
 
 ### Chromecast / Google TV ✅ Cast API
 
@@ -124,7 +124,7 @@ session.sendMessage("urn:x-cast:com.google.cast.media", {...});
 - ESP32 (5€) + IR receiver/blaster (2€)
 - Firmware ESPHome (free)
 - Learn codes via n'importe quelle télécommande
-- Expose HTTP ‹employé› → Apex appelle direct
+- Expose HTTP REST → Apex appelle direct
 - **Le plus custom + le moins cher**
 
 ---
@@ -133,7 +133,7 @@ session.sendMessage("urn:x-cast:com.google.cast.media", {...});
 
 ### Apple Watch
 - **Via iPhone** : Apex envoie notification → iPhone relay → watch buzz
-- **Via Shortcuts** : raccourci "Hey Siri, activer mode CMC" → watch HealthKit data → ‹employé› à Apex
+- **Via Shortcuts** : raccourci "Hey Siri, activer mode CMC" → watch HealthKit data → POST à Apex
 - **Via HealthKit** : Shortcut périodique lit heart rate + sleep → envoie à Apex
 - **Complication custom** : nécessite app Watch native (pas PWA)
 
@@ -190,7 +190,7 @@ session.sendMessage("urn:x-cast:com.google.cast.media", {...});
 | **Zigbee** | 30m mesh | 50€ dongle | Standard | Ampoules, sensors Xiaomi, Aqara |
 | **Z-Wave** | 30m mesh | 50€ stick | Standard US/EU | Serrures, sensors premium |
 | **Matter/Thread** | 30m mesh | Hub Apple/Google/Amazon | Nouveau 2024+ | Futur de tout |
-| **Wi-Fi** | Réseau | 0€ | HTTP ‹employé› | Modernes (TVs, thermostats) |
+| **Wi-Fi** | Réseau | 0€ | HTTP REST | Modernes (TVs, thermostats) |
 | **MQTT** | Réseau | 0€ | Pub/sub | Domotique custom |
 
 ---
@@ -281,7 +281,7 @@ session.sendMessage("urn:x-cast:com.google.cast.media", {...});
 |---|-------------|-----------|--------|
 | 1 | TV Samsung | Tizen WS | 🟢 Simple |
 | 2 | TV LG | WebOS WS | 🟢 Simple |
-| 3 | TV Sony Bravia | ‹employé› PSK | 🟢 Simple |
+| 3 | TV Sony Bravia | REST PSK | 🟢 Simple |
 | 4 | Roku / Roku TV | ECP HTTP | 🟢 Simple |
 | 5 | Chromecast | Cast API | 🟡 Moyen |
 | 6 | Apple TV | AirPlay2 via HA | 🟠 HA requis |
@@ -291,7 +291,7 @@ session.sendMessage("urn:x-cast:com.google.cast.media", {...});
 | 10 | HomePod | AirPlay | 🟠 Shortcuts |
 | 11 | Alexa Echo | Webhook Skill | 🟡 Moyen |
 | 12 | Google Home | Cast | 🟡 Moyen |
-| 13 | Philips Hue | API ‹employé› | 🟢 Simple |
+| 13 | Philips Hue | API REST | 🟢 Simple |
 | 14 | Apple Watch | iPhone relay | 🟢 Simple |
 | 15 | Wear OS | FCM notif | 🟢 Simple |
 | 16 | Garmin | Connect IQ SDK | 🔴 Lourd |
@@ -315,7 +315,7 @@ session.sendMessage("urn:x-cast:com.google.cast.media", {...});
 ## 🔐 Sécurité
 
 - Tokens devices stockés `localStorage` (ax_tv_samsung_token, etc.)
-- ‹employé› token dans URL (logs)
+- JAMAIS token dans URL (logs)
 - HTTPS obligatoire si Apex parle à device externe (pas LAN)
 - Home Assistant : token long-lived avec expiration + rotation annuelle
 
@@ -329,7 +329,7 @@ session.sendMessage("urn:x-cast:com.google.cast.media", {...});
 3. Dongle Zigbee Conbee II (50€)
 4. HA Voice Preview (60€ optionnel)
 
-→ Apex contrôle **‹employé›** ce qui a un protocole standard.
+→ Apex contrôle **TOUT** ce qui a un protocole standard.
 → Je code le pont Apex ↔ HA dans v12.33 (100 lignes JS max).
 → Tu ajoutes les devices dans HA (interface simple), Apex les détecte auto.
 

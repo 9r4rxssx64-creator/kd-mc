@@ -4,7 +4,7 @@ Every agent in this repo ships **two ways**: as a Claude Code plugin you install
 
 These are **cookbooks, not products.** They are starting points. Adapt them to your document management system, your contract repository, your Slack workspace, your notification routing, your review cadence. They will not work out of the box without that adaptation, and they are not supposed to.
 
-Run `../scripts/deploy-managed-agent.sh <slug>` to upload skills, create leaf workers, and `‹employé› /v1/agents` with the resolved config. Each template ships with [`steering-examples.json`](./reg-monitor/steering-examples.json) and a per-agent ‹employé› covering its security tier and handoffs.
+Run `../scripts/deploy-managed-agent.sh <slug>` to upload skills, create leaf workers, and `POST /v1/agents` with the resolved config. Each template ships with [`steering-examples.json`](./reg-monitor/steering-examples.json) and a per-agent README covering its security tier and handoffs.
 
 | Agent | Vertical plugin | What it watches | CMA steering event | Leaf workers |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Run `../scripts/deploy-managed-agent.sh <slug>` to upload skills, create leaf wo
 
 ## Manifest vs API
 
-The `agent.yaml` files use the real `‹employé› /v1/agents` field names with a few conveniences the deploy script resolves:
+The `agent.yaml` files use the real `POST /v1/agents` field names with a few conveniences the deploy script resolves:
 
 | Manifest convention | Resolves to |
 |---|---|

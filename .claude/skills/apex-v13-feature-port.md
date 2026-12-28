@@ -81,7 +81,7 @@ TS strict obligatoire : `strict: true`, `noUncheckedIndexedAccess: true`, `exact
 
 ### Phase 3 - Tests d'abord (TDD - 20 min)
 
-Voir skill `tdd-implement` pour le detail. Specifier les tests ‹employé› le code.
+Voir skill `tdd-implement` pour le detail. Specifier les tests AVANT le code.
 
 ```typescript
 // myFeatureService.test.ts
@@ -206,7 +206,7 @@ cd apex-ai/v13 && npm run build && npm test -- --coverage --run
 4. **onclick inline** : viole CSP nonce. v13 = addEventListener via ref/handler.
 5. **Helper declared but not wired** : creer un service v13 sans l'importer dans le router = mort-ne. Erreur "DECLARATION ≠ DEPLOYMENT".
 6. **TS any partout** : `any` = TS off. Toujours typer (utiliser `unknown` puis narrow si vraiment inconnu).
-7. **Tests apres** : viole TDD. Tests ‹employé› (cf skill tdd-implement).
+7. **Tests apres** : viole TDD. Tests AVANT (cf skill tdd-implement).
 8. **> 200 lignes par fichier** : decomposer. 1 fichier = 1 responsabilite.
 9. **Bundle initial > 50KB gzip** : si le port augmente le bundle, lazy-load la feature.
 

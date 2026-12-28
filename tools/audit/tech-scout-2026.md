@@ -78,27 +78,27 @@ Total : 28 APIs cutting-edge en detection auto + opt-in.
 
 ### Anthropic Claude
 - Claude Opus 4.7 (200K) - existait deja
-- **Claude Opus 4.7 1M** (1M tokens) - ‹employé›
+- **Claude Opus 4.7 1M** (1M tokens) - NOUVEAU
 - Claude Sonnet 4.6 (200K) - existait
 - Claude Haiku 4.5 (200K) - existait
 
 ### OpenAI
-- **GPT-5** (256K) - ‹employé› latest 2026
-- **GPT-5 mini** (128K) - ‹employé› economie
+- **GPT-5** (256K) - NOUVEAU latest 2026
+- **GPT-5 mini** (128K) - NOUVEAU economie
 - GPT-4o (128K) - garde
 - o1 (128K) - garde
 
 ### Google
-- **Gemini 2.5 Pro** (2M) - ‹employé› latest
-- **Gemini 2.5 Flash** (1M) - ‹employé› economie
+- **Gemini 2.5 Pro** (2M) - NOUVEAU latest
+- **Gemini 2.5 Flash** (1M) - NOUVEAU economie
 - Gemini 2.0 Flash (1M) - garde
 
 ### DeepSeek
-- **DeepSeek V3** (128K) - ‹employé› latest
+- **DeepSeek V3** (128K) - NOUVEAU latest
 - DeepSeek Coder - garde
 
 ### Mistral
-- **Mistral Large 2026** (128K) - ‹employé›
+- **Mistral Large 2026** (128K) - NOUVEAU
 - Mistral Small - garde
 
 ### Image / Musique / Video (api keys deja en place)

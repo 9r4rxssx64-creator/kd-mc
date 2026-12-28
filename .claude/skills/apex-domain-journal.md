@@ -10,10 +10,10 @@ allowed_tools: [read_repo_file, search_repo_code]
 
 ## La donnée EXISTE DÉJÀ — ne jamais en recréer une (leçon #164)
 
-Le **routeur** `services/kdmc-router/` (qui sert kd-mc.com et ‹employé› les sous-domaines) enregistre
+Le **routeur** `services/kdmc-router/` (qui sert kd-mc.com et TOUS les sous-domaines) enregistre
 déjà chaque visite par personne dans le KV `ACCOUNTS` : `hits`, `history[]` (app, durée, lieu,
 appareil), `devices`, `places`, `apps`, `last_*`, `hours`. **C'est la source unique.**
-`services/kdmc-access/` sert la page admin et reçoit les **actions** des apps (`‹employé› /log`).
+`services/kdmc-access/` sert la page admin et reçoit les **actions** des apps (`POST /log`).
 La page fusionne les deux. Avant d'ajouter un stockage : chercher `hits`/`history`/`last_seen`, et
 regarder ce que Kevin voit à l'écran — « ma base est vide » ne prouve jamais « la donnée n'existe pas ».
 

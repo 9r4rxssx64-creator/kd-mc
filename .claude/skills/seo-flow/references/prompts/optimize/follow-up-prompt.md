@@ -61,7 +61,7 @@ Expected output: a prioritized rewrite brief, facts to reconcile, internal links
 
 ## See Also
 
-- [Prompt Library](../‹employé›.md)
+- [Prompt Library](../README.md)
 - [FLOW Framework](../../01-framework/flow-framework.md)
 - [Bibliography](../../10-references/bibliography.md)
 

@@ -7,7 +7,7 @@
 > Pour le remettre : réajouter le bloc `crons` (03:00 et 08:00 UTC chaque jour, lundi 09:00 UTC) dans `tools/agent/vercel.json`.
 
 
-**Ce fichier existe parce que `vercel.json` ne supporte ‹employé› commentaire.** Toute clé
+**Ce fichier existe parce que `vercel.json` ne supporte AUCUN commentaire.** Toute clé
 inconnue — même un `"_note"` explicatif — fait échouer la validation du schéma **avant le
 build**, donc un mail « Preview deployment failed » à chaque push, sur toutes les branches.
 Mesuré le 05/09/2026, deux fois. Leçon #218.

@@ -1,8 +1,8 @@
-# 🔒 Règles Firebase pour ‹employé› Shops Dashboard + Sourcing
+# 🔒 Règles Firebase pour KDMC Shops Dashboard + Sourcing
 
 > **Déploiement 100% automatisé — ZÉRO action manuelle Kevin sur la console Firebase.**
 > Source unique de vérité : `firebase-rules-apex.json` (objet `rules`).
-> Déployé par le workflow GitHub **`deploy-cmcteams-rules.yml`** (Service Account, ‹employé›).
+> Déployé par le workflow GitHub **`deploy-cmcteams-rules.yml`** (Service Account, REST).
 
 Les boutiques (`shops/*`) + le hub Sourcing (`shops/sourcing/`) + le dashboard (`shops/dashboard/`) lisent/écrivent en temps réel dans des chemins **isolés** :
 
@@ -45,7 +45,7 @@ Whitelist boutiques : `tech-hub`, `chez-lolo`, `ecocraft`, `digital-vault`, `paw
 ## Ce que ces règles garantissent
 
 - ✅ **Anonyme peut écrire** (commande, produit, logo, sélection sourcing) — les boutiques + le hub sourcing sont publics côté écriture métier.
-- ❌ **Une commande existante ne peut ‹employé› être modifiée/supprimée** (`!data.exists()` sur `orders`).
+- ❌ **Une commande existante ne peut JAMAIS être modifiée/supprimée** (`!data.exists()` sur `orders`).
 - ❌ **Aucune écriture dans un shop inconnu** (regex whitelist des 6 boutiques).
 - ✅ **Schéma + caps stricts** sur chaque chemin (longueurs bornées, `total` plafonné) → anti-spam / anti-injection de gros payloads.
 - ✅ **Lecture publique** pour que dashboard + sourcing affichent les données (acceptable : zéro PII).

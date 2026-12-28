@@ -1,17 +1,17 @@
-# 📁 Projets ‹employé› (futurs)
+# 📁 Projets KDMC (futurs)
 
 Ce dossier contient les **CLAUDE.md** des futurs projets de Kevin DESARZENS,
 mirrorés ici pour être visibles dans Claude Code iOS depuis le repo CMCteams.
 
 ## Projets
 
-- **IA-‹employé›** — Projet IA personnel (à démarrer)
-- **e-‹employé›** — Commerce en ligne automatisé (à démarrer)
+- **IA-KDMC** — Projet IA personnel (à démarrer)
+- **e-KDMC** — Commerce en ligne automatisé (à démarrer)
 
 ## Quand démarrer un projet ?
 
-Quand Kevin dit "on commence IA-‹employé›" :
-1. Créer un nouveau repo GitHub `IA-‹employé›` (privé recommandé)
+Quand Kevin dit "on commence IA-KDMC" :
+1. Créer un nouveau repo GitHub `IA-KDMC` (privé recommandé)
 2. Cloner localement
 3. Copier le `CLAUDE.md` correspondant comme point de départ
 4. L'enrichir au fur et à mesure du dev
@@ -23,10 +23,10 @@ les repos dédiés une fois créés.
 
 Tant que les repos GitHub ne sont pas créés, ces projets n'apparaîtront PAS
 comme projets séparés dans Claude Code iOS. Ils sont accessibles via le repo
-CMCteams sous `_PROJECTS_‹employé›/`.
+CMCteams sous `_PROJECTS_KDMC/`.
 
 Pour avoir un projet visible dans iOS :
 - Aller sur https://github.com/new
-- Créer un repo `IA-‹employé›` (ou `e-‹employé›`)
+- Créer un repo `IA-KDMC` (ou `e-KDMC`)
 - Push initial avec le CLAUDE.md correspondant
 - Le repo apparaîtra dans Claude Code iOS au prochain refresh

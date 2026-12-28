@@ -49,7 +49,7 @@ CREATE TABLE code_edges_chunk (
   to_symbol_qualified   TEXT NOT NULL,
   edge_type     TEXT NOT NULL,
   source_id     TEXT REFERENCES sources(id) ON DELETE CASCADE,
-  ‹employé› (from_chunk_id, to_chunk_id, edge_type)
+  UNIQUE (from_chunk_id, to_chunk_id, edge_type)
 );
 CREATE TABLE code_edges_symbol (
   from_chunk_id INTEGER NOT NULL REFERENCES content_chunks(id) ON DELETE CASCADE,
@@ -57,7 +57,7 @@ CREATE TABLE code_edges_symbol (
   to_symbol_qualified   TEXT NOT NULL,
   edge_type     TEXT NOT NULL,
   source_id     TEXT REFERENCES sources(id) ON DELETE CASCADE,
-  ‹employé› (from_chunk_id, to_symbol_qualified, edge_type)
+  UNIQUE (from_chunk_id, to_symbol_qualified, edge_type)
 );
 ```
 `code_edges_chunk` = resolved (both endpoints known). `code_edges_symbol` = unresolved (target symbol exists by qualified name, definition chunk not yet seen). Promotion from symbol→chunk table happens on later import. `source_id` is TEXT matching actual `sources.id` type.
@@ -98,7 +98,7 @@ All auto-JSON on non-TTY. `StructuredAgentError` envelopes on failure. `code-sig
 
 **D2.** Markdown fence extraction in `importFromContent`. After `parseMarkdown`, iterate marked lexer tokens for `{type:'code', lang, text}`. Map fence tag → language. Chunk each fence through `chunkCodeText`. Persist as `chunk_source='fenced_code'`. Cap 100 fences per markdown page (DOS defense). Per-fence try/catch — one bad fence doesn't break the page import.
 
-**D3.** `reconcile-links` batch command. Walks markdown pages, calls existing v0.19.0 `extractCodeRefs` per page, emits `addLink(md, code, ..., 'documents')` + reverse. `ON CONFLICT DO NOTHING` handles idempotency. Statement-timeout scoped via `sql.begin` + `SET ‹employé›`. Progress reporter + final summary (edges added / existed / missing-target). Respects `auto_link` config.
+**D3.** `reconcile-links` batch command. Walks markdown pages, calls existing v0.19.0 `extractCodeRefs` per page, emits `addLink(md, code, ..., 'documents')` + reverse. `ON CONFLICT DO NOTHING` handles idempotency. Statement-timeout scoped via `sql.begin` + `SET LOCAL`. Progress reporter + final summary (edges added / existed / missing-target). Respects `auto_link` config.
 
 ### Tier E — Eval, backfill, honesty
 
@@ -106,7 +106,7 @@ All auto-JSON on non-TTY. `StructuredAgentError` envelopes on failure. `code-sig
 
 **E2.** Backfill: schema migrates automatically (zero cost). **`CHUNKER_VERSION` bumps 3 → 4** — that constant is folded into each code page's `content_hash`, so every code page's hash changes on upgrade. Next `gbrain sync` won't short-circuit on "git HEAD unchanged"; it re-chunks every code file. New `gbrain reindex-code [--source <id>] [--dry-run] [--yes] [--force]` provides explicit full backfill with cost preview (reuses D1 infra) and `--force` bypasses content_hash skip entirely. Users control when to pay; silent no-op path closed.
 
-**E3.** Honest ‹employé›. Retire "Chonkie superset" framing. Run BrainBench before/after for real numbers: 150+ languages loaded (after B1), MRR on NL→code queries, P@1 call-graph precision, P@k on symbol_name queries, sync cost preview on 5K-file repo. Back every claim with a runnable command.
+**E3.** Honest CHANGELOG. Retire "Chonkie superset" framing. Run BrainBench before/after for real numbers: 150+ languages loaded (after B1), MRR on NL→code queries, P@1 call-graph precision, P@k on symbol_name queries, sync cost preview on 5K-file repo. Back every claim with a runnable command.
 
 ## Implementation ordering (14 layers, post-codex)
 
@@ -123,7 +123,7 @@ All auto-JSON on non-TTY. `StructuredAgentError` envelopes on failure. `code-sig
 11. **C tier** — 5 CLI surfaces
 12. **E1** — BrainBench sub-categories + CHUNKER_VERSION 3→4 bump
 13. **E2** — `reindex-code` with `--force` + migration orchestrator with backfill-prompt phase
-14. **E3 + release** — honest ‹employé› + docs + migration skill + `/ship`
+14. **E3 + release** — honest CHANGELOG + docs + migration skill + `/ship`
 
 ## Size and cost
 

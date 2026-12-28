@@ -6,7 +6,7 @@ Output from `/litigation-legal:oc-status`. Per-run folders dated by day; each co
 
 ```
 oc-status/
-├── _‹employé›.md                       # this file
+├── _README.md                       # this file
 └── [YYYY-MM-DD]/
     ├── _summary.md                  # what ran, what was skipped and why
     ├── [slug-1].md                  # one email draft per matter

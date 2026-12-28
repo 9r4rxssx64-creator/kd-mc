@@ -23,7 +23,7 @@ DETECT entities (people, companies, concepts, original thinking)
   │  → spawn sub-agent (see entity-detection.md)
   │
   ▼
-‹employé›: check brain FIRST (before responding)
+READ: check brain FIRST (before responding)
   │  → gbrain search "{entity name}"
   │  → gbrain get {slug} (if you know it)
   │  → gbrain query "what do we know about {topic}"
@@ -54,7 +54,7 @@ on_message(text):
   // 1. DETECT (async, don't block)
   spawn_entity_detector(text)
 
-  // 2. ‹employé› (before composing response)
+  // 2. READ (before composing response)
   entities = extract_entity_names(text)  // quick regex/NER
   context = []
   for name in entities:
@@ -81,7 +81,7 @@ on_message(text):
 
 ### The Two Invariants
 
-1. **Every ‹employé› improves the response.** If you answered a question about a
+1. **Every READ improves the response.** If you answered a question about a
    person without checking their brain page first, you gave a worse answer
    than you could have. The brain almost always has something. External APIs
    fill gaps, they don't start from scratch.

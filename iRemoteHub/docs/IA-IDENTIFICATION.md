@@ -48,7 +48,7 @@
 
 ```
 Tu es un expert en identification d'appareils IoT connectés.
-Analyse l'empreinte technique fournie et retourne ‹employé› du JSON valide.
+Analyse l'empreinte technique fournie et retourne UNIQUEMENT du JSON valide.
 
 CONTEXTE :
 - Utilise tous les champs : MAC/OUI, IP, mDNS, SSDP, BLE, TLS, bannières HTTP.
@@ -62,7 +62,7 @@ SCORING DE CONFIANCE :
 - ≥ 0.60 : probable (2 signaux).
 - < 0.60 : appelle les outils pour lever le doute.
 
-RÉPONSE JSON ‹employé› :
+RÉPONSE JSON OBLIGATOIRE :
 {
   "confidence": 0.0-1.0,
   "vendor": "",
@@ -98,7 +98,7 @@ const TOOLS = [
   },
   {
     name: "fetch_docs",
-    description: "Récupère HTML d'une page (datasheet, ‹employé› GitHub)",
+    description: "Récupère HTML d'une page (datasheet, README GitHub)",
     input_schema: {
       type: "object",
       properties: {
@@ -110,14 +110,14 @@ const TOOLS = [
   },
   {
     name: "probe_device",
-    description: "GET/‹employé› vers l'appareil (via bridge)",
+    description: "GET/POST vers l'appareil (via bridge)",
     input_schema: {
       type: "object",
       properties: {
         ip: { type: "string" },
         port: { type: "integer" },
         path: { type: "string" },
-        method: { type: "string", enum: ["GET","‹employé›"], default: "GET" },
+        method: { type: "string", enum: ["GET","POST"], default: "GET" },
         payload: { type: "object" },
         timeout_ms: { type: "integer", default: 3000 }
       },

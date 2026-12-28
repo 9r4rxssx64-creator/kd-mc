@@ -6,7 +6,7 @@
 
 | Marque | Lib recommandée | Protocole | Code minimal |
 |--------|-----------------|-----------|--------------|
-| Sony Bravia | `@seydx/bravia` | IRCC + ‹employé› | `new Bravia({ip,psk}).power('on')` |
+| Sony Bravia | `@seydx/bravia` | IRCC + REST | `new Bravia({ip,psk}).power('on')` |
 | Samsung Tizen | `samsung-tv-control` | WS :8001/:8002 + token | `new SamsungTV({ip,mac}).setVolume(30)` |
 | LG WebOS | `lgtv2` (fork merdok) | WS :3000/:3001 | `tv.request('ssap://system/turnOff')` |
 | Vizio SmartCast | `vizio-smart-cast` | HTTPS :7345 | `tv.power.on()` |
@@ -28,7 +28,7 @@
 | Appareil | Lib | Protocole |
 |----------|-----|-----------|
 | Sonos | `@svrooij/sonos` | SOAP :1400 |
-| Bose SoundTouch | `node-soundtouch` | ‹employé› :8090 |
+| Bose SoundTouch | `node-soundtouch` | REST :8090 |
 | Denon/Marantz HEOS | `marantz-denon-telnet` | Telnet :23 |
 | Yamaha MusicCast | `yamaha-yxc-nodejs` | YXC API |
 | AirPlay 2 | `nodetunes` (fork) | RTSP/RTP |
@@ -37,11 +37,11 @@
 
 | Marque | Lib | Protocole |
 |--------|-----|-----------|
-| Philips Hue | `node-hue-api` v4 | Bridge ‹employé› |
+| Philips Hue | `node-hue-api` v4 | Bridge REST |
 | LIFX LAN | `lifx-lan-client` (fork) | UDP :56700 |
 | Yeelight | `yeelight.js` | TCP :55443 |
 | Wiz | `@suisse00/wiz-local-control` | UDP :38899 |
-| Nanoleaf | `nanoleaves` | ‹employé› :16021 |
+| Nanoleaf | `nanoleaves` | REST :16021 |
 
 ## Prises / énergie
 
@@ -49,9 +49,9 @@
 |--------|-----|------|
 | TP-Link Kasa | `tplink-smarthome-api` | Stale (dernière 2023) |
 | TP-Link Tapo | `tp-link-tapo-connect` | KLAP, maintenu ✅ |
-| Shelly (gen3+) | `node-shellies-ng` | CoAP + ‹employé› |
+| Shelly (gen3+) | `node-shellies-ng` | CoAP + REST |
 | Tuya local | `tuyapi` | ⚠️ dev freezé |
-| Meross | `@doekse/meross-iot` | ‹employé› local + cloud |
+| Meross | `@doekse/meross-iot` | REST local + cloud |
 
 ## Hubs / multi-protocoles
 

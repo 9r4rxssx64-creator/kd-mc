@@ -25,7 +25,7 @@
 
 **CONTOURNEMENT** (via shortcut mobile) :
 - **iOS** : Raccourci Siri "Get WiFi Name" → renvoie SSID → webhook vers Apex
-- **Android** : Tasker/Automate récupère SSID → ‹employé› vers Apex endpoint
+- **Android** : Tasker/Automate récupère SSID → POST vers Apex endpoint
 - Ces scripts tournent côté device, envoient les infos à Apex via HTTP
 
 ### Bluetooth (ce qui MARCHE depuis PWA)
@@ -77,7 +77,7 @@ Le Casino de Monaco (SBM) a probablement :
 
 | Risque | Impact | Probabilité SBM |
 |--------|--------|-----------------|
-| **Blocage Firebase ‹employé›** (`*.firebasedatabase.app`) | Sync impossible → données stale | 🟡 Moyenne |
+| **Blocage Firebase RTDB** (`*.firebasedatabase.app`) | Sync impossible → données stale | 🟡 Moyenne |
 | **Blocage Anthropic API** (`api.anthropic.com`) | IA Apex HS complet | 🟠 Moyenne-Haute |
 | **Blocage Cloudflare Workers** (`*.workers.dev`) | Proxy IA HS | 🟡 Moyenne |
 | **Blocage GitHub Pages** (`*.github.io`) | App inchargeable | 🔴 Possible (certains corps bloquent) |
@@ -171,7 +171,7 @@ Si WiFi SBM bloque trop → **Personal Hotspot iPhone** contourne tout (réseau 
 | Règle | Pourquoi |
 |-------|----------|
 | ✅ TOUJOURS en HTTPS (Apex l'est) | Évite interception en clair |
-| ❌ ‹employé› saisir ta clé API Anthropic sur un WiFi inconnu | Interception possible si MITM |
+| ❌ JAMAIS saisir ta clé API Anthropic sur un WiFi inconnu | Interception possible si MITM |
 | ✅ Clé API stockée localement, jamais en URL | Protection contre proxy log |
 | ✅ Utiliser un Worker Cloudflare avec ta propre API key côté serveur | La clé ne quitte jamais ton infra |
 | ⚠️ Éviter infos sensibles dans le chat sur WiFi pro | Logs corporate possibles |

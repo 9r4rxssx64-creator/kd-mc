@@ -14,7 +14,7 @@
 | Architecture | 47/100 | 15% | 7.05 |
 | Code Quality | 34/100 | 10% | 3.40 |
 | AI Safety | 70/100 | 10% | 7.00 |
-| **‹employé›** | | 100% | **52.20/100** |
+| **TOTAL** | | 100% | **52.20/100** |
 
 **Verdict** : NON production-ready (seuil 65). Refactor obligatoire.
 
@@ -93,8 +93,8 @@
 
 ### Étapes
 - [ ] **Retirer `ax_user_chat`, `ax_user_locations` de FB_FIX** (P0 audit AI Safety)
-- [ ] Audit COMPLET FB_FIX vs FB_‹employé› (140 keys actuellement)
-- [ ] Tout user-specific → FB_‹employé› strict
+- [ ] Audit COMPLET FB_FIX vs FB_LOCAL (140 keys actuellement)
+- [ ] Tout user-specific → FB_LOCAL strict
 - [ ] Tout shared → FB_FIX validé
 - [ ] Migration localStorage > 3 MB → IndexedDB auto
 - [ ] Firebase rules strictes (auth required + path whitelist)
@@ -154,7 +154,7 @@
 
 ## Méthode obligatoire (CLAUDE.md règles permanentes)
 
-1. **Audit ‹employé›-FIX systématique** après chaque batch de patches
+1. **Audit POST-FIX systématique** après chaque batch de patches
 2. **Honnêteté radicale** : score audit externe (subagent), pas wrappers Math.max
 3. **Pre-commit OK** + 26 tests Apex pass à chaque commit
 4. **Pas de Security Theater** : helpers wired = >2 refs réelles
@@ -179,4 +179,4 @@
 ## Status sessions Claude Code
 
 - Session courante (2026-04-30) : 43 versions livrées (v12.495 → v12.533 + CMC v9.572 → v9.579), audit externe 6 axes complet, début Phase 1.
-- Sessions futures : continuer phase par phase, audit ‹employé›-FIX entre chaque, ne pas reprendre les patches Security Theater déjà rollback.
+- Sessions futures : continuer phase par phase, audit POST-FIX entre chaque, ne pas reprendre les patches Security Theater déjà rollback.

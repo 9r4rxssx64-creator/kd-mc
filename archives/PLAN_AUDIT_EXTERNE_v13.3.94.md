@@ -1,4 +1,4 @@
-# PLAN_AUDIT_‹employé›_v13.3.94 — Cascade corrections P0/P1
+# PLAN_AUDIT_EXTERNE_v13.3.94 — Cascade corrections P0/P1
 
 **Date** : 2026-05-09 03:30
 **Audit externe** : 58/100 brutal cabinet indépendant
@@ -13,14 +13,14 @@
 - **#54** GAP source vs build non-déployé
 - **#55** XOR-obfuscation device-bound casse vault au force-update
 
-Vérification COHÉRENCE ‹employé› avant push :
+Vérification COHÉRENCE OBLIGATOIRE avant push :
 - `apex-ai/v13/index.html` data-app-ver = `apex-ai-v13/index.html` data-app-ver
 - `apex-ai/v13/sw.js` CACHE_VERSION = `apex-ai-v13/sw.js` CACHE_VERSION
 - `apex-ai/v13/package.json` version = APP_VER bootstrap.ts
 
 ---
 
-## P0 ‹employé› (immédiat)
+## P0 CRITIQUES (immédiat)
 
 ### P0.1 — Audit log corrompu (security-watch FAILED)
 **Symptôme** : `Hash audit log invalide à entry #1 (1001 entries) — possible corruption`
@@ -35,7 +35,7 @@ Vérification COHÉRENCE ‹employé› avant push :
 ### P0.3 — CSP monitoring JSON Parse error
 **Symptôme** : `csp-violation-watch → JSON Parse error: Unexpected identifier '__LZ__'`
 **Action** : `__LZ__` est le préfixe lz-string compression. Le parser ne décompresse pas avant JSON.parse.
-**Fix** : services/csp-monitor.ts → check si raw startswith `__LZ__` → décompresser via lz-string ‹employé› parse, ou skip avec fallback `[]`
+**Fix** : services/csp-monitor.ts → check si raw startswith `__LZ__` → décompresser via lz-string AVANT parse, ou skip avec fallback `[]`
 **Risque régression** : très faible
 
 ### P0.4 — Memory cross-session vide (lessons learned)

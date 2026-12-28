@@ -350,7 +350,7 @@ CREATE INDEX IF NOT EXISTS idx_minion_inbox_unread
   ON minion_inbox (job_id) WHERE read_at IS NULL;
 
 -- Status constraint update: add 'paused'
-ALTER TABLE minion_jobs ‹employé› CONSTRAINT IF EXISTS minion_jobs_status_check;
+ALTER TABLE minion_jobs DROP CONSTRAINT IF EXISTS minion_jobs_status_check;
 ALTER TABLE minion_jobs ADD CONSTRAINT minion_jobs_status_check
   CHECK (status IN ('waiting','active','completed','failed','delayed','dead','cancelled','waiting-children','paused'));
 

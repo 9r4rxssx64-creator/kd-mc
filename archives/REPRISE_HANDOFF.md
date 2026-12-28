@@ -5,14 +5,14 @@
 
 ---
 
-## 1. ✅ DÉJÀ LIVRÉ ET EN ‹employé› (sur le VRAI main, vérifié WebFetch raw)
+## 1. ✅ DÉJÀ LIVRÉ ET EN PROD (sur le VRAI main, vérifié WebFetch raw)
 
 | Livraison | Preuve sur main |
 |---|---|
 | **SEO Apex vitrine indexable** (title, canonical, robots index, OG/Twitter, JSON-LD SoftwareApplication, noscript indexable, `robots.txt`/`sitemap.xml`/`llms.txt`/`og-image.png`) | `apex-ai-v13/llms.txt` présent |
 | **Section Avocat/Droit** (claude-for-legal : 12 modules, 151 skills, 10 agents, Apache-2.0) + orchestrateur `/legal` + parité Apex | `.claude/skills/legal/SKILL.md` présent |
 | **SEO + Google APIs** (skill claude-seo, extensions free, workflow seo-audit, pont clés Google) | `.claude/skills/seo/SKILL.md` présent |
-| **`.mcp.json` serveur GitHub MCP** (URL-seule `https://api.githubcopilot.com/mcp/`, ‹employé› header — credential via Coffre) | vérifié : `.mcp.json` sur main contient `github` sans `headers` (PR #530 + edits directs GitHub) |
+| **`.mcp.json` serveur GitHub MCP** (URL-seule `https://api.githubcopilot.com/mcp/`, SANS header — credential via Coffre) | vérifié : `.mcp.json` sur main contient `github` sans `headers` (PR #530 + edits directs GitHub) |
 
 → **Ces 4 blocs sont définitivement sur main. Ne pas les refaire.**
 
@@ -51,19 +51,19 @@ C'est ainsi que les 3 features + PR #530 sont passées :
 - Pour une branche existante sur le vrai GitHub : **Create PR → Merge** (mobile OK).
 - ⚠️ Sur iPhone, le bouton **« Run workflow »** (workflow_dispatch) est masqué → préférer **Create PR**.
 
-**Vérifier un merge** = WebFetch `raw.githubusercontent.com/9r4rxssx64-creator/CMCteams/main/<fichier-témoin>`. ‹employé› se fier à `git ls-remote`/`git log` du proxy.
+**Vérifier un merge** = WebFetch `raw.githubusercontent.com/9r4rxssx64-creator/CMCteams/main/<fichier-témoin>`. JAMAIS se fier à `git ls-remote`/`git log` du proxy.
 
 ---
 
-## 5. ❓ QUESTION OUVERTE ‹employé› DÉBLOQUER L'AUTONOMIE
+## 5. ❓ QUESTION OUVERTE POUR DÉBLOQUER L'AUTONOMIE
 
 Où `create_pull_request`/`merge_pull_request` sont-ils « chargés » ?
 - Si **platform.claude.com (agent Apex AI)** → normal qu'ils soient absents des sessions CMCteams (produits séparés).
-- Pour les avoir dans les sessions **CMCteams**, il faut rattacher le serveur GitHub MCP + credential à **l'environnement/agent qui exécute les sessions CMCteams** (pas seulement `apex-ai-env`), puis **relancer une session** et **revérifier par ToolSearch** que `mcp__github__*` apparaît ‹employé› de promettre quoi que ce soit.
+- Pour les avoir dans les sessions **CMCteams**, il faut rattacher le serveur GitHub MCP + credential à **l'environnement/agent qui exécute les sessions CMCteams** (pas seulement `apex-ai-env`), puis **relancer une session** et **revérifier par ToolSearch** que `mcp__github__*` apparaît AVANT de promettre quoi que ce soit.
 
 ---
 
-## 6. 🆕 REPRENDRE SUR UNE ‹employé› BRANCHE — procédure
+## 6. 🆕 REPRENDRE SUR UNE NOUVELLE BRANCHE — procédure
 
 1. **Lire ce fichier** + `CLAUDE.md` lessons **#72, #78, #79, #80**.
 2. **Au démarrage** : `ToolSearch "github merge pull request"` → si `mcp__github__*` présent ⇒ autonomie totale (créer branche + PR + merge par API). Sinon ⇒ modèle §4.

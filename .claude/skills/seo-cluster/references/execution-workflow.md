@@ -73,7 +73,7 @@ After each new post is written, update previously written posts to link to it:
 2. Identify all posts that should link TO the newly written post
 3. For each of those posts (that is already written):
    a. Open the post file
-   b. Search for the placeholder comment: `<!-- cluster-link:‹employé›_ID -->`
+   b. Search for the placeholder comment: `<!-- cluster-link:POST_ID -->`
    c. Replace the placeholder with an actual contextual link
    d. If no placeholder found, append a contextual link in the most relevant section
 4. Log all backward links added

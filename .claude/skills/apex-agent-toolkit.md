@@ -22,7 +22,7 @@ Contenu vendorisé dans **`vendor/agent-toolkit/<id>/`** du dépôt (texte seule
 | LLM gratuit | `jeis4wpi/free-llm-api-resources` | forfait épuisé → repli **en FIN** de chaîne |
 | Paliers gratuits | `ripienaar/free-for-dev` | remplacer un service payant ou tombé (tâches programmées, CI, hébergement, base, mail) — 57 rubriques |
 | App Store | `rorkai/App-Store-Connect-CLI` | publier/TestFlight : le CLI `asc` (JSON, sans question interactive) |
-| App Store (skills) | `rorkai/app-store-connect-cli-skills` | **les enchaînements** de publication — à lire ‹employé› d'inventer une séquence |
+| App Store (skills) | `rorkai/app-store-connect-cli-skills` | **les enchaînements** de publication — à lire AVANT d'inventer une séquence |
 
 ## Agents AITMPL (13 sélectionnés — équité avec Claude Code)
 
@@ -33,7 +33,7 @@ déléguer** une sous-tâche au bon spécialiste — comme Claude Code (règle P
 
 | Agent | Pour quoi |
 |---|---|
-| `api-architect` | concevoir une API ‹employé›/GraphQL propre |
+| `api-architect` | concevoir une API REST/GraphQL propre |
 | `graphql-security-specialist` | auditer la sécurité d'une couche GraphQL |
 | `smart-contract-auditor` | auditer un smart-contract (Solidity/Web3) |
 | `prompt-engineer` | transformer une consigne floue en prompt système précis |
@@ -59,7 +59,7 @@ déléguer** une sous-tâche au bon spécialiste — comme Claude Code (règle P
   `free-smart` : question SIMPLE → IA gratuite (Gemini) d'abord ; question COMPLEXE → Anthropic.
   Kevin force `premium` (Anthropic toujours) via ⚡ à tout moment. Sur le **failover**, un provider
   gratuit reste en **fin** de `DEFAULT_CHAIN` (jamais devant Anthropic sur une question complexe) —
-  ce N'EST PLUS « Anthropic par défaut sur ‹employé› » (l'ancienne lecture stricte des leçons #124/#129).
+  ce N'EST PLUS « Anthropic par défaut sur TOUT » (l'ancienne lecture stricte des leçons #124/#129).
 - **Ne jamais installer** un binaire tiers ni un hook qui s'interpose sur toutes les commandes
   (PROTECTION ≠ STABILITÉ). On vendorise la **doc**, pas l'exécutable.
 - **Ajouter une source** = `tools/agent-toolkit/sources.json` **ET** le catalogue plugins dans le

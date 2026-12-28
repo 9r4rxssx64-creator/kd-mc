@@ -13,9 +13,9 @@ CMCteams_v9.118_YYYYMMDD_HHMM/
 ├── sw.js               ← Service Worker (offline)
 ├── manifest.json       ← PWA installable
 ├── favicon.ico         ← (optionnel)
-├── ‹employé›.md           ← description
+├── README.md           ← description
 ├── NOTES_USER.md       ← infos métier admin
-├── ‹employé›.md          ← ce guide
+├── INSTALL.md          ← ce guide
 └── BUILD_INFO.txt      ← date/version/hash
 ```
 
@@ -89,7 +89,7 @@ Désactiver tout ce qui tente du réseau externe :
 
 ### Entreprise **intranet avec Firebase privé**
 Vous avez un projet Firebase (compte SBM par exemple) :
-1. Admin → Firebase → coller votre URL ‹employé›
+1. Admin → Firebase → coller votre URL RTDB
 2. Les devices de tous les employés se synchronisent via Firebase
 3. Fonctionne en offline (queue locale, flush au retour)
 
@@ -108,7 +108,7 @@ Pour avoir l'IA sans exposer la clé API côté client :
 - `localStorage` de chaque navigateur : employés, planning, messages, mots de passe **hashés** (v2 sel dynamique 15k rounds)
 - **Aucune donnée sensible en clair** dans le code
 - PIN admin : hash argon-like, jamais sync cloud
-- Clé API Claude : `FB_‹employé›` (jamais envoyée à Firebase)
+- Clé API Claude : `FB_LOCAL` (jamais envoyée à Firebase)
 
 ### Audit & conformité
 - Journal admin : `Admin → 🛡 Journal sécurité admin` (200 entrées)

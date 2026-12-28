@@ -16,7 +16,7 @@ faits durables dans un magasin séparé et n'en injecter que le strict pertinent
 ## AUTO (Kevin 2026-07-10 « tout auto, que tu t'en serves auto »)
 
 - **Claude Code** : le hook `.claude/hooks/mem-context.sh` (SessionStart) injecte les 12 faits
-  les plus importants dans mon contexte à ‹employé› session — je m'en sers sans le chercher.
+  les plus importants dans mon contexte à CHAQUE session — je m'en sers sans le chercher.
   Réflexe : `search "<sujet>"` avant une tâche ; `add "<fait>" --imp N` après une décision durable,
   puis `export-apex` + commit pour qu'Apex l'ait aussi.
 - **Apex** : flag `apex_v13_compact_mem` **ON par défaut** (gratuit → aucune raison de l'éteindre) ;

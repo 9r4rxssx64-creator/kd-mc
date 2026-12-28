@@ -9,17 +9,17 @@
 
 | # | Promesse | Statut |
 |---|---|---|
-| 1 | E2E PQXDH prekeys (X3DH + Kyber placeholder) | ✅ Backend OK (‹employé› /api/keys/prekeys, GET /api/keys/:id/bundle), placeholder `PENDING_PQXDH` côté DB en attente activation Kyber |
+| 1 | E2E PQXDH prekeys (X3DH + Kyber placeholder) | ✅ Backend OK (POST /api/keys/prekeys, GET /api/keys/:id/bundle), placeholder `PENDING_PQXDH` côté DB en attente activation Kyber |
 | 2 | JWT magic-link admin (signature HS256, expire 7j) | ✅ FAIT |
 | 3 | Pre-authorize phone (bypass Vonage) | ✅ FAIT (`admin_authorized=1` à l'INSERT users) |
 | 4 | Live Users admin (géoloc + devices + actions) | ✅ FAIT |
 | 5 | Invitation 1-clic SMS native iPhone (Web Share + sms:) | ✅ FAIT |
 | 6 | Affichage version permanent (splash + topbar + profil) | ✅ FAIT |
 | 7 | Force_logout / delete user (12 admin commands) | ✅ FAIT |
-| 8 | CGU implicite + table `cgu_acceptances` (‹employé› trace) | ✅ FAIT (table SQL + INSERT worker + localStorage) |
+| 8 | CGU implicite + table `cgu_acceptances` (RGPD trace) | ✅ FAIT (table SQL + INSERT worker + localStorage) |
 | 9 | Auto-update SW updatefound + heartbeat 60s + remote check 30s | ✅ FAIT (triple stratégie) |
 | 10 | Wake Lock + Periodic Sync + watchPosition + visibility | ✅ FAIT |
-| 11 | **DM admin auto-create depuis fiche user** | ✅ **Implémenté v1.1.3** (réutilise DM existante sinon ‹employé› /api/conversations) |
+| 11 | **DM admin auto-create depuis fiche user** | ✅ **Implémenté v1.1.3** (réutilise DM existante sinon POST /api/conversations) |
 | 12 | Toggles 22 features ON/OFF global + per-user, push backend | ✅ FAIT (exactement 22 features wired, endpoints `/api/admin/toggles`) |
 
 **Résultat audit v1.1.3** : 12/12 ✅. Le seul gap v1.1.2 (point 11, DM admin auto-create) est livré dans `K._adminCmd_user(userId, 'message')` lignes ~2062-2095 de `messaging-app/index.html`.
@@ -84,9 +84,9 @@
 ### 👥 4 comptes pré-configurés
 
 - Kevin DESARZENS (admin) — kdmc
-- Laurence ‹employé› (compagne)
+- Laurence SAINT-POLIT (compagne)
 - Sandrine
-- Christophe ‹employé›
+- Christophe TARDIEU
 
 ---
 
@@ -105,7 +105,7 @@
 
 ---
 
-## ⚙ RÈGLES PERMANENTES Apex Chat (ne ‹employé› oublier)
+## ⚙ RÈGLES PERMANENTES Apex Chat (ne JAMAIS oublier)
 
 1. **Mise à jour forcée auto** : zéro action Kevin. Triple stratégie SW + heartbeat 60s + remote check 30s.
 2. **CGU implicite** : au premier remplissage champ = accepté. Texte vague sur permissions, fort sur sécurité.
@@ -150,9 +150,9 @@
 `messaging-app/workers/wrangler.toml` (section `[vars]`), puis redéployer le worker.
 
 **Effet** : désactive le code de secours `000000` (signup direct universel) et la
-fuite du code OTP en clair → impose l'OTP SMS réel à ‹employé› le monde.
+fuite du code OTP en clair → impose l'OTP SMS réel à TOUT le monde.
 
-**⚠️ Pré-requis ‹employé› de flipper** : vérifier que l'envoi SMS **Vonage** fonctionne
+**⚠️ Pré-requis AVANT de flipper** : vérifier que l'envoi SMS **Vonage** fonctionne
 réellement (secrets `VONAGE_API_KEY` + `VONAGE_API_SECRET` configurés côté Worker).
 Sinon les non-Kevin ne pourront plus s'inscrire (toi tu restes toujours connectable
 via le bypass `KEVIN_PHONE_E164`, quoi qu'il arrive).

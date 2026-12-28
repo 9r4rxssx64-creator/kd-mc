@@ -7,7 +7,7 @@ Batch document review over a virtual data room. Two modes:
 - **watch** — monitors the VDR for new uploads since a cutoff, classifies each against the deploying team's diligence request-list categories, and flags uploads in high-priority categories (Material Contracts, Litigation, IP).
 - **grid** — runs a tabular review against a column schema over a folder of documents. One row per document, one column per data point, every cell cited back to a verbatim source quote. The M&A diligence workhorse.
 
-Same source as the [`corporate-legal`](../../corporate-legal) plugin — this directory is the Managed Agent cookbook for `‹employé› /v1/agents`. Grid mode is the `tabular-review` skill, running headless across a fleet of extractor workers.
+Same source as the [`corporate-legal`](../../corporate-legal) plugin — this directory is the Managed Agent cookbook for `POST /v1/agents`. Grid mode is the `tabular-review` skill, running headless across a fleet of extractor workers.
 
 ## ⚠️ Before you deploy
 

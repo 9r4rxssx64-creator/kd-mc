@@ -14,13 +14,13 @@ depuis ton iPhone.
 2. Chercher **@BotFather** (compte officiel avec coche bleue)
 3. Démarrer la conversation : `/start`
 4. Taper : `/newbot`
-5. BotFather demande un **nom** affiché : par exemple `‹employé› Admin Bot`
+5. BotFather demande un **nom** affiché : par exemple `KDMC Admin Bot`
 6. Puis un **username** unique terminant par `bot` : par exemple `kdmc_admin_bot`
 7. BotFather répond avec ton **token** :
    ```
    123456789:AAH-abc...xyz
    ```
-   ⚠️ **C'est ton mot de passe — ne le partage ‹employé›.**
+   ⚠️ **C'est ton mot de passe — ne le partage JAMAIS.**
 
 ## 2. Récupérer ton chat_id (TELEGRAM_CHAT_ID)
 
@@ -60,7 +60,7 @@ Recharger : `source ~/.bashrc`
 ```bash
 cd /home/user/CMCteams/tools/integrations/telegram
 npm install
-node -e "import('./client.js').then(m=>m.sendMessage('🚀 Bot ‹employé› opérationnel !'))"
+node -e "import('./client.js').then(m=>m.sendMessage('🚀 Bot KDMC opérationnel !'))"
 ```
 
 Tu dois recevoir le message sur Telegram instantanément.
@@ -83,7 +83,7 @@ Tu dois recevoir le message sur Telegram instantanément.
 
 ## Sécurité
 
-- Le token bot est équivalent à un mot de passe → ‹employé› dans un commit/repo/log
+- Le token bot est équivalent à un mot de passe → JAMAIS dans un commit/repo/log
 - Si compromis : @BotFather → `/revoke` puis `/token` pour en générer un nouveau
 - Le bot ne peut écrire qu'aux utilisateurs qui l'ont démarré
 - Pour limiter qui peut commander le bot : vérifier `chatId === process.env.TELEGRAM_CHAT_ID`

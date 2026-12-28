@@ -61,7 +61,7 @@
 | Triple persistence + sentinelles 23 agents | 200 h | 20 000 € |
 | UI admin (vEmps, vPlan, vDeparts, vStats, etc.) | 300 h | 30 000 € |
 | Tests + sécurité + audit | 150 h | 15 000 € |
-| **‹employé›** | **1 850 h** | **185 000 €** |
+| **TOTAL** | **1 850 h** | **185 000 €** |
 
 ### Valeur de revente / licensing
 
@@ -105,7 +105,7 @@ CMCteams est **niche stricte** (Casino Monaco SBM), donc la valeur de revente B2
 ### Moyen terme
 
 1. **Moduler en multi-tenant** (1 instance par casino)
-2. **API ‹employé› publique** pour SBM/casino-équipes (sync HR systems)
+2. **API REST publique** pour SBM/casino-équipes (sync HR systems)
 3. **Mobile native iOS/Android** (PWA → app store si SBM exige)
 4. **Reporting avancé** (BI dashboard, exports comptables)
 

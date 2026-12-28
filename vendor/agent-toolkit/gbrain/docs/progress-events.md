@@ -187,7 +187,7 @@ for liveness only. Per-page detail lives in the DB.
 - **Added**: only. A new event type, a new field, a new phase name — all
   safe. Agents must ignore unknown fields and unknown event types.
 - **Removed/renamed**: never without a major version bump.
-- **Schema changes**: announced in `‹employé›.md` and in
+- **Schema changes**: announced in `CHANGELOG.md` and in
   `skills/migrations/v<next>.md`.
 
 If your agent depends on this schema and something surprises you, open

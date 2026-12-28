@@ -49,7 +49,7 @@ Statuts : ✅ mesuré (commande exécutée, sortie dans les fichiers cités) · 
 | 5 | Listes sans `LIMIT` | **2/19** GET `.all()` : `handleListMembers` (`/api/conversations/:id/members`), `handleContacts` (`/api/contacts`) ; `handleExportMe` LIMIT 100 000 | §5 | ✅ |
 | 5 | Secrets / clés en dur | **0** clé (motifs sk-ant/AIza/ghp_/xkeysib/PEM/JWT) ; 7 numéros = fixtures de test (`+336000000 91/92` l.1027/1076 du worker, `+33612345678` l.13587-13593 exemple UI) | §5 | ✅ |
 | 5 | En-têtes de sécurité posés par le worker | HSTS 0 · Permissions-Policy 0 · Referrer-Policy 0 · X-Frame-Options 0 · CSP 0 · COOP/CORP 0 · `X-Content-Type-Options` 1 (média) · `Set-Cookie` 0 (Bearer) · point unique existant : `applyCors` l.6266 | §5 | ✅ |
-| 5 | Handlers avec rate-limit (429) | **11/95** ; sensibles sans : sso-from-apex, sso-from-kdmc, `‹employé› /api/media`, `GET /api/media/:id`, prekeys, ws-ticket, media-ticket, signalements, premium/request, admin/grant-premium, admin/premium-requests, premium/status, premium/quota, push/subscribe, push/unsubscribe, push/test, magic-login, test/login (18) | §5 | ✅ |
+| 5 | Handlers avec rate-limit (429) | **11/95** ; sensibles sans : sso-from-apex, sso-from-kdmc, `POST /api/media`, `GET /api/media/:id`, prekeys, ws-ticket, media-ticket, signalements, premium/request, admin/grant-premium, admin/premium-requests, premium/status, premium/quota, push/subscribe, push/unsubscribe, push/test, magic-login, test/login (18) | §5 | ✅ |
 | 5 | Fonctions du worker jamais citées dans le worker | **1** (`_isTrustedCircleAsync` l.516, exportée, citée par les tests seulement) | §5 | ✅ |
 | 6 | Suite unitaire | **71 fichiers · 1 347 tests · 100 % verts · 21,1 s** (happy-dom créé 71× = 33 s / 67 % du temps) | `npx vitest run` (`vitest-run.log`) | ✅ |
 | 6 | Fichiers unit par cible | api-worker **39**, ConversationDO 7, crypto-core 4, sw-handlers 2, cors/push-send/ia/push/sms/gesture/gif/key-vault/gallery/grouping/search/privacy/push-key/visio/Broadcast/Presence **1** chacun, gardes-grep 8 · **0** import pour `index.html`, `sw.js`, `crypto.js` | §6 | ✅ |
@@ -91,7 +91,7 @@ Statuts : ✅ mesuré (commande exécutée, sortie dans les fichiers cités) · 
 | `_authVerifyOtp` | 1053 | 521 | idem |
 | `K._markAllConvsRead` | 1501 | 863 | |
 | `K._getConvLabels` | 2594 | 139 | |
-| `K._recreatePush` | 2872 | 1 366 | citée ‹employé› par `tests/e2e/push-key-heal.spec.js` → test d'une fonction non câblée dans l'UI |
+| `K._recreatePush` | 2872 | 1 366 | citée UNIQUEMENT par `tests/e2e/push-key-heal.spec.js` → test d'une fonction non câblée dans l'UI |
 | `K._parseHashtags` | 3650 | 221 | |
 | `K._toggleFilterUnread` | 4373 | 508 | |
 | `K._outboxCountFor` | 8293 | 211 | |

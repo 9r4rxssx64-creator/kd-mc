@@ -1,7 +1,7 @@
 ---
 name: apex-legal
-description: Section Avocat / Droit pour Apex — suite juridique officielle Anthropic (claude-for-legal) + Legal Data Hunter. Contrats/NDA, M&A, droit du travail, ‹employé›, contentieux, réglementaire, PI, gouvernance IA.
-when_to_use: User dit "contrat", "NDA", "clause", "avocat", "droit", "juridique", "litige", "contentieux", "‹employé›/GDPR", "DPA", "conformité", "M&A", "due diligence", "marque", "brevet", "licenciement", "mise en demeure", "CGU/CGV", "légal".
+description: Section Avocat / Droit pour Apex — suite juridique officielle Anthropic (claude-for-legal) + Legal Data Hunter. Contrats/NDA, M&A, droit du travail, RGPD, contentieux, réglementaire, PI, gouvernance IA.
+when_to_use: User dit "contrat", "NDA", "clause", "avocat", "droit", "juridique", "litige", "contentieux", "RGPD/GDPR", "DPA", "conformité", "M&A", "due diligence", "marque", "brevet", "licenciement", "mise en demeure", "CGU/CGV", "légal".
 model: sonnet
 allowed_tools: [mcp_legal_search]
 ---
@@ -22,7 +22,7 @@ Apex Légal Pro existant (18+ codes FR + Cass/CE/CJUE/CEDH + Monaco).
 ## Domaines couverts
 
 ⚖️ Commercial (contrats/NDA/SaaS/CGV) · 🏢 Corporate & M&A (due diligence, board) ·
-👥 Droit du travail (contrat, licenciement, RH) · 🔐 Privacy/‹employé› (DPA, PIA, DSAR) ·
+👥 Droit du travail (contrat, licenciement, RH) · 🔐 Privacy/RGPD (DPA, PIA, DSAR) ·
 🥊 Contentieux (mise en demeure, subpoena, legal hold) · 📋 Réglementaire (veille, gaps) ·
 💡 Propriété intellectuelle (marque, brevet, licence) · 🤖 Gouvernance IA (AI Act, inventaire) ·
 🚀 Droit produit (revue lancement, claims marketing).

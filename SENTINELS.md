@@ -36,7 +36,7 @@ function cguStatus() { /* retourne objet {feature: accepted} */ }
 
 ### Textes CGU recommandés
 
-- **Biométrie** : "Votre biométrie ne quitte ‹employé› votre appareil (WebAuthn standard)"
+- **Biométrie** : "Votre biométrie ne quitte JAMAIS votre appareil (WebAuthn standard)"
 - **Micro** : "Traitement par moteur natif du navigateur. Aucun audio envoyé à un serveur externe"
 - **Géolocalisation** : "Position utilisée pour détection de lieu (casino/domicile) et contexte local"
 
@@ -48,7 +48,7 @@ function cguStatus() { /* retourne objet {feature: accepted} */ }
 > en plus de ses agents domain-specific. Elles tournent en autonomie totale, en permanence,
 > chez tous les utilisateurs connectés.
 >
-> Cibles : CMCteams, ‹employé› Apex AI, e-‹employé›, Remote, CrackPass, futurs projets.
+> Cibles : CMCteams, KDMC Apex AI, e-KDMC, Remote, CrackPass, futurs projets.
 >
 > Dernière MAJ : 2026-04-20
 
@@ -103,7 +103,7 @@ Chaque sentinelle DOIT :
 
 ### 3. 🧬 data-integrity-sentinel (10 min)
 - [x] Vérifie clés orphelines dans overrides (emp supprimé mais row existe)
-- [x] Codes horaires inconnus (pas dans `‹employé›`) → liste
+- [x] Codes horaires inconnus (pas dans `CODES`) → liste
 - [x] IDs dupliqués dans `employees` / `teams` / `users`
 - [x] Champs requis : `emp.name`, `emp.id`, `emp.family` non vides
 - [x] Refs croisées : `team.members` ⊆ `employees`
@@ -143,7 +143,7 @@ Chaque sentinelle DOIT :
 - Auto-start au login via `_startAgentsLoop`
 - Vue admin `vAgents` affiche leur statut séparément (section "Sentinelles Expert")
 
-### ‹employé› Apex AI (`apex-ai/index.html`)
+### KDMC Apex AI (`apex-ai/index.html`)
 - Ajouter via `axCreateLocalWorker("perf-sentinel", "perf_check", 120000)` etc.
 - Démarrer dans `axInit()` si admin
 - Dashboard dans `vWorkers`
@@ -151,7 +151,7 @@ Chaque sentinelle DOIT :
 ### Futurs projets
 - Embarquer `SENTINELS.md` comme spec à suivre
 - Implémenter les 7 sentinelles avant tout autre agent domain-specific
-- Tester leur déclenchement ‹employé› release
+- Tester leur déclenchement AVANT release
 
 ---
 
@@ -162,7 +162,7 @@ Les seules fonctions dont le `self-heal-sentinel` peut déclencher l'exécution 
 | Projet | Fonctions whitelist |
 |--------|---------------------|
 | CMCteams | `agentActionFlushSync`, `agentActionPurgeOldLogs`, `_agentImportGuardian`, `autoFillMissingCadres` |
-| ‹employé› | `flushSyncQueue`, `_emergencyCleanup`, `fbStartListening`, `axForceRefresh` |
+| KDMC | `flushSyncQueue`, `_emergencyCleanup`, `fbStartListening`, `axForceRefresh` |
 | Universel | `localStorage.setItem("<prefix>_isStreaming", false)` (reset UI stuck) |
 
 **1 action / sentinelle / heure** — enforced par `<prefix>_sentinel_lastheal`.
@@ -216,7 +216,7 @@ Claude Code : read outbox + patch + push via git
 
 | Clé | Producteur | Consommateur | Usage |
 |-----|-----------|--------------|-------|
-| `ax_telemetry_in` | CMCteams, e-‹employé›, futurs | Apex AI | Erreurs/warnings sentinelles à traiter |
+| `ax_telemetry_in` | CMCteams, e-KDMC, futurs | Apex AI | Erreurs/warnings sentinelles à traiter |
 | `ax_claude_todo` | Apex AI | Claude Code | Problèmes non résolus, fix code nécessaire |
 | `ax_lessons_learned` | Tous | Tous | Mémoire cross-session, cross-projet |
 
@@ -232,7 +232,7 @@ Claude Code : read outbox + patch + push via git
 
 - ✅ CMCteams v9.445 : `_pushTelemetryToApex` dans `_sentinelLogFinding`
 - ✅ Apex v12.8 : `_processIncomingTelemetry` + `_escalateToClaudeCode` dans whitelist
-- 🔄 e-‹employé› : à ajouter dès le début
+- 🔄 e-KDMC : à ajouter dès le début
 - 🔄 Futurs projets : copier-coller le pattern 4 lignes
 
 ---
@@ -287,8 +287,8 @@ network call externe. L'IA peut PROPOSER ces actions mais l'admin doit valider.
 ### Propagation (à répliquer)
 
 - ✅ CMCteams v9.442 (`_cmcAiHandleIssue`)
-- ✅ ‹employé› Apex v12.6 (`_aiHandleIssue` + `_aiHandleWhitelist`)
-- 🔄 e-‹employé› (à faire quand le projet démarre)
+- ✅ KDMC Apex v12.6 (`_aiHandleIssue` + `_aiHandleWhitelist`)
+- 🔄 e-KDMC (à faire quand le projet démarre)
 - 🔄 Tous les futurs projets : obligatoire
 
 ---
@@ -299,12 +299,12 @@ network call externe. L'IA peut PROPOSER ces actions mais l'admin doit valider.
 la performance, la sécurité, le fonctionnement, etc., dans tous les projets. Leur
 donner toutes les tâches importantes à exécuter en autonomie totale."*
 
-→ Appliqué à CMCteams (v9.438+), ‹employé› Apex AI (v12.4+), et tous projets à venir.
+→ Appliqué à CMCteams (v9.438+), KDMC Apex AI (v12.4+), et tous projets à venir.
 
 
-## 🚨 REGLE UX ERREURS (Kevin 2026-04-21, ‹employé›)
+## 🚨 REGLE UX ERREURS (Kevin 2026-04-21, OBLIGATOIRE)
 
-‹employé› afficher message erreur technique brut a l utilisateur final.
+JAMAIS afficher message erreur technique brut a l utilisateur final.
 TOUJOURS remplacer par message actionnable clair.
 
 | Technique (interdit) | User-friendly (attendu) |

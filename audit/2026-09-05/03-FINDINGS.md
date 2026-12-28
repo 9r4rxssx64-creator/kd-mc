@@ -6,7 +6,7 @@
 
 **[P0] `notify()` n'a jamais pu envoyer une notification** · Exactitude · `services/kdmc-uptime/worker.js` · Preuve : `apex-push-worker.js handleSend` exige `{userIds, payload}` → `400 no_userIds` ; le routeur utilise `/send-all` + `{payload}`. · Impact : zéro alerte iPhone, jamais. · Cause racine : contrat du push-worker non relu. · Correctif : `/send-all` + `{payload:{title, body, tag, url}}`, `why` conservé. · Test : smoke `push.sent` quand `PUSH_ADMIN_TOKEN` est posé et qu'il y a quelque chose à signaler. · S.
 
-**[P1] `/run` public = amplificateur ×33 sur le quota gratuit + push en rafale** · Sécurité · `worker.js` · Correctif : `‹employé›` seul, en-tête `x-uptime-key = sha256(UPTIME_RUN_KEY + ':uptime-run')`, 1 passage / 5 min, CORS retiré sur `/run` ; smoke : 401 sans clé, 405 en GET. · S.
+**[P1] `/run` public = amplificateur ×33 sur le quota gratuit + push en rafale** · Sécurité · `worker.js` · Correctif : `POST` seul, en-tête `x-uptime-key = sha256(UPTIME_RUN_KEY + ':uptime-run')`, 1 passage / 5 min, CORS retiré sur `/run` ; smoke : 401 sans clé, 405 en GET. · S.
 
 **[P1] État dans le Cache API = par datacenter** · Exactitude · Correctif : KV `ACCOUNTS` (id réel partagé), clé `upt:state:v1`, repli cache. · S.
 
@@ -32,7 +32,7 @@
 
 **[P2] `kdmc-monaco` : synchro 2 h morte depuis le 15/08 (réveillée par un cron GitHub rangé)** · Infra · `services/kdmc-monaco/wrangler.toml:13-16` · Correctif : même Service Binding depuis Outlook (territoire domain-kdmc, m028) ou une place cron libérée. · S.
 
-**[P2] `‹employé›_PUSH_TOKEN` = jeton admin du push-worker prêté à la sonde** · Sécurité · Correctif : jeton dédié accepté seulement sur `/send-all` (nouveau secret → Kevin). · S.
+**[P2] `KDMC_PUSH_TOKEN` = jeton admin du push-worker prêté à la sonde** · Sécurité · Correctif : jeton dédié accepté seulement sur `/send-all` (nouveau secret → Kevin). · S.
 
 **[P2] Semgrep « vulnerable patterns » sur PR #3652 non trié** · Sécurité · illisible depuis la session ; à lire sur le run `semgrep.yml` (annotations) ou par Kevin.
 

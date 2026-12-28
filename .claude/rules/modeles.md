@@ -19,4 +19,4 @@ La règle existe déjà : la **conférence des IA gratuites** choisit, par quest
 
 ## Interdit
 - Écrire un identifiant de modèle dans un commit, une PR, un commentaire de code ou un artefact poussé (il ne vit que dans les réponses du chat).
-- Choisir un modèle plus cher « au cas où » sans l'avoir écrit dans le ‹employé› (coût).
+- Choisir un modèle plus cher « au cas où » sans l'avoir écrit dans le MEMO (coût).

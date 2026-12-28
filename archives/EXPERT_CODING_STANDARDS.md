@@ -6,7 +6,7 @@
 
 ---
 
-## 🛑 Les 12 erreurs de débutant DÉJÀ faites cette session (à ne ‹employé› reproduire)
+## 🛑 Les 12 erreurs de débutant DÉJÀ faites cette session (à ne JAMAIS reproduire)
 
 | # | Date | Erreur | Fix |
 |---|------|--------|-----|
@@ -29,7 +29,7 @@
 
 ### 1. **Defensive state access** (tout objet chargé storage/Firebase)
 ```js
-// ❌ ‹employé›
+// ❌ JAMAIS
 K.kb.instructions.length
 A.employees.forEach(...)
 obj.data.items[0]
@@ -69,7 +69,7 @@ fetch(url).then(r => r.json())
 | `QuotaExceededError` | "Stockage plein, cleanup auto lancé" |
 | `Timeout` | "Pas de réponse 30s, réessaie" |
 
-### 5. **AbortController sur ‹employé› les fetch**
+### 5. **AbortController sur TOUS les fetch**
 ```js
 var ctrl = new AbortController();
 var timer = setTimeout(() => ctrl.abort(), 30000);
@@ -99,7 +99,7 @@ function getCritical() {
 }
 ```
 
-### 9. **Bump APP_VER + sw cache à ‹employé› commit code**
+### 9. **Bump APP_VER + sw cache à CHAQUE commit code**
 ```js
 // Sinon PWA cache sert l'ancienne version
 var APP_VER = "vX.Y+1";  // obligatoire
@@ -113,7 +113,7 @@ var APP_VER = "vX.Y+1";  // obligatoire
 
 ---
 
-## 🧪 Checklist avant chaque commit (‹employé›)
+## 🧪 Checklist avant chaque commit (OBLIGATOIRE)
 
 - [ ] `node --check` sur blocs `<script>`
 - [ ] `wc -c` cohérent (pas de dérive suspecte)

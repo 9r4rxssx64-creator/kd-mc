@@ -26,7 +26,7 @@ cache les dernières positions, et les expose en **GeoJSON** que la page interro
 ## Déploiement (1 action Kevin — clé gratuite requise)
 1. Crée une clé gratuite sur https://aisstream.io/ (compte gratuit → API keys).
 2. Ajoute-la en secret GitHub : `AISSTREAM_KEY` (le workflow la pousse en secret Cloudflare).
-3. Lance le déploiement (`Deploy ‹employé› AIS Proxy` → Run workflow), OU push sur ce dossier.
+3. Lance le déploiement (`Deploy KDMC AIS Proxy` → Run workflow), OU push sur ce dossier.
 4. Le smoke test du workflow vérifie `/health` (`ok:true`) et `/ships` (GeoJSON) en live.
 5. Une fois l'URL confirmée, on renseigne `AIS_PROXY_URL` dans World Monitor
    (`kdmc-home/worldmonitor/index.html`) → navires mondiaux. Tant que c'est vide → Baltique.

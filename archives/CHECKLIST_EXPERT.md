@@ -87,18 +87,18 @@
 **Priorité 1 — toujours lus au début**
 - `CLAUDE.md` (518 KB, 50+ règles Kevin) — source de vérité
 - `NOTES_USER.md` (2016 lignes) — infos métier (employés, codes PDF, couleurs Convention)
-- `‹employé›_RESUME.md` (2971 lignes) — état session par session
+- `MEMO_RESUME.md` (2971 lignes) — état session par session
 - `KEVIN_ACTIONS_TODO.md` (2024 lignes) — actions Kevin pending
 - `KEVIN_INVENTORY.md` (1444 lignes) — fichiers créés + liens GitHub directs
 
 **Priorité 2 — selon contexte**
-- `APEX_HANDOFF.md`, `APEX_PROJECTS.md`, `MEMORY_PERSISTENT.md`, `‹employé›_KILLSWITCH_IA.md`
+- `APEX_HANDOFF.md`, `APEX_PROJECTS.md`, `MEMORY_PERSISTENT.md`, `MEMO_KILLSWITCH_IA.md`
 - `AUDIT_TEMPLATE_PRO.md`, `BILAN_PRO.md`, `BUSINESS_PLAN.md`
 - Skills cross-platform : `APPLE_IOS_SKILLS.md`, `ANDROID_SKILLS.md`, `GOOGLE_APIS_INTEGRATION.md`, `AUTOMATION_HUB.md`, `UNIVERSAL_REMOTE.md`, `NETWORK_CONNECTIVITY.md`
 
 ## 🏗 Accès code & infra
 
-- **Repo cmcteams** complet (CMCteams + Apex v13 + Apex Chat + e-‹employé› + tools/)
+- **Repo cmcteams** complet (CMCteams + Apex v13 + Apex Chat + e-KDMC + tools/)
 - **Branche dédiée** : `claude/schedule-import-integration-szasM` (push direct main interdit, auto-merge bot via PR)
 - **GitHub Actions** — workflows (`deploy.yml`, `sw-cache-sync.yml`, `branch-coordinator.yml`, `claude-todo-watcher.yml`, `cmc-parser-proxy-deploy.yml`, etc.)
 - **Cloudflare Worker `cmc-parser-proxy`** — relay Vision IA (Claude / GPT-4o / Mistral / Gemini)
@@ -146,15 +146,15 @@
 
 ## 🎯 Méthodologie expert (obligatoire chaque session)
 
-1. **Lire** CLAUDE.md + NOTES_USER + ‹employé›_RESUME + KEVIN_ACTIONS_TODO + KEVIN_INVENTORY
+1. **Lire** CLAUDE.md + NOTES_USER + MEMO_RESUME + KEVIN_ACTIONS_TODO + KEVIN_INVENTORY
 2. **Checklist branches** — vérifier qu'il n'y a pas > 3 commits non mergés (sinon merger d'abord)
 3. **TodoWrite** dès qu'une nouvelle demande arrive — mémoire externe
 4. **Subagents Explore en parallèle** (3-5) sur tâches non-triviales
 5. **Test mental avant chaque push** : « Si Kevin teste maintenant, ça marche bout-en-bout ? »
 6. **Validation pre-push** : `node --check` + tests + grep XSS + `git diff` complet
 7. **Bump `APP_VER` + `sw.js CACHE_VERSION`** si changement code
-8. **Mise à jour docs dans le même commit** (`KEVIN_INVENTORY.md`, `‹employé›_RESUME.md`, CLAUDE.md "erreurs connues")
-9. **Audit ‹employé›-FIX systématique** (mesurer écart estimé vs réel — pas d'estimation, mesurer)
+8. **Mise à jour docs dans le même commit** (`KEVIN_INVENTORY.md`, `MEMO_RESUME.md`, CLAUDE.md "erreurs connues")
+9. **Audit POST-FIX systématique** (mesurer écart estimé vs réel — pas d'estimation, mesurer)
 10. **Tri liens par priorité** dans réponse Kevin (action immédiate → test → monitoring → code → historique)
 
 ---

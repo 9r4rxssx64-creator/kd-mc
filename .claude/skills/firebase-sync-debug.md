@@ -1,6 +1,6 @@
 ---
 name: firebase-sync-debug
-description: Debug Firebase Realtime Database sync - FB_FIX vs FB_‹employé›, queue offline, SSE listener, conflits, donnees ecrasees par null.
+description: Debug Firebase Realtime Database sync - FB_FIX vs FB_LOCAL, queue offline, SSE listener, conflits, donnees ecrasees par null.
 when_to_use: Si Kevin signale "donnees perdues", "PIN ecrase entre devices", "ne sync pas", "voit pas l'autre user". Apres ajout d'une cle synchronisee. Apres modification fbApplyData ou ls().
 model: sonnet
 allowed_tools: [Read, Edit, Bash, Grep, Glob]
@@ -12,12 +12,12 @@ allowed_tools: [Read, Edit, Bash, Grep, Glob]
 
 Diagnostiquer et resoudre les bugs de synchronisation Firebase Realtime Database dans Apex/CMCteams. Bugs typiques : donnees ecrasees par null (erreur #41), `ax_user` dans FB_FIX (erreur #40), cles non syncees (erreur #27), queue offline pas flush.
 
-Reference : CLAUDE.md erreurs #27, #28, #29, #40, #41 - tous dus a une mauvaise comprehension de FB_FIX vs FB_‹employé› et des subtilites SSE.
+Reference : CLAUDE.md erreurs #27, #28, #29, #40, #41 - tous dus a une mauvaise comprehension de FB_FIX vs FB_LOCAL et des subtilites SSE.
 
 ## Pre-requis
 
 - [ ] Avoir lu CLAUDE.md erreurs #27-#42 (toutes liees Firebase)
-- [ ] Connaitre FB_FIX (synced cross-device) vs FB_‹employé› (per-device)
+- [ ] Connaitre FB_FIX (synced cross-device) vs FB_LOCAL (per-device)
 - [ ] Acces Bash + browser DevTools (Network tab pour SSE)
 - [ ] Token Firebase admin (si lecture directe Firebase)
 
@@ -30,16 +30,16 @@ Reference : CLAUDE.md erreurs #27, #28, #29, #40, #41 - tous dus a une mauvaise 
 3. Note ce qui est attendu vs ce qui arrive
 
 ```bash
-# Lister les FB_FIX (synced) et FB_‹employé› (per-device)
+# Lister les FB_FIX (synced) et FB_LOCAL (per-device)
 grep -A30 'FB_FIX\s*=' apex-ai/index.html | head -50
-grep -A30 'FB_‹employé›\s*=' apex-ai/index.html | head -50
+grep -A30 'FB_LOCAL\s*=' apex-ai/index.html | head -50
 ```
 
 ### Phase 1 - Verifier la classification de la cle (5 min)
 
 Question clef : cette cle DOIT-ELLE etre synced ?
 
-| Type | Synced (FB_FIX) | Local (FB_‹employé›) | Pourquoi |
+| Type | Synced (FB_FIX) | Local (FB_LOCAL) | Pourquoi |
 |------|-----------------|------------------|----------|
 | `ax_user` (identite session) | ❌ | ✅ | Erreur #40 : si FB_FIX → contamine cross-device |
 | `ax_uid` | ❌ | ✅ | Idem |
@@ -57,7 +57,7 @@ Question clef : cette cle DOIT-ELLE etre synced ?
 grep -nE '"ax_VOTRE_CLE"' apex-ai/index.html | head -5
 ```
 
-Si dans FB_FIX mais devrait etre ‹employé› → **P0 Critical** (regression potentielle erreur #40).
+Si dans FB_FIX mais devrait etre LOCAL → **P0 Critical** (regression potentielle erreur #40).
 
 ### Phase 2 - Verifier `ls()` ecrit dans la bonne couche (5 min)
 

@@ -36,7 +36,7 @@ Isolation model:
   and its channels' `chan-<x>/` prefixes — on `put_page`, `delete_page`,
   `restore_page`, `add_tag`, `remove_tag`, `add_link`/`remove_link`,
   `add_timeline_entry`, `revert_version` and `put_raw_data`, plus the
-  `‹employé› /ingest` webhook route. Not by convention.
+  `POST /ingest` webhook route. Not by convention.
 - **Every op that is not a plain read is denied unless allow-listed.** Ops
   that write by a key other than a slug — `extract_entities` and
   `extract_facts` (which mutate `people/*` and `companies/*`), `forget_fact`
@@ -53,7 +53,7 @@ Isolation model:
   write fact rows (and a `## Facts` fence on git-backed sources) onto
   `people/*` pages the caller never named — the same capability
   `extract_facts` is denied for, reached through an in-prefix write. It is
-  skipped for bound clients. `‹employé› /ingest` is refused outright: its handler
+  skipped for bound clients. `POST /ingest` is refused outright: its handler
   bypasses the op layer *and* discards the source grant for untrusted
   payloads, so it would write into the `default` source.
 ### Known limitations — read these before you rely on the fence
@@ -95,7 +95,7 @@ v0.42.73.2:
 - **Reads touch `last_retrieved_at`** on the pages they return, including
   pages in read-only sources. Freshness/usage signals are therefore
   writable-by-reading; nothing else about the page is.
-- **`‹employé› /ingest` writes land in the `default` source** regardless of the
+- **`POST /ingest` writes land in the `default` source** regardless of the
   calling client's `source_id`, because the handler discards the source for
   untrusted payloads. Bound clients are refused the route outright for this
   reason; if you point a webhook integration at it, scope that brain's

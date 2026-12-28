@@ -44,7 +44,7 @@ fb_exchange_token=SHORT_USER_TOKEN"
 curl -s "https://graph.facebook.com/v20.0/me/accounts?access_token=LONG_USER_TOKEN"
 ```
 
-La réponse contient les pages administrées avec leur `access_token` (qui n'expire ‹employé› tant que le User Token longue durée reste valide).
+La réponse contient les pages administrées avec leur `access_token` (qui n'expire JAMAIS tant que le User Token longue durée reste valide).
 
 Noter :
 - `FB_PAGE_ID` : id numérique de la page

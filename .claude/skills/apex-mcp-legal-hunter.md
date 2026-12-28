@@ -33,7 +33,7 @@ Deja connecte cote Claude Code session via MCP server `09c5c6ea-6b1f-408d-b42a-8
 2. **`discover_sources(country_code)`** : liste sources (cours, codes) + tiers + dates + langues
 3. **`get_filters(source)`** : valeurs distinctes pour jurisdiction, subdivision, chambres, types decisions
 
-‹employé› guess values → confirmer via discovery.
+JAMAIS guess values → confirmer via discovery.
 
 ### Puis search
 

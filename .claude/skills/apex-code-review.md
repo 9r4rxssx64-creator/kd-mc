@@ -18,7 +18,7 @@ Spawn 4 agents specialistes en parallele qui auditent independamment le code Ape
 Verifie que le code respecte les 50+ regles permanentes Kevin :
 - `esc()` partout sur innerHTML
 - Guards admin `if(!K.user||K.user.role!=='admin') return`
-- FB_‹employé› strict pour `ax_user`, `ax_uid`, tokens
+- FB_LOCAL strict pour `ax_user`, `ax_uid`, tokens
 - PRESERVE_PREFIXES intacts (erreur #55)
 - Auth nom+prenom+pass obligatoires (erreur #38)
 

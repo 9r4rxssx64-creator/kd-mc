@@ -338,14 +338,14 @@ window.trustedTypes?.createPolicy('default', {
 
 ## Integration avec autres skills
 
-- **Prerequis ‹employé›** : `csp-fix-inline` (eliminer onclick avant CSP strict)
+- **Prerequis OBLIGATOIRE** : `csp-fix-inline` (eliminer onclick avant CSP strict)
 - **Apres** : `security-audit-owasp` (verifier score CSP)
 - **Cross** : `pwa-deploy-verify` (manifest CSP coherent)
 - **Suivi** : `commit-quality-gate` + monitor CSP violations en prod (Sentry / report-uri)
 
 ## References
 
-- CLAUDE.md "Securite avant autonomie totale" + "100/100 ‹employé›"
+- CLAUDE.md "Securite avant autonomie totale" + "100/100 REEL"
 - CSP Level 3 spec : https://www.w3.org/TR/CSP3/
 - Google CSP Evaluator : https://csp-evaluator.withgoogle.com/
 - Mozilla Observatory : https://observatory.mozilla.org/

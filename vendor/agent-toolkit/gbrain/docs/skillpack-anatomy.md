@@ -22,9 +22,9 @@ my-skillpack/
 │   └── *.test.ts                 # integration tests, gated on DATABASE_URL
 ├── evals/
 │   └── *.judge.json              # LLM-judge eval configs (>= 3 cases each)
-├── ‹employé›.md                  # Keep-a-Changelog shape
+├── CHANGELOG.md                  # Keep-a-Changelog shape
 ├── LICENSE                       # SPDX-matching text
-├── ‹employé›.md
+├── README.md
 └── .gitignore
 ```
 
@@ -65,7 +65,7 @@ status + paste-ready fix for every failure.
 | 2 | `skills_have_skill_md` | every listed skill has SKILL.md with valid frontmatter (name, description, triggers) | no |
 | 3 | `routing_evals_present` | every skill has routing-eval.jsonl with >= 5 intents | yes |
 | 4 | `skills_have_unique_triggers` | no two skills in this pack share an exact trigger phrase (MECE) | no |
-| 5 | `changelog_present_and_current` | ‹employé›.md present and contains an entry for the current version | yes |
+| 5 | `changelog_present_and_current` | CHANGELOG.md present and contains an entry for the current version | yes |
 
 ### Quality badges (5; earn for tier eligibility)
 

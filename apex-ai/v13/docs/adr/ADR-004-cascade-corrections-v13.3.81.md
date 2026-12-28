@@ -10,7 +10,7 @@
 Audit externe identifie 4 P1 + 4 P2 bloquants pour passer le score viable
 commercial. v13.3.80b est stable mais lacunes spécifiques sur :
 - Anti-hallucination IA (1 seul provider validation)
-- ‹employé› Art. 18 limitation traitement (binaire, pas scopé)
+- RGPD Art. 18 limitation traitement (binaire, pas scopé)
 - Failover chain logging insuffisant
 - A11y mobile (touch < 44px sur input chat, aria-label public-facing)
 - Jailbreak coverage (5 patterns ChatGPT/unrestricted manquants)
@@ -31,7 +31,7 @@ mais jamais consommé au boot. Vérifié via `grep -rn "from.*claude-code"`.
 - Toggle `feature.cross-check-ia` default OFF (opt-in admin)
 - Tests : `tests/unit/hallucination-cross-check.test.ts` 4 cas
 
-### P1.3 ‹employé› Art. 18 restrictProcessing scopé
+### P1.3 RGPD Art. 18 restrictProcessing scopé
 **Décision** : Refactor `services/rgpd.ts:restrictProcessing` :
 - Signature : `(uid, scopes: string[] | boolean)` — backward compat
 - Scopes : `['firebase_write', 'ai_query', 'vault_decrypt', 'audit_export']` ou `['*']`
@@ -76,7 +76,7 @@ déjà dans try-catch). Aucune action.
 
 - Cross-check IA : OFF par défaut → coût zéro pour user normal. Activable
   admin pour requêtes critiques (médical, juridique, financier).
-- ‹employé› scopes : backward-compat avec flag binaire legacy `apex_v13_restricted_<uid>`.
+- RGPD scopes : backward-compat avec flag binaire legacy `apex_v13_restricted_<uid>`.
 - Logging chain : verbose mais filtré par log level (info+warn).
 
 ## Conséquences
@@ -84,14 +84,14 @@ déjà dans try-catch). Aucune action.
 ✅ TS strict 0 erreurs `npx tsc --noEmit`
 ✅ Coverage augmenté (5 nouveaux patterns + 4 cross-check tests)
 ✅ A11y mobile WCAG 2.1 AA (touch ≥44px, aria-label public-facing)
-✅ ‹employé› Art. 18 conforme + scopes granulaires
+✅ RGPD Art. 18 conforme + scopes granulaires
 ✅ Failover IA traçable end-to-end
 
 ## Score estimé après corrections
 
-- Sécurité : 18 → 19/20 (jailbreak + ‹employé› restrict)
+- Sécurité : 18 → 19/20 (jailbreak + RGPD restrict)
 - Performance : 19 → 19/20 (no regression)
 - Tests : 19 → 20/20 (cross-check tests + ai-safety extended)
-- Architecture : 19 → 20/20 (‹employé› scopes + failover logging)
+- Architecture : 19 → 20/20 (RGPD scopes + failover logging)
 - UX Premium : 18 → 19/20 (touch + aria)
 - **Total : 168 → 197/200** ✅ commercialisable

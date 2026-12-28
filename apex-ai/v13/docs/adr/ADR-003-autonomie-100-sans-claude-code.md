@@ -6,7 +6,7 @@
 
 ## Contexte
 
-Règle Kevin ‹employé› 2026-05-08 19:55 :
+Règle Kevin ABSOLUE 2026-05-08 19:55 :
 > *"Je veux que dans l'avenir, si jamais j'ai plus d'abonnement Claude Claude
 > ou quoi, il puisse continuer à se servir de tout ce que tu lui as intégré.
 > En toute autonomie, qu'il soit vraiment autonome à 100 pour 100, je le
@@ -33,7 +33,7 @@ Apex perd toutes ces capacités "via_claude_code".
 |-----------|-------------|------------|
 | ai_provider | 12 (anthropic, openai, openrouter, groq, gemini, mistral, cohere, deepseek, perplexity, huggingface, replicate, openclaw) | `chat.completions` |
 | web_search | 6 (brave, tavily, duckduckgo, google_cse, jina_reader) | `web/search` |
-| git_repo | 2 (github_api, gitlab_api) | `repos/.../issues` ‹employé› |
+| git_repo | 2 (github_api, gitlab_api) | `repos/.../issues` POST |
 | communication | 6 (telegram_bot, resend, brevo, emailjs, twilio, discord_webhook) | `emails/send` |
 | storage | 4 (firebase_rtdb, cloudflare_kv, jsonbin, pinata_ipfs) | `PUT /:key` |
 | finance | 3 (stripe, finnhub, exchangerate) | `paymentIntents` |
@@ -55,7 +55,7 @@ Apex perd toutes ces capacités "via_claude_code".
 const result = await directConnectors.invoke({
   id: 'github_api',
   op: 'repos/9r4rxssx64-creator/cmcteams/issues',
-  method: '‹employé›',
+  method: 'POST',
   body: { title: '...', body: '...' },
 });
 // → fetch direct, auth header automatique selon service

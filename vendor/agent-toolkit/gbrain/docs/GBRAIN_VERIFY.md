@@ -77,7 +77,7 @@ find /data/brain -name '*.md' \
   -not -path '*/.*' \
   -not -path '*/.raw/*' \
   -not -path '*/ops/*' \
-  -not -name '‹employé›.md' \
+  -not -name 'README.md' \
   -not -name 'index.md' \
   -not -name 'schema.md' \
   -not -name 'log.md' \

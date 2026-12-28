@@ -73,7 +73,7 @@ fonctions non appelées — c'est le prochain chantier utile, pas un chiffre à 
 **Chantier fait le 11/09.** Les 108 fonctions jamais exécutées ont été listées (16 routes
 nommées : `check-phone`, cercle de confiance, avatar, réglages par utilisateur, cercle privé,
 fiche contact, suppression de conversation, recherche IA, abonnement/désabonnement/test push,
-mise à jour forcée ×3, configuration ‹employé› ; ~90 rappels anonymes : `.catch` des écritures D1
+mise à jour forcée ×3, configuration TURN ; ~90 rappels anonymes : `.catch` des écritures D1
 « au mieux », abandons `setTimeout(() => ctrl.abort())`, envois de files rejetés) et couvertes
 par **118 tests** qui passent tous par `worker.fetch` avec la vraie route, méthode et
 authentification, et vérifient status + code d'erreur exact + `detail`. Mesure après :
@@ -93,7 +93,7 @@ All files          |   94.31 |       86 |   99.05 |   95.96
 | 3.3 | La garde est active en config | `grep … wrangler.toml` | `ADMIN_BYPASS_REQUIRE_MFA = "true"` (l. 140) | ✅ |
 | 3.4 | Le backdoor OTP universel est fermé | `grep … wrangler.toml` | `ALLOW_TEST_OTP = "false"` (l. 149) | ✅ |
 | 3.5 | Les deux gardes passent | `npx vitest run …mfa… …phone…` | **6 / 6 verts** en 1,01 s | ✅ |
-| 3.6 | Le worker **déployé** refuse la requête | `curl -X ‹employé› …workers.dev/api/auth/verify-otp` | `‹employé› tunnel failed, response 403` | 🔴 **NON MESURABLE ICI** |
+| 3.6 | Le worker **déployé** refuse la requête | `curl -X POST …workers.dev/api/auth/verify-otp` | `CONNECT tunnel failed, response 403` | 🔴 **NON MESURABLE ICI** |
 
 **Sur 3.6** : le 403 vient de la politique de sortie réseau de cette session, pas du service.
 `curl -sS "$HTTPS_PROXY/__agentproxy/status"` ne montre **aucun** `recentRelayFailures` — c'est
@@ -116,8 +116,8 @@ chemin légitime existe et a le réseau ouvert : Actions → `apex-chat-e2e.yml`
 | Version cohérente | `package.json` == `index.html` | **1.1.288 == 1.1.288** | ✅ (l'écart signalé le 05/09 est résorbé) |
 | Dépendances de production | 0 | **0** (`"dependencies": {}`) | ✅ |
 | Secrets en dur | 0 hors tests | **0** | ✅ |
-| ‹employé› | à jour | annonce une « Phase 1 en cours » alors que tout existe | ❌ **périmé** |
-| `‹employé›_KEVIN_RESTE_A_FAIRE.md` | à jour | **285 versions de retard** ; le numéro admin en a été **retiré le 10/09**, avec la ligne périmée qui le portait | 🟡 **partiellement corrigé** |
+| README | à jour | annonce une « Phase 1 en cours » alors que tout existe | ❌ **périmé** |
+| `MEMO_KEVIN_RESTE_A_FAIRE.md` | à jour | **285 versions de retard** ; le numéro admin en a été **retiré le 10/09**, avec la ligne périmée qui le portait | 🟡 **partiellement corrigé** |
 
 ## 6. Les passes obligatoires — **exécutées** le 2026-09-10
 
@@ -129,8 +129,8 @@ chemin légitime existe et a le réseau ouvert : Actions → `apex-chat-e2e.yml`
 
 | Passe | Statut | Résultat mesuré |
 |---|---|---|
-| **‹employé› Apex Chat** (`apex-chat-e2e.yml`) | ✅ **EXÉCUTÉE, puis VERTE** | 1ʳᵉ passe : **prod HTTP 200**, **18 OK / 2 KO** (le même test sur 2 navigateurs) → cause identifiée, test corrigé → **2ᵉ passe : 20/20 ✅** (run `34518010574`, l'issue d'échec #3742 s'est refermée automatiquement) |
-| **‹employé› domaine** (`audit-live.yml`) | ✅ **EXÉCUTÉE** | Toutes les surfaces répondent **sauf `lingua.kd-mc.com`** (hors périmètre Apex Chat, signalé à part). **11/09** : relancé après le correctif de l'écran blanc (run `34588152564`, lu dans le nouveau check-run) → **toujours rouge sur Lingua, même message**. Rejoué en local : la fenêtre « Nouveau compte » demande **prénom + nom** depuis le 05/09 (`#acPrenom`/`#acNom`), la sonde remplissait l'ancien `#acName` → **défaut de la sonde, pas de l'app** (16 langues, 189 unités, 607 boutons, 0 erreur JS après correction). Sonde corrigée et poussée ; le balayage qu'elle déclenche donne le verdict en ligne |
+| **LIVE Apex Chat** (`apex-chat-e2e.yml`) | ✅ **EXÉCUTÉE, puis VERTE** | 1ʳᵉ passe : **prod HTTP 200**, **18 OK / 2 KO** (le même test sur 2 navigateurs) → cause identifiée, test corrigé → **2ᵉ passe : 20/20 ✅** (run `34518010574`, l'issue d'échec #3742 s'est refermée automatiquement) |
+| **LIVE domaine** (`audit-live.yml`) | ✅ **EXÉCUTÉE** | Toutes les surfaces répondent **sauf `lingua.kd-mc.com`** (hors périmètre Apex Chat, signalé à part). **11/09** : relancé après le correctif de l'écran blanc (run `34588152564`, lu dans le nouveau check-run) → **toujours rouge sur Lingua, même message**. Rejoué en local : la fenêtre « Nouveau compte » demande **prénom + nom** depuis le 05/09 (`#acPrenom`/`#acNom`), la sonde remplissait l'ancien `#acName` → **défaut de la sonde, pas de l'app** (16 langues, 189 unités, 607 boutons, 0 erreur JS après correction). Sonde corrigée et poussée ; le balayage qu'elle déclenche donne le verdict en ligne |
 | **Second avis indépendant** (`ai-review-independent.yml`) | 🔴 **ÉTEINT — découverte majeure** | **0 succès sur 100 runs** (92 sautés, 6 échecs, 2 annulés). Cause + correctif : voir ci-dessous |
 | **Scan sécu outillé** (`security-suite.yml`) | ✅ **EXÉCUTÉ, LU, TRIÉ** (run `34519764156`) | **2 211 signalements bruts** sur tout le dépôt, **0 secret confirmé vivant** (TruffleHog). Pour Apex Chat : voir § 6.5 — 0 vulnérabilité en production, 7 dans les outils de test **corrigées**, 3 durcissements de workflows **appliqués**, 9 signalements Semgrep encore à identifier (outil livré pour les lire) |
 | **Pentest IA** (`strix-scan.yml`) | ⏱ **EXÉCUTÉ mais TUÉ par le délai** (run `34520670517`, rc = 124 à 26 min) → **11/09 : cause comprise, workflow corrigé, relancé** | Le tableau de bord annonçait **1 vulnérabilité MEDIUM** « non écrite ». Lu dans le code de Strix 1.6.2 : il écrit dans `strix_runs/` (le workflow copiait `agent_runs/`) et **écrit son rapport à l'interruption**. Corrigé : bon dossier copié, dépense bornée (`--max-budget-usd 15`) au lieu du temps, profondeur `standard`, 75 min, inventaire + rapport + fiches dans le check-run. Coût du 1ᵉʳ run : **13,77 $** (31,8 M jetons). **Relance lue** (run `34588162278`, 38 min, 14,00 $) : **2 MEDIUM confirmées et corrigées** — session SSO faible forgée → lisait/coupait les sessions de Kevin (routeur, Face ID exigé + Origin) ; lien piégé `?grant_premium=` → Premium activé sans confirmation (v1.1.289, confirmation nommée). Détail dans `03-FINDINGS.md` |
@@ -188,7 +188,7 @@ l'auto-réparation des notifications sont donc **vérifiés sur Chromium/Android
 |---|---|---|
 | Les 19 fichiers (56 tests) passent sur Chromium, serveur HTTPS local | `npx playwright test` (Chromium préinstallé) → **56 passed (29.6s)** | ✅ VÉRIFIÉ |
 | Les 4 voies de `messaging-app-tests.yml` sont vertes | 60 derniers runs : **28 échecs, dont 19 « iPhone seulement »**, depuis le 06/09 16:00 | ❌ puis correctif |
-| Cause exacte, pas un symptôme | erreur WebKit : `…/api/system/config due to access control checks` → `‹employé›_DEV` n'acceptait que `http://localhost`, les tests servent `https://localhost:4173` | ✅ VÉRIFIÉ |
+| Cause exacte, pas un symptôme | erreur WebKit : `…/api/system/config due to access control checks` → `LOCAL_DEV` n'acceptait que `http://localhost`, les tests servent `https://localhost:4173` | ✅ VÉRIFIÉ |
 | Le correctif est prouvé sans réseau | `cors-origines-autorisees.test.js` : `https://localhost:4173` autorisé, `https://localhost.evil.example` refusé → 5/5 | ✅ VÉRIFIÉ |
 | Le correctif est prouvé en vrai (4 voies vertes) | run **34520911544** (19:37 UTC, après déploiement du worker) : `tests` ✅ · `e2e (iphone-se)` ✅ · `e2e (iphone-safari)` ✅ · `e2e (chromium-desktop)` ✅ · `e2e (pixel-android)` ✅ — **premier run 4/4 vert depuis le 6 septembre** | ✅ VÉRIFIÉ |
 | Ça ne se reperd pas | `npm run test:specs-lances` (dans `test:ci`) suit ce que chaque workflow **exécute** | ✅ VÉRIFIÉ |
@@ -253,7 +253,7 @@ n'est une faille. Zéro correctif de code ; deux recommandations P3 déjà connu
 | CI e2e 4 voies sur `703cc23db` | ❌ run `35256174034` : `tests` ✅, `chromium-desktop` ✅, `pixel-android` ✅, **`iphone-safari` ❌ 52, `iphone-se` ❌ 52** — WebKit ne démarre pas avec le drapeau Chromium posé en global (annotations du check-run) | `playwright test --project=…` (CI) |
 | CI e2e 4 voies sur `14ef3cb53` (drapeau par projet) | ✅ runs `35256809407` et `35256814524` : `tests` ✅, **iphone-safari ✅, iphone-se ✅**, chromium ✅, pixel ✅ | `messaging-app-tests.yml` |
 | e2e contre la **production** (`apex-chat-e2e.yml`) | ✅ run `35256269640` — « Prod OK (HTTP 200) », 3 scénarios (smoke, deux clients, push) | annotations du check-run |
-| Audit ‹employé› de toutes les surfaces (`audit-live.yml`) | ✅ run `35256272025` — rc=0, **40 pages OK, 0 bloquante** ; Apex Chat : 1 requête tierce tolérée, 2 lignes de console (CSP `frame-ancestors` en meta) ; « version servie : non exposée par la page » (amélioration à faire) | check-run |
+| Audit LIVE de toutes les surfaces (`audit-live.yml`) | ✅ run `35256272025` — rc=0, **40 pages OK, 0 bloquante** ; Apex Chat : 1 requête tierce tolérée, 2 lignes de console (CSP `frame-ancestors` en meta) ; « version servie : non exposée par la page » (amélioration à faire) | check-run |
 | Fusion | PR **#3890** fusionnée 18:03 UTC (`d4a2697f2`), PR **#3892** (WebKit) fusionnée ; `deploy-apex-chat.yml` sur main ✅ `35256806578` (worker v1.1.290 en ligne) | API GitHub |
 | Second avis indépendant | Qodo run `35256337495` ✅ sur #3890 : 2 findings confirmés et corrigés (modales, IndexedDB), 1 faux positif (ticket #33), 39 fichiers non relus (budget) | commentaires PR |
 | Tempête de télémétrie (locale, Firebase refusé) | **3 636 connexions en ~2 min** avant → **≤ 3 puis pause 5 min** après (test e2e) | proxy de session + Playwright |

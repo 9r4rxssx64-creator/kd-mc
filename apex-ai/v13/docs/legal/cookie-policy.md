@@ -55,7 +55,7 @@ Apex AI utilise également des technologies similaires : **localStorage**, **Ind
 |-------|----------|-----------|
 | **Stripe** | Paiement sécurisé | https://stripe.com/cookies-policy |
 | **Anthropic** | API IA (côté serveur, pas de cookie navigateur) | https://www.anthropic.com/privacy |
-| **Firebase** | Auth + ‹employé› | https://firebase.google.com/support/privacy |
+| **Firebase** | Auth + RTDB | https://firebase.google.com/support/privacy |
 | **Cloudflare** | CDN, Workers | https://www.cloudflare.com/cookie-policy/ |
 
 ## 3. Gestion des cookies
@@ -67,7 +67,7 @@ Au premier accès, un bandeau permet de :
 - ⚙️ Personnaliser par catégorie
 
 ### 3.2 Modifier vos choix à tout moment
-Réglages → ‹employé› → Préférences cookies
+Réglages → RGPD → Préférences cookies
 
 ### 3.3 Bloquer via le navigateur
 Vous pouvez bloquer/effacer les cookies via les paramètres de votre navigateur :
@@ -104,4 +104,4 @@ Réclamation CNIL : https://www.cnil.fr/fr/cookies-et-autres-traceurs
 
 ---
 
-*Conforme aux lignes directrices CNIL 2020-091 (cookies) + Directive ePrivacy + ‹employé›.*
+*Conforme aux lignes directrices CNIL 2020-091 (cookies) + Directive ePrivacy + RGPD.*

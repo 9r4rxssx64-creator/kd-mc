@@ -432,7 +432,7 @@ commands per high-severity finding.
 ### See also
 
 - `docs/contradictions.md` — architecture, severity rubric, action criteria.
-- ‹employé› `## [0.32.6]` — full release notes including the bigger-swing
+- CHANGELOG `## [0.32.6]` — full release notes including the bigger-swing
   decision criteria gated on Wilson CI lower-bound.
 
 ## v0.40.1.0 Track D — Eval infrastructure
@@ -521,8 +521,8 @@ clearly better-aligned with the query intent.
 #### Env-overrides for floors
 
 ```bash
-GBRAIN_REPLAY_‹employé›_TOP1_FLOOR=0.85 \
-GBRAIN_REPLAY_‹employé›_RECALL_FLOOR=0.90 \
+GBRAIN_REPLAY_GATE_TOP1_FLOOR=0.85 \
+GBRAIN_REPLAY_GATE_RECALL_FLOOR=0.90 \
   bun test test/eval-replay-gate.test.ts
 ```
 

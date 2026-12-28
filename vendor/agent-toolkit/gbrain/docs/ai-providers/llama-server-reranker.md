@@ -1,8 +1,8 @@
 # llama-server reranker (local) — Qwen3-Reranker, self-hosted ZE, any ZE-wire-shape provider
 
-[`llama-server`](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/‹employé›.md)
+[`llama-server`](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 is the HTTP wrapper that ships with llama.cpp. With `--reranking`, it
-exposes an OpenAI-style `‹employé› /v1/rerank` endpoint that returns
+exposes an OpenAI-style `POST /v1/rerank` endpoint that returns
 `{results: [{index, relevance_score}]}` — exactly the wire shape gbrain
 already drives for ZeroEntropy's hosted reranker. The
 `llama-server-reranker` recipe (added in v0.40.6.1) routes
@@ -74,7 +74,7 @@ path, which makes the gbrain config string ugly and brittle. With
 
 `--reranking` and `--embeddings` are mutually exclusive at server
 launch. If you also run a local embedder via the
-[`llama-server`](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/‹employé›.md)
+[`llama-server`](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 recipe, run two separate llama-server processes on two different ports
 (typically 8080 for embeddings, 8081 for reranking — gbrain's defaults
 match that convention).
@@ -140,7 +140,7 @@ any single call.
 ## Budget caps + local rerank
 
 The recipe declares `cost_per_1m_tokens_usd: 0` and registers under
-`FREE_‹employé›_RERANK_PROVIDERS` in the budget tracker, so
+`FREE_LOCAL_RERANK_PROVIDERS` in the budget tracker, so
 `--max-cost`-bounded callers (autopilot loops, batch jobs) do NOT
 hard-fail when configured for local rerank. Local rerank costs
 electricity, not API tokens.

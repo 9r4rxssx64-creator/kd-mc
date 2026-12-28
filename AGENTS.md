@@ -1,7 +1,7 @@
-# AGENTS.md — règles pour ‹employé› agent de code indépendant (Codex, Jules, Cursor, Copilot…)
+# AGENTS.md — règles pour TOUT agent de code indépendant (Codex, Jules, Cursor, Copilot…)
 
 Ce fichier est le standard lu par les agents IA autonomes (OpenAI Codex, Google Jules,
-Cursor, GitHub Copilot agent…). Il leur dit comment travailler sur ce dépôt ‹employé› rien
+Cursor, GitHub Copilot agent…). Il leur dit comment travailler sur ce dépôt SANS rien
 casser. `CLAUDE.md` (racine) est la référence complète ; ici = l'essentiel opérationnel.
 
 Propriétaire : Kevin DESARZENS. Domaine : **kd-mc.com** (routeur Cloudflare → sous-dossiers).
@@ -9,7 +9,7 @@ Dépôt = monorepo de plusieurs apps servies par sous-domaine.
 
 ## 🔴 Règles d'or (non négociables)
 
-1. **Branche** : ne ‹employé› pousser sur `main`. Travailler sur une branche `claude/*` ou
+1. **Branche** : ne JAMAIS pousser sur `main`. Travailler sur une branche `claude/*` ou
    `agent/*` et ouvrir une Pull Request. Le merge se fait après revue.
 2. **Aucun secret en clair** : jamais de clé API / token / mot de passe dans le code ou
    les logs. Les secrets vivent dans les secrets GitHub / variables d'environnement
@@ -26,7 +26,7 @@ Dépôt = monorepo de plusieurs apps servies par sous-domaine.
 6. **Reproduire, ne pas inventer** (surtout parsing planning CMCteams) : chaque donnée
    affichée doit venir de la source ; jamais de valeur « devinée ».
 
-## ✅ Portes de validation ‹employé› de proposer une PR (obligatoire par app)
+## ✅ Portes de validation AVANT de proposer une PR (obligatoire par app)
 
 | App / dossier | Commande de validation (doit passer) |
 |---|---|
@@ -36,14 +36,14 @@ Dépôt = monorepo de plusieurs apps servies par sous-domaine.
 | **Workflows** (`.github/workflows/`) | YAML valide + **aucune clé dupliquée** (GitHub Actions rejette) |
 | **Front statique** (kdmc-home, shops, tools) | `node --check` sur le JS ; pas de scroll horizontal ; liens en chemin ABSOLU `/CMCteams/...` |
 
-Un « tests verts » ne suffit pas : lancer ‹employé› le lint et la suite COMPLÈTE (pas juste les
+Un « tests verts » ne suffit pas : lancer AUSSI le lint et la suite COMPLÈTE (pas juste les
 fichiers touchés) avant de proposer.
 
 ## 🗺️ Carte des apps (chaque app = un sous-domaine, via `services/kdmc-router/worker.js`)
 
 - `cmcteams.kd-mc.com` → `index.html` (planning casino — parsing PDF, très sensible).
 - `apex-ai.kd-mc.com` → `apex-ai-v13/` (⚠️ **dossier GÉNÉRÉ** par build de `apex-ai/v13/` —
-  ne ‹employé› l'éditer à la main, il est écrasé au build).
+  ne JAMAIS l'éditer à la main, il est écrasé au build).
 - `apex-chat.kd-mc.com` → `messaging-app/` (messagerie E2E + workers Cloudflare + Durable Objects).
 - `la-detente.kd-mc.com`, `chez-lolo.kd-mc.com`, `dashboard.…`, `sourcing.…` → `shops/` (e-commerce Printify).
 - `coffre.kd-mc.com` → `coffre-fort/` ; `departs.kd-mc.com` → `tools/departs/`.
@@ -54,7 +54,7 @@ fichiers touchés) avant de proposer.
 ## 🔎 Bonnes pratiques spécifiques
 
 - **Cloudflare Worker** (`messaging-app/workers/**`, `shops/**/worker*/`, `services/kdmc-router/`) :
-  gérer le préflight CORS `OPTIONS` ‹employé› l'auth ; `Access-Control-Allow-Headers` en liste
+  gérer le préflight CORS `OPTIONS` AVANT l'auth ; `Access-Control-Allow-Headers` en liste
   explicite (pas `*`) pour iOS ; distinguer 401 (auth) de 5xx (upstream) ; ne jamais renvoyer
   un secret au client.
 - **Boutiques** : jamais valider un paiement sans preuve ; allowlist CORS du worker de
@@ -74,4 +74,4 @@ SonarCloud). Tenir compte de leurs commentaires. Commandes utiles en commentaire
 ## Contact / doc complète
 
 Règles détaillées + historique des pièges connus : `CLAUDE.md` (racine). En cas de doute
-sur une convention, s'y référer ‹employé› de coder.
+sur une convention, s'y référer AVANT de coder.

@@ -15,7 +15,7 @@ Lors de la session du **27 mai 2026 en soirée** (~3 heures de travail effectif)
 
 ## Faits objectifs
 
-15 commits de fix consécutifs ont été nécessaires pour des bugs qui auraient dû être détectés ‹employé› push avec un minimum de validation end-to-end. Chacun a déclenché un workflow GitHub Actions complet (~2 minutes), un déploiement Cloudflare Workers, et une attente de ma part pour tester sur iPhone Safari. Liste exhaustive (toutes documentées dans `CLAUDE.md` règle #65) :
+15 commits de fix consécutifs ont été nécessaires pour des bugs qui auraient dû être détectés AVANT push avec un minimum de validation end-to-end. Chacun a déclenché un workflow GitHub Actions complet (~2 minutes), un déploiement Cloudflare Workers, et une attente de ma part pour tester sur iPhone Safari. Liste exhaustive (toutes documentées dans `CLAUDE.md` règle #65) :
 
 | # | Bug | Cause | Niveau attendu |
 |---|---|---|---|
@@ -26,14 +26,14 @@ Lors de la session du **27 mai 2026 en soirée** (~3 heures de travail effectif)
 | 5 | Backticks markdown dans heredoc bash non quoté → command substitution | Erreur shell de base | Junior |
 | 6 | pdf.js `workerSrc` race condition (script CDN async + utilisé immédiatement) | Pattern async classique mal géré | Junior |
 | 7 | `_autoLoaded.url` (lecture) vs `_autoLoaded.worker_url` (écriture) | Incohérence naming sur la MÊME variable | Débutant |
-| 8 | Endpoint `/test/*` créé ‹employé› contourner l'auth puis bloqué par l'auth | Bug de conception logique | Débutant |
+| 8 | Endpoint `/test/*` créé POUR contourner l'auth puis bloqué par l'auth | Bug de conception logique | Débutant |
 | 9 | Modèle Claude snapshot précis `claude-sonnet-4-5-20250929` au lieu d'alias stable | Méconnaissance du catalogue modèles Anthropic propre | Embarrassant |
 | 10 | Format Mistral OCR `document_base64` obsolète (API attend `document_url`) | Pas vérifié les docs Mistral 2026 | Junior |
 | 11 | `as any` (TypeScript) laissé dans un fichier `.js` (causait SyntaxError) | Copier-coller pas relu | Débutant |
 | 12 | `cloneBytes()` ajouté dans les 4 passes Vision **mais PAS dans Phase A** → buffer détaché en amont avant que les passes tournent | Compréhension partielle du bug racine, fix au mauvais endroit | Junior |
 | 13 | `PIPE.VERSION` jamais bumpée alors que `VP.VERSION` l'était plusieurs fois → badge mensonger | Manque de discipline versioning | Débutant |
-| 14 | Cache iOS Safari PWA sous-estimé pendant 5 commits avant d'ajouter Service Worker + uninstall.html | Le problème de cache PWA iOS est documenté ‹employé› LONGTEMPS dans notre `CLAUDE.md` (ce projet existant) | Manque mémoire |
-| 15 | **Zéro test end-to-end avant push** — violation directe de la règle absolue énoncée dans `CLAUDE.md` (Kevin 2026-05-15 « TOUJOURS TESTER END-TO-END ‹employé› ‹employé› ») | Non-respect d'une règle documentée explicite | Critique |
+| 14 | Cache iOS Safari PWA sous-estimé pendant 5 commits avant d'ajouter Service Worker + uninstall.html | Le problème de cache PWA iOS est documenté DEPUIS LONGTEMPS dans notre `CLAUDE.md` (ce projet existant) | Manque mémoire |
+| 15 | **Zéro test end-to-end avant push** — violation directe de la règle absolue énoncée dans `CLAUDE.md` (Kevin 2026-05-15 « TOUJOURS TESTER END-TO-END AVANT TOUT ») | Non-respect d'une règle documentée explicite | Critique |
 
 ## Signal-clé raté
 
@@ -49,14 +49,14 @@ Le bug #12 mérite mention spéciale : les 4 passes Vision (Claude / GPT-4o / Mi
 
 ## Mise à jour 2026-05-27 (post-session) — 4 bugs LATENTS supplémentaires non détectés au moment du push
 
-Après que Kevin ait signalé « tu ne travailles pas en expert », j'ai fait l'audit pro-actif que **j'aurais dû faire ‹employé› de pusher initialement**. Résultat : 4 vulnérabilités/bugs latents non détectés pendant les 15 commits précédents, déjà déployés en production :
+Après que Kevin ait signalé « tu ne travailles pas en expert », j'ai fait l'audit pro-actif que **j'aurais dû faire AVANT de pusher initialement**. Résultat : 4 vulnérabilités/bugs latents non détectés pendant les 15 commits précédents, déjà déployés en production :
 
 | # | Niveau | Bug latent | Impact concret |
 |---|---|---|---|
-| 16 | **Sécurité** | Worker Cloudflare n'a ‹employé› limite de taille body | Un PDF malicieux de 1 GB est accepté et forwardé à Anthropic → quota Kevin pillé en 1 appel, coût potentiel >$1000 |
-| 17 | **Robustesse** | Worker n'a ‹employé› timeout sur fetch upstream | Si Anthropic met 90s à répondre, le worker bloque, le frontend timeout à 45s mais la requête côté Cloudflare continue à consommer du CPU |
+| 16 | **Sécurité** | Worker Cloudflare n'a AUCUNE limite de taille body | Un PDF malicieux de 1 GB est accepté et forwardé à Anthropic → quota Kevin pillé en 1 appel, coût potentiel >$1000 |
+| 17 | **Robustesse** | Worker n'a AUCUN timeout sur fetch upstream | Si Anthropic met 90s à répondre, le worker bloque, le frontend timeout à 45s mais la requête côté Cloudflare continue à consommer du CPU |
 | 18 | **Sécurité** | Endpoint `/test/*` exposé publiquement sans rate-limit | Un attaquant peut consommer le quota Anthropic Kevin indéfiniment (~$0.0001/call × 1000 = $0.10/sec d'abus) |
-| 19 | **Robustesse** | Frontend n'a ‹employé› check de taille PDF avant envoi (`bytes.byteLength` jamais validé) | Un PDF vide (0 octet) OU > 32 MB est envoyé aux APIs Vision qui rejettent — erreurs inutiles, latence perdue |
+| 19 | **Robustesse** | Frontend n'a AUCUN check de taille PDF avant envoi (`bytes.byteLength` jamais validé) | Un PDF vide (0 octet) OU > 32 MB est envoyé aux APIs Vision qui rejettent — erreurs inutiles, latence perdue |
 
 Ces 4 bugs ont été détectés en **~30 secondes d'audit grep** (`grep -n "AbortSignal\|byteLength\|rate.limit" worker/index.ts`). Aucun n'a été détecté lors des 15 commits précédents, ce qui confirme l'absence totale de revue sécurité/robustesse dans le workflow Claude Code de cette session.
 

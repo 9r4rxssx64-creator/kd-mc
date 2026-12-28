@@ -25,7 +25,7 @@
 
 ---
 
-## ▶️ TON ‹employé› CLIC
+## ▶️ TON UNIQUE CLIC
 
 **[👉 Ouvrir les réglages du routeur kd-mc.com sur Cloudflare](https://dash.cloudflare.com/?to=/:account/workers/services/view/kdmc-router/production/settings)**
 
@@ -51,8 +51,8 @@ Puis, sur cette page :
 C'est tout. Aucune clé à saisir : les secrets déjà posés sur le Worker restent en place.
 
 **Pourquoi les clés ne risquent rien (vérifié, pas supposé)** : le déploiement GitHub fait deux
-choses — publier le code, **et** reposer 10 secrets sur le routeur (`‹employé›_ADMIN_PIN_SHA256`,
-`‹employé›_SSO_SECRET`, Firebase ×3, `‹employé›_PUSH_TOKEN`, `RAILWAY_TOKEN`, OpenAI, Groq, Mistral,
+choses — publier le code, **et** reposer 10 secrets sur le routeur (`KDMC_ADMIN_PIN_SHA256`,
+`KDMC_SSO_SECRET`, Firebase ×3, `KDMC_PUSH_TOKEN`, `RAILWAY_TOKEN`, OpenAI, Groq, Mistral,
 Gemini — voir `.github/workflows/deploy-kdmc-router.yml`). Cloudflare, lui, publie **seulement
 le code**. Ce n'est pas un problème : sur un Worker, les secrets **survivent aux publications**,
 `wrangler deploy` ne les efface pas. Le parachute publie donc un routeur complet et fonctionnel.

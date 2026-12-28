@@ -90,7 +90,7 @@ Le Prestataire s'engage à ne pas divulguer les données du Client à des tiers 
 ### 4.4 Sécurité
 
 - Chiffrement AES-GCM 256 des données sensibles
-- Conformité ‹employé› Article 32 (sécurité du traitement)
+- Conformité RGPD Article 32 (sécurité du traitement)
 - Audit sécurité régulier (sentinelles 24/7)
 
 ## Article 5 — Obligations du Client
@@ -129,7 +129,7 @@ Le Client dispose d'une licence personnelle non-cessible pour utiliser l'Applica
 
 Cf. document **CGU_PRO.md** Article 5 et politique de confidentialité dédiée.
 
-Conformité ‹employé› :
+Conformité RGPD :
 - Droit d'accès, rectification, effacement (Art. 15-17)
 - Portabilité (Art. 20)
 - Opposition (Art. 21)

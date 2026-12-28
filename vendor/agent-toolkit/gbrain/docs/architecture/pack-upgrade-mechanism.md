@@ -88,7 +88,7 @@ that tuple lights up the `pack_upgrade_available` onboard check.
 └──────────────────────────┬─────────────────────────────────────┘
                            ↓
 ┌────────────────────────────────────────────────────────────────┐
-│  ‹employé›-UPGRADE STATE                                            │
+│  POST-UPGRADE STATE                                            │
 │                                                                │
 │  • pages.type updated with canonical types                     │
 │  • frontmatter.legacy_type preserved for rollback              │

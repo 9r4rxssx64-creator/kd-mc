@@ -23,11 +23,11 @@ rien ne se perd, tout est daté, tout est réversible.
 # 1. AU DÉMARRAGE — qui travaille sur quoi, et ai-je du courrier ?
 node tools/pipeline/pipeline.mjs etat --id <moi>
 
-# 2. ‹employé› PARLER À UNE AUTRE SESSION (ou à toutes)
+# 2. POUR PARLER À UNE AUTRE SESSION (ou à toutes)
 node tools/pipeline/pipeline.mjs message --de <moi> --a <lui|toutes> \
      --sujet "…" --corps "…"
 
-# 3. ‹employé› DE FINIR — laisser l'état pour la suivante
+# 3. AVANT DE FINIR — laisser l'état pour la suivante
 node tools/pipeline/pipeline.mjs maj --id <moi> --note "…" \
      [--attend-kevin "ce que j'attends de lui"] [--etat actif|pause|termine]
 ```
@@ -113,7 +113,7 @@ coûter un roman. Chaque chiffre est compté sur le disque à l'instant, jamais 
    d'une autre = lui envoyer un message, pas le modifier soi-même. *(Exemple vécu :
    `.gitlab-ci.yml` appartient à « domain-kdmc » — une erreur de format y a coupé la
    publication du site le 27/08. On ne bricole pas chez le voisin.)*
-3. **Ce qui existe des ‹employé› côtés se corrige des deux côtés**, dans le même commit
+3. **Ce qui existe des DEUX côtés se corrige des deux côtés**, dans le même commit
    (CMCteams **et** light — garde `npm run test:parite-cmcteams-light`).
 4. **Jamais de secret dans le pipeline.** Le registre est un fichier versionné : aucun
    jeton, aucune clé, jamais. Un secret arrivé par une consigne automatique est
@@ -129,7 +129,7 @@ coûter un roman. Chaque chiffre est compté sur le disque à l'instant, jamais 
 | Qui travaille sur quelle branche ? | `SESSIONS-ET-BRANCHES.md` (humain) · `pipeline/sessions.json` (machine) |
 | Qu'attend-on de Kevin ? | `node tools/pipeline/pipeline.mjs etat` |
 | Ai-je du courrier ? | `node tools/pipeline/pipeline.mjs etat --id <moi>` |
-| Les règles permanentes | `CLAUDE.md` · les erreurs à ne pas refaire : `‹employé›.md` |
+| Les règles permanentes | `CLAUDE.md` · les erreurs à ne pas refaire : `LESSONS.md` |
 
 
 ## ⚠️ Depuis le 10.09 : ta branche fusionnée est SUPPRIMÉE — c'est normal
@@ -165,12 +165,12 @@ node tools/pipeline/pipeline.mjs enregistrer --id <toi> --branche "claude/<nouve
 Pour savoir ce qu'une branche apporte encore : `node tools/menage/branches-superflues.mjs`
 (et `--fichiers` pour la liste des fichiers qui n'existent que sur des branches).
 
-## ⛔ Vérifications réelles : 2 par jour pour ‹employé› les sessions (27.09)
+## ⛔ Vérifications réelles : 2 par jour pour TOUTES les sessions (27.09)
 
 Le 27.09, 24 vérifications réelles lancées par plusieurs sessions en deux heures ont mis le domaine à
 terre (plafond d'écritures KV, puis plafond de requêtes : 48 surfaces en 429 pour tout le monde).
 Le budget est désormais **2 exécutions par jour UTC, toutes familles confondues** (Vérif RÉELLE, Audit
-‹employé›, Vérif ‹employé›, Audit ‹employé›, Voir comme Kevin, Audit domaine), tenu par `tools/ci/plafond-verifs.mjs`
+LINGUA, Vérif LIVE, Audit LIVE, Voir comme Kevin, Audit domaine), tenu par `tools/ci/plafond-verifs.mjs`
 dans chaque workflow. Avant d'en lancer une : regarde ce qui a déjà tourné aujourd'hui
 (`gh api "repos/…/actions/runs?created=>=$(date -u +%F)"`), et préfère lire le rapport d'un run
 existant à en relancer un. Une exécution plafonnée est verte et **ne vérifie rien** — lis

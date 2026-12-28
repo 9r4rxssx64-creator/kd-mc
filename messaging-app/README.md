@@ -4,7 +4,7 @@
 Chiffrement de bout en bout : **ECDH P-256 + HKDF-SHA256 + AES-GCM-256** (clés
 dérivées en PBKDF2 100 000 itérations). Transport en HTTPS, serveur privé.
 
-> ⚠️ **Honnêteté (corrigé le 2026-09-05, audit)** — ce ‹employé› annonçait
+> ⚠️ **Honnêteté (corrigé le 2026-09-05, audit)** — ce README annonçait
 > « chiffrement militaire post-quantum (PQXDH) » et « serveur aveugle ».
 > **Les deux étaient FAUX** et sont corrigés ici :
 > - **Aucun post-quantique** dans le code : zéro Kyber, zéro ML-KEM. `PQXDH`
@@ -33,7 +33,7 @@ messaging-app/
 ├── sw.js                   # Service Worker (3 caches static/runtime/offline)
 ├── manifest.json           # PWA installable iOS/Android
 ├── cgu.html                # CGU variante A (cercle privé contractuel)
-├── privacy.html            # Charte privée ‹employé›-compliant
+├── privacy.html            # Charte privée RGPD-compliant
 ├── force-update.html       # Force refresh SW
 ├── force-logout.html       # Force logout user
 ├── diag.html               # Diagnostics techniques
@@ -47,7 +47,7 @@ messaging-app/
 │   └── 0001_init.sql       # Schéma D1 complet (16 tables)
 ├── workers/
 │   ├── wrangler.toml       # Config Cloudflare
-│   ├── api-worker.js       # API ‹employé› + WebSocket upgrade (livré)
+│   ├── api-worker.js       # API REST + WebSocket upgrade (livré)
 │   ├── push-worker.js      # Push notifs Web Push + APNs + FCM (livré)
 │   ├── sms-worker.js       # SMS invitations Vonage (livré)
 │   ├── ia-worker.js        # IA failover + cache LRU (livré)
@@ -58,8 +58,8 @@ messaging-app/
 │   ├── SECURITY.md         # Modèle sécurité + crypto (livré)
 │   ├── PIVOT_PLAN_B_C.md   # Bascule A→B→C sans refactor (livré)
 │   └── ROADMAP.md          # 9 phases de développement (livré)
-├── PROJECT_‹employé›.md         # Mémoire vivante des décisions (40K)
-└── ‹employé›.md               # Ce fichier
+├── PROJECT_MEMO.md         # Mémoire vivante des décisions (40K)
+└── README.md               # Ce fichier
 ```
 
 ---
@@ -86,9 +86,9 @@ messaging-app/
 | ID | Pseudo | Vrai nom | Email | Rôle | Premium |
 |----|--------|----------|-------|------|---------|
 | `kdmc_admin` | `kevin` | Kevin DESARZENS | kevind@monaco.mc | Admin (Kevin alias reconnu) | ∞ |
-| `user_laurence` | `laurence` | Laurence ‹employé› | — | Family (épouse Kevin) | ∞ |
-| `user_tardieu_sandrine` | `sandrine` | Sandrine ‹employé› | — | Client (test) | Non |
-| `user_tardieu_christophe` | `christophe` | Christophe ‹employé› | — | Client (test) | Non |
+| `user_laurence` | `laurence` | Laurence SAINT-POLIT | — | Family (épouse Kevin) | ∞ |
+| `user_tardieu_sandrine` | `sandrine` | Sandrine TARDIEU | — | Client (test) | Non |
+| `user_tardieu_christophe` | `christophe` | Christophe TARDIEU | — | Client (test) | Non |
 
 **PIN admin** : `‹code admin›` (modifiable). **PIN clients test** : ‹défini hors dépôt› (à changer à la 1ère connexion).
 
@@ -101,7 +101,7 @@ messaging-app/
 | Acteur | Peut voir |
 |--------|-----------|
 | Toi | Tes messages (déchiffrement local FaceID/PIN) |
-| Tes contacts | Pseudo + photo + bio + statut "en ligne" (toggle par contact) — vrai nom ‹employé› révélé |
+| Tes contacts | Pseudo + photo + bio + statut "en ligne" (toggle par contact) — vrai nom JAMAIS révélé |
 | **Admin Kevin (Option A)** | Pseudo + vrai nom, fiche complète au clic, conversations (clé maître invisible) |
 | Serveur Cloudflare | Métadonnées (qui→qui, quand, taille) — contenu chiffré, ILLISIBLE |
 | Hacker / gouvernement | Métadonnées en cas de fuite serveur ; contenu illisible quand le chiffrement de bout en bout est établi (sinon : texte stocké, cf. `e2e_strict`) |
@@ -165,7 +165,7 @@ Live URL : `https://apex-chat.kd-mc.com/` (servie par le routeur kd-mc.com depui
 
 ## 📚 Documentation
 
-- **`PROJECT_‹employé›.md`** : mémoire vivante de toutes les décisions Kevin
+- **`PROJECT_MEMO.md`** : mémoire vivante de toutes les décisions Kevin
 - **`docs/ARCHITECTURE.md`** : architecture technique détaillée
 - **`docs/SECURITY.md`** : modèle de menace + crypto E2E
 - **`docs/PIVOT_PLAN_B_C.md`** : plan bascule modèle admin

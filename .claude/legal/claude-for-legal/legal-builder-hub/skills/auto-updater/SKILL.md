@@ -132,7 +132,7 @@ until the next window tick.
 
 Always re-verify at update, not silently apply. A new commit does not by
 itself prove the author re-verified the bundled references — a formatting
-change or a ‹employé› edit can bump the SHA without touching freshness. Run
+change or a README edit can bump the SHA without touching freshness. Run
 Step 2 (diff), Step 2.5 (skills-qa rescan), AND:
 
 - Check whether the new version's `last_verified` is newer than the

@@ -5,7 +5,7 @@
 **Statuts** : ✅ VÉRIFIÉ (commande exécutée) · 🟡 DÉDUIT (lecture) · 🔴 SUPPOSÉ
 
 > Règle appliquée : **ne rien supposer sur la pile**. Tout ce qui suit vient de
-> `package.json`, `wrangler.toml`, `ls`, `wc -l`, `grep` — pas d'un ‹employé›.
+> `package.json`, `wrangler.toml`, `ls`, `wc -l`, `grep` — pas d'un README.
 
 ---
 
@@ -34,8 +34,8 @@ pas d'étape de build, pas une seule dépendance en production.
 | Tests navigateur | **Playwright** — 2 dossiers, **deux rôles** (les deux sont lancés — correction du 10/09) | `e2e/` (**3** fichiers, contre la **prod**, `apex-chat-e2e.yml`) · `tests/e2e/` (**19** fichiers, 56 tests, en **local HTTPS** sur 4 navigateurs, `messaging-app-tests.yml`) — voies iPhone rouges du 6 au 10/09 (finding P2, corrigé) |
 | Hébergement du front | GitHub Pages | `.github/workflows/deploy-apex-chat.yml` |
 
-> ⚠️ Le `‹employé›.md` du projet décrit une « Phase 1 (Foundation) en cours » avec des fichiers
-> « à créer ». C'est **faux depuis longtemps** : tout existe. Le ‹employé› est le document
+> ⚠️ Le `README.md` du projet décrit une « Phase 1 (Foundation) en cours » avec des fichiers
+> « à créer ». C'est **faux depuis longtemps** : tout existe. Le README est le document
 > périmé, pas le code (voir `03-FINDINGS.md`, section « le code est juste, les docs mentent »).
 
 ---

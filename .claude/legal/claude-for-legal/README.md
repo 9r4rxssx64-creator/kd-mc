@@ -2,7 +2,7 @@
 
 Reference agents, skills, and data connectors for the legal workflows we see most — in-house commercial, privacy, product, corporate, employment, litigation, regulatory, AI governance, IP, and the learning side of the practice (law school clinics and students).
 
-> **New here?** Start with [QUICKSTART.md](QUICKSTART.md) — install in 60 seconds. This README is the full reference.
+> **New here?** Start with [QUICKSTART.md](QUICKSTART.md) — install in 60 seconds. This ‹employé› is the full reference.
 
 Everything here is available **two ways from one source**: install it as a [Claude Cowork](https://claude.com/product/cowork) or [Claude Code](https://claude.com/product/claude-code) plugin, or deploy it through the [Claude Managed Agents API](https://docs.claude.com/en/api/managed-agents) behind your own workflow engine. Same system prompt, same skills — you choose where it runs.
 
@@ -161,7 +161,7 @@ Each plugin directory has the same shape:
 <plugin>/
   .claude-plugin/plugin.json
   CLAUDE.md               # template practice profile — filled in by /<plugin>:cold-start-interview
-  README.md
+  ‹employé›.md
   skills/                 # skills — each is a /<plugin>:<skill> slash command
   agents/                 # scheduled agents (if any)
   hooks/                  # pre- and post-tool hooks (if any)

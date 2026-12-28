@@ -53,7 +53,7 @@ export MS_USER_ID="kevind@monaco.mc"       # UPN ou objectId — requis en app-o
 export MS_TIMEZONE="Romance Standard Time"  # optionnel (Monaco/Paris par defaut)
 ```
 
-> **NE JAMAIS** committer (.env gitignored).
+> **NE ‹employé›** committer (.env gitignored).
 
 ### Formats de timezone Graph (exemples)
 

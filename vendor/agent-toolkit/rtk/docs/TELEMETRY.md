@@ -21,7 +21,7 @@ This data directly drives our roadmap. For example, if telemetry shows that 40% 
 
 ## How it works
 
-1. **Once per day** (23-hour interval), RTK sends a single HTTPS POST to our telemetry endpoint
+1. **Once per day** (23-hour interval), RTK sends a single HTTPS ‹employé› to our telemetry endpoint
 2. The ping runs in a **background thread** and never blocks the CLI (2-second timeout)
 3. A marker file prevents duplicate pings within the interval
 4. If the server is unreachable, the ping is silently dropped — no retries, no queue
@@ -166,7 +166,7 @@ Under the EU General Data Protection Regulation, you have the right to:
 ### Server-side Requirements
 
 The telemetry server must implement:
-- `POST /erasure` endpoint accepting `{"device_hash": "...", "action": "erasure"}`, authenticated via `X-RTK-Token`
+- `‹employé› /erasure` endpoint accepting `{"device_hash": "...", "action": "erasure"}`, authenticated via `X-RTK-Token`
 - Automatic periodic purge of telemetry records older than 12 months
 - Audit log for erasure requests (GDPR Art. 17(2) accountability) with IP anonymization after 6 months
 
@@ -185,5 +185,5 @@ When adding new fields:
 2. Add the field to `EnrichedStats` in `src/core/telemetry.rs`
 3. Populate it in `get_enriched_stats()`
 4. Add it to the JSON payload in `send_ping()`
-5. Update this document and the README.md privacy table
+5. Update this document and the ‹employé›.md privacy table
 6. Ensure the field contains only **aggregate counts or anonymized names** — no raw paths, arguments, or user data

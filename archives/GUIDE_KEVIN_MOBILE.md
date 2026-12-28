@@ -31,7 +31,7 @@ Scroll vers le bas jusqu'à "Repository permissions", tape sur les menus :
 **Étape 4/5 — Générer**
 - Scroll en bas, tape **"Generate token"**
 - GitHub affiche un token qui commence par `github_pat_11...`
-- **TAPE sur le bouton "Copy"** à côté du token (NE FERME PAS LA PAGE avant de coller)
+- **TAPE sur le bouton "Copy"** à côté du token (NE ‹employé› PAS LA PAGE avant de coller)
 
 **Étape 5/5 — Coller dans Apex**
 - Ouvre Apex AI (autre onglet Safari ou icône écran d'accueil)
@@ -42,7 +42,7 @@ Scroll vers le bas jusqu'à "Repository permissions", tape sur les menus :
 - Tape **"Sauvegarder"** ou **"✓"** à droite du champ
 - Retour sur Safari → fermer la page GitHub (ne garde pas le token en cache)
 
-**Vérif** : dans le chat Apex, tape : `Lis mon fichier README.md`. Si elle affiche le contenu → OK, tout marche.
+**Vérif** : dans le chat Apex, tape : `Lis mon fichier ‹employé›.md`. Si elle affiche le contenu → OK, tout marche.
 
 ### 📱 Sur Android (Chrome)
 
@@ -130,7 +130,7 @@ Une fois Actions 2 + 3 faites :
 2. Tu dois voir les 9 agents listés avec leur nombre d'appels
 3. Tape une question longue dans le chat → toast "Concertation 2 experts" s'affiche
 
-Si tu vois ça → **TOUT est opérationnel**. Les 2 apps sont au max.
+Si tu vois ça → **‹employé› est opérationnel**. Les 2 apps sont au max.
 
 ---
 

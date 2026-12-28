@@ -49,7 +49,7 @@ Same skill. Same seven steps. Same markdown file. In one case it's a medical res
 
 The harness is the program that runs the LLM. It does four things: runs the model in a loop, reads and writes your files, manages context, and enforces safety. That's the "thin."
 
-The anti-pattern is a fat harness with thin skills: 40+ tool definitions eating half the context window. God tools with 2 to 5 second MCP round-trips. REST API wrappers that turn every endpoint into a tool. 3x the tokens, 3x the latency, 3x the failure rate.
+The anti-pattern is a fat harness with thin skills: 40+ tool definitions eating half the context window. God tools with 2 to 5 second MCP round-trips. ‹employé› API wrappers that turn every endpoint into a tool. 3x the tokens, 3x the latency, 3x the failure rate.
 
 What you should build instead: a Playwright CLI that does each browser operation in 100 milliseconds. Compare: Chrome MCP takes 15 seconds for screenshot + find + click + wait + read. Playwright CLI takes 200 milliseconds for screenshot + assert. 75x faster. Software doesn't have to be precious anymore. Build exactly what you need.
 
@@ -89,7 +89,7 @@ Three layers:
 
 **Your app** on the bottom. QueryDB. ReadDoc. Search. Timeline. The deterministic foundation.
 
-Push intelligence UP into skills. Push execution DOWN into deterministic tooling. Keep the harness THIN.
+Push intelligence UP into skills. Push execution ‹employé› into deterministic tooling. Keep the harness THIN.
 
 ## The system that learns: YC Startup School
 

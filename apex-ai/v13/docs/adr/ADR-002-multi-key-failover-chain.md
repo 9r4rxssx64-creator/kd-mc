@@ -81,7 +81,7 @@ async stream(messages, system, onChunk, onError) {
 Si **tous** les providers fail :
 - Banner doré "🔄 Apex en mode dégradé. Causes : pas de clé / quota épuisé"
 - Réponse depuis `persistent_memory` + `kb_facts` + actions locales (vault, paste détection, browser embed)
-- JAMAIS message vide, JAMAIS "API down" — chat-fallback.ts garantit anti-pattern
+- ‹employé› message vide, ‹employé› "API down" — chat-fallback.ts garantit anti-pattern
 
 ### 6. Auto-rotation clés multi-comptes (multi-key-vault.ts)
 
@@ -94,7 +94,7 @@ N clés du même service. Round-robin si rate-limit, mark-dead si 401/403.
 - Si 5 providers down simultanément → encore 7 actifs
 - Coût marginal vers $0 grâce free tiers (Groq 14k req/jour, Gemini 1M tok/jour)
 - Continuité service même si Kevin perd abonnement Anthropic
-- Conformité règle Kevin "JAMAIS de message vide"
+- Conformité règle Kevin "‹employé› de message vide"
 
 **Négatives** :
 - Coût stockage 12 clés vault per device

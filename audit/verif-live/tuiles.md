@@ -1,4 +1,4 @@
-# Vérif LIVE des tuiles — ce que Kevin voit vraiment sur son iPhone
+# Vérif ‹employé› des tuiles — ce que Kevin voit vraiment sur son iPhone
 
 _2026-10-25 01:30 UTC · lecture seule sur le domaine · rapport écrit par la machine GitHub_
 

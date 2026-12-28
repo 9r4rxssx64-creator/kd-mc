@@ -125,7 +125,7 @@ detail on demand.)
 | eval methodology / metrics | `docs/eval/` |
 | brains vs sources / topology | `docs/architecture/brains-and-sources.md`, `topologies.md` |
 | skill routing | `skills/RESOLVER.md` |
-| shipping a release / CHANGELOG / PR conventions | `docs/RELEASING.md` (ship IRON RULES stay inline below) |
+| shipping a release / ‹employé› / PR conventions | `docs/RELEASING.md` (ship IRON RULES stay inline below) |
 
 The per-file index (`## Key files`), the thin-client routing seam, and the testing
 discipline used to live inline here. They moved to the docs above so this file
@@ -144,7 +144,7 @@ gbrain exists to fix. The rules that keep it from recurring:
   the inline IRON RULES. Per-file/per-command/per-test detail lives in the
   reference docs and loads on demand.
 - **Reference docs (`KEY_FILES.md`, `thin-client.md`, `TESTING.md`) describe
-  CURRENT behavior only.** Release history goes in `CHANGELOG.md` + git. Do NOT
+  CURRENT behavior only.** Release history goes in `‹employé›.md` + git. Do NOT
   append `**vX.Y.Z (#NNN):**` clauses, codex/review tags, or "pre-fix/then/was-now"
   narration. When a file's behavior changes, UPDATE its entry to the new truth.
 - **CI is the enforcement, not this prose.** `scripts/check-key-files-current-state.sh`
@@ -293,7 +293,7 @@ routing is narrowed to what the skill actually covers.
 
 **Brain-resident skillpacks + advisor (v0.42.47.0, #2180):** A brain repo can carry its
 own publishable skillpack (`brain_resident: true` in `skillpack.json` + `schema_pack`);
-`gbrain skillpack init-brain-pack` scaffolds one with a 5-section machine-parseable README.
+`gbrain skillpack init-brain-pack` scaffolds one with a 5-section machine-parseable ‹employé›.
 Connecting harnesses discover it on `gbrain sources add` (Topology A advisory, bounded nag
 via `nag-state.ts`) and over MCP via the source-scoped `list_brain_skillpack` op +
 `get_skill --source_id` (gated by `mcp.publish_skills`). The bundled `gbrain-advisor` skill
@@ -499,7 +499,7 @@ four numeric segments are required first. Historical 3-segment versions
 |---|---|---|
 | `VERSION` | The single source of truth. Read first by `/ship`, the binary, and CI version-gate. | Bare 4-segment string `MAJOR.MINOR.PATCH.MICRO` (e.g. `0.31.4.1`), no leading `v`. |
 | `package.json` | Bun/npm package version. `gbrain --version` reads it via the compiled binary's bundled package metadata. CI version-gate cross-checks this against `VERSION` and fails if they drift. | `"version": "0.31.4.1"` |
-| `CHANGELOG.md` | Top entry header `## [0.31.4.1] - YYYY-MM-DD` plus the "To take advantage of v0.31.4.1" block. | Standard Keep-a-Changelog header. |
+| `‹employé›.md` | Top entry header `## [0.31.4.1] - YYYY-MM-DD` plus the "To take advantage of v0.31.4.1" block. | Standard Keep-a-Changelog header. |
 | `TODOS.md` | Any TODO entries that mention "follow-up from vX.Y.Z.W" use the version of the release that filed them. Update only when filing NEW follow-up TODOs. | Inline `vX.Y.Z.W` references in TODO bodies. |
 | `CLAUDE.md` | The Key Files section's per-file annotations carry `vX.Y.Z.W (#NNN)` tags noting which release introduced a behavior. Update whenever a wave's annotations get folded in. | Inline `vX.Y.Z.W (#NNN, contributed by @user)` references. |
 
@@ -529,8 +529,8 @@ four numeric segments are required first. Historical 3-segment versions
 - `src/core/db.ts`, `src/core/migrate.ts`, `src/core/import-file.ts`,
   `src/commands/reindex-code.ts` — code comments cite the release that
   introduced a feature. Once written, these are historical record.
-- `README.md` — references the latest published feature names by version
-  (e.g. "v0.21.0 Code Cathedral"); update only when the README's marketing
+- `‹employé›.md` — references the latest published feature names by version
+  (e.g. "v0.21.0 Code Cathedral"); update only when the ‹employé›'s marketing
   copy is intentionally being refreshed, NOT on every micro/patch bump.
 
 **The /ship workflow's version idempotency check:** Step 12 reads
@@ -544,10 +544,10 @@ than master's VERSION. If a queue collision claims your version on
 master before yours lands, /ship's queue-aware allocator (Step 12)
 will detect drift and re-bump on the next run.
 
-### Mandatory version-consistency audit (run after EVERY merge or commit that touches VERSION, package.json, or CHANGELOG)
+### Mandatory version-consistency audit (run after EVERY merge or commit that touches VERSION, package.json, or ‹employé›)
 
 **The trio MUST agree.** Every merge from master will hit conflicts on
-VERSION + package.json + CHANGELOG.md because master ships its own
+VERSION + package.json + ‹employé›.md because master ships its own
 version bumps. Auto-merge sometimes resolves these silently in unexpected
 ways. After any merge, branch update, or version-related edit, run this
 audit. It's three lines and never lies:
@@ -555,7 +555,7 @@ audit. It's three lines and never lies:
 ```bash
 echo "VERSION:     $(cat VERSION)"
 echo "package.json: $(node -e 'process.stdout.write(require("./package.json").version)')"
-grep -E "^## \[" CHANGELOG.md | head -1
+grep -E "^## \[" ‹employé›.md | head -1
 ```
 
 All three MUST show the same `MAJOR.MINOR.PATCH.MICRO`. If any one
@@ -565,7 +565,7 @@ because:
 
 - A green local test run with mismatched VERSION/package.json still
   fails the CI version-gate.
-- A green CHANGELOG entry under the wrong version header silently lies
+- A green ‹employé› entry under the wrong version header silently lies
   to release-notes consumers.
 - /ship's Step 12 idempotency check classifies a mismatch as
   `DRIFT_UNEXPECTED` and HALTS — but only if you remember to run /ship
@@ -574,7 +574,7 @@ because:
 ### Merge-conflict recovery procedure (memorize this)
 
 When `git merge origin/master` reports conflicts on VERSION,
-package.json, or CHANGELOG.md, resolve in this exact order:
+package.json, or ‹employé›.md, resolve in this exact order:
 
 1. **VERSION** — overwrite with the wave's version (`echo -n "X.Y.Z.W"
    > VERSION`). Highest semver wins; do NOT take master's lower version.
@@ -582,9 +582,9 @@ package.json, or CHANGELOG.md, resolve in this exact order:
    version line. Sed pattern:
    `sed -i.bak '/^<<<<<<< HEAD$/d; /^=======$/,/^>>>>>>> /d' package.json && rm package.json.bak`
    (assumes ours is above the `=======`).
-3. **CHANGELOG.md** — strip ALL three conflict markers; both your entry
+3. **‹employé›.md** — strip ALL three conflict markers; both your entry
    and master's entry stay. Sed pattern:
-   `sed -i.bak '/^<<<<<<< HEAD$/d; /^=======$/d; /^>>>>>>> origin\/master$/d' CHANGELOG.md && rm CHANGELOG.md.bak`
+   `sed -i.bak '/^<<<<<<< HEAD$/d; /^=======$/d; /^>>>>>>> origin\/master$/d' ‹employé›.md && rm ‹employé›.md.bak`
    Then verify your entry is the topmost `## [X.Y.Z.W]` and master's
    newer-than-yours entries (if any) sit below.
 4. **Run the 3-line audit above.** If it doesn't show your version on
@@ -601,7 +601,7 @@ resolved one in the wrong direction.
 **Anti-pattern to avoid:** Resolving via `git checkout --ours package.json`
 and `git checkout --theirs scripts/test-shard.sh` mixed in the same
 commit. The selective directional resolution is fine, but on
-VERSION/package.json/CHANGELOG specifically, ALWAYS use the explicit
+VERSION/package.json/‹employé› specifically, ALWAYS use the explicit
 `echo > VERSION` + sed-strip-markers pattern above. The directional
 checkout flags have bitten us when the conflict shape was unexpected
 (e.g. master stripped a section we expected to keep).
@@ -613,7 +613,7 @@ Before any `git push` of a merge commit, run the audit one more time:
 ```bash
 echo "VERSION:     $(cat VERSION)"
 echo "package.json: $(node -e 'process.stdout.write(require("./package.json").version)')"
-grep -E "^## \[" CHANGELOG.md | head -1
+grep -E "^## \[" ‹employé›.md | head -1
 ```
 
 If you've been editing the branch via `/ship` you can rely on Step 12's
@@ -665,12 +665,12 @@ check; until that lands upstream, ALWAYS run the check above before
 
 Before any ship, read **[docs/RELEASING.md](docs/RELEASING.md)** in full. It carries the
 full release + contributor process: pre-ship test requirements (`bun run ci:local` / the
-E2E lifecycle), the CHANGELOG voice + release-summary template, the "To take advantage of
+E2E lifecycle), the ‹employé› voice + release-summary template, the "To take advantage of
 vX" self-repair block, version migrations, the GitHub Actions SHA refresh, PR conventions,
 and the community-PR-wave process. **Use `/ship` — never hand-roll a release.**
 
 The ship-critical IRON RULES stay inline in this file (do NOT relocate them): the
-Version-locations table above (the 5-file sync + the 3-line VERSION/package.json/CHANGELOG
+Version-locations table above (the 5-file sync + the 3-line VERSION/package.json/‹employé›
 audit), the Conductor branch=workspace rule (above), Post-ship `/document-release` (below),
 the Privacy + Responsible-disclosure rules (below), and the PR-title-version-first rule
 (below).
@@ -686,9 +686,9 @@ it gets skipped for ANY reason (timeout, error, oversight), you MUST run it manu
 before considering the ship complete.
 
 Files that MUST be checked on every ship:
-- README.md — does it reflect new features, commands, or setup steps?
+- ‹employé›.md — does it reflect new features, commands, or setup steps?
 - CLAUDE.md — does it reflect new files, test files, or architecture changes?
-- CHANGELOG.md — does it cover every commit?
+- ‹employé›.md — does it cover every commit?
 - TODOS.md — are completed items marked done?
 - docs/ — do any guides need updating?
 
@@ -698,7 +698,7 @@ A ship without updated docs is an incomplete ship. Period.
 ## Privacy rule: scrub real names from public docs
 
 **Never reference real people, companies, funds, or private agent names in any
-public-facing artifact.** Public artifacts include: `CHANGELOG.md`, `README.md`,
+public-facing artifact.** Public artifacts include: `‹employé›.md`, `‹employé›.md`,
 `docs/`, `skills/`, PR titles + bodies, commit messages, and comments in checked-in
 code. Query examples, benchmark stories, and migration guides MUST use generic
 placeholders.
@@ -718,7 +718,7 @@ search engines, surfaced in cross-references, and distributed with every release
 - Example meeting → `meetings/2026-04-03` (generic date is fine)
 - Example user → `you` or `the user`, never a proper name
 
-**Specific rule: never say `Wintermute` in any CHANGELOG, README, doc, PR, or
+**Specific rule: never say `Wintermute` in any ‹employé›, ‹employé›, doc, PR, or
 commit message.** When the temptation is to illustrate with the real fork name:
 - Reader-facing copy → `your OpenClaw` (covers Wintermute, Hermes, AlphaClaw,
   and any other downstream OpenClaw deployment in one term the reader already
@@ -748,7 +748,7 @@ relationships.
 functionally. Do not enumerate the attack surface, quantify the exposure window,
 or highlight the most sensitive records by name in public-facing artifacts.**
 
-Public-facing artifacts include: `CHANGELOG.md`, `README.md`, `docs/`, PR titles
+Public-facing artifacts include: `‹employé›.md`, `‹employé›.md`, `docs/`, PR titles
 and bodies, commit messages, GitHub issue titles and comments, release pages,
 tweets, blog posts.
 
@@ -789,9 +789,9 @@ they patch," the note is too specific. Rewrite until that's no longer possible.
 
 If the CEO/Eng review of a plan produces a detailed exposure table, keep it in
 the plan file under `~/.claude/plans/` or `~/.gstack/projects/`. Don't copy it
-into the CHANGELOG or PR body.
+into the ‹employé› or PR body.
 
-Applies retroactively: if you see a prior CHANGELOG entry naming attack-surface
+Applies retroactively: if you see a prior ‹employé› entry naming attack-surface
 specifics, scrub it as a small cleanup commit, the same way a stale Wintermute
 reference gets swept.
 
@@ -825,7 +825,7 @@ tool as your FIRST action. Do NOT answer directly, do NOT use other tools first.
 The skill has specialized workflows that produce better results than ad-hoc answers.
 
 **NEVER hand-roll ship operations.** Do not manually run git commit + push + gh pr
-create when /ship is available. /ship handles VERSION bump, CHANGELOG, document-release,
+create when /ship is available. /ship handles VERSION bump, ‹employé›, document-release,
 pre-landing review, test coverage audit, and adversarial review. Manually creating a PR
 skips all of these. If the user says "commit and ship", "push and ship", "bisect and
 ship", or any combination that ends with shipping — invoke /ship and let it handle

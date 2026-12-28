@@ -16,7 +16,7 @@
 
 ```
 ^[[36;1m  echo "::notice::Branche $BRANCH introuvable sur origin — rien à merger."^[[0m
-^[[36;1m# AVANT sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
+^[[36;1m# ‹employé› sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
 ^[[36;1m# buffer pour les commentaires ligne par ligne. Cap ~6 min, fail-open (on merge^[[0m
 ^[[36;1m# v2026-09-06 (leçon #214 « un échec invisible n'existe pas ») : les deux^[[0m
 ^[[36;1m# tentatives étaient suivies de `2>/dev/null` — la VRAIE cause du refus^[[0m
@@ -28,7 +28,7 @@
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ KDMC — Publie le site sur Cloudflare Pages (pour que le dépôt puisse être PRIVÉ) — 26/09/2026 17:08 UTC
+## ❌ ‹employé› — Publie le site sur Cloudflare Pages (pour que le dépôt puisse être PRIVÉ) — 26/09/2026 17:08 UTC
 
 - **Branche** : `main` · **Commit** : `6c6add4f` · **Run** : `36257871891`
 - **Ce qui a lâché** : publier › Sonder les 26 adresses sur le site publié
@@ -47,7 +47,7 @@
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ KDMC — Publie le site sur Cloudflare Pages (pour que le dépôt puisse être PRIVÉ) — 23/09/2026 21:15 UTC
+## ❌ ‹employé› — Publie le site sur Cloudflare Pages (pour que le dépôt puisse être PRIVÉ) — 23/09/2026 21:15 UTC
 
 - **Branche** : `main` · **Commit** : `d8418d80` · **Run** : `35921169097`
 - **Ce qui a lâché** : publier › Sonder les 26 adresses sur le site publié
@@ -96,7 +96,7 @@
 
 ```
 ^[[36;1m  echo "::notice::Branche $BRANCH introuvable sur origin — rien à merger."^[[0m
-^[[36;1m# AVANT sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
+^[[36;1m# ‹employé› sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
 ^[[36;1m# buffer pour les commentaires ligne par ligne. Cap ~6 min, fail-open (on merge^[[0m
 ^[[36;1m# v2026-09-06 (leçon #214 « un échec invisible n'existe pas ») : les deux^[[0m
 ^[[36;1m# tentatives étaient suivies de `2>/dev/null` — la VRAIE cause du refus^[[0m
@@ -117,7 +117,7 @@
 
 ```
 ^[[36;1m  echo "::notice::Branche $BRANCH introuvable sur origin — rien à merger."^[[0m
-^[[36;1m# AVANT sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
+^[[36;1m# ‹employé› sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
 ^[[36;1m# buffer pour les commentaires ligne par ligne. Cap ~6 min, fail-open (on merge^[[0m
 ^[[36;1m# v2026-09-06 (leçon #214 « un échec invisible n'existe pas ») : les deux^[[0m
 ^[[36;1m# tentatives étaient suivies de `2>/dev/null` — la VRAIE cause du refus^[[0m
@@ -129,7 +129,7 @@
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ Deploy KDMC RAG (mémoire Apex) — 22/09/2026 23:00 UTC
+## ❌ Deploy ‹employé› RAG (mémoire Apex) — 22/09/2026 23:00 UTC
 
 - **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `042fcd99` · **Run** : `35795135771`
 - **Ce qui a lâché** : deploy › Créer l'index Vectorize (idempotent) — et DIRE s'il n'existe pas
@@ -162,7 +162,7 @@
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ Deploy KDMC RAG (mémoire Apex) — 22/09/2026 22:59 UTC
+## ❌ Deploy ‹employé› RAG (mémoire Apex) — 22/09/2026 22:59 UTC
 
 - **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `042fcd99` · **Run** : `35795134645`
 - **Ce qui a lâché** : deploy › Créer l'index Vectorize (idempotent) — et DIRE s'il n'existe pas
@@ -195,7 +195,7 @@
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ Deploy KDMC RAG (mémoire Apex) — 22/09/2026 22:57 UTC
+## ❌ Deploy ‹employé› RAG (mémoire Apex) — 22/09/2026 22:57 UTC
 
 - **Branche** : `main` · **Commit** : `6f2227d7` · **Run** : `35794978550`
 - **Ce qui a lâché** : deploy › Créer l'index Vectorize (idempotent) — et DIRE s'il n'existe pas
@@ -228,7 +228,7 @@
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ Deploy KDMC RAG (mémoire Apex) — 22/09/2026 21:46 UTC
+## ❌ Deploy ‹employé› RAG (mémoire Apex) — 22/09/2026 21:46 UTC
 
 - **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `06f8ca9c` · **Run** : `35788489811`
 - **Ce qui a lâché** : deploy › Créer l'index Vectorize (idempotent) — et DIRE s'il n'existe pas
@@ -261,7 +261,7 @@
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ Deploy KDMC RAG (mémoire Apex) — 22/09/2026 21:34 UTC
+## ❌ Deploy ‹employé› RAG (mémoire Apex) — 22/09/2026 21:34 UTC
 
 - **Branche** : `main` · **Commit** : `1d8bb453` · **Run** : `35787346798`
 - **Ce qui a lâché** : deploy › Créer l'index Vectorize (idempotent) — et DIRE s'il n'existe pas
@@ -303,7 +303,7 @@
 
 ```
 ^[[36;1m  echo "::notice::Branche $BRANCH introuvable sur origin — rien à merger."^[[0m
-^[[36;1m# AVANT sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
+^[[36;1m# ‹employé› sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
 ^[[36;1m# buffer pour les commentaires ligne par ligne. Cap ~6 min, fail-open (on merge^[[0m
 ^[[36;1m# v2026-09-06 (leçon #214 « un échec invisible n'existe pas ») : les deux^[[0m
 ^[[36;1m# tentatives étaient suivies de `2>/dev/null` — la VRAIE cause du refus^[[0m
@@ -328,7 +328,7 @@
 ##[error]Process completed with exit code 128.
 ```
 
-## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 18:22 UTC
+## ❌ ‹employé› — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 18:22 UTC
 
 - **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `42a61a4e` · **Run** : `35460885133`
 - **Ce qui a lâché** : deploy › L'app reçoit-elle vraiment ses plannings ? (bloquant)
@@ -414,7 +414,7 @@ départs de la page légère       0        0   ❌ HTTP 0 — fetch failed
 
 ```
 ^[[36;1m  echo "::notice::Branche $BRANCH introuvable sur origin — rien à merger."^[[0m
-^[[36;1m# AVANT sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
+^[[36;1m# ‹employé› sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
 ^[[36;1m# buffer pour les commentaires ligne par ligne. Cap ~6 min, fail-open (on merge^[[0m
 ^[[36;1m# v2026-09-06 (leçon #214 « un échec invisible n'existe pas ») : les deux^[[0m
 ^[[36;1m# tentatives étaient suivies de `2>/dev/null` — la VRAIE cause du refus^[[0m
@@ -434,7 +434,7 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 
 ```
 ^[[36;1m  echo "::notice::Branche $BRANCH introuvable sur origin — rien à merger."^[[0m
-^[[36;1m# AVANT sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
+^[[36;1m# ‹employé› sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
 ^[[36;1m# buffer pour les commentaires ligne par ligne. Cap ~6 min, fail-open (on merge^[[0m
 ^[[36;1m# v2026-09-06 (leçon #214 « un échec invisible n'existe pas ») : les deux^[[0m
 ^[[36;1m# tentatives étaient suivies de `2>/dev/null` — la VRAIE cause du refus^[[0m
@@ -454,7 +454,7 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 
 ```
 ^[[36;1m  echo "::notice::Branche $BRANCH introuvable sur origin — rien à merger."^[[0m
-^[[36;1m# AVANT sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
+^[[36;1m# ‹employé› sa vraie revue → merge trop tôt → CodeRabbit : « Review failed — PR^[[0m
 ^[[36;1m# buffer pour les commentaires ligne par ligne. Cap ~6 min, fail-open (on merge^[[0m
 ^[[36;1m# v2026-09-06 (leçon #214 « un échec invisible n'existe pas ») : les deux^[[0m
 ^[[36;1m# tentatives étaient suivies de `2>/dev/null` — la VRAIE cause du refus^[[0m
@@ -465,7 +465,7 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 14:24 UTC
+## ❌ ‹employé› — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 14:24 UTC
 
 - **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `f0a8d662` · **Run** : `35448582758`
 - **Ce qui a lâché** : deploy › Le domaine sert-il vraiment les 31 adresses ? (bloquant)
@@ -477,7 +477,7 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 ##[error]Process completed with exit code 1.
 ```
 
-## ❌ KDMC — Publie le site sur Cloudflare Pages (pour que le dépôt puisse être PRIVÉ) — 19/09/2026 14:24 UTC
+## ❌ ‹employé› — Publie le site sur Cloudflare Pages (pour que le dépôt puisse être PRIVÉ) — 19/09/2026 14:24 UTC
 
 - **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `f0a8d662` · **Run** : `35448582768`
 - **Ce qui a lâché** : publier › Vérifier l'adresse STABLE (celle qu'attend le routeur)
@@ -530,7 +530,7 @@ pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be 
 ##[error]Process completed with exit code 128.
 ```
 
-## ❌ KDMC — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 01:57 UTC
+## ❌ ‹employé› — Déploie le routeur de domaine kd-mc.com (autonome) — 19/09/2026 01:57 UTC
 
 - **Branche** : `claude/verify-cmcteams-light-data-rzlvau` · **Commit** : `2c79008a` · **Run** : `35414149149`
 - **Ce qui a lâché** : deploy › D'où viennent vraiment les pages ? (bloquant)

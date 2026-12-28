@@ -15,9 +15,9 @@ Si tu perds ton ordi, tu perds tous les tokens. Refaire l'OAuth = parfois imposs
 - **1 hors site**
 
 #### Copie 1 — Notes iPhone (verrouillage Face ID)
-Note dédiée nommée 🔐 `KDMC Tokens Master` :
+Note dédiée nommée 🔐 `‹employé› Tokens Master` :
 ```
-=== KDMC SECRETS — ne jamais partager ===
+=== ‹employé› SECRETS — ne jamais partager ===
 Date dernière maj : 2026-04-13
 
 ANTHROPIC_API_KEY=sk-ant-api03-xxxxx
@@ -46,7 +46,7 @@ GITHUB_TOKEN=ghp_xxxxx (expire ?)
 ```
 
 #### Copie 2 — Gestionnaire de mots de passe
-- **Bitwarden** (gratuit, open source) : créer un dossier "KDMC" → 1 entrée par token
+- **Bitwarden** (gratuit, open source) : créer un dossier "‹employé›" → 1 entrée par token
 - **1Password** (payant, plus user-friendly)
 - **Apple Keychain** (intégré iOS, sync automatique entre devices)
 
@@ -80,9 +80,9 @@ Certains tokens expirent. Marquer des rappels iPhone :
 Rappel iPhone :
 ```
 Calendrier > Nouvelle alerte
-Titre : 🔐 Vérifier tokens KDMC
+Titre : 🔐 Vérifier tokens ‹employé›
 Récurrence : tous les 3 mois
-Notes : ouvrir Notes "KDMC Tokens Master" + cocher rotation Azure si > 18 mois
+Notes : ouvrir Notes "‹employé› Tokens Master" + cocher rotation Azure si > 18 mois
 ```
 
 ---
@@ -181,8 +181,8 @@ git clone --mirror https://github.com/9r4rxssx64-creator/cmcteams.git cmcteams-$
 - `~/.claude/CLAUDE.md` — règles globales multi-projets
 - `<projet>/CLAUDE.md` — guide assistant projet
 - `<projet>/NOTES_USER.md` — infos métier admin
-- `<projet>/MEMO_RESUME.md` — état courant
-- `<projet>/CHANGELOG.md` — historique versions
+- `<projet>/‹employé›_RESUME.md` — état courant
+- `<projet>/‹employé›.md` — historique versions
 
 Faire un audit doc tous les 3 mois (skill `kdmc-status` aide).
 
@@ -193,7 +193,7 @@ Faire un audit doc tous les 3 mois (skill `kdmc-status` aide).
 ### Anthropic API
 - Dashboard : https://console.anthropic.com/usage
 - Alerte si > 80% du budget mensuel défini
-- Coût typique agent KDMC : < 1 €/mois (rapports hebdo Haiku)
+- Coût typique agent ‹employé› : < 1 €/mois (rapports hebdo Haiku)
 
 ### Vercel
 - Free tier : 100 GB bandwidth, 6000 cron invocations/mois

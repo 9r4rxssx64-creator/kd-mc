@@ -45,7 +45,7 @@ Skill({ skill: "security-audit-owasp", args: "apex-ai/v13/services/auth/" })
 
 ### Data & Sync
 
-11. **`firebase-sync-debug.md`** - Debug FB_FIX/FB_LOCAL + queue offline + SSE + null overwrite.
+11. **`firebase-sync-debug.md`** - Debug FB_FIX/FB_‹employé› + queue offline + SSE + null overwrite.
 12. **`migration-data.md`** - Migrer schema localStorage/Firebase. Dual-write 30j + rollback safety.
 
 ### Deployment & PWA
@@ -152,7 +152,7 @@ Tous les skills respectent les regles CLAUDE.md :
 
 ## Stats
 
-- **Total skills** : 15 + 1 template + 1 README = 17 fichiers
+- **Total skills** : 15 + 1 template + 1 ‹employé› = 17 fichiers
 - **Lignes total** : ~3500 lignes de doc expert
 - **Cross-references** : chaque skill cite 2-4 autres skills
 - **Anti-patterns documentes** : 100+ pieges connus a eviter
@@ -165,7 +165,7 @@ Tous les skills respectent les regles CLAUDE.md :
 
 A chaque session importante :
 1. Si nouveau pattern bug detecte → ajouter dans `Anti-patterns interdits` du skill concerne
-2. Si nouveau workflow trouve → ajouter dans ce README
+2. Si nouveau workflow trouve → ajouter dans ce ‹employé›
 3. Si nouvelle erreur connue (CLAUDE.md erreur #N) → cross-reference dans skills concernes
 
 Pour ajouter un nouveau skill : copier `_template.md`, remplir, valider YAML, ajouter ici.

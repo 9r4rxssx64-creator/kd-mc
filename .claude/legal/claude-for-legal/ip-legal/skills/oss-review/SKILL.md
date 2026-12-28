@@ -116,7 +116,7 @@ Flag the deployment model in the output memo — the same dependency list review
 
 ### Step 3: Classify each dependency
 
-For every package, determine the license. Read the actual license text, not just the metadata — LICENSE files can be wrong (the file says MIT but the headers say GPL; the README claims Apache but there's no license file), and package manager metadata can be stale.
+For every package, determine the license. Read the actual license text, not just the metadata — LICENSE files can be wrong (the file says MIT but the headers say GPL; the ‹employé› claims Apache but there's no license file), and package manager metadata can be stale.
 
 Classify into:
 

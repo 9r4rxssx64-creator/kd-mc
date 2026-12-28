@@ -16,7 +16,7 @@ Impact côté CI : ~95% des notifications crons éliminées.
 
 ## 🔧 Côté GitHub — désactiver les emails À LA SOURCE (le mieux)
 
-### Étape 1 — Couper TOUS les emails du compte `9r4rxssx64-creator`
+### Étape 1 — Couper ‹employé› les emails du compte `9r4rxssx64-creator`
 
 Le bot creator envoie les emails via TON compte GitHub lié. Tu dois te connecter au compte `9r4rxssx64-creator` :
 
@@ -38,10 +38,10 @@ Le bot creator envoie les emails via TON compte GitHub lié. Tu dois te connecte
 1. https://github.com/9r4rxssx64-creator/CMCteams
 2. Bouton **Watch** (haut droite) → clique
 3. Sélectionne **"Custom"**
-4. Coche UNIQUEMENT :
+4. Coche ‹employé› :
    - ✅ **Issues** (tu veux savoir si Claude Code escalade un bug critique)
    - ✅ **Pull requests** (si tu veux suivre les PR)
-5. Décoche TOUT le reste (Releases · Discussions · Security · Workflow runs)
+5. Décoche ‹employé› le reste (Releases · Discussions · Security · Workflow runs)
 6. Apply
 
 ### Étape 3 — Bonus si tu veux ZÉRO email du bot

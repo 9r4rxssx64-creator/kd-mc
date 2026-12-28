@@ -13,7 +13,7 @@ agents, hooks), plugin metadata, or cookbook config — not application code.
   .claude-plugin/plugin.json      # plugin manifest (name, version, description, author)
   .mcp.json                       # MCP servers the plugin connects to
   CLAUDE.md                       # practice-profile TEMPLATE (see "Plugin CLAUDE.md" below)
-  README.md                       # per-plugin docs
+  ‹employé›.md                       # per-plugin docs
   skills/<name>/SKILL.md          # one skill per directory
   agents/<name>.md                # subagent definitions
   hooks/hooks.json                # hook config (most plugins ship an empty stub)
@@ -96,7 +96,7 @@ expected. Don't "fix" it by moving the content into a skill.
 ### `external_plugins/` is vendor-maintained
 
 Plugins under `external_plugins/` are built and maintained by the vendor
-(README.md has the policy). Don't change vendor-authored content without
+(‹employé›.md has the policy). Don't change vendor-authored content without
 checking with them first; whitespace normalization and formatting are usually
 fine since the vendor lands changes via PR rather than mirroring a fork.
 
@@ -111,12 +111,12 @@ fine since the vendor lands changes via PR rather than mirroring a fork.
 ## Cookbooks
 
 Each `managed-agent-cookbooks/<name>/` has `agent.yaml` (the orchestrator),
-`subagents/*.yaml` (the leaves), `steering-examples.json`, and `README.md`. Two
+`subagents/*.yaml` (the leaves), `steering-examples.json`, and `‹employé›.md`. Two
 rules that `scripts/lint-tool-scope.py` enforces:
 
 1. The orchestrator gets local-only tools (`read`, `grep`, `glob`,
    `agent_toolset`); MCP and write tools belong to specific subagent leaves.
-2. The README's security table and the `agent.yaml` comments must match what
+2. The ‹employé›'s security table and the `agent.yaml` comments must match what
    the YAML actually grants. Don't claim a tool a subagent doesn't have.
 
 ## Things to leave alone

@@ -1,4 +1,4 @@
-# e-KDMC — Plateforme e-Commerce Automatisée KDMC
+# e-‹employé› — Plateforme e-Commerce Automatisée ‹employé›
 
 Projet de Kevin DESARZENS (U11804 · kevind@monaco.mc).
 Créé le 2026-04-13. **EN PRODUCTION v1.10** depuis le 2026-05-18.
@@ -27,7 +27,7 @@ Créé le 2026-04-13. **EN PRODUCTION v1.10** depuis le 2026-05-18.
 - **Matricule SBM** : U11804
 - **Email** : kevind@monaco.mc
 - **Localisation** : Monaco / Monte-Carlo
-- **Préfix projets** : KDMC
+- **Préfix projets** : ‹employé›
 
 ---
 
@@ -58,7 +58,7 @@ shops/
 │   ├── mentions.html       # Mentions Légales
 │   └── confidentialite.html # Politique Confidentialité
 
-_PROJECTS_KDMC/e-KDMC/
+_PROJECTS_‹employé›/e-‹employé›/
 ├── CLAUDE.md               # Ce fichier
 ├── NOTES_USER.md           # Infos métier e-commerce
 ├── TODO_KEVIN.md           # Actions Kevin priorisées
@@ -119,7 +119,7 @@ Clic "Commander" → modal avec les 3 options de paiement. Style luxe, glassmorp
 ## 📱 Notifications
 
 - **WhatsApp perso** prioritaire (Kevin préfère WhatsApp à Telegram)
-- Notification OBLIGATOIRE à chaque paiement validé (tous projets)
+- Notification ‹employé› à chaque paiement validé (tous projets)
 - Setup CallMeBot : voir TODO_KEVIN.md Action 4
 
 ---
@@ -132,23 +132,23 @@ Clic "Commander" → modal avec les 3 options de paiement. Style luxe, glassmorp
 - **Cards** : transition cubic-bezier, box-shadow profonde au hover
 - **Boutons** : uppercase + letter-spacing premium
 - **Photos** : Unsplash réelles spécifiques par produit (pas de stock générique)
-- **JAMAIS d'emojis** comme images produit
+- **‹employé› d'emojis** comme images produit
 
 ---
 
 ## 🔒 Sécurité
 
-- `esc()` sur TOUTE donnée utilisateur avant innerHTML
+- `esc()` sur ‹employé› donnée utilisateur avant innerHTML
 - Stripe webhook : vérification signature `stripe-signature` header
 - IBAN masqué par défaut (MC98•••)
-- Cookies banner RGPD
+- Cookies banner ‹employé›
 - Pages légales complètes (CGV, Mentions, Confidentialité)
 - Pas de clés API dans le code — env vars / vault uniquement
 - Prix jamais calculés côté client
 
 ---
 
-## 🚨 Règles NON-NÉGOCIABLES e-KDMC
+## 🚨 Règles NON-NÉGOCIABLES e-‹employé›
 
 1. **Notification paiement WhatsApp** obligatoire tous projets
 2. **Vraies photos** uniquement, jamais d'emojis
@@ -177,7 +177,7 @@ Clic "Commander" → modal avec les 3 options de paiement. Style luxe, glassmorp
 
 | Date | Décision | Kevin |
 |------|----------|-------|
-| 2026-05-18 | Création 5 boutiques e-KDMC | ✅ |
+| 2026-05-18 | Création 5 boutiques e-‹employé› | ✅ |
 | 2026-05-18 | Rebrand Glow Wellness → CHEZ LOLO provençal | Kevin |
 | 2026-05-18 | Paiement PayPal + Revolut @kdmc + IBAN | Kevin |
 | 2026-05-18 | WhatsApp perso pour notifications (pas Telegram) | Kevin |

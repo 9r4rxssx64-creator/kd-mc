@@ -2,7 +2,7 @@
 
 **Version :** v13.0.82
 **Dernière mise à jour :** 2026-05-04
-**Conformité :** RGPD (Règlement (UE) 2016/679), Loi Informatique et Libertés (modifiée), Directive ePrivacy 2002/58/CE
+**Conformité :** ‹employé› (Règlement (UE) 2016/679), Loi Informatique et Libertés (modifiée), Directive ePrivacy 2002/58/CE
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## 3. Finalités du traitement
 
-| Finalité | Base légale (Art. 6 RGPD) | Données concernées |
+| Finalité | Base légale (Art. 6 ‹employé›) | Données concernées |
 |----------|--------------------------|--------------------|
 | Authentification utilisateur | Exécution contrat (6.1.b) | Identification, auth |
 | Fourniture du service IA | Consentement (6.1.a) | Messages, contexte |
@@ -53,7 +53,7 @@
 
 ## 4. Sous-traitants et destinataires
 
-### 4.1 Sous-traitants techniques (Article 28 RGPD)
+### 4.1 Sous-traitants techniques (Article 28 ‹employé›)
 
 | Sous-traitant | Finalité | Localisation | Garanties |
 |---------------|----------|--------------|-----------|
@@ -64,12 +64,12 @@
 | **Stripe Inc.** | Paiements | Irlande (Europe) | PCI-DSS + DPA |
 | **Cloudflare Inc.** | CDN, Workers proxy | EU principalement | DPA + CCT |
 | **GitHub Inc.** | Hébergement code source | États-Unis | DPA Microsoft |
-| **Sentry / Bugsnag** | Suivi erreurs | EU (selfhosted) | RGPD natif |
+| **Sentry / Bugsnag** | Suivi erreurs | EU (selfhosted) | ‹employé› natif |
 
 ### 4.2 Transfert hors EU
 Pour les sous-traitants US (Anthropic, OpenAI, Stripe, GitHub) : transfert encadré par les **Clauses Contractuelles Types** adoptées par la Commission européenne (Décision 2021/914), complétées par mesures techniques (chiffrement, pseudonymisation).
 
-L'Utilisateur peut consulter le détail des sous-traitants dans Réglages → RGPD → Sous-traitants.
+L'Utilisateur peut consulter le détail des sous-traitants dans Réglages → ‹employé› → Sous-traitants.
 
 ### 4.3 Pas de cession à des tiers
 Apex AI ne vend, loue, ni partage les données utilisateur à des tiers à des fins commerciales/marketing.
@@ -80,15 +80,15 @@ Apex AI ne vend, loue, ni partage les données utilisateur à des tiers à des f
 |-----------|-------|---------------|
 | Compte actif | Tant que compte ouvert | Contrat |
 | Données après clôture | 30 jours (corbeille) puis suppression | Sécurité + délai recovery |
-| Audit log immutable | 5 ans | Obligation légale (Art. 30 RGPD) |
+| Audit log immutable | 5 ans | Obligation légale (Art. 30 ‹employé›) |
 | Factures | 10 ans | Obligation comptable (Art. L123-22 Code commerce) |
 | Logs technique | 12 mois | Sécurité (intérêt légitime) |
 | Conversations IA | 90 jours par défaut, configurable | Performance + opt-out possible |
 | Backups Firebase | 7 jours rolling | Récupération données |
 
-## 6. Droits des utilisateurs (RGPD Art. 15-22)
+## 6. Droits des utilisateurs (‹employé› Art. 15-22)
 
-L'Utilisateur dispose des droits suivants, exerçables via Réglages → Mes données RGPD ou par email à kevin.desarzens@gmail.com :
+L'Utilisateur dispose des droits suivants, exerçables via Réglages → Mes données ‹employé› ou par email à kevin.desarzens@gmail.com :
 
 ### 6.1 Droit d'accès (Art. 15)
 Obtenir copie complète des données traitées au format JSON portable (export 1-clic dans l'app).
@@ -106,7 +106,7 @@ Geler le traitement (mode lecture seule) pendant contestation/litige.
 Export structuré JSON conforme JSON Schema standard pour réutilisation chez autre prestataire.
 
 ### 6.6 Droit d'opposition (Art. 21)
-Refus traitement basé sur intérêt légitime (statistiques, marketing). Cf. Réglages → RGPD.
+Refus traitement basé sur intérêt légitime (statistiques, marketing). Cf. Réglages → ‹employé›.
 
 ### 6.7 Droit de ne pas faire l'objet d'une décision automatisée (Art. 22)
 Apex AI utilise des décisions automatisées uniquement pour : suggestions IA (transparentes), suggestions de complétion (non-engageantes). L'Utilisateur peut s'y opposer.
@@ -142,7 +142,7 @@ En cas de désaccord, l'Utilisateur peut introduire une réclamation auprès de 
 - Sauvegardes quotidiennes chiffrées.
 
 ### 7.3 Notification incident
-Conformément à l'Art. 33 RGPD, Apex AI notifiera la CNIL dans les 72h en cas de violation, et informera les utilisateurs concernés sans délai si risque élevé pour leurs droits/libertés.
+Conformément à l'Art. 33 ‹employé›, Apex AI notifiera la CNIL dans les 72h en cas de violation, et informera les utilisateurs concernés sans délai si risque élevé pour leurs droits/libertés.
 
 ## 8. Cookies et traceurs
 
@@ -156,7 +156,7 @@ Catégories utilisées :
 
 ## 9. Mineurs
 
-Le Service est ouvert aux mineurs 16-17 ans avec autorisation parentale. Pour les <16 ans : interdiction explicite (consentement parental requis selon RGPD Art. 8).
+Le Service est ouvert aux mineurs 16-17 ans avec autorisation parentale. Pour les <16 ans : interdiction explicite (consentement parental requis selon ‹employé› Art. 8).
 
 Si Apex AI prend connaissance qu'un mineur <16 ans s'est inscrit sans autorisation, le compte est suspendu et les données effacées.
 
@@ -169,7 +169,7 @@ Les suggestions IA (chat, complétion, recommandations) sont des décisions auto
 Apex AI n'effectue **aucun profilage** à des fins de scoring crédit, assurance, emploi ou discrimination.
 
 ### 10.3 Opt-out
-L'Utilisateur peut s'opposer au profilage IA via Réglages → RGPD → Opposition profilage automatisé.
+L'Utilisateur peut s'opposer au profilage IA via Réglages → ‹employé› → Opposition profilage automatisé.
 
 ## 11. Modifications de la politique
 
@@ -183,4 +183,4 @@ Apex AI se réserve le droit de modifier la présente politique. Les modificatio
 
 ---
 
-*Politique conforme RGPD 2018 + Loi Informatique et Libertés modifiée 2018 + LIL 2024 + Directive ePrivacy 2002/58/CE.*
+*Politique conforme ‹employé› 2018 + Loi Informatique et Libertés modifiée 2018 + LIL 2024 + Directive ePrivacy 2002/58/CE.*

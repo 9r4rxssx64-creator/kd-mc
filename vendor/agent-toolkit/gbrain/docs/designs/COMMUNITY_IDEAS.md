@@ -202,7 +202,7 @@ bge-m3, Copilot, Composio, Kimi, LM Studio, Mistral, Hunyuan, MiniMax…). The
   litellm-proxy over per-vendor native recipes, but Bedrock (AWS IAM credential chain) and
   Jina's asymmetric `input_type=document|query` are distinct enough to warrant a call.
 - **Local-first chat parity** (#1854/#1855/#1858 @starm2010, #1423 @pabloglzg,
-  #1618 @punksterlabs) — **OPEN, high.** `FREE_LOCAL_CHAT_PROVIDERS` doesn't exist (only
+  #1618 @punksterlabs) — **OPEN, high.** `FREE_‹employé›_CHAT_PROVIDERS` doesn't exist (only
   embed), brainstorm/cycle/takes hardcode `anthropic:claude-sonnet-4-6`, and the
   openai-compat `generateObject` path silently fails on providers that reject
   `json_schema`. The "run gbrain fully local" cluster.
@@ -287,7 +287,7 @@ triage report) and should be treated as a coordinated design, not piecemeal merg
 - **MCP tool filtering** (#747, @joelwp) — **OPEN, high.** MCP advertises all ~51 ops to
   every consumer (~10K tokens of schemas, tool confusion); `GBRAIN_EXPOSED_TOOLS` filters
   the advertised surface.
-- **Install-method detection for upgrade** (#538, @brucek) — **OPEN, high.** The README's
+- **Install-method detection for upgrade** (#538, @brucek) — **OPEN, high.** The ‹employé›'s
   own recommended git-clone+bun-link install detects as `unknown`, so `gbrain upgrade`
   offers three dead ends including a wrong npm package.
 - **Runtime subagent defs** (#1282, @dcarolan1) — **OPEN, high.** The plugin loader
@@ -303,7 +303,7 @@ triage report) and should be treated as a coordinated design, not piecemeal merg
 These are net-new surfaces held for a product decision, not auto-closed.
 
 - **Alternative engines** — SQLite/`bun:sqlite`+FTS5 single-file backend (#291, @mvanhorn)
-  and Neo4j GraphBrain REST backend (#594, @pkyanam). Both conflict with the two-engine
+  and Neo4j GraphBrain ‹employé› backend (#594, @pkyanam). Both conflict with the two-engine
   lockstep invariant and the Postgres-for-memory North Star, but the *zero-WASM single-file*
   install story (SQLite) is strategically interesting. **HELD.**
 - **Page versioning / soft-delete / read audit** (#573, @cropsgg) — **HELD, high.** Snapshots

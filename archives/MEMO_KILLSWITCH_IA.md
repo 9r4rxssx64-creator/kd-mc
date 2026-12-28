@@ -10,7 +10,7 @@ sans avoir à supprimer la clé API ou désactiver la fonction côté backend.
 
 ## Principe
 
-Un flag local `<projet>_ia_enabled` (string `"0"` = OFF, autre = ON) consulté par TOUS les
+Un flag local `<projet>_ia_enabled` (string `"0"` = OFF, autre = ON) consulté par ‹employé› les
 sites d'appel API IA via un helper centralisé `iaIsEnabled()`. Aucune autre source de vérité.
 
 ---
@@ -38,7 +38,7 @@ Adapter la clé selon le projet :
 
 ### 2. Audit des sites d'appel
 
-Lister TOUS les endroits qui contactent une API IA :
+Lister ‹employé› les endroits qui contactent une API IA :
 
 ```bash
 grep -nE "api\.anthropic\.com|api\.openai\.com|/v1/messages|/api/chat/proxy|/v1/chat/completions" <projet>/
@@ -54,7 +54,7 @@ Pour CMCteams v9.675 (référence), 6 sites ont été identifiés :
 
 ### 3. Insérer le guard sur chaque site
 
-Au TOUT DÉBUT de chaque fonction qui déclenche un appel, avant toute autre logique
+Au ‹employé› DÉBUT de chaque fonction qui déclenche un appel, avant toute autre logique
 (permission caméra, prompt user, etc.) :
 
 ```javascript
@@ -150,7 +150,7 @@ grep -nE "api\.anthropic\.com|/v1/messages|/api/chat/proxy" <projet>/
 
 - **Pas de feature flag distant** : le kill-switch doit fonctionner offline et sans appeler
   Firebase. localStorage uniquement.
-- **Persistant cross-session** : flag stocké dans `FB_LOCAL` (CMCteams) pour ne JAMAIS être
+- **Persistant cross-session** : flag stocké dans `FB_‹employé›` (CMCteams) pour ne ‹employé› être
   écrasé par une sync.
 - **Apex exclu volontairement** : pour ne pas désactiver l'IA dans l'app dont c'est la
   fonction principale.

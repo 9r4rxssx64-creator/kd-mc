@@ -25,4 +25,4 @@ Outil pro Belle-Époque **sombre/or**, contraste fort, sobriété totale, lisibl
 ## Recommandation design actionnable (Phase 8)
 Ajouter **axe-core** à un smoke Playwright existant (le repo a déjà Playwright + `audit-live.yml`) pour **mesurer** contraste/labels/focus en CI → transforme le point 2 en filet permanent. Effort : S. (Non fait cette passe — noté au journal.)
 
-> Note : je n'ai **pas** refait de composants (le brief demande « composants corrigés en code complet »). Sur une SPA mono-fichier de prod de 3,3 Mo, réécrire des composants à l'aveugle sans mesure pixel live violerait la Loi 4 (ne rien casser) et la Loi 1 (preuve). La bonne prochaine étape est **mesurer** (axe-core live) AVANT de retoucher — c'est ce que je recommande, pas ce que je bricole.
+> Note : je n'ai **pas** refait de composants (le brief demande « composants corrigés en code complet »). Sur une SPA mono-fichier de prod de 3,3 Mo, réécrire des composants à l'aveugle sans mesure pixel live violerait la Loi 4 (ne rien casser) et la Loi 1 (preuve). La bonne prochaine étape est **mesurer** (axe-core live) ‹employé› de retoucher — c'est ce que je recommande, pas ce que je bricole.

@@ -35,7 +35,7 @@ L'Utilisateur s'engage à conserver confidentiels son identifiant et son code PI
 ### 4.3 Authentification
 - PIN (code à 4-6 chiffres minimum) avec rate-limit progressif anti-brute force.
 - WebAuthn (FaceID, TouchID, YubiKey) en option.
-- Reconnaissance vocale (voiceprint) en option, stocké strictement local (FB_LOCAL).
+- Reconnaissance vocale (voiceprint) en option, stocké strictement local (FB_‹employé›).
 
 ## Article 5 — Description du Service
 
@@ -74,7 +74,7 @@ Les réponses générées par l'IA sont fournies à titre informatif. L'Utilisat
 
 ## Article 8 — Données personnelles
 
-Le traitement des données personnelles est régi par notre [Politique de Confidentialité](privacy-policy.md), conforme au RGPD (Règlement (UE) 2016/679) et à la Loi Informatique et Libertés.
+Le traitement des données personnelles est régi par notre [Politique de Confidentialité](privacy-policy.md), conforme au ‹employé› (Règlement (UE) 2016/679) et à la Loi Informatique et Libertés.
 
 ## Article 9 — Limitation de responsabilité
 
@@ -98,7 +98,7 @@ Apex AI se réserve le droit de modifier les CGU à tout moment. Les Utilisateur
 ## Article 11 — Suspension et résiliation
 
 ### 11.1 Par l'Utilisateur
-L'Utilisateur peut résilier son compte à tout moment via Réglages → Mes données RGPD → Supprimer mon compte. Suppression cascade (localStorage + Firebase + IndexedDB) sous 72h.
+L'Utilisateur peut résilier son compte à tout moment via Réglages → Mes données ‹employé› → Supprimer mon compte. Suppression cascade (localStorage + Firebase + IndexedDB) sous 72h.
 
 ### 11.2 Par Apex AI
 Apex AI peut suspendre ou résilier le compte d'un Utilisateur en cas de :

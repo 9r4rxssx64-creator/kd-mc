@@ -14,7 +14,7 @@ en **vraies applis iPhone**, signées et envoyées sur **TestFlight**, **sans Ma
    👉 **https://appstoreconnect.apple.com/access/integrations/api**
    → bouton **+**, rôle **App Manager** → télécharge le fichier **`.p8`**, et note le **Key ID** + l'**Issuer ID** affichés.
 
-3. **Coller 4 valeurs dans les secrets GitHub** (une seule fois, elles servent à TOUTES les apps) :
+3. **Coller 4 valeurs dans les secrets GitHub** (une seule fois, elles servent à ‹employé› les apps) :
    👉 **https://github.com/9r4rxssx64-creator/CMCteams/settings/secrets/actions**
 
    | Secret | Valeur |

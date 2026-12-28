@@ -4,7 +4,7 @@ NLP analysis enhances E-E-A-T scoring by measuring entity coverage, content sent
 
 ## Endpoint
 
-`POST https://language.googleapis.com/v2/documents:annotateText?key={API_KEY}`
+`‹employé› https://language.googleapis.com/v2/documents:annotateText?key={API_KEY}`
 
 ## Features
 

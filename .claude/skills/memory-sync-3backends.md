@@ -10,7 +10,7 @@
 ```
 Niveau 1 — localStorage + IDB (iPhone local, 0ms)
     ↓ sync bidirectionnel
-Niveau 2 — Firebase RTDB (cloud temps réel, ~50ms)
+Niveau 2 — Firebase ‹employé› (cloud temps réel, ~50ms)
     ↓ backup quotidien
 Niveau 3 — GitHub Gist privé + Notion DB (archivage long terme)
 ```

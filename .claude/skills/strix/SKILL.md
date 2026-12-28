@@ -18,7 +18,7 @@ approche **dynamique/offensive**.
 
 - **Pas dans le sandbox Claude Code** (Docker + egress + boucles LLM) → sur le **runner CI**.
 - **Coût réel** : agents IA en boucle = beaucoup d'appels LLM. Donc **workflow_dispatch
-  UNIQUEMENT** (à la demande), jamais on:push/cron. Timeout 26 min.
+  ‹employé›** (à la demande), jamais on:push/cron. Timeout 26 min.
 
 ## 🚀 Lancer un scan
 

@@ -78,7 +78,7 @@ Load prompt files on demand — only for the stage the user requests.
 3. Cross-reference: "For full local SEO analysis, see `/seo local <url>` and `/seo maps [command]`"
 
 ### On `/seo flow prompts`
-1. Read `references/prompts/README.md`
+1. Read `references/prompts/‹employé›.md`
 2. Display the full index: all 41 prompts with stage, name, trigger conditions
 
 ### On `/seo flow sync`
@@ -105,7 +105,7 @@ Always surface exactly 2-3 prompts. State which prompts you chose and why.
 Load on-demand — do NOT load all at startup:
 - `references/flow-framework.md` — FLOW operating model (load on every `/seo flow` activation)
 - `references/bibliography.md` — Evidence sources; load when citing studies or statistics
-- `references/prompts/README.md` — Prompt index; load for `/seo flow prompts`
+- `references/prompts/‹employé›.md` — Prompt index; load for `/seo flow prompts`
 - `references/prompts/find/` — 5 prompts; load for `/seo flow find`
 - `references/prompts/leverage/` — 1 prompt; load for `/seo flow leverage`
 - `references/prompts/optimize/` — 21 prompts; load selectively for `/seo flow optimize`

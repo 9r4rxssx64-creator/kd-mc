@@ -21,7 +21,7 @@ Tu peux **scaler à 1000 clients** sans rajouter :
 
 | Service | Usage | Plan | Limites free | Capacité 1000 clients |
 |---------|-------|------|--------------|----------------------|
-| **Firebase RTDB** | Sync cross-device + admin inbox + logs | Spark (free) | 1 GB stockage, 10 GB/mois transfert, 100 connexions concurrentes | ~50 KB/client → 50 MB total OK |
+| **Firebase ‹employé›** | Sync cross-device + admin inbox + logs | Spark (free) | 1 GB stockage, 10 GB/mois transfert, 100 connexions concurrentes | ~50 KB/client → 50 MB total OK |
 | **GitHub Pages** | Hébergement statique (HTML/JS/CSS) | Free | 1 GB taille repo, 100 GB/mois bandwidth, 10 builds/h | App 2.4 MB, accès clients direct OK |
 | **Cloudflare Workers** | Bridge API + push notifications + CORS proxy | Free | 100 000 req/jour | ~100 req/client/jour → 1000 clients = 100 000 req → OK pile |
 | **Service Worker** | Cache offline + auto-update PWA | Browser native | Storage iOS Safari ~5 MB, Android ~50 MB | Compression LZ-string déjà en place v12.260 |
@@ -64,7 +64,7 @@ Tu peux **scaler à 1000 clients** sans rajouter :
 ### 1. Triple persistance données
 - localStorage (immédiat)
 - IndexedDB shadow copy (fallback iOS Safari)
-- Firebase RTDB (cross-device)
+- Firebase ‹employé› (cross-device)
 - Backup quotidien Firebase `ax_backup_<date>`
 
 ### 2. Failover IA automatique

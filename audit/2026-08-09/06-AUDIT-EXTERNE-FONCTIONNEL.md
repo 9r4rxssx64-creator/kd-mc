@@ -1,4 +1,4 @@
-# Audit fonctionnel EXTERNE + indépendant — 2026-08-09 (soir)
+# Audit fonctionnel ‹employé› + indépendant — 2026-08-09 (soir)
 
 > Demande Kevin : « Fais un test de fonctionnalité externe indépendant. Teste imports, etc réel.
 > Fais ton audit de ton côté et un audit d'amélioration +++ externe d'indépendant. Va plus loin »
@@ -28,7 +28,7 @@
 ## 3. Backlog d'améliorations CHIFFRÉ (passe « full améliorations »)
 
 1. **[P1] Fonctions définies en double** : 9 noms (`_norm`×4, `normName`×3, `norm`×3, `fmtD`×3, `fmtTs`×2, `_calcCycle`×2, `fmtDur`×2, `find`×2, `isPosteToken`×2) — la 2ᵉ écrase la 1ʳᵉ en silence.
-2. **[P1] `innerHTML` sans échappement visible** : 116 lignes (baseline figée, ratchet actif — le NOUVEAU code est bloqué).
+2. **[P1] `innerHTML` sans échappement visible** : 116 lignes (baseline figée, ratchet actif — le ‹employé› code est bloqué).
 3. **[P2] Fonctions orphelines** : 77 / 1439 déclarées.
 4. **[P2] Minuteries** : 11 `setInterval` de plus que de `clearInterval`.
 5. **[P2] Vues sans test** : 41 / 102 (ex : vPersistenceAudit, vDocs, vIaFab…).
@@ -37,9 +37,9 @@
 
 ## 4. « Va plus loin » — trouvé ET corrigé pendant l'audit
 
-**[P0 — vrai bug de PRODUCTION] Kevin ne pouvait PAS être admin famille sur le vrai domaine (CORS)** — En rejouant l'écran Famille dans un vrai navigateur (`verify-crea-famille-app.mjs`, deux téléphones + le VRAI worker), le clic « voir toutes les familles » restait invisible pour Kevin. Cause racine mesurée : le commit `b5117d78c` (« Admin universel du domaine via SSO ») a branché le client pour envoyer le pass SSO (`Authorization: Bearer …`) et le worker pour interroger `/__sso/whoami`, **mais a oublié d'autoriser l'en-tête `authorization` dans la CORS du worker** (`Access-Control-Allow-Headers: 'content-type'` seulement, `worker.js:40`). Conséquence réelle : le worker famille étant sur un sous-domaine `workers.dev` (cross-origin de `kd-mc.com`), le navigateur fait un préflight, l'en-tête `Authorization` est **retiré**, le worker ne voit jamais le jeton → `whoami` jamais interrogé → **Kevin jamais reconnu admin famille en production** (le nom seul ne suffit pas, à raison). Preuve : requête `/rejoindre` arrivant au worker avec `auth=(none)` alors que `localStorage.crea_sso_token` était bien posé. **Correctif appliqué** : `Access-Control-Allow-Headers: 'content-type, authorization'`. Après fix, l'écran Famille passe **16/16** et Kevin voit bien les deux familles. C'est le type de bug que seule la passe LIVE/navigateur attrape (leçon #131) — la lecture du code seule ne l'aurait pas vu.
+**[P0 — vrai bug de PRODUCTION] Kevin ne pouvait PAS être admin famille sur le vrai domaine (CORS)** — En rejouant l'écran Famille dans un vrai navigateur (`verify-crea-famille-app.mjs`, deux téléphones + le VRAI worker), le clic « voir toutes les familles » restait invisible pour Kevin. Cause racine mesurée : le commit `b5117d78c` (« Admin universel du domaine via SSO ») a branché le client pour envoyer le pass SSO (`Authorization: Bearer …`) et le worker pour interroger `/__sso/whoami`, **mais a oublié d'autoriser l'en-tête `authorization` dans la CORS du worker** (`Access-Control-Allow-Headers: 'content-type'` seulement, `worker.js:40`). Conséquence réelle : le worker famille étant sur un sous-domaine `workers.dev` (cross-origin de `kd-mc.com`), le navigateur fait un préflight, l'en-tête `Authorization` est **retiré**, le worker ne voit jamais le jeton → `whoami` jamais interrogé → **Kevin jamais reconnu admin famille en production** (le nom seul ne suffit pas, à raison). Preuve : requête `/rejoindre` arrivant au worker avec `auth=(none)` alors que `localStorage.crea_sso_token` était bien posé. **Correctif appliqué** : `Access-Control-Allow-Headers: 'content-type, authorization'`. Après fix, l'écran Famille passe **16/16** et Kevin voit bien les deux familles. C'est le type de bug que seule la passe ‹employé›/navigateur attrape (leçon #131) — la lecture du code seule ne l'aurait pas vu.
 
-**[P1] Le gate `auto-pr-review` bloquait TOUTES les PR à tort** — Preuve : « BLOCKED » sur ma PR V2 #3331 **ET** sur la PR Lingua (feature sans rapport) ; logs du run 31341553744 : `npm ci` → `npm error EUSAGE — can only install with an existing package-lock.json` dans `apex-ai/v13` (branches basées avant le lockfile). Cause racine : le pre-check jugeait l'INFRA, pas le code. **Correctif appliqué** : repli `npm ci || npm install` dans `auto-pr-review.yml`. Effet : le badge « BLOCKED » redevient un signal fiable.
+**[P1] Le gate `auto-pr-review` bloquait ‹employé› les PR à tort** — Preuve : « BLOCKED » sur ma PR V2 #3331 **ET** sur la PR Lingua (feature sans rapport) ; logs du run 31341553744 : `npm ci` → `npm error EUSAGE — can only install with an existing package-lock.json` dans `apex-ai/v13` (branches basées avant le lockfile). Cause racine : le pre-check jugeait l'INFRA, pas le code. **Correctif appliqué** : repli `npm ci || npm install` dans `auto-pr-review.yml`. Effet : le badge « BLOCKED » redevient un signal fiable.
 
 ## 5. Auto-critique (obligatoire)
 

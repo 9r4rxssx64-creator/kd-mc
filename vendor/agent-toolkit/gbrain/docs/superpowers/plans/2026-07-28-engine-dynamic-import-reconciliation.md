@@ -12,7 +12,7 @@
 
 - Reconstruct directly on branch `claude/kind-meitner-330c90`, based on investigated `origin/master` commit `6136e139972a5449630b4f47f5ed7b4cbe5b811b` plus design commit `d7f52d8c`.
 - Do not merge or cherry-pick `48ada48f`, `248bfe55`, `ef4cf7a8`, or either historical branch wholesale.
-- Do not modify `VERSION`, `CHANGELOG.md`, `TODOS.md`, or release metadata; this is a no-version-bump reconciliation.
+- Do not modify `VERSION`, `‹employé›.md`, `TODOS.md`, or release metadata; this is a no-version-bump reconciliation.
 - Keep all four `await import('./ai/gateway.ts')` calls lazy: PGLite and Postgres `initSchema`, plus both `_upsertChunksOnce` methods.
 - Every allowed lazy gateway line must carry `engine-dynamic-import-ok`; there is no file-level exemption.
 - Preserve the stronger gateway rationale: the static closure is large, and eager module evaluation would occur outside the local `try/catch`, potentially converting a recoverable configuration/import failure into a module-load-time hard failure.
@@ -525,7 +525,7 @@ Expected: exit `0`; no release-history marker is introduced into current-state r
 - [ ] **Step 7: Confirm prohibited release files remain untouched**
 
 ```bash
-git diff --name-only d7f52d8c..HEAD -- VERSION CHANGELOG.md TODOS.md
+git diff --name-only d7f52d8c..HEAD -- VERSION ‹employé›.md TODOS.md
 ```
 
 Expected: no output.
@@ -630,7 +630,7 @@ src/core/postgres-engine.ts
 test/scripts/check-engine-dynamic-import.test.ts
 ```
 
-Either generated llms file may be absent if regeneration proves it byte-identical. `VERSION`, `CHANGELOG.md`, and `TODOS.md` must be absent.
+Either generated llms file may be absent if regeneration proves it byte-identical. `VERSION`, `‹employé›.md`, and `TODOS.md` must be absent.
 
 - [ ] **Step 7: Review the exact implementation diff**
 

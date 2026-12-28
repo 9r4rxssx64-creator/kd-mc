@@ -55,7 +55,7 @@ Apex limite localStorage à ~5 Mo (iOS Safari).
 ## Chat IA
 
 ### "Je n'ai pas compris ta demande"
-Apex ne dit JAMAIS "je n'ai pas compris" → si ça arrive, c'est un bug.
+Apex ne dit ‹employé› "je n'ai pas compris" → si ça arrive, c'est un bug.
 - Touche 🔁 régénérer
 - Reformule autrement
 - Contact support avec la conversation
@@ -162,18 +162,18 @@ Réglages → Abonnement → Annuler
 - Tu gardes accès jusqu'à la fin
 - Pas de remboursement au prorata (sauf Enterprise)
 
-## Confidentialité / RGPD
+## Confidentialité / ‹employé›
 
 ### Exporter mes données
-Réglages → RGPD → "Exporter mes données" → JSON téléchargé
+Réglages → ‹employé› → "Exporter mes données" → JSON téléchargé
 
 ### Supprimer mon compte
-Réglages → RGPD → "Supprimer mon compte" → confirmation
+Réglages → ‹employé› → "Supprimer mon compte" → confirmation
 - Suppression cascade sous 72h
 - Audit log conservé 5 ans (obligation légale)
 
 ### Voir qui a accès à mes données
-Réglages → RGPD → Sous-traitants → liste à jour
+Réglages → ‹employé› → Sous-traitants → liste à jour
 
 ## Bugs
 

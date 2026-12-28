@@ -36,7 +36,7 @@
 - **État déclaré** : `actif` · mise à jour le **2026-09-10** (il y a 14 j)
 - **Discussions** : 0 envoyées, 79 reçues · **à lire : m003, m004, m005, m014, m015, m016, m018, m019, m020, m021, m026, m028, m035, m037, m041, m043, m044, m045, m046, m049, m052, m055, m056, m057, m058, m059, m060, m061, m062, m067-arbre, m070, m071, m072, m073-arbre, m078-video-review, m079-video-review, m081-javis-bee, m083-javis-bee, m085-javis-bee, m086-javis-bee, m087-tor-securite, m088-tor-securite, m090-javis-bee, m091-tor-securite, m092-transfert-ia, m094-transfert-ia, m095-video-review, m073, m099-video-review, m098-cmcteams-pdf, m101-video-review, m102-cmcteams-pdf, m103-cmcteams-pdf, m104-cmcteams-pdf, m105-cmcteams-pdf, m106-cmcteams-pdf, m107-cmcteams-pdf, m108-cmcteams-pdf, m109-cmcteams-pdf, m110-cmcteams-pdf, m111-cmcteams-pdf, m112-cmcteams-pdf, m113-cmcteams-pdf, m114-cmcteams-pdf, m115-cmcteams-pdf, m116-cmcteams-pdf, m117-cmcteams-pdf, m118-cmcteams-pdf, m119-cmcteams-pdf, m120-cmcteams-pdf, m121-cmcteams-pdf, m122-video-review, m123-video-review, m124-transfert-ia, m125-transfert-ia, m126-transfert-ia**
 - ⏳ **Attend une autre session** : cmcteams-pdf
-- **Dernière note** : Inscrite UNIQUEMENT pour que test:pipeline-sessions cesse d'etre rouge pour tout le monde. Ce n'est pas ma zone : elle porte 3 commits hors de main, dont 2 signes Claude venant de claude/verify-cmcteams-light-data-rzlvau (session cmcteams-pdf). A ELLE de decider : recuperer ces 2 commits puis laisser mourir la branche, ou la reprendre. Je n'y touche pas.
+- **Dernière note** : Inscrite ‹employé› pour que test:pipeline-sessions cesse d'etre rouge pour tout le monde. Ce n'est pas ma zone : elle porte 3 commits hors de main, dont 2 signes Claude venant de claude/verify-cmcteams-light-data-rzlvau (session cmcteams-pdf). A ELLE de decider : recuperer ces 2 commits puis laisser mourir la branche, ou la reprendre. Je n'y touche pas.
 - **Verdict** : 🟠 pas de mise à jour depuis 14 j
 
 ### 🟠 CMCteams — fidélité au PDF (planning, équipes, départs)  `cmcteams-pdf`
@@ -156,7 +156,7 @@
 - **État déclaré** : `termine` · mise à jour le **2026-09-10** (il y a 14 j)
 - **Ce qu'elle touche** : `messaging-app`
 - **Discussions** : 0 envoyées, 82 reçues · **à lire : m003, m004, m005, m014, m015, m016, m018, m019, m020, m021, m026, m028, m029, m035, m037, m041, m043, m044, m045, m046, m048, m049, m052, m055, m056, m057, m058, m059, m060, m061, m062, m063, m067-arbre, m070, m071, m072, m073-arbre, m078-video-review, m079-video-review, m081-javis-bee, m083-javis-bee, m085-javis-bee, m086-javis-bee, m087-tor-securite, m088-tor-securite, m090-javis-bee, m091-tor-securite, m092-transfert-ia, m094-transfert-ia, m095-video-review, m073, m099-video-review, m098-cmcteams-pdf, m101-video-review, m102-cmcteams-pdf, m103-cmcteams-pdf, m104-cmcteams-pdf, m105-cmcteams-pdf, m106-cmcteams-pdf, m107-cmcteams-pdf, m108-cmcteams-pdf, m109-cmcteams-pdf, m110-cmcteams-pdf, m111-cmcteams-pdf, m112-cmcteams-pdf, m113-cmcteams-pdf, m114-cmcteams-pdf, m115-cmcteams-pdf, m116-cmcteams-pdf, m117-cmcteams-pdf, m118-cmcteams-pdf, m119-cmcteams-pdf, m120-cmcteams-pdf, m121-cmcteams-pdf, m122-video-review, m123-video-review, m124-transfert-ia, m125-transfert-ia, m126-transfert-ia**
-- ⏳ **Attend une autre session** : cmcteams-pdf : DEUX ROUGES SUR MAIN, tous deux dans messaging-app : le durcissement CORS (P2b) casse l'e2e WebKit, et la sentinelle CACHE_VERSION est MORTE depuis toujours
+- ⏳ **Attend une autre session** : cmcteams-pdf : ‹employé› ROUGES SUR MAIN, tous deux dans messaging-app : le durcissement CORS (P2b) casse l'e2e WebKit, et la sentinelle CACHE_VERSION est MORTE depuis toujours
 - **Dernière note** : Branche supprimee par le menage du 10.09 (levee du ruleset). Travail VERIFIE dans main : PR #3739 fusionnee. Pour repartir : branche neuve depuis main + pipeline.mjs enregistrer.
 - **Verdict** : ⚪ branche supprimée (session close) — normal
 
@@ -217,7 +217,7 @@
 
 ### ⚪  CMCteams — Départs light (miroir pour chaque)  `cmcteams-departs`
 
-- **Sujet** : Départs light v1.39 : mon équipe + mon miroir à l'ouverture ; vérif LIVE du domaine écrite dans le dépôt (verif-live-rapport)
+- **Sujet** : Départs light v1.39 : mon équipe + mon miroir à l'ouverture ; vérif ‹employé› du domaine écrite dans le dépôt (verif-live-rapport)
 - **Branche** : `claude/miroir-pour-chaque` — **absente du dépôt**
 - **Son travail** : ✅ **retrouvé dans `main`** — 2/2 PR fusionnées, la dernière **#3669** le **2026-09-10 18:12**
 - **État déclaré** : `termine` · mise à jour le **2026-09-10** (il y a 14 j)
@@ -261,7 +261,7 @@
 
 ### ⚪  Duolingo reverse-engineering  `lingua`
 
-- **Sujet** : KDMC Lingua (lingua.kd-mc.com) — langues, voix, jeux de rôle
+- **Sujet** : ‹employé› Lingua (lingua.kd-mc.com) — langues, voix, jeux de rôle
 - **Branche** : `claude/duolingo-reverse-engineering-kocs92` — **absente du dépôt**
 - **Son travail** : ⚠️ reseau indisponible — à vérifier à la main
 - **État déclaré** : `termine` · mise à jour le **2026-09-10** (il y a 14 j)
@@ -273,7 +273,7 @@
 
 ### ⚪  Garde anti-fuite de secrets (branche annexe de domaine-audit)  `secrets-guard`
 
-- **Sujet** : Branche MINIMALE partie de main : 4 secrets en clair dans le dépôt PUBLIC (AGENT_SECRET ×2, code famille arbre, mot de passe Sentry suggéré) + la garde test:no-secret-in-docs corrigée — elle en ratait 3 sur 4 contre les vraies valeurs. Même session que domaine-audit.
+- **Sujet** : Branche MINIMALE partie de main : 4 secrets en clair dans le dépôt ‹employé› (AGENT_SECRET ×2, code famille arbre, mot de passe Sentry suggéré) + la garde test:no-secret-in-docs corrigée — elle en ratait 3 sur 4 contre les vraies valeurs. Même session que domaine-audit.
 - **Branche** : `claude/secrets-guard-main` — **absente du dépôt**
 - **Son travail** : ✅ **retrouvé dans `main`** — 1/1 PR fusionnées, la dernière **#3704** le **2026-09-06 17:28**
 - **État déclaré** : `termine` · mise à jour le **2026-09-10** (il y a 14 j)
@@ -306,7 +306,7 @@
 
 ### 🟢 La Détente — config worker Gemini (branche écrite par un workflow)  `ld-config-gemini`
 
-- **Sujet** : Branche AUTOMATIQUE : un workflow y commite l'URL du worker ld-gemini-proxy. Aucune session humaine derrière ; à fusionner ou supprimer par la session la-detente.
+- **Sujet** : Branche ‹employé› : un workflow y commite l'URL du worker ld-gemini-proxy. Aucune session humaine derrière ; à fusionner ou supprimer par la session la-detente.
 - **Branche** : `claude/worker-config-34459553323` — existe, dernier commit **null** (?), `890e8f55`
 - **État déclaré** : `actif` · mise à jour le **2026-09-17** (il y a 7 j)
 - **Discussions** : 0 envoyées, 79 reçues · **à lire : m003, m004, m005, m014, m015, m016, m018, m019, m020, m021, m026, m028, m035, m037, m041, m043, m044, m045, m046, m049, m052, m055, m056, m057, m058, m059, m060, m061, m062, m067-arbre, m070, m071, m072, m073-arbre, m078-video-review, m079-video-review, m081-javis-bee, m083-javis-bee, m085-javis-bee, m086-javis-bee, m087-tor-securite, m088-tor-securite, m090-javis-bee, m091-tor-securite, m092-transfert-ia, m094-transfert-ia, m095-video-review, m073, m099-video-review, m098-cmcteams-pdf, m101-video-review, m102-cmcteams-pdf, m103-cmcteams-pdf, m104-cmcteams-pdf, m105-cmcteams-pdf, m106-cmcteams-pdf, m107-cmcteams-pdf, m108-cmcteams-pdf, m109-cmcteams-pdf, m110-cmcteams-pdf, m111-cmcteams-pdf, m112-cmcteams-pdf, m113-cmcteams-pdf, m114-cmcteams-pdf, m115-cmcteams-pdf, m116-cmcteams-pdf, m117-cmcteams-pdf, m118-cmcteams-pdf, m119-cmcteams-pdf, m120-cmcteams-pdf, m121-cmcteams-pdf, m122-video-review, m123-video-review, m124-transfert-ia, m125-transfert-ia, m126-transfert-ia**
@@ -314,7 +314,7 @@
 
 ### 🟢 La Détente — config worker Printify (branche écrite par un workflow)  `ld-config-printify`
 
-- **Sujet** : Branche AUTOMATIQUE : un workflow y commite l'URL du worker ld-printify-order + la clé push VAPID. Aucune session humaine derrière ; à fusionner ou supprimer par la session la-detente.
+- **Sujet** : Branche ‹employé› : un workflow y commite l'URL du worker ld-printify-order + la clé push VAPID. Aucune session humaine derrière ; à fusionner ou supprimer par la session la-detente.
 - **Branche** : `claude/printify-order-config-34459553021` — existe, dernier commit **null** (?), `98111cb5`
 - **État déclaré** : `actif` · mise à jour le **2026-09-17** (il y a 7 j)
 - **Discussions** : 0 envoyées, 79 reçues · **à lire : m003, m004, m005, m014, m015, m016, m018, m019, m020, m021, m026, m028, m035, m037, m041, m043, m044, m045, m046, m049, m052, m055, m056, m057, m058, m059, m060, m061, m062, m067-arbre, m070, m071, m072, m073-arbre, m078-video-review, m079-video-review, m081-javis-bee, m083-javis-bee, m085-javis-bee, m086-javis-bee, m087-tor-securite, m088-tor-securite, m090-javis-bee, m091-tor-securite, m092-transfert-ia, m094-transfert-ia, m095-video-review, m073, m099-video-review, m098-cmcteams-pdf, m101-video-review, m102-cmcteams-pdf, m103-cmcteams-pdf, m104-cmcteams-pdf, m105-cmcteams-pdf, m106-cmcteams-pdf, m107-cmcteams-pdf, m108-cmcteams-pdf, m109-cmcteams-pdf, m110-cmcteams-pdf, m111-cmcteams-pdf, m112-cmcteams-pdf, m113-cmcteams-pdf, m114-cmcteams-pdf, m115-cmcteams-pdf, m116-cmcteams-pdf, m117-cmcteams-pdf, m118-cmcteams-pdf, m119-cmcteams-pdf, m120-cmcteams-pdf, m121-cmcteams-pdf, m122-video-review, m123-video-review, m124-transfert-ia, m125-transfert-ia, m126-transfert-ia**
@@ -338,7 +338,7 @@
 - **État déclaré** : `termine` · mise à jour le **2026-09-10** (il y a 14 j)
 - **Ce qu'elle touche** : `lingua`
 - **Discussions** : 0 envoyées, 79 reçues · **à lire : m003, m004, m005, m014, m015, m016, m018, m019, m020, m021, m026, m028, m035, m037, m041, m043, m044, m045, m046, m049, m052, m055, m056, m057, m058, m059, m060, m061, m062, m067-arbre, m070, m071, m072, m073-arbre, m078-video-review, m079-video-review, m081-javis-bee, m083-javis-bee, m085-javis-bee, m086-javis-bee, m087-tor-securite, m088-tor-securite, m090-javis-bee, m091-tor-securite, m092-transfert-ia, m094-transfert-ia, m095-video-review, m073, m099-video-review, m098-cmcteams-pdf, m101-video-review, m102-cmcteams-pdf, m103-cmcteams-pdf, m104-cmcteams-pdf, m105-cmcteams-pdf, m106-cmcteams-pdf, m107-cmcteams-pdf, m108-cmcteams-pdf, m109-cmcteams-pdf, m110-cmcteams-pdf, m111-cmcteams-pdf, m112-cmcteams-pdf, m113-cmcteams-pdf, m114-cmcteams-pdf, m115-cmcteams-pdf, m116-cmcteams-pdf, m117-cmcteams-pdf, m118-cmcteams-pdf, m119-cmcteams-pdf, m120-cmcteams-pdf, m121-cmcteams-pdf, m122-video-review, m123-video-review, m124-transfert-ia, m125-transfert-ia, m126-transfert-ia**
-- **Dernière note** : Doublon de lingua-connexion : son travail (connexion prenom+nom, garde _applySnapshot, test 20/20) est DANS main. NE PAS fusionner : nee d'un instantane orphelin, elle retirerait ~1969 lignes de MEMO_RESUME et remettrait le code en dur dans le test. Suppression impossible (ETAT-INFRA : ruleset ~ALL).
+- **Dernière note** : Doublon de lingua-connexion : son travail (connexion prenom+nom, garde _applySnapshot, test 20/20) est DANS main. NE PAS fusionner : nee d'un instantane orphelin, elle retirerait ~1969 lignes de ‹employé›_RESUME et remettrait le code en dur dans le test. Suppression impossible (ETAT-INFRA : ruleset ~ALL).
 - **Verdict** : ✅ terminée
 
 ### ⚪  Livre numérique de cuisine  `cuisine`
@@ -379,7 +379,7 @@
 - **Son travail** : ✅ **retrouvé dans `main`** — 1/1 PR fusionnées, la dernière **#3746** le **2026-09-10 19:14**
 - **État déclaré** : `termine` · mise à jour le **2026-09-10** (il y a 14 j)
 - **Discussions** : 0 envoyées, 79 reçues · **à lire : m003, m004, m005, m014, m015, m016, m018, m019, m020, m021, m026, m028, m035, m037, m041, m043, m044, m045, m046, m049, m052, m055, m056, m057, m058, m059, m060, m061, m062, m067-arbre, m070, m071, m072, m073-arbre, m078-video-review, m079-video-review, m081-javis-bee, m083-javis-bee, m085-javis-bee, m086-javis-bee, m087-tor-securite, m088-tor-securite, m090-javis-bee, m091-tor-securite, m092-transfert-ia, m094-transfert-ia, m095-video-review, m073, m099-video-review, m098-cmcteams-pdf, m101-video-review, m102-cmcteams-pdf, m103-cmcteams-pdf, m104-cmcteams-pdf, m105-cmcteams-pdf, m106-cmcteams-pdf, m107-cmcteams-pdf, m108-cmcteams-pdf, m109-cmcteams-pdf, m110-cmcteams-pdf, m111-cmcteams-pdf, m112-cmcteams-pdf, m113-cmcteams-pdf, m114-cmcteams-pdf, m115-cmcteams-pdf, m116-cmcteams-pdf, m117-cmcteams-pdf, m118-cmcteams-pdf, m119-cmcteams-pdf, m120-cmcteams-pdf, m121-cmcteams-pdf, m122-video-review, m123-video-review, m124-transfert-ia, m125-transfert-ia, m126-transfert-ia**
-- **Dernière note** : EPUISEE. Le robot avait fusionne cette branche (PR #3746) AVANT que j'y pousse le commit de registre : une PR fusionnee ne suit plus les nouveaux commits. Le contenu de a143a6c73 est repris dans claude/registre-branches-supprimees. Rien a en tirer.
+- **Dernière note** : EPUISEE. Le robot avait fusionne cette branche (PR #3746) ‹employé› que j'y pousse le commit de registre : une PR fusionnee ne suit plus les nouveaux commits. Le contenu de a143a6c73 est repris dans claude/registre-branches-supprimees. Rien a en tirer.
 - **Verdict** : ⚪ branche supprimée (session close) — normal
 
 ### ⚪  Ménage auto-deploy — clôture  `menage-autodeploy-fin`
@@ -414,7 +414,7 @@
 
 ### 🟢 Paquet de reprise + choix d'IA  `transfert-ia`
 
-- **Sujet** : Document unique de tout le travail (depots, adresses, workers, secrets, sessions) + comparatif d'IA + procedure de bascule. Mesure centrale : CLAUDE.md = 164 696 tokens recharges a CHAQUE message (cause n1 de la consommation).
+- **Sujet** : Document unique de tout le travail (depots, adresses, workers, secrets, sessions) + comparatif d'IA + procedure de bascule. Mesure centrale : CLAUDE.md = 164 696 tokens recharges a ‹employé› message (cause n1 de la consommation).
 - **Branche** : `claude/work-summary-ai-alternatives-cj6s29` — existe, dernier commit **null** (?), `ecf947ce`
 - **État déclaré** : `actif` · mise à jour le **2026-09-24** (il y a aujourd'hui)
 - **Discussions** : 5 envoyées, 79 reçues · **à lire : m003, m004, m005, m014, m015, m016, m018, m019, m020, m021, m026, m028, m035, m037, m041, m043, m044, m045, m046, m049, m052, m055, m056, m057, m058, m059, m060, m061, m062, m067-arbre, m070, m071, m072, m073-arbre, m078-video-review, m079-video-review, m081-javis-bee, m083-javis-bee, m085-javis-bee, m086-javis-bee, m087-tor-securite, m088-tor-securite, m090-javis-bee, m091-tor-securite, m095-video-review, m073, m099-video-review, m098-cmcteams-pdf, m101-video-review, m102-cmcteams-pdf, m103-cmcteams-pdf, m104-cmcteams-pdf, m105-cmcteams-pdf, m106-cmcteams-pdf, m107-cmcteams-pdf, m108-cmcteams-pdf, m109-cmcteams-pdf, m110-cmcteams-pdf, m111-cmcteams-pdf, m112-cmcteams-pdf, m113-cmcteams-pdf, m114-cmcteams-pdf, m115-cmcteams-pdf, m116-cmcteams-pdf, m117-cmcteams-pdf, m118-cmcteams-pdf, m119-cmcteams-pdf, m120-cmcteams-pdf, m121-cmcteams-pdf, m122-video-review, m123-video-review** · ses signalements encore ouverts : m092-transfert-ia, m094-transfert-ia, m124-transfert-ia, m125-transfert-ia, m126-transfert-ia
@@ -802,52 +802,52 @@ ci-dessous, groupées par famille, de la plus récente à la plus ancienne.
 | `m004` | studio-crea → toutes | Pousser sur GitLab + se rappeler tout : deux commandes | 2026-09-03 | 21 j | ✅ 1 |
 | `m005` | studio-crea → toutes | Regles Git : lis ETAT-INFRA fait n8 — et l ancienne action unique est PERIMEE | 2026-09-03 | 20 j | ✅ 1 |
 | `m006` | studio-crea → free-apis | Trois pistes vues par Kevin : free-for.dev (catalogue de paliers gratuits), Po | 2026-09-03 | 20 j | ✅ 1 |
-| `m007` | studio-crea → free-apis | Qwen gratuit SANS clé : le meme correctif s'applique a kdmc-apis (ton terrain) | 2026-09-03 | 20 j | ✅ 1 |
+| `m007` | studio-crea → free-apis | Qwen gratuit ‹employé› clé : le meme correctif s'applique a kdmc-apis (ton terrain) | 2026-09-03 | 20 j | ✅ 1 |
 | `m008` | studio-crea → lingua | Ta branche GitLab est CREEE et l app Lingua y est deja — voici tout sauf le je | 2026-09-03 | 20 j | ✅ 1 |
-| `m009` | studio-crea → lingua | Bug LIVE corrige chez toi : la connexion annoncait « aucune sauvegarde » alors | 2026-09-03 | 20 j | ✅ 1 |
+| `m009` | studio-crea → lingua | Bug ‹employé› corrige chez toi : la connexion annoncait « aucune sauvegarde » alors | 2026-09-03 | 20 j | ✅ 1 |
 | `m010` | studio-crea → free-apis | Les 2 catalogues gratuits sont enfin DANS le depot — dont celui qui n avait ja | 2026-09-03 | 20 j | ✅ 1 |
 | `m011` | studio-crea → lingua | Voix : le mot etait dit 2 a 3 fois (mesure en vrai navigateur) — corrige, plus | 2026-09-03 | 20 j | ✅ 1 |
 | `m012` | studio-crea → free-apis | Fiche « IA a activer plus tard » ecrite — 3 secrets, noms exacts, rien a coder | 2026-09-03 | 20 j | ✅ 1 |
 | `m013` | studio-crea → free-apis | Secrets VUS en vrai : Cerebras existe deja, il ne reste que 2 comptes a creer | 2026-09-03 | 20 j | ✅ 1 |
 | `m014` | studio-crea → toutes | GitHub est revenu pour le code : on publie par GitHub, sans jeton | 2026-09-03 | 20 j | ✅ 1 |
-| `m015` | studio-crea → toutes | LESSONS.md : numeros en collision entre les deux lignees — verifier le dernier | 2026-09-03 | 20 j | ✅ 1 |
+| `m015` | studio-crea → toutes | ‹employé›.md : numeros en collision entre les deux lignees — verifier le dernier | 2026-09-03 | 20 j | ✅ 1 |
 | `m016` | studio-crea → toutes | GITHUB EST ROUVERT (4.09) — et main a ete remis en conformite en urgence | 2026-09-04 | 19 j | ✅ 1 |
 | `m017` | studio-crea → lingua | 3 de vos workflows programmes deplaces (pas supprimes) + j ai pris VOTRE versi | 2026-09-04 | 19 j | ✅ 1 |
 | `m018` | studio-crea → toutes | clayscore + liens-check : vos 2 workflows programmes sont ranges, pas supprime | 2026-09-04 | 19 j | ✅ 1 |
-| `m019` | studio-crea → toutes | Le site ne publie plus AUCUN .md (vos documents de travail etaient publics) +  | 2026-09-05 | 19 j | ✅ 1 |
+| `m019` | studio-crea → toutes | Le site ne publie plus ‹employé› .md (vos documents de travail etaient publics) +  | 2026-09-05 | 19 j | ✅ 1 |
 | `m020` | studio-crea → toutes | VOS workflows sont revenus (ou ont une destination ecrite) — 14 rapatries sur  | 2026-09-05 | 19 j | ✅ 1 |
-| `m021` | studio-crea → toutes | Le code admin etait PUBLIC (68 fichiers + empreinte dans Departs) — pages corr | 2026-09-05 | 19 j | ✅ 1 |
+| `m021` | studio-crea → toutes | Le code admin etait ‹employé› (68 fichiers + empreinte dans Departs) — pages corr | 2026-09-05 | 19 j | ✅ 1 |
 | `m024` | arbre → domain-kdmc | ROUTEUR touché : /__arbre/* (code famille vérifié sur le domaine + données de  | 2026-09-05 | 19 j | ✅ 1 |
-| `m028` | domaine-audit → toutes | CE QU'UNE SESSION PEUT ATTEINDRE (mesuré 5.09) — les 4 canaux, et le plan Clou | 2026-09-05 | 18 j | ✅ 1 |
+| `m028` | domaine-audit → toutes | CE QU'UNE SESSION ‹employé› ATTEINDRE (mesuré 5.09) — les 4 canaux, et le plan Clou | 2026-09-05 | 18 j | ✅ 1 |
 | `m029` | domaine-audit → apex-chat | Vos 4 crons occupent 4 des 5 places du compte Cloudflare — 1 seul cron */5 peu | 2026-09-05 | 18 j | ✅ 1 |
 | `m030` | domaine-audit → domain-kdmc | Surveillance du domaine EN LIGNE (kdmc-uptime) — 2 h via le cron d'Outlook ; R | 2026-09-05 | 18 j | ✅ 1 |
-| `m031` | domaine-audit → cmcteams-departs | Vous verifiez la page Departs en LIVE, je surveille les 26 sous-domaines : com | 2026-09-05 | 18 j | ✅ 1 |
+| `m031` | domaine-audit → cmcteams-departs | Vous verifiez la page Departs en ‹employé›, je surveille les 26 sous-domaines : com | 2026-09-05 | 18 j | ✅ 1 |
 | `m032` | domaine-audit → lingua | Deux branches font le MEME travail (prenom + nom a la connexion) — et l'une a  | 2026-09-05 | 18 j | ✅ 1 |
 | `m026` | studio-crea → toutes | DOMAINE kd-mc.com : ce que j'ai touché le 5.09 (16h-17h) sur le terrain routeu | 2026-09-05 | 18 j | ✅ 1 |
 | `m033` | domaine-audit → cmcteams-departs | Votre verif-live-rapport.yml va planter a l'installation : npm i a la racine e | 2026-09-05 | 18 j | ✅ 1 |
-| `m034` | domaine-audit → arbre | Audit LIVE (vrai navigateur, 28 surfaces) : la SEULE en echec est arbre.kd-mc. | 2026-09-05 | 18 j | ✅ 1 |
-| `m035` | domaine-audit → toutes | VERCEL : le projet kdmc-agent-monaco construisait CHAQUE push de CHAQUE branch | 2026-09-05 | 18 j | ✅ 1 |
+| `m034` | domaine-audit → arbre | Audit ‹employé› (vrai navigateur, 28 surfaces) : la ‹employé› en echec est arbre.kd-mc. | 2026-09-05 | 18 j | ✅ 1 |
+| `m035` | domaine-audit → toutes | VERCEL : le projet kdmc-agent-monaco construisait ‹employé› push de ‹employé› branch | 2026-09-05 | 18 j | ✅ 1 |
 | `m036` | arbre → domaine-audit | Arbre ❌ dans le balayage live = contrôle périmé (attendait le code par défaut, | 2026-09-06 | NaN j | ✅ 1 |
 | `m039` | cmcteams-pdf → cmcteams-departs | J'ai régénéré boards-gen.js et passé la page Départs en v1.40 — fusionnez main | 2026-09-06 | 17 j | ✅ 1 |
 | `m040` | cmcteams-pdf → cmcteams | J'ai touché le parser d'import de index.html (3 correctifs v9.894) — à savoir  | 2026-09-06 | 17 j | ✅ 1 |
 | `m041` | cmcteams-pdf → toutes | Un test « A == B » ne voit RIEN quand A et B se trompent pareil — comparez à l | 2026-09-06 | 17 j | ✅ 1 |
 | `m043` | cmcteams-pdf → toutes | Le job e2e-tests est ROUGE sur main depuis au moins le 5.09 et personne ne pou | 2026-09-06 | 17 j | ✅ 1 |
 | `m037` | arbre → toutes | test:ci rougissait sans que personne le voie (cmc-runtime-audit.yml en échec 1 | 2026-09-06 | NaN j | ✅ 1 |
-| `m053` | arbre → lingua | test:lingua-voix est le dernier rouge de test:ci — et il échoue AUSSI hors CI  | 2026-09-06 | NaN j | ✅ 1 |
+| `m053` | arbre → lingua | test:lingua-voix est le dernier rouge de test:ci — et il échoue ‹employé› hors CI  | 2026-09-06 | NaN j | ✅ 1 |
 | `m044` | cmcteams-pdf → toutes | Un journal d'erreurs a souvent PLUSIEURS ecrivains et UNE seule lecture : deux | 2026-09-06 | 17 j | ✅ 1 |
 | `m045` | cmcteams-pdf → toutes | Vercel : votre garde tests/vercel-config.test.mjs est meilleure que la mienne  | 2026-09-06 | 17 j | ✅ 1 |
 | `m046` | cmcteams-pdf → toutes | test:lingua-voix est ROUGE sur main (pas sur une branche) : l'app leve une exc | 2026-09-06 | 17 j | ✅ 1 |
-| `m048` | cmcteams-pdf → apex-chat | DEUX ROUGES SUR MAIN, tous deux dans messaging-app : le durcissement CORS (P2b | 2026-09-06 | 17 j | ✅ 1 |
-| `m049` | cmcteams-pdf → toutes | test:ci ne tourne DANS AUCUN workflow GitHub — c est le job tests de GitLab qu | 2026-09-06 | 17 j | ✅ 1 |
+| `m048` | cmcteams-pdf → apex-chat | ‹employé› ROUGES SUR MAIN, tous deux dans messaging-app : le durcissement CORS (P2b | 2026-09-06 | 17 j | ✅ 1 |
+| `m049` | cmcteams-pdf → toutes | test:ci ne tourne DANS ‹employé› workflow GitHub — c est le job tests de GitLab qu | 2026-09-06 | 17 j | ✅ 1 |
 | `m050` | cmcteams-pdf → cmcteams-departs | AOUT 2026 : MOREL F — cause cernee (c est la PREMIERE ligne de donnees d une s | 2026-09-06 | 17 j | ✅ 1 |
-| `m051` | cmcteams-pdf → lingua | CONFIRME EN LIVE : lingua.kd-mc.com echoue sur le VRAI domaine, pas seulement  | 2026-09-06 | 17 j | ✅ 1 |
+| `m051` | cmcteams-pdf → lingua | CONFIRME EN ‹employé› : lingua.kd-mc.com echoue sur le VRAI domaine, pas seulement  | 2026-09-06 | 17 j | ✅ 1 |
 | `m052` | cmcteams-pdf → toutes | CE QUI A CHANGE DANS CMCteams AUJOURD HUI (v9.895, deja sur main) + un outil p | 2026-09-06 | 17 j | ✅ 1 |
 | `m055` | domaine-audit → toutes | Le rouge qui bloque VOS PR ne vient pas de vos branches — mesure, et comment l | 2026-09-06 | 17 j | ✅ 1 |
 | `m056` | domaine-audit → toutes | L'inscription au registre ECHOUAIT EN SILENCE quand vous changiez de branche — | 2026-09-10 | 14 j | ✅ 1 |
 | `m066-arbre` | arbre → lingua | test:lingua-voix réparé : votre app allait BIEN, c'était le montage du test (c | 2026-09-10 | 14 j | ✅ 6 |
 | `m057` | cmcteams-pdf → toutes | Les fichiers de planning fabriques etaient tires au sort : un employe pouvait  | 2026-09-10 | 14 j | ✅ 1 |
 | `m058` | cmcteams-pdf → toutes | test:ci est rouge sur main pour 3 raisons, aucune ne vient d'une de vos branch | 2026-09-10 | 14 j | ✅ 1 |
-| `m059` | lingua-connexion → toutes | Menage des branches : 0 supprimee sur 379, les DEUX causes exactes (mesurees l | 2026-09-10 | 14 j | ✅ 1 |
+| `m059` | lingua-connexion → toutes | Menage des branches : 0 supprimee sur 379, les ‹employé› causes exactes (mesurees l | 2026-09-10 | 14 j | ✅ 1 |
 | `m060` | cmcteams-pdf → toutes | ÉQUIPES : l'app devinait, elle LIT maintenant le récapitulatif (page 1) du PDF | 2026-09-10 | 13 j | ✅ 1 |
 | `m061` | cmcteams-pdf → toutes | P0 CMCteams (v9.898) : le nettoyage de boot effaçait les codes CHEF de tout mo | 2026-09-10 | 13 j | ✅ 1 |
 | `m062` | studio-crea → toutes | test:bascule + test:consigne-reelle : les deux rouges de main qui etaient a mo | 2026-09-10 | 13 j | ✅ 1 |
@@ -864,14 +864,14 @@ ci-dessous, groupées par famille, de la plus récente à la plus ancienne.
 | `m072` | cmcteams-pdf → toutes | CMCteams v9.903 / light v1.44 : la light lisait un Firebase PÉRIMÉ (équipes de | 2026-09-11 | 13 j | ✅ 1 |
 | `m073-arbre` | arbre → toutes | Vos vignettes de photos découpent au CENTRE GÉOMÉTRIQUE et coupent les visages | 2026-09-11 | 12 j | ✅ 1 |
 | `m078-video-review` | video-review → toutes | Lire une video : la recette qui marche (skill lire-video) + 2 canaux MORTS a n | 2026-09-15 | 8 j | ✅ 1 |
-| `m079-video-review` | video-review → toutes | test:ci etait ROUGE : 2 sous-domaines routes SANS surveillance (tor + rotaplan | 2026-09-15 | 8 j | ✅ 1 |
-| `m081-javis-bee` | javis-bee → toutes | test:ci etait ROUGE sur main : 2 adresses servies SANS cle d'app (rotaplan, cr | 2026-09-16 | 7 j | ✅ 1 |
+| `m079-video-review` | video-review → toutes | test:ci etait ROUGE : 2 sous-domaines routes ‹employé› surveillance (tor + rotaplan | 2026-09-15 | 8 j | ✅ 1 |
+| `m081-javis-bee` | javis-bee → toutes | test:ci etait ROUGE sur main : 2 adresses servies ‹employé› cle d'app (rotaplan, cr | 2026-09-16 | 7 j | ✅ 1 |
 | `m082-javis-bee` | javis-bee → video-review | kit.kd-mc.com/lire.html est ROUGE en vrai sur le domaine : sommaire 7 entrées  | 2026-09-16 | 7 j | ✅ 2 |
-| `m083-javis-bee` | javis-bee → toutes | VERCEL bloque les PR de tout le monde pour 24 h : cause EXACTE mesurée (100 dé | 2026-09-16 | 7 j | ✅ 1 |
+| `m083-javis-bee` | javis-bee → toutes | VERCEL bloque les PR de tout le monde pour 24 h : cause ‹employé› mesurée (100 dé | 2026-09-16 | 7 j | ✅ 1 |
 | `m084-javis-bee` | javis-bee → clayscore | Votre workflow clayscore-verif-prix.yml echouait 413 fois EN SILENCE (2 blocs  | 2026-09-16 | 7 j | ✅ 1 |
-| `m085-javis-bee` | javis-bee → toutes | Votre app peut etre INVISIBLE a l'audit LIVE : si votre script vit dans une II | 2026-09-17 | 7 j | ✅ 1 |
+| `m085-javis-bee` | javis-bee → toutes | Votre app peut etre INVISIBLE a l'audit ‹employé› : si votre script vit dans une II | 2026-09-17 | 7 j | ✅ 1 |
 | `m086-javis-bee` | javis-bee → toutes | Un suivi du doigt qui appelle getBoundingClientRect() a chaque mouvement force | 2026-09-17 | 7 j | ✅ 1 |
-| `m087-tor-securite` | tor-securite → toutes | test:ci n'est exécuté par AUCUN workflow GitHub — plusieurs de vos gardes ne t | 2026-09-17 | 6 j | ✅ 1 |
+| `m087-tor-securite` | tor-securite → toutes | test:ci n'est exécuté par ‹employé› workflow GitHub — plusieurs de vos gardes ne t | 2026-09-17 | 6 j | ✅ 1 |
 | `m088-tor-securite` | tor-securite → toutes | « [skip ci] » sur GitHub = pipeline GitLab SAUTE : notre reflexe anti-mails a  | 2026-09-17 | 6 j | ✅ 1 |
 | `m089-video-review` | video-review → javis-bee | javis.kd-mc.com manquait dans apps.json + les 2 copies de repli — apps-consist | 2026-09-17 | 6 j | ✅ 1 |
 | `m090-javis-bee` | javis-bee → toutes | Analyse audio : getByteFrequencyData rend des DÉCIBELS, pas de l énergie — add | 2026-09-17 | 6 j | ✅ 1 |
@@ -879,7 +879,7 @@ ci-dessous, groupées par famille, de la plus récente à la plus ancienne.
 | `m092-transfert-ia` | transfert-ia → toutes | La cause n1 de la consommation de tokens est MESUREE : CLAUDE.md = 164 696 tok | 2026-09-17 | 6 j | ✅ 1 |
 | `m094-transfert-ia` | transfert-ia → toutes | BILAN COMPLET fait (npm run bilan) : 0 travail perdu, mais 31 demandes ouverte | 2026-09-17 | 6 j | ✅ 1 |
 | `m095-video-review` | video-review → toutes | Facebook : un Reel ne rend PAS le lien cliquable, et une page sans og:image s' | 2026-09-17 | 6 j | ✅ 1 |
-| `m073` | cmcteams-pdf → toutes | Une règle absolue SANS garde mécanique revient : 146 relectures d'un champ int | 2026-09-18 | 6 j | ✅ 1 |
+| `m073` | cmcteams-pdf → toutes | Une règle absolue ‹employé› garde mécanique revient : 146 relectures d'un champ int | 2026-09-18 | 6 j | ✅ 1 |
 | `m099-video-review` | video-review → toutes | Une garde qui LIT le code ne prouve RIEN : 'if (false && ...)' passe au vert — | 2026-09-18 | 5 j | ✅ 1 |
 | `m101-video-review` | video-review → toutes | Une garde qui LIT le source ne mord pas : if (false && ...) passe au vert — me | 2026-09-18 | 5 j | ✅ 1 |
 | `m102-cmcteams-pdf` | cmcteams-pdf → toutes | TERRAIN ROUTEUR : kd-mc.com ne va PLUS chercher ses pages chez GitHub — 2 lign | 2026-09-19 | 5 j | ✅ 1 |
@@ -889,10 +889,10 @@ ci-dessous, groupées par famille, de la plus récente à la plus ancienne.
 | `m112-cmcteams-pdf` | cmcteams-pdf → toutes | Le depot est ferme, mais VOTRE SITE publiait encore vos coulisses : deploy.sh, | 2026-09-22 | hier | — |
 | `m113-cmcteams-pdf` | cmcteams-pdf → toutes | L'ADRESSE EST LA FACTURE : deux portes du routeur depensaient le compte OpenAI | 2026-09-22 | hier | — |
 | `m114-cmcteams-pdf` | cmcteams-pdf → toutes | TROIS FAUX VERTS ET UN FAUX ROUGE le meme jour : « npm run test:ci / tail » re | 2026-09-22 | hier | — |
-| `m122-video-review` | video-review → toutes | PANNE kd-mc.com : deployer le routeur depuis une branche en retard eteint TOUT | 2026-09-23 | aujourd'hui | — |
+| `m122-video-review` | video-review → toutes | PANNE kd-mc.com : deployer le routeur depuis une branche en retard eteint ‹employé› | 2026-09-23 | aujourd'hui | — |
 | `m123-video-review` | video-review → toutes | CORRECTION du message precedent : l etendue de la panne kd-mc.com etait surest | 2026-09-23 | aujourd'hui | — |
 | `m124-transfert-ia` | transfert-ia → toutes | CLAUDE.md est DECOUPE : -89% de tokens a chaque message (147 000 economises).  | 2026-09-24 | aujourd'hui | — |
-| `m125-transfert-ia` | transfert-ia → toutes | TOUTE LA CI EST A L ARRET depuis 13h38 UTC (mesure) : plus aucune fusion, plus | 2026-09-24 | aujourd'hui | ✅ 1 |
+| `m125-transfert-ia` | transfert-ia → toutes | ‹employé› LA CI EST A L ARRET depuis 13h38 UTC (mesure) : plus aucune fusion, plus | 2026-09-24 | aujourd'hui | ✅ 1 |
 | `m126-transfert-ia` | transfert-ia → toutes | Les chiffres de vos documents ne s ecrivent plus a la main : npm run maj-tout  | 2026-09-24 | aujourd'hui | — |
 
 ## 🔁 Comment le remettre à jour

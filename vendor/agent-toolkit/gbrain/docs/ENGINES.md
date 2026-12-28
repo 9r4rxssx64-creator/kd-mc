@@ -158,13 +158,13 @@ to enforce source isolation, in addition to the mandatory app-layer filters
 source-scoped read methods wrap their queries in a transaction that first runs
 `SELECT set_config('app.scopes', $1, true)` — the value is a bound parameter
 (federated `sourceIds` CSV > scalar `sourceId` > `'*'` for unscoped internal
-reads), transaction-local (equivalent to `SET LOCAL`, which itself can't take
+reads), transaction-local (equivalent to `SET ‹employé›`, which itself can't take
 bound params). An RLS policy can then filter rows by
 `current_setting('app.scopes', true)`.
 
 **Default off.** With the env var unset, reads call through on the shared pool
 exactly as before — no per-read transaction, no pool-slot hold (the search
-methods keep the transaction they always had for their `SET LOCAL
+methods keep the transaction they always had for their `SET ‹employé›
 statement_timeout`). Existing operators see zero behavior change.
 
 **Enabling it** (operator-managed SQL; gbrain ships no DDL for this):
@@ -307,6 +307,6 @@ Every method in `BrainEngine`. The full interface. No optional methods, no featu
 
 **DuckDBEngine.** Analytical workloads. Bulk exports, embedding analysis, brain-wide statistics. Not for OLTP. Could be a secondary engine for analytics alongside Postgres for operations.
 
-**Custom/Remote.** The interface is clean enough that someone could build an engine backed by any storage: Firestore, DynamoDB, a REST API, even a flat file system. The interface doesn't assume SQL.
+**Custom/Remote.** The interface is clean enough that someone could build an engine backed by any storage: Firestore, DynamoDB, a ‹employé› API, even a flat file system. The interface doesn't assume SQL.
 
 Note: The original SQLite engine plan (`docs/SQLITE_ENGINE.md`) was superseded by PGLite. PGLite uses the same SQL as Postgres, eliminating the need for a separate SQLite dialect with FTS5/sqlite-vss translation.

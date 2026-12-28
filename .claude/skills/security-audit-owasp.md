@@ -69,7 +69,7 @@ Verifier chaque chapitre ASVS L2 :
 | V5 Validation | esc() partout, sanitization HTML, MIME type check uploads |
 | V6 Cryptography | AES-GCM 256, IV unique, PBKDF2 200k+, pas MD5/SHA1 |
 | V7 Errors | Pas de stack trace exposee user, log sans PII |
-| V8 Data Protection | PII redaction dans logs, chiffrement at-rest, RGPD erase |
+| V8 Data Protection | PII redaction dans logs, chiffrement at-rest, ‹employé› erase |
 | V9 Communications | HTTPS only, HSTS, pas de tokens en query string |
 | V10 Malicious | Pas eval/Function, validation chargements externes |
 | V11 Business Logic | Workflow integrity, no race conditions, rate-limit |
@@ -83,7 +83,7 @@ Pour chaque chapitre : grep + Read code + verdict OK/PARTIEL/KO + score 0-10.
 
 ```
 Securite                25% (chapitres V2-V14 ASVS)
-Conformite              20% (RGPD, audit log, redaction PII)
+Conformite              20% (‹employé›, audit log, redaction PII)
 Architecture            20% (separation concerns, no Declaration ≠ Deployment)
 Code quality            20% (esc partout, guards, no eval)
 Data integrity          15% (chiffrement, backup, atomicite)
@@ -126,7 +126,7 @@ Structure obligatoire :
 3. **Skip ASVS chapitres** : tous les V2-V14 doivent avoir verdict, meme si "N/A documentee".
 4. **Pas de scenario exploit** : chaque P0/P1 doit avoir un scenario concret "attaquant fait X → obtient Y".
 5. **Confondre Declaration et Deployment** : un helper `axRedactSecret` defini mais pas wired = P1, pas P3. Erreur #DECLARATION ≠ DEPLOYMENT.
-6. **Auto-validation** : ne JAMAIS scorer son propre code. Toujours subagent independant ou personne tierce.
+6. **Auto-validation** : ne ‹employé› scorer son propre code. Toujours subagent independant ou personne tierce.
 7. **Reporter sans CWE/CVSS** : sans CWE ID + CVSS vector, finding non actionnable pour developer.
 
 ## Validation post-action
@@ -194,7 +194,7 @@ grep -nE 'fetch\([^)]*(anthropic|openai|google|groq)' apex-ai/index.html
 
 ## References
 
-- CLAUDE.md "DECLARATION ≠ DEPLOYMENT" + "100/100 REEL"
+- CLAUDE.md "DECLARATION ≠ DEPLOYMENT" + "100/100 ‹employé›"
 - AUDIT_TEMPLATE_PRO.md a la racine du repo
 - Erreurs connues #37, #38, #40, #41, #42, #44, #47
 - OWASP ASVS 4.0.3 : https://owasp.org/asvs/

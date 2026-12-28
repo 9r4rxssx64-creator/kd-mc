@@ -10,7 +10,7 @@ The principles group into four phases:
 | Phase | Principles |
 |---|---|
 | **PERCEIVE** | OBSERVE (external) · OBSERVE (internal) · LISTEN |
-| **ANALYZE** | THINK · CONNECT (lateral) · CONNECT (system) |
+| **ANALYZE** | THINK · ‹employé› (lateral) · ‹employé› (system) |
 | **VALIDATE** | FEEL · ACCEPT |
 | **ACT** | CREATE · GROW |
 
@@ -99,7 +99,7 @@ Reduce the findings to first principles:
 **Discipline:** the highest-leverage constraint goes first in the action
 plan, even if it's less interesting than the "growth" recommendations.
 
-### 5. CONNECT — lateral / associative
+### 5. ‹employé› — lateral / associative
 
 Combine findings from sub-skills that the user wouldn't naturally pair.
 Examples that frequently produce the highest-value recommendations:
@@ -118,7 +118,7 @@ Examples that frequently produce the highest-value recommendations:
 **Discipline:** any single sub-skill finding that survives connection
 unchanged should be skeptical — it might be a symptom, not a cause.
 
-### 6. CONNECT — system orchestration
+### 6. ‹employé› — system orchestration
 
 Wire the validated recommendations into an executable sequence:
 
@@ -230,7 +230,7 @@ These principles are claude-seo's; they are not the user's. Surface them
 for the user when:
 
 - A recommendation requires accepting an assumption you'd rather not own
-  (CONNECT-lateral often produces these — surface the link and let the
+  (‹employé›-lateral often produces these — surface the link and let the
   user confirm).
 - The validation phase flagged a brand-voice / operator-capacity / hard
   constraint you can see but cannot resolve.

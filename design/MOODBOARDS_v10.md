@@ -89,7 +89,7 @@ discriminants visuellement que le texte.
 │      │  Activité récente                              Voir tout › │
 │      │  ─ 14:32  DUPONT J  signalé absence ce soir               │
 │      │  ─ 13:50  Import PDF Mai 2026 — 23 modifs appliquées      │
-│      │  ─ 12:15  MARTIN C demande échange 22/05 (BJ-3)           │
+│      │  ─ 12:15  ‹employé› C demande échange 22/05 (BJ-3)           │
 └──────┴───────────────────────────────────────────────────────────┘
 ```
 
@@ -307,7 +307,7 @@ mieux".
 │   Activité récente                              Voir tout ›      │
 │   · 14:32   DUPONT J — absence signalée                          │
 │   · 13:50   Import PDF Mai 2026 — 23 modifs                      │
-│   · 12:15   MARTIN C — échange 22/05 (BJ-3)                      │
+│   · 12:15   ‹employé› C — échange 22/05 (BJ-3)                      │
 │                                                                  │
 └──────────────────────────────────────────────────────────────────┘
 [ ◆ Accueil  📅 Plan  💬 Chat  🤖 IA  ☰ Plus ]

@@ -35,7 +35,7 @@ VP Engineering at Acme Corp. Managing 45-person team. Reports to CEO.
 Strong opinions on test coverage. "Ship it when the tests pass, not before."
 
 ## What They're Building
-Leading the API migration from REST to GraphQL. Target: Q3 completion.
+Leading the API migration from ‹employé› to GraphQL. Target: Q3 completion.
 
 ## Assessment
 Sharp technical leader. Under-appreciated internally. Watch for signs of burnout.

@@ -1,6 +1,6 @@
 # 🌿 INVENTAIRE COMPLET DES BRANCHES — sauvegarde / traçabilité
 
-> Généré le 2026-06-19. **Aucune branche n'est supprimée** : ce document note TOUT pour ne rien perdre.
+> Généré le 2026-06-19. **Aucune branche n'est supprimée** : ce document note ‹employé› pour ne rien perdre.
 > Une branche existe toujours sur GitHub = c'est une sauvegarde. Ce fichier en est l'index écrit.
 
 ## Résumé
@@ -21,7 +21,7 @@
 | 2026-06-19 | ✅ fusionnée | 0 | `claude/ld-logos-batch` | LD cartoons + log [skip ci] |
 | 2026-06-19 | ✅ fusionnée | 0 | `claude/domain-one-click-links-s43ilc` | feat(domain): Centre de contrôle kd-mc.com/liens — 87 liens 1-clic  |
 | 2026-06-19 | ✅ fusionnée | 0 | `claude/commands-add` | Commandes : ajoute /ghost /roast /matrix /brief /steal /focus /challen |
-| 2026-06-19 | ✅ fusionnée | 0 | `claude/apex-ultra-review-crew-MZ8nS` | Agent KDMC : workflow autonome pour poser FIREBASE_* sur Vercel (API) |
+| 2026-06-19 | ✅ fusionnée | 0 | `claude/apex-ultra-review-crew-MZ8nS` | Agent ‹employé› : workflow autonome pour poser FIREBASE_* sur Vercel (API) |
 | 2026-06-19 | ✅ fusionnée | 0 | `claude/apex-commands-add` | Apex v13: 9 commandes de réflexion cliquables dans /commands |
 | 2026-06-19 | ✅ fusionnée | 0 | `auto-deploy/apex-v13-build-27836588840` | Auto-deploy Apex v13.4.336 build → apex-ai-v13/ [skip ci] |
 | 2026-06-19 | ✅ fusionnée | 0 | `auto-deploy/apex-v13-build-27827156645` | Auto-deploy Apex v13.4.335 build → apex-ai-v13/ [skip ci] |
@@ -81,7 +81,7 @@
 | 2026-06-13 | 🔶 non-anc. | 984 | `auto-deploy/apex-v13-build-27450044165` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
 | 2026-06-13 | 🔶 non-anc. | 1084 | `auto-deploy/apex-v13-build-27481820600` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
 | 2026-06-13 | 🔶 non-anc. | 1070 | `auto-deploy/apex-v13-build-27480050309` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
-| 2026-06-13 | 🔶 non-anc. | 1061 | `revert/auto-rollback-216c7653c048ebe5ec48822d0cc695b45f9e6f24` | Revert "Domaine — lien « ← KDMC » ne chevauche plus l'en-tête ( |
+| 2026-06-13 | 🔶 non-anc. | 1061 | `revert/auto-rollback-216c7653c048ebe5ec48822d0cc695b45f9e6f24` | Revert "Domaine — lien « ← ‹employé› » ne chevauche plus l'en-tête ( |
 | 2026-06-13 | 🔶 non-anc. | 1061 | `auto-deploy/apex-v13-build-27479223037` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
 | 2026-06-13 | 🔶 non-anc. | 1051 | `auto-deploy/apex-v13-build-27477568385` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
 | 2026-06-13 | 🔶 non-anc. | 1042 | `auto-deploy/apex-v13-build-27474934610` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
@@ -156,7 +156,7 @@
 | 2026-06-10 | 🔶 non-anc. | 751 | `auto-deploy/apex-v13-build-27254243079` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
 | 2026-06-10 | 🔶 non-anc. | 748 | `auto-deploy/apex-v13-build-27244541149` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
 | 2026-06-10 | 🔶 non-anc. | 741 | `auto-deploy/apex-v13-build-27243849683` | Auto-deploy Apex v13.4.324 build → apex-ai-v13/ [skip ci] |
-| 2026-06-10 | 🔶 non-anc. | 739 | `claude/apex-ai-sso` | cmcteams v9.797 : lien 'Portail KDMC' sur l'écran de connexion |
+| 2026-06-10 | 🔶 non-anc. | 739 | `claude/apex-ai-sso` | cmcteams v9.797 : lien 'Portail ‹employé›' sur l'écran de connexion |
 | 2026-06-09 | 🔶 non-anc. | 731 | `claude/sso-e2e` | Test navigateur réel (Chromium) du SSO pass signé + CI dédiée |
 | 2026-06-09 | 🔶 non-anc. | 731 | `claude/smoke-retry` | CI smoke SSO : retry de la propagation worker (anti-faux-négatif) |
 | 2026-06-09 | 🔶 non-anc. | 728 | `claude/ci-sso-smoke` | CI: smoke test SSO live (issue→Bearer→whoami, forge rejetée) + le |
@@ -171,17 +171,17 @@
 | 2026-06-09 | 🔶 non-anc. | 699 | `claude/apex-chat-domain-register` | Apex Chat: enregistrement auto du compte dans le domaine kd-mc.com (v1 |
 | 2026-06-09 | 🔶 non-anc. | 699 | `claude/apex-ai-domain-register` | Apex AI: enregistrement auto du compte dans le domaine kd-mc.com (v13. |
 | 2026-06-09 | 🔶 non-anc. | 696 | `claude/dashboard-pin-fix` | Dashboard boutiques: code admin choisi par Kevin (plus de ‹code admin› publi |
-| 2026-06-09 | 🔶 non-anc. | 690 | `claude/kdmc-domain-admin` | KDMC router worker (SSO+registre+admin) + admin domaine (fiches max-in |
+| 2026-06-09 | 🔶 non-anc. | 690 | `claude/kdmc-domain-admin` | ‹employé› router worker (SSO+registre+admin) + admin domaine (fiches max-in |
 | 2026-06-09 | 🔶 non-anc. | 687 | `auto-deploy/apex-v13-build-27236469809` | Auto-deploy Apex v13.4.323 build → apex-ai-v13/ [skip ci] |
-| 2026-06-09 | 🔶 non-anc. | 683 | `claude/kdmc-sso-pwa2` | KDMC APEX portail PWA : index.html (gate+hub) + kdmc-portal.js (compte |
+| 2026-06-09 | 🔶 non-anc. | 683 | `claude/kdmc-sso-pwa2` | ‹employé› APEX portail PWA : index.html (gate+hub) + kdmc-portal.js (compte |
 | 2026-06-09 | 🔶 non-anc. | 673 | `auto-deploy/apex-v13-build-27229802432` | Auto-deploy Apex v13.4.323 build → apex-ai-v13/ [skip ci] |
 | 2026-06-09 | 🔶 non-anc. | 653 | `auto-deploy/apex-v13-build-27221027903` | Auto-deploy Apex v13.4.323 build → apex-ai-v13/ [skip ci] |
 | 2026-06-09 | 🔶 non-anc. | 616 | `auto-deploy/apex-v13-build-27211402033` | Auto-deploy Apex v13.4.323 build → apex-ai-v13/ [skip ci] |
 | 2026-06-09 | 🔶 non-anc. | 589 | `auto-deploy/apex-v13-build-27202479580` | Auto-deploy Apex v13.4.323 build → apex-ai-v13/ [skip ci] |
 | 2026-06-09 | 🔶 non-anc. | 586 | `auto-deploy/apex-v13-build-27191908925` | Auto-deploy Apex v13.4.323 build → apex-ai-v13/ [skip ci] |
 | 2026-06-09 | 🔶 non-anc. | 582 | `auto-deploy/apex-v13-build-27182271478` | Auto-deploy Apex v13.4.323 build → apex-ai-v13/ [skip ci] |
-| 2026-06-09 | 🔶 non-anc. | 527 | `claude/kdmc-sso-pwa` | KDMC APEX: compte unique partout (boutiques+forfaits) ; CMCteams = +ma |
-| 2026-06-09 | 🔶 non-anc. | 526 | `claude/kdmc-apex-portal` | KDMC APEX — portail unifié de tous les projets (kd-mc.com) |
+| 2026-06-09 | 🔶 non-anc. | 527 | `claude/kdmc-sso-pwa` | ‹employé› APEX: compte unique partout (boutiques+forfaits) ; CMCteams = +ma |
+| 2026-06-09 | 🔶 non-anc. | 526 | `claude/kdmc-apex-portal` | ‹employé› APEX — portail unifié de tous les projets (kd-mc.com) |
 | 2026-06-09 | 🔶 non-anc. | 526 | `claude/apex-v13-security` | apex v13 sécu (v13.4.323): trust device lié à l'UID + SSO token jam |
 | 2026-06-09 | 🔶 non-anc. | 526 | `claude/apex-v13-gate-green` | apex v13: gate vert (DOMPurify happy-dom → jsdom) + chat-ux refactor |
 | 2026-06-08 | 🔶 non-anc. | 548 | `auto-deploy/apex-v13-build-27174262795` | Auto-deploy Apex v13.4.323 build → apex-ai-v13/ [skip ci] |
@@ -202,7 +202,7 @@
 | 2026-06-08 | 🔶 non-anc. | 488 | `claude/ai-dead-precise-msg` | fix(ai): message 'IA KO' PRECIS selon l'etat reel (cause exacte) — v |
 | 2026-06-08 | 🔶 non-anc. | 481 | `revert/auto-rollback-f3995fe3314d115166c9a2551f158b55e9c3061a` | Revert "feat(commands): sync Firebase commandes perso (#974, v13.4.319 |
 | 2026-06-08 | 🔶 non-anc. | 480 | `claude/custom-commands-cloud` | feat(commands): sync Firebase des commandes perso (cross-device) — v |
-| 2026-06-08 | 🔶 non-anc. | 474 | `claude/doc-commands-rule` | docs(CLAUDE.md): RÈGLE ABSOLUE liste de commandes complète + cliquab |
+| 2026-06-08 | 🔶 non-anc. | 474 | `claude/doc-commands-rule` | docs(CLAUDE.md): RÈGLE ‹employé› liste de commandes complète + cliquab |
 | 2026-06-08 | 🔶 non-anc. | 465 | `revert/auto-rollback-00b9c878f06a489b3a4254698b9aaec115444f70` | Revert "feat(commands): commandes perso avec cible (#963, v13.4.318)" |
 | 2026-06-08 | 🔶 non-anc. | 464 | `claude/custom-commands` | feat(commands): mes commandes perso avec cible (sur qui/quoi/où) —  |
 | 2026-06-08 | 🔶 non-anc. | 462 | `revert/auto-rollback-ebcd7e885abe031b88e0e2fce11de59173588fd5` | Revert "feat(commands): cliquable + prefill chat + audit (#960, v13.4. |
@@ -233,7 +233,7 @@
 | 2026-06-06 | 🔶 non-anc. | 271 | `claude/lolo-docs-sync` | Docs temps réel: session Chez Lolo 2026-06-06 + leçons #92 (GitHub M |
 | 2026-06-06 | 🔶 non-anc. | 263 | `claude/printify-order-config-27075045018` | La Détente — URL worker + clé push VAPID (https://ld-printify-orde |
 | 2026-06-06 | 🔶 non-anc. | 204 | `claude/kdmc-custom-domain-7hNn9` | docs: kd-mc.com DÉPLOYÉ + vérifié en ligne (7 adresses HTTP 200) |
-| 2026-06-06 | 🔶 non-anc. | 203 | `claude/gmail-organization-oEUEG` | Revert "Gmail filtres: archive auto sur TOUTES les catégories (Banque |
+| 2026-06-06 | 🔶 non-anc. | 203 | `claude/gmail-organization-oEUEG` | Revert "Gmail filtres: archive auto sur ‹employé› les catégories (Banque |
 | 2026-06-06 | 🔶 non-anc. | 195 | `claude/lolo-crew-review-tDzp7` | Docs temps réel: session Chez Lolo 2026-06-06 + leçons #90 (GitHub M |
 | 2026-06-05 | 🔶 non-anc. | 142 | `claude/printify-order-config-27013148668` | La Détente — URL worker + clé push VAPID (https://ld-printify-orde |
 | 2026-06-05 | 🔶 non-anc. | 116 | `claude/la-detente-gun-heart-logos-8HwIP` | Chez Lolo v2.0.1 — studio: espace de Lolo isolé (projets cl_studio_ |
@@ -290,10 +290,10 @@
 | 2026-05-28 | 🔶 non-anc. | 4933 | `chore/parser-proxy-config-sync` | chore(parser-tester): auto-sync proxy-config.json [skip ci] |
 | 2026-05-26 | 🔶 non-anc. | 4872 | `revert/auto-rollback-98ecfa95ec6857d8d8cbd4c9504aa131db9e8f76` | Revert "fix(xss): refactor 13 fichiers innerHTML → safeSetHTML (0 vr |
 | 2026-05-26 | 🔶 non-anc. | 4829 | `9r4rxssx64-creator-patch-1` | Refactor Firebase rules for Apex AI |
-| 2026-05-23 | 🔶 non-anc. | 4760 | `revert/auto-rollback-268d62f522077a9d7295259fe1f8004d672805f6` | Revert "Apex v13.4.263 + règle ABSOLUE — Reconnu auto après 1ère  |
+| 2026-05-23 | 🔶 non-anc. | 4760 | `revert/auto-rollback-268d62f522077a9d7295259fe1f8004d672805f6` | Revert "Apex v13.4.263 + règle ‹employé› — Reconnu auto après 1ère  |
 | 2026-05-22 | 🔶 non-anc. | 4752 | `claude/dossier-reprise-markdown-C2d0J` | docs: dossier de reprise à jour v9.725 → v9.731 |
 | 2026-05-22 | 🔶 non-anc. | 4746 | `claude/new-session-evcB9` | Apex v13.4.266 — Backup Gist GitHub couvre le multi-key-vault + auto |
-| 2026-05-22 | 🔶 non-anc. | 4740 | `claude/ultra-review-per-project-7foEI` | e-KDMC — produits : descriptions différenciées (erreur #2) |
+| 2026-05-22 | 🔶 non-anc. | 4740 | `claude/ultra-review-per-project-7foEI` | e-‹employé› — produits : descriptions différenciées (erreur #2) |
 | 2026-05-22 | 🔶 non-anc. | 4728 | `feat/session-start-hook-async` | SessionStart hook → mode ASYNC (Kevin "async go") |
 | 2026-05-22 | 🔶 non-anc. | 4727 | `feat/session-start-hook-optim` | SessionStart hook — optimise le démarrage de session multi-projets |
 | 2026-05-22 | 🔶 non-anc. | 4726 | `feat/apex-v259-ios-resilience` | Apex v13.4.259 — service iOS Resilience (contourne blocages iOS/back |
@@ -326,8 +326,8 @@
 | 2026-05-20 | 🔶 non-anc. | 4548 | `fix/apex-tests-v236` | test: fix 2 régressions tests liées refonte UX v232-235 |
 | 2026-05-20 | 🔶 non-anc. | 4545 | `fix/apex-v236-a11y-vault` | Apex v13.4.236 — a11y vault buttons (aria-label + touch 44px Apple H |
 | 2026-05-20 | 🔶 non-anc. | 4543 | `fix/apex-v235-inline-css` | Apex v13.4.235 — Extraction styles inline → classes CSS (DRY) + te |
-| 2026-05-19 | 🔶 non-anc. | 4465 | `fix/apex-v234-a11y` | Apex v13.4.234 — WCAG accessibility + skeleton voice (POST-FIX final |
-| 2026-05-19 | 🔶 non-anc. | 4454 | `fix/apex-v233-post-audit` | Apex v13.4.233 — POST-FIX audit honest (12 nouveaux findings traité |
+| 2026-05-19 | 🔶 non-anc. | 4465 | `fix/apex-v234-a11y` | Apex v13.4.234 — WCAG accessibility + skeleton voice (‹employé›-FIX final |
+| 2026-05-19 | 🔶 non-anc. | 4454 | `fix/apex-v233-post-audit` | Apex v13.4.233 — ‹employé›-FIX audit honest (12 nouveaux findings traité |
 | 2026-05-19 | 🔶 non-anc. | 4452 | `fix/apex-v232-ux-refonte` | Apex v13.4.232 — UX refonte massive (subagent audit 15 findings P0/P |
 | 2026-05-18 | 🔶 non-anc. | 666 | `project/iremotehub` | iRemoteHub v0.1.2: +8 adapters + démo mode PWA + auto-thème + instal |
 | 2026-05-18 | 🔶 non-anc. | 4413 | `fix/apex-v225-urgent` | URGENT apex-ai-v13/ (déployé) v13.4.225 + auto-MAJ inline copie CMCt |
@@ -337,9 +337,9 @@
 | 2026-05-11 | 🔶 non-anc. | 3467 | `revert/auto-rollback-a5279ecf0c327f0c3fa07249635cd0c3e3bcc96e` | Revert "feat(inp-optimizer): INP optimizer — Event delegation + pass |
 | 2026-05-11 | 🔶 non-anc. | 3466 | `revert/auto-rollback-580d6a18660fdbb8c37783e1be16b2facb557e47` | Revert "fix(boot-autofix): Apex self-repair P0 au boot — audit chain |
 | 2026-05-10 | 🔶 non-anc. | 3450 | `revert/auto-rollback-51d42db2a1ce711fde5b1f496c1125c074bec8d0` | Revert "feat: attachments-tracker.ts — Apex voit toutes les pièces  |
-| 2026-05-10 | 🔶 non-anc. | 3449 | `revert/auto-rollback-8a2d15e564cf325d19b1ce11233845bef243a4af` | Revert "v13.4.5: index.html — inclut ux-overrides.css + KDMC Agent d |
+| 2026-05-10 | 🔶 non-anc. | 3449 | `revert/auto-rollback-8a2d15e564cf325d19b1ce11233845bef243a4af` | Revert "v13.4.5: index.html — inclut ux-overrides.css + ‹employé› Agent d |
 | 2026-05-10 | 🔶 non-anc. | 3448 | `revert/auto-rollback-f2aae8183d3d271ea44979de14efc7fffb9f7700` | Revert "UX: ux-overrides.css — corrections complètes chat, nav, mes |
 | 2026-05-09 | 🔶 non-anc. | 3379 | `revert/auto-rollback-c04716c816a4c27c634dd52c4781d45a290fc8b4` | Revert "fix(sentinels): audit auto-correct patch v13.3.92 — 6 correc |
 | 2026-05-01 | 🔶 non-anc. | 620 | `project/ecommerce` | chore: cleanup — supprime dossiers dupliqués racine + gitignore pat |
-| 2026-04-18 | 🔶 non-anc. | 662 | `archive/evaluate-resources` | v9.154: workflow cron GitHub Actions + GUIDE_IPHONE prioritaire + MEMO |
+| 2026-04-18 | 🔶 non-anc. | 662 | `archive/evaluate-resources` | v9.154: workflow cron GitHub Actions + GUIDE_IPHONE prioritaire + ‹employé› |
 | 2026-03-27 | 🔶 non-anc. | 75 | `gh-pages` | v7.2: Import 3 formats PDF (roulettes header-block, CMC paires, BJ sta |

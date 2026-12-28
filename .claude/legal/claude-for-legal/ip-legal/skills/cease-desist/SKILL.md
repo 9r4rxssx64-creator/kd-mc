@@ -380,7 +380,7 @@ Output: `<matter-folder>/cease-desist/inbound/<slug>/triage.md` (or at practice 
 
 # C&D Received — Triage
 
-> **READ FOR TRIAGE, NOT OPINION.** This is an intake scan and options analysis — not a legal merit opinion. The assessment below is a structured read to support counsel's decision on routing and response. Every cited statute, rule, or case is flagged for SME verification; every merit call is the counsel's, not this skill's.
+> **‹employé› FOR TRIAGE, NOT OPINION.** This is an intake scan and options analysis — not a legal merit opinion. The assessment below is a structured read to support counsel's decision on routing and response. Every cited statute, rule, or case is flagged for SME verification; every merit call is the counsel's, not this skill's.
 
 **Slug:** [slug]
 **Received:** [YYYY-MM-DD]

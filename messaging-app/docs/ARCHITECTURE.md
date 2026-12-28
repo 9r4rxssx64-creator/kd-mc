@@ -1,6 +1,6 @@
 # 🏗 Apex Chat — Architecture technique
 
-> ⚠️ **Document daté du 27.04.2026 (conception initiale).** L'état RÉEL (version, tailles, ce qui est livré) est dans `messaging-app/README.md` (bloc mesuré en haut), `MEMO_RESUME.md` (entrées du jour) et `LESSONS.md`. Les changements d'octobre 2026 : sécurité des comptes et codes SMS, quota gratuit (lectures D1, stockage R2), santé annonçant la version, publication par le dépôt public.
+> ⚠️ **Document daté du 27.04.2026 (conception initiale).** L'état RÉEL (version, tailles, ce qui est livré) est dans `messaging-app/‹employé›.md` (bloc mesuré en haut), `‹employé›_RESUME.md` (entrées du jour) et `‹employé›.md`. Les changements d'octobre 2026 : sécurité des comptes et codes SMS, quota gratuit (lectures D1, stockage R2), santé annonçant la version, publication par le dépôt public.
 
 
 > Version 1.0 — 2026-04-27
@@ -28,7 +28,7 @@
 │                                                                  │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
 │  │  api-worker  │  │ push-worker  │  │  sms-worker  │          │
-│  │  (REST + WS) │  │  (Web Push,  │  │   (Vonage)   │          │
+│  │  (‹employé› + WS) │  │  (Web Push,  │  │   (Vonage)   │          │
 │  │              │  │  APNs, FCM)  │  │              │          │
 │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘          │
 │         │                 │                  │                   │
@@ -81,7 +81,7 @@ Sentinelle GitHub Action `sw-cache-sync.yml` rattrape automatiquement le drift e
 - `scope: /CMCteams/messaging-app/` (strict)
 - Icons SVG inline (192×192, 512×512, 180×180 Apple, maskable, monochrome)
 - 4 shortcuts : Nouveau message, Contacts, Appels, Inviter
-- `share_target` POST multipart (images, vidéos, audio, PDF, vCard)
+- `share_target` ‹employé› multipart (images, vidéos, audio, PDF, vCard)
 - `protocol_handlers` : `web+apexchat://`, `sms:`
 
 ### 2.4 Triple persistence (cohérent avec Apex)
@@ -89,7 +89,7 @@ Sentinelle GitHub Action `sw-cache-sync.yml` rattrape automatiquement le drift e
 2. **IndexedDB** shadow copy — résiste à la purge Safari iOS
 3. **Cloudflare D1** — source de vérité serveur via API worker
 
-Au boot : restore `localStorage` → fallback `IndexedDB` (si gap) → fallback `D1` (si gap). **JAMAIS** `localStorage.clear()` sans whitelist.
+Au boot : restore `localStorage` → fallback `IndexedDB` (si gap) → fallback `D1` (si gap). **‹employé›** `localStorage.clear()` sans whitelist.
 
 ### 2.5 Crypto côté client
 - `libsodium-wrappers` (CDN, lazy load) : Ed25519 + Curve25519 + AES-GCM
@@ -105,7 +105,7 @@ Au boot : restore `localStorage` → fallback `IndexedDB` (si gap) → fallback 
 
 | Worker | Rôle | Endpoints |
 |--------|------|-----------|
-| `api-worker` | API REST + WebSocket upgrade | 18 routes (auth, users, convs, invitations, admin, system) |
+| `api-worker` | API ‹employé› + WebSocket upgrade | 18 routes (auth, users, convs, invitations, admin, system) |
 | `push-worker` | Push notifications cross-platform | `/web-push`, `/apns`, `/fcm`, `/broadcast`, `/register` |
 | `sms-worker` | SMS via Vonage | `/sms/invite`, `/sms/otp` |
 | `ia-worker` | IA failover + cache LRU | `/ia/chat`, `/ia/translate`, `/ia/summarize`, `/ia/embed` |
@@ -172,7 +172,7 @@ Au boot : restore `localStorage` → fallback `IndexedDB` (si gap) → fallback 
 3. Firebase envoie SMS OTP
 4. User saisit OTP
 5. Front reçoit Firebase ID token
-6. Front POST /api/auth/verify-otp avec idToken
+6. Front ‹employé› /api/auth/verify-otp avec idToken
 7. Worker vérifie (Phase 2 : Firebase Admin SDK ou public keys)
 8. Worker crée user dans D1
 9. Worker retourne JWT HS256 (30j TTL) + user
@@ -184,7 +184,7 @@ Au boot : restore `localStorage` → fallback `IndexedDB` (si gap) → fallback 
 1. User dans Apex clique bouton "💬 Apex Chat"
 2. Apex génère JWT court (5min) signé par clé partagée
 3. Open https://...messaging-app/?from=apex&token=<jwt>&uid=<apex_uid>&name=<name>
-4. Apex Chat extrait params → POST /api/auth/sso-from-apex
+4. Apex Chat extrait params → ‹employé› /api/auth/sso-from-apex
 5. Worker valide JWT Apex, crée/récupère user lié à apex_uid
 6. Retourne JWT Apex Chat (30j) → user authentifié
 ```
@@ -262,11 +262,11 @@ GET wss://apex-chat-api.workers.dev/api/conversations/<convId>/ws?token=<jwt>&ui
 ### 6.1 Phase 5 — P2P 4 max
 - Signaling SDP/ICE relayé par `ConversationDO` (messages WS type `webrtc-offer/answer/candidate`)
 - 4 participants max (pas de SFU server)
-- Pas de TURN (P2P direct via STUN Cloudflare)
-- ~70% des connexions OK sans TURN (NAT non-symétrique)
+- Pas de ‹employé› (P2P direct via STUN Cloudflare)
+- ~70% des connexions OK sans ‹employé› (NAT non-symétrique)
 
-### 6.2 Bascule TURN illimité (futur)
-- Flag `TURN_PROVIDER` :
+### 6.2 Bascule ‹employé› illimité (futur)
+- Flag `‹employé›_PROVIDER` :
   - `p2p-only` (Day 1)
   - `local-coturn` : self-hosted Hetzner CX22 (50€/mois, 5K users actifs)
   - `cloudflare-calls` : 0.05$/GB transit (~2250€/mois à 1000 visios)
@@ -332,14 +332,14 @@ Chaque appel : `AbortController` 30s timeout obligatoire.
                      [sentinel-consumer worker]
                      → tentative auto-fix whitelist
                               ↓ si échec
-                     POST /apex/ax_telemetry_in.json (Firebase shared)
+                     ‹employé› /apex/ax_telemetry_in.json (Firebase shared)
                               ↓
                      [Apex IA backend] _aiHandleIssue
                      → tentative auto-fix avancée
                               ↓ si échec
                      [Apex IA Kevin device] notif → tools
                               ↓ si échec
-                     POST ax_claude_todo (Firebase)
+                     ‹employé› ax_claude_todo (Firebase)
                               ↓
                      GitHub Action claude-todo-watcher.yml (cron 2h)
                               ↓
@@ -403,7 +403,7 @@ Chaque appel : `AbortController` 30s timeout obligatoire.
 
 Voir [PIVOT_PLAN_B_C.md](./PIVOT_PLAN_B_C.md) pour détails complets.
 
-Principe : tous les flags critiques (`KEVIN_INVISIBLE_ADMIN`, `ADMIN_MODE`, `AUTH_PROVIDER`, `TURN_PROVIDER`, etc.) sont lus depuis `D1.system_config`. Bascule = 1 UPDATE SQL + déclenchement job (rotation ratchets en B). Aucun refactor de schéma ni de code.
+Principe : tous les flags critiques (`KEVIN_INVISIBLE_ADMIN`, `ADMIN_MODE`, `AUTH_PROVIDER`, `‹employé›_PROVIDER`, etc.) sont lus depuis `D1.system_config`. Bascule = 1 UPDATE SQL + déclenchement job (rotation ratchets en B). Aucun refactor de schéma ni de code.
 
 ---
 
@@ -412,4 +412,4 @@ Principe : tous les flags critiques (`KEVIN_INVISIBLE_ADMIN`, `ADMIN_MODE`, `AUT
 - [SECURITY.md](./SECURITY.md) — modèle sécurité + crypto
 - [PIVOT_PLAN_B_C.md](./PIVOT_PLAN_B_C.md) — bascule A→B→C
 - [ROADMAP.md](./ROADMAP.md) — 9 phases développement
-- [PROJECT_MEMO.md](../PROJECT_MEMO.md) — mémoire vivante décisions Kevin
+- [PROJECT_‹employé›.md](../PROJECT_‹employé›.md) — mémoire vivante décisions Kevin

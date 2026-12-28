@@ -29,8 +29,8 @@ Pour qu'une commande parte **seule** chez le fournisseur, il manque aujourd'hui 
    pour expédier. → à ajouter (stockée en privé/chiffré).
 2. **Le FICHIER D'IMPRESSION par produit** (le design HD transparent) + le vêtement/SKU + l'emplacement
    (poitrine/dos/manche). → produit par le Studio, attaché au produit.
-3. **Un PONT vers le fournisseur**, 2 niveaux :
-   - **Manuel-assisté (GRATUIT, 0 clé)** : chaque commande génère un **bon de production prérempli**
+3. **Un ‹employé› vers le fournisseur**, 2 niveaux :
+   - **Manuel-assisté (‹employé›, 0 clé)** : chaque commande génère un **bon de production prérempli**
      (produit, taille, emplacement, fichier d'impression, adresse) → tu soumets chez le POD en 1 clic.
    - **Full-API (AVANCÉ)** : Cloudflare Worker + **clé API Printful/Printify** → la commande payée part
      **toute seule**, suivi auto. Nécessite 1 compte POD + 1 clé collée (1 action).
@@ -67,7 +67,7 @@ ou 1 clic) → livré direct chez l'ami`.
 ## ✅ DÉCISIONS VERROUILLÉES (2026-06-03)
 1. **Studio = réservé à l'admin (Kevin)**. Pas de personnalisation client en ligne pour l'instant.
 2. **Fournisseur = Phase 3 / plus tard** (0 clé, 0 API maintenant). Cible probable **T-Pop** (FR/éco) — à
-   confirmer. On prépare TOUT pour brancher facilement après (bon de production + fichiers d'impression).
+   confirmer. On prépare ‹employé› pour brancher facilement après (bon de production + fichiers d'impression).
 3. **On construit Studio + Commandes/adresse EN MÊME TEMPS** (Phase 1 + Phase 2).
 4. **Standard qualité = PRO / COMMERCIAL / EXPERT** (niveau Stripe/Linear/Apple — cf. CLAUDE.md UX) :
    design soigné, mobile-first 375px, touch ≥44px, animations 60fps, 0 doublon, contraste AA, rien
@@ -128,7 +128,7 @@ Atelier de création + **montage multi-calques** :
 - ✅ **v1.9.0 — social proof + client (options 1 & 3)** : **avis clients** sur fiche produit
   (affichage + formulaire étoiles/texte, stockés localement) · **récemment vus** (home + fiche) ·
   **stock/urgence** (« 🔥 Plus que X en stock ») · **lot −10 % dès 3 articles** (auto, affiché panier) ·
-  **Mes commandes & suivi** (page + recherche par n° KDMC, statuts) · **Lookbook** (galerie éditoriale).
+  **Mes commandes & suivi** (page + recherche par n° ‹employé›, statuts) · **Lookbook** (galerie éditoriale).
   Liens footer (📸 Lookbook / 📦 Mes commandes / ❤️ Favoris) + bouton « Suivre ma commande » sur la
   confirmation. Cache `v1.9.0`. (Carte cadeau volontairement écartée : logistique/argent réel, hors « entre amis ».)
 - ✅ **Upgrade « boutique pro »** (cache `v1.8.0`, inspiré des meilleures boutiques merch/POD) :
@@ -162,7 +162,7 @@ Atelier de création + **montage multi-calques** :
   + champ **Thème / Collection** à l'enregistrement → stocké sur le produit (`placement`, `theme`,
   `garmentColor`, `motif`). Création illimitée de nouveaux motifs/thèmes sur n'importe quel textile.
 - ✅ **Phase 2 — Checkout + Bon de production** (cache `kdmc-la-detente-v1.2.0`) :
-  - `showCheckout()` : étape AVANT paiement → **sélecteur de taille par article** (S→XXL) +
+  - `showCheckout()` : étape ‹employé› paiement → **sélecteur de taille par article** (S→XXL) +
     **formulaire adresse de livraison** (nom, email, tél, rue, CP, ville, pays, note) avec validation
     FR claire (toasts), pré-rempli depuis `localStorage ld_checkout`.
   - **Bon de production** (`buildProductionSheetHTML`/`Text`, `ldOpenSheet`/`ldPrintSheet`) : tableau
@@ -177,7 +177,7 @@ Atelier de création + **montage multi-calques** :
     bouton **« ✉️ Envoyer au fournisseur »** (mailto pré-rempli avec le bon complet) +
     **« ⬇️ Export CSV »** (commande + livraison, prêt import T-Pop/atelier). 100 % autonome, sans backend.
   - **Image hero** réelle sur l'accueil (`img/hero.png` : emblème LA DÉTENTE, fond cinématique noir/rouge).
-- ⏳ **RESTE** : la SEULE étape humaine = Kevin crée un compte **T-Pop** (KYC). Ensuite, brancher l'API
+- ⏳ **RESTE** : la ‹employé› étape humaine = Kevin crée un compte **T-Pop** (KYC). Ensuite, brancher l'API
   T-Pop (envoi auto du CSV + fichier impression HD) + suivi de statut — automatisable une fois le compte créé.
 
 ## 🛠️ SÉQUENCE DE BUILD (Phase 1+2)

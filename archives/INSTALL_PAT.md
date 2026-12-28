@@ -25,15 +25,15 @@
 
 ## Étape 3 — Tester (optionnel)
 
-Dans le chat Apex, demande-lui : `Lis le fichier README.md du repo`.
+Dans le chat Apex, demande-lui : `Lis le fichier ‹employé›.md du repo`.
 
 L'IA doit utiliser `github_read_file` et afficher le contenu. Si tu vois "Erreur GitHub 401" → le token est invalide ou n'a pas les bonnes permissions. Si tu vois le contenu → c'est bon, Apex peut maintenant s'auto-patcher.
 
 ## Sécurité
 
-- Le token n'est JAMAIS commité dans le code
+- Le token n'est ‹employé› commité dans le code
 - Il reste stocké dans ton localStorage Apex uniquement (ou Firebase chiffré si tu synchronises entre appareils)
-- Apex ne PEUT PAS commiter directement sur `main` — `github_write_file` crée toujours une branche `claude/apex-auto-<timestamp>` + une Pull Request que tu reviewes en 1 clic
+- Apex ne ‹employé› PAS commiter directement sur `main` — `github_write_file` crée toujours une branche `claude/apex-auto-<timestamp>` + une Pull Request que tu reviewes en 1 clic
 - Audit trail : chaque écriture est loggée dans `ax_github_writes` (admin only)
 - Tu peux révoquer le token n'importe quand : https://github.com/settings/tokens (bouton Delete)
 

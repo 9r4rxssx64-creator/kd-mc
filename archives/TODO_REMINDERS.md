@@ -71,7 +71,7 @@
 ### Audits
 - [x] 12 audits externes (5 agents × 2-3 passes)
 - [x] 3 P0 + 11 P1 détectés, tous corrigés
-- [x] AUDIT_EXTERNE_2026-04-17.md consolidé
+- [x] AUDIT_‹employé›_2026-04-17.md consolidé
 
 ### Cleanup
 - [x] Supprimé app 2.js (artifact legacy 110KB)
@@ -89,8 +89,8 @@
 - Backup chiffré tokens (règle 3-2-1)
 
 ### 2. Repos satellites à créer sur GitHub
-- `IA-KDMC` — stub dans `_PROJECTS_KDMC/IA-KDMC/CLAUDE.md`
-- `e-KDMC` — stub dans `_PROJECTS_KDMC/e-KDMC/CLAUDE.md`
+- `IA-‹employé›` — stub dans `_PROJECTS_‹employé›/IA-‹employé›/CLAUDE.md`
+- `e-‹employé›` — stub dans `_PROJECTS_‹employé›/e-‹employé›/CLAUDE.md`
 
 ### 3. Superviseurs PDF tronqué
 Warning déjà présent dans vImport. Attendre test réel Kevin.

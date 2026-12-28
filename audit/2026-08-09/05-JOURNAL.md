@@ -17,7 +17,7 @@
 
 **Correctif de cause racine** : le ratchet. Si une **nouvelle** règle est ajoutée à CLAUDE.md **sans** garde-fou, `test:improvements-guard` (dans `test:ci`) vire au rouge. Une règle ne peut plus vivre uniquement dans un document.
 
-**Limite honnête** : 4 des 19 entrées 🔴 sont du **bruit d'analyse** (titres mal découpés : « EXTERNE », « CI », « PERMANENTE », « Méthode de travail »). La vraie dette est donc plutôt ~15 règles.
+**Limite honnête** : 4 des 19 entrées 🔴 sont du **bruit d'analyse** (titres mal découpés : « ‹employé› », « CI », « PERMANENTE », « Méthode de travail »). La vraie dette est donc plutôt ~15 règles.
 
 ## Décisions prises pendant l'audit
 
@@ -30,7 +30,7 @@ En corrigeant la fuite du PIN, **mon propre commentaire de correctif re-citait l
 
 ## 🔴 Ce que je n'ai PAS pu vérifier (angles morts déclarés)
 - **Si `firebase-rules-apex.json` est bien la version publiée.** Tout le P0-d en dépend. Un simple `GET` sur l'URL de la base tranche en une seconde — mon accès réseau est bridé, je ne peux pas le faire d'ici. **C'est la vérification la plus rentable à faire.**
-- **Les valeurs réelles des secrets Cloudflare** (`APEX_ADMIN_PIN_SHA256` posé ou non → le fail-open du P0-a est-il actif ; `COFFRE_PUBLIC_TOKEN` posé ou non).
+- **Les valeurs réelles des secrets Cloudflare** (`APEX_ADMIN_PIN_SHA256` posé ou non → le fail-open du P0-a est-il actif ; `COFFRE_‹employé›_TOKEN` posé ou non).
 - **Le CORS réel** de 7 sources de World Monitor (gdacs, celestrak, reddit, tfl, nominatim, georisques, apicarto) : mon egress renvoie 403, aucune sonde fiable.
 - **Le rendu réel à 375 px** : les tailles de boutons et de polices sont **calculées depuis le code**, pas observées dans un navigateur.
 - **L'exploitabilité effective** des XSS listés : ce sont des points d'injection potentiels ; je n'ai pas tracé chaque donnée jusqu'à une entrée attaquant.

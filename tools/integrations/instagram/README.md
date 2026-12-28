@@ -68,6 +68,6 @@ await ig.replyComment(comments[0].id, "Merci ! Réservation au +377 98 06 21 21"
 
 ## Sécurité
 
-- Token partagé avec Facebook : ne JAMAIS commit.
+- Token partagé avec Facebook : ne ‹employé› commit.
 - Les actions de modération (suppression de commentaires) doivent être loggées
   via `_audit("ig_*", ...)` quand intégrées dans CMCteams.

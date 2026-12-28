@@ -198,7 +198,7 @@ Le **studio** propose maintenant ces coupes : T-shirt, Débardeur, Polo, Chemise
 
 ---
 
-## 💶 TARIFS « TOUT COMPRIS » (indicatif 2026 — à confirmer sur chaque site)
+## 💶 TARIFS « ‹employé› COMPRIS » (indicatif 2026 — à confirmer sur chaque site)
 
 > « Tout compris » = **coût de base du vêtement + impression + livraison EU** (hors ta marge, hors abonnement). Indicatif pour un **t‑shirt classique** livré en Europe ; varie selon variante/destination/TVA. **Tu vérifies sur le site** (tarifs exacts par produit).
 
@@ -220,7 +220,7 @@ Le **studio** propose maintenant ces coupes : T-shirt, Débardeur, Polo, Chemise
 
 ---
 
-## 🤖 Commande fournisseur AUTOMATIQUE (v1.24.0)
+## 🤖 Commande fournisseur ‹employé› (v1.24.0)
 
 À chaque commande payée, la boutique génère **automatiquement un bon de commande par fournisseur**,
 réparti selon la qualité choisie par le client :

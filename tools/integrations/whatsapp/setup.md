@@ -86,7 +86,7 @@ export WA_VERIFY_TOKEN="un-secret-aleatoire-pour-la-verification-webhook"
 ## 6. Tester l'envoi
 
 ```bash
-curl -X POST \
+curl -X ‹employé› \
   "https://graph.facebook.com/v20.0/$WA_PHONE_NUMBER_ID/messages" \
   -H "Authorization: Bearer $WA_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \

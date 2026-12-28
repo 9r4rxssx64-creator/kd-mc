@@ -145,7 +145,7 @@ tools/video/
 | v9.102 | Auto-vérification post-import + 5 outils IA |
 | v9.101 | Fix SyntaxError crash Safari iOS |
 | v9.100 | Audit expert 54/54 E2E PASS |
-| v9.99 | MAJ docs + CHANGELOG |
+| v9.99 | MAJ docs + ‹employé› |
 | v9.98 | Tests E2E Playwright + CI/CD |
 | v9.97 | Release notes in-app |
 | v9.96 | Circuit breaker Firebase |

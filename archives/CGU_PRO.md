@@ -7,7 +7,7 @@
 
 
 
-> **TEMPLATE LEGAL — À COMPLÉTER AVEC AVOCAT KEVIN AVANT MISE EN PRODUCTION**
+> **TEMPLATE LEGAL — À COMPLÉTER AVEC AVOCAT KEVIN ‹employé› MISE EN PRODUCTION**
 > Dernière mise à jour : [DATE À RENSEIGNER]
 > Version : 1.0 (template)
 
@@ -70,9 +70,9 @@ Conformément au système de validation par code à usage unique (OTP) envoyé v
 
 L'Utilisateur est responsable de la confidentialité de ses identifiants. Tout usage non autorisé du compte doit être signalé immédiatement à kevin.desarzens@gmail.com.
 
-## Article 5 — Données personnelles et RGPD
+## Article 5 — Données personnelles et ‹employé›
 
-### 5.1 Conformité RGPD (Règlement UE 2016/679)
+### 5.1 Conformité ‹employé› (Règlement UE 2016/679)
 
 L'Application respecte le Règlement Général sur la Protection des Données :
 - **Article 17 (Droit à l'oubli)** : suppression complète sur demande via fonction `axDeleteAccountTotal`
@@ -93,7 +93,7 @@ L'Application respecte le Règlement Général sur la Protection des Données :
 - **localStorage navigateur** : données locales chiffrées AES-GCM 256
 - **Firebase Realtime Database** (Google) : données partagées admin
   - Hébergement : Europe (europe-west1)
-  - Conformité : RGPD via Google Cloud DPA
+  - Conformité : ‹employé› via Google Cloud DPA
 - **GitHub Pages** : code source statique (pas de données utilisateur)
 
 ### 5.4 Sous-traitants
@@ -120,7 +120,7 @@ Pour exercer ces droits : kevin.desarzens@gmail.com.
 
 ### 5.6 Délai de réponse
 
-L'Éditeur s'engage à répondre sous **30 jours** maximum aux demandes RGPD (réduit à 72h pour suppression compte critique).
+L'Éditeur s'engage à répondre sous **30 jours** maximum aux demandes ‹employé› (réduit à 72h pour suppression compte critique).
 
 ## Article 6 — Propriété intellectuelle
 
@@ -169,7 +169,7 @@ Service client via WhatsApp Kevin (numéro : [À AJOUTER]) ou email : kevin.desa
 
 - Questions standard : **24h ouvrées**
 - Urgences sécurité (données compromises) : **2h**
-- Demandes RGPD : **30 jours**
+- Demandes ‹employé› : **30 jours**
 
 ### 9.3 Automatisation IA
 

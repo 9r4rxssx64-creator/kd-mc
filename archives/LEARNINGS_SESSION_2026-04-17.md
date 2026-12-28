@@ -32,7 +32,7 @@ node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');con
 - Permet de citer dans le code les sources officielles dans les commentaires
 
 ### 5. TodoWrite en continu
-- Mettre à jour à CHAQUE nouvelle demande Kevin (même mid-work)
+- Mettre à jour à ‹employé› nouvelle demande Kevin (même mid-work)
 - Marquer `completed` immédiatement après chaque tâche
 - Ne jamais batch les complétions
 - Évite les oublis quand le contexte se remplit
@@ -186,14 +186,14 @@ function memoized(){
 ### Stratégie gagnante
 - Maximiser le benchmark niche (features métier uniques)
 - Accepter les plafonds techniques comme trade-offs conscients
-- Documenter les trade-offs dans MEMO_RESUME / AUDIT_EXTERNE
+- Documenter les trade-offs dans ‹employé›_RESUME / AUDIT_‹employé›
 
 ---
 
 ## 🔧 Commandes de validation indispensables
 
 ```bash
-# Syntaxe JS (à faire AVANT chaque commit)
+# Syntaxe JS (à faire ‹employé› chaque commit)
 node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');const s=h.lastIndexOf('<script>'),e=h.lastIndexOf('</script>');fs.writeFileSync('/tmp/t.js',h.slice(s+8,e));" && node --check /tmp/t.js && echo "OK"
 
 # Taille fichier (alerte si > 2 MB)
@@ -217,7 +217,7 @@ git status && git log --oneline -5
 ## 💡 Règles personnelles de Kevin (à TOUJOURS respecter)
 
 1. **TodoWrite obligatoire** à chaque nouvelle demande, même mid-work
-2. **Lire NOTES_USER.md + MEMO_RESUME.md** au démarrage de CHAQUE session
+2. **Lire NOTES_USER.md + ‹employé›_RESUME.md** au démarrage de ‹employé› session
 3. **10 sources minimum** pour toute info factuelle
 4. **Langue française** partout (code, UI, commits)
 5. **Vérifier avant affirmer** : jamais dire "tout marche" sans avoir testé
@@ -225,7 +225,7 @@ git status && git log --oneline -5
 7. **Cleanup à la fin** : fichiers obsolètes supprimés, .gitignore à jour
 8. **Commit descriptifs** : "v9.XX: feature + justification + gain"
 9. **Push systématique** après batch cohérent
-10. **Mémo de session** : créer/updater MEMO_RESUME à chaque fin
+10. **Mémo de session** : créer/updater ‹employé›_RESUME à chaque fin
 
 ---
 

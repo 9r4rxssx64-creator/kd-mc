@@ -8,7 +8,7 @@
 ## Vue d'ensemble
 
 ```
-┌────────────────┐  audit P0/P1  ┌──────────────────┐  POST repo dispatch  ┌────────────────────┐
+┌────────────────┐  audit P0/P1  ┌──────────────────┐  ‹employé› repo dispatch  ┌────────────────────┐
 │ Apex v13       │ ────────────▶ │ vault.readKey()  │ ───────────────────▶ │ GitHub Actions     │
 │ self-audit     │   (fail)      │ ax_github_token  │  api.github.com      │ apex-audit-escalate│
 └────────────────┘               └──────────────────┘                      └─────────┬──────────┘
@@ -78,7 +78,7 @@ Depuis l'onglet **Actions** GitHub :
 Quand le self-audit Apex (`runFullAudit(true)`) detecte un finding P0/P1 et que
 `tryAutoFix` echoue, `escalateToClaudeCode()` :
 1. Lit `ax_github_token` via `vault.readKey()`
-2. POST `https://api.github.com/repos/{owner}/{repo}/dispatches`
+2. ‹employé› `https://api.github.com/repos/{owner}/{repo}/dispatches`
 3. Body : `{"event_type":"apex-audit","client_payload":{...finding...}}`
 4. GitHub Actions reagit dans la minute → Issue + plan markdown dispo.
 

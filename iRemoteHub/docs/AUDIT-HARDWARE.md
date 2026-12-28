@@ -12,7 +12,7 @@
 | Lumières | Philips Hue |
 | Prises | TP-Link Kasa |
 | IR | BroadLink RM4 |
-| Générique | HTTP GET/POST, Wake-on-LAN |
+| Générique | HTTP GET/‹employé›, Wake-on-LAN |
 
 ## Top priorités à ajouter (P0/P1)
 
@@ -27,7 +27,7 @@
 - **Dyson** (`node-dyson`) — MQTT local 8883.
 - **Serrures** : Nuki (`nuki-smart-lock`), August.
 - **Énergie solaire** : SolarEdge / Enphase (Modbus TCP via `modbus-serial`).
-- **Sonnettes** : Ring, Doorbird (MQTT/REST).
+- **Sonnettes** : Ring, Doorbird (MQTT/‹employé›).
 
 ### P2 — Souhaité
 - OBD-II BLE (voiture générique).

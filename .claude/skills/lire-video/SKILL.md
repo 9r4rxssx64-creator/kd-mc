@@ -1,6 +1,6 @@
 ---
 name: lire-video
-description: Lire VRAIMENT une vidéo que Kevin envoie (TikTok, Instagram, YouTube, Facebook) — la télécharger, transcrire la parole en français horodaté, et en sortir ce qui compte. À ouvrir dès que Kevin envoie un lien de vidéo, une capture d'écran de vidéo, ou dit « regarde cette vidéo », « c'est quoi ce truc », « ça vaut quoi ». Contient la chaîne technique mesurée (l'agent NE PEUT PAS atteindre TikTok, la CI oui) et la grille de lecture des vidéos de vente.
+description: Lire VRAIMENT une vidéo que Kevin envoie (TikTok, Instagram, YouTube, Facebook) — la télécharger, transcrire la parole en français horodaté, et en sortir ce qui compte. À ouvrir dès que Kevin envoie un lien de vidéo, une capture d'écran de vidéo, ou dit « regarde cette vidéo », « c'est quoi ce truc », « ça vaut quoi ». Contient la chaîne technique mesurée (l'agent NE ‹employé› PAS atteindre TikTok, la CI oui) et la grille de lecture des vidéos de vente.
 ---
 
 # Lire une vidéo pour de vrai
@@ -12,8 +12,8 @@ Interdit de commenter une capture d'écran en faisant semblant d'avoir vu la vid
 
 | Canal | Résultat mesuré le 15.09.2026 |
 |---|---|
-| `curl` direct vers tiktok.com | **403 CONNECT** (proxy de l'agent) |
-| Passerelles tikwm.com / tiklydown **depuis l'agent** | **403 CONNECT** |
+| `curl` direct vers tiktok.com | **403 ‹employé›** (proxy de l'agent) |
+| Passerelles tikwm.com / tiklydown **depuis l'agent** | **403 ‹employé›** |
 | WebFetch sur tiktok.com / urlebird.com | **EGRESS_BLOCKED** |
 | Firecrawl MCP sur une page TikTok | **403** (Firecrawl bloque aussi TikTok) |
 | HF Jobs / HF Sandbox | **402 Payment Required** (devenu payant) |

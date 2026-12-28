@@ -5,7 +5,7 @@
 Tu n'as PAS besoin d'ouvrir gen-vapid.html. J'ai généré tes 3 secrets pour toi :
 
 ```
-VAPID_PUBLIC_KEY  = BDA5GvwQr-qnrIxZss0taxz_BbB7cTMLWQFfpoNpFF3KnfPu7ItJerHdbXb-1gzQ4rCa-PN1UhzJmQq1DA02x04
+VAPID_‹employé›_KEY  = BDA5GvwQr-qnrIxZss0taxz_BbB7cTMLWQFfpoNpFF3KnfPu7ItJerHdbXb-1gzQ4rCa-PN1UhzJmQq1DA02x04
 
 VAPID_PRIVATE_KEY = VN_9KTrXVqfxdYVk9S2uRA5II2RLc8dIPJb84oOX8kg
 
@@ -66,7 +66,7 @@ Ajoute ces **5 variables** UNE PAR UNE (clic "+ Add" entre chaque) :
 
 | Nom | Valeur | Type |
 |-----|--------|------|
-| `VAPID_PUBLIC_KEY` | `BDA5GvwQr-qnrIxZss0taxz_BbB7cTMLWQFfpoNpFF3KnfPu7ItJerHdbXb-1gzQ4rCa-PN1UhzJmQq1DA02x04` | **Encrypt** ✅ |
+| `VAPID_‹employé›_KEY` | `BDA5GvwQr-qnrIxZss0taxz_BbB7cTMLWQFfpoNpFF3KnfPu7ItJerHdbXb-1gzQ4rCa-PN1UhzJmQq1DA02x04` | **Encrypt** ✅ |
 | `VAPID_PRIVATE_KEY` | `VN_9KTrXVqfxdYVk9S2uRA5II2RLc8dIPJb84oOX8kg` | **Encrypt** ✅ |
 | `VAPID_EMAIL` | `kevin.desarzens@gmail.com` | Texte |
 | `FIREBASE_URL` | `https://cmcteams-c16ab-default-rtdb.europe-west1.firebasedatabase.app` | Texte |

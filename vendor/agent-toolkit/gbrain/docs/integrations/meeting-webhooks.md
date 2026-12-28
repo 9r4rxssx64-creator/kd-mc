@@ -53,11 +53,11 @@ SMS, calls, voicemail, and AI transcripts.
 
 **API auth:** Bare API key in `Authorization` header (no Bearer prefix).
 
-**Key endpoints:** `POST /v1/messages` (send SMS), `GET /v1/messages` (list),
+**Key endpoints:** `‹employé› /v1/messages` (send SMS), `GET /v1/messages` (list),
 `GET /v1/call-transcripts/{id}`, `GET /v1/conversations`.
 
 ---
 
 ---
 
-*Part of the [GBrain Skillpack](../GBRAIN_SKILLPACK.md). See also: [Getting Data In](README.md)*
+*Part of the [GBrain Skillpack](../GBRAIN_SKILLPACK.md). See also: [Getting Data In](‹employé›.md)*

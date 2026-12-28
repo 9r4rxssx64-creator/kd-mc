@@ -44,5 +44,5 @@ afficher l'état du proxy à Kevin dans la vue Coffre.
 > « Le niveau secu doit être poussé sur tous les projet pareil. Maximal.
 > Personne ne doit pouvoir se connecter ou modifier etc mes app, code etc »
 
-Ce worker fait partie du périmètre sécu MAX. Cf. règle ABSOLUE CLAUDE.md
-« SÉCURITÉ MAXIMALE PARTOUT, TOUS PROJETS ».
+Ce worker fait partie du périmètre sécu MAX. Cf. règle ‹employé› CLAUDE.md
+« SÉCURITÉ MAXIMALE PARTOUT, ‹employé› PROJETS ».

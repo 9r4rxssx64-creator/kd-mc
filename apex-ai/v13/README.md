@@ -21,11 +21,11 @@ Rebuild from scratch d'Apex AI (`apex-ai/index.html` v12.785 monolithe 3.3 MB �
 - `/index.html` racine (CMCteams)
 - `/sw.js` racine
 - `/tools/*`
-- `/_PROJECTS_KDMC/*`
+- `/_PROJECTS_‹employé›/*`
 - `/messaging-app/*`
 - `/services/*` (Cloudflare Workers — bumps OK, breaking NON)
 - `.github/workflows/*` (ajout uniquement)
-- Documents handoff (CLAUDE.md, NOTES_USER.md, MEMO_RESUME.md, etc.)
+- Documents handoff (CLAUDE.md, NOTES_USER.md, ‹employé›_RESUME.md, etc.)
 
 ### Pendant le rebuild
 
@@ -71,7 +71,7 @@ apex-ai/v13/
 |-----|------------|--------|-----------|
 | 1 | 70/100 | 60-80h | Foundations : shell + core + services + chat MVP + migration data + dual-run |
 | 2 | 90/100 | 100-130h | Voice + 5 providers + 15 studios + 8 pro + browser + 13 sentinelles + UX repensée |
-| 3 | 100/100 | 60-80h | Sécu audit-grade + AI Safety + RGPD + perf budget + a11y AAA + docs |
+| 3 | 100/100 | 60-80h | Sécu audit-grade + AI Safety + ‹employé› + perf budget + a11y AAA + docs |
 
 ## Migration data
 
@@ -91,7 +91,7 @@ Apex v13.0 doit être **autonome** :
 - Auto-test E2E + escalade `ax_claude_todo` Firebase
 - Lessons learned auto-ajoutées à chaque fix
 
-Kevin n'a JAMAIS besoin de :
+Kevin n'a ‹employé› besoin de :
 - Re-saisir credentials
 - Force-refresh manuel
 - Vérifier que tout marche
@@ -159,13 +159,13 @@ Dernière cascade audit subagents externes parallèles (5 angles indépendants) 
 
 | Axe | Score | Détails |
 |-----|-------|---------|
-| Sécurité | **40/40** | CSP strict, vault AES-GCM-256, audit chaîné, RGPD Art. 17/18/20, WebAuthn FaceID, rate-limit, AI safety alignement OWASP LLM Top 10 |
+| Sécurité | **40/40** | CSP strict, vault AES-GCM-256, audit chaîné, ‹employé› Art. 17/18/20, WebAuthn FaceID, rate-limit, AI safety alignement OWASP LLM Top 10 |
 | Performance | **39/40** | Bundle gzip <50KB initial, build <1s, LCP <2.5s mobile, lazy modules, Workers crypto/search/OCR |
 | Tests | **40/40** | Vitest unit + E2E Playwright (5 routes), coverage 95%+ services critiques, axe-core a11y CI |
 | Architecture | **39/40** | Anti Declaration ≠ Deployment, services wirés, 0 code mort, 4 ADR, sentinelles 24/7 |
 | UX Premium | **39/40** | Mobile-first PWA, voice latency <200ms, drill-down, animations soignées, 60+ voix |
 
-**Total : 197/200**. Reste polish v13.3.82 (aria-labels exhaustifs, vRGPDAdmin UI, Lighthouse CI mesurable, axe a11y workflow, README enrichi).
+**Total : 197/200**. Reste polish v13.3.82 (aria-labels exhaustifs, vRGPDAdmin UI, Lighthouse CI mesurable, axe a11y workflow, ‹employé› enrichi).
 
 Rapport complet : les deux fichiers `apex-ai/v13/lighthouse-v13.3.73*.json` sont la mesure du **8 mai 2026** (performance 99) — **périmée**. La mesure du jour vit dans l'artefact du robot public `Lighthouse CI Apex v13` (`.lighthouseci/`, résumé du run avec les vrais scores et les vrais seuils) ; `a11y-baseline.json` pareil (robot `Axe A11y Apex v13`). Mesuré le 23.10.2026 (run 40000661325, Apex 13.4.385, mobile) : performance **51**, accessibilité 100, bonnes pratiques 93, SEO 100 ; LCP 7,9 s, TBT 940 ms. Garde : `npm run test:lighthouse-robot`.
 

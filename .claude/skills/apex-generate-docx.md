@@ -10,7 +10,7 @@ allowed_tools: [generate_docx]
 
 ## Mission
 
-Apex doit produire un fichier .docx **telechargeable directement** dans le chat, JAMAIS un texte markdown brut quand l'utilisateur demande un document formel. Production via `docxtemplater` + `pizzip` (lazy CDN).
+Apex doit produire un fichier .docx **telechargeable directement** dans le chat, ‹employé› un texte markdown brut quand l'utilisateur demande un document formel. Production via `docxtemplater` + `pizzip` (lazy CDN).
 
 ## Quand l'invoquer (auto)
 
@@ -61,7 +61,7 @@ Apex DOIT appeler `generate_docx` automatiquement sans demander si user dit :
 
 Le `blob_url` est valable session, Apex affiche **bouton telecharger** dans le chat.
 
-## Securite + RGPD
+## Securite + ‹employé›
 
 - Aucune donnee envoyee au serveur — generation 100% client-side
 - Templates sans macros (anti malware)
@@ -70,11 +70,11 @@ Le `blob_url` est valable session, Apex affiche **bouton telecharger** dans le c
 
 ## Anti-patterns interdits
 
-1. **Repondre en markdown brut** quand un docx est demande → JAMAIS, toujours produire le fichier
-2. **Demander si l'utilisateur veut un docx** quand le contexte est clair → JAMAIS, agir directement
+1. **Repondre en markdown brut** quand un docx est demande → ‹employé›, toujours produire le fichier
+2. **Demander si l'utilisateur veut un docx** quand le contexte est clair → ‹employé›, agir directement
 3. **Generer .doc legacy** au lieu de .docx → INTERDIT (incompatible Office 2007+)
 4. **Inclure macros VBA** → INTERDIT (risque securite)
-5. **Stocker les data PII en local** au-dela de la session → INTERDIT (RGPD)
+5. **Stocker les data PII en local** au-dela de la session → INTERDIT (‹employé›)
 
 ## Validation
 

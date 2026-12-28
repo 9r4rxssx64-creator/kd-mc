@@ -40,11 +40,11 @@
 | v9.106 | Fix micro chat + préservation clé API au reset |
 | v9.105 | Fix crash Safari iOS burn-out + contraste AAA |
 | v9.104 | Auto-vérif import TOTALE + corrections auto |
-| v9.103 | Couleurs CODES calibrées sur PDF SBM original |
+| v9.103 | Couleurs ‹employé› calibrées sur PDF SBM original |
 | v9.102 | Auto-vérification post-import + 5 outils IA |
 | v9.101 | Fix SyntaxError crash Safari iOS |
 | v9.100 | Audit expert + 7 corrections P0/P1/P2 |
-| v9.99 | Docs finale CHANGELOG + MEMO |
+| v9.99 | Docs finale ‹employé› + ‹employé› |
 | v9.98 | Tests E2E Playwright + CI/CD GitHub Actions |
 | v9.97 | Release notes in-app + auto-affichage nouvelle version |
 | v9.96 | Circuit breaker Firebase + observabilité |
@@ -70,7 +70,7 @@
 | Proxy Cloudflare | `proxy-anthropic-cloudflare.js` — protège clé API |
 | Vidéo démo | `tools/video/` — Pipeline Puppeteer + FFmpeg |
 
-### 3. e-KDMC — Plateforme e-commerce (EN COURS)
+### 3. e-‹employé› — Plateforme e-commerce (EN COURS)
 
 | Composant | Status | Description |
 |-----------|--------|-------------|
@@ -107,8 +107,8 @@
             ┌──────┬───────┼───────┬──────┐
             │      │       │       │      │
        ┌────┴───┐ ┌┴────┐ ┌┴─────┐┌┴────┐┌┴──────────┐
-       │CMCteams│ │e-KDMC│ │IA-   ││Crack││Télécom-   │
-       │Planning│ │Boutiq│ │KDMC  ││Pass ││mande Uni  │
+       │CMCteams│ │e-‹employé›│ │IA-   ││Crack││Télécom-   │
+       │Planning│ │Boutiq│ │‹employé›  ││Pass ││mande Uni  │
        └────────┘ └──────┘ └──────┘└─────┘└───────────┘
        Standalone   Standalone  Standalone  Standalone
        + APEX       + APEX      + APEX      + APEX
@@ -118,7 +118,7 @@ Chaque app fonctionne seule ET intégrée dans APEX.
 
 ---
 
-## Boutiques e-KDMC — Specs
+## Boutiques e-‹employé› — Specs
 
 | Boutique | Niche | Marge | Thème | Produits |
 |----------|-------|-------|-------|----------|
@@ -140,7 +140,7 @@ Chaque app fonctionne seule ET intégrée dans APEX.
 | Hébergement | Netlify (free tier) | Gratuit |
 | Paiement | Stripe Checkout | 2.9% + €0.30/tx |
 | Email | Brevo (300/jour gratuit) | Gratuit |
-| Base de données | Firebase RTDB (Spark) | Gratuit |
+| Base de données | Firebase ‹employé› (Spark) | Gratuit |
 | Automation | Netlify Functions + n8n | Gratuit |
 | Analytics | Google Analytics 4 | Gratuit |
 | IA produits | Gemma 4 + Google AI Studio | Gratuit |

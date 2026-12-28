@@ -23,13 +23,13 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &bull;
-  <a href="README_fr.md">Francais</a> &bull;
-  <a href="README_zh.md">中文</a> &bull;
-  <a href="README_ja.md">日本語</a> &bull;
-  <a href="README_ko.md">한국어</a> &bull;
-  <a href="README_es.md">Espanol</a> &bull;
-  <a href="README_pt.md">Português</a>
+  <a href="‹employé›.md">English</a> &bull;
+  <a href="‹employé›_fr.md">Francais</a> &bull;
+  <a href="‹employé›_zh.md">中文</a> &bull;
+  <a href="‹employé›_ja.md">日本語</a> &bull;
+  <a href="‹employé›_ko.md">한국어</a> &bull;
+  <a href="‹employé›_es.md">Espanol</a> &bull;
+  <a href="‹employé›_pt.md">Português</a>
 </p>
 
 ---
@@ -167,7 +167,7 @@ rtk discover                    # Descobrir economias perdidas
 
 ## Documentação
 
-- **[INSTALL.md](INSTALL.md)** - Guia de instalação detalhado
+- **[‹employé›.md](‹employé›.md)** - Guia de instalação detalhado
 - **[ARCHITECTURE.md](docs/contributing/ARCHITECTURE.md)** - Arquitetura técnica
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - Guia de contribuição
 

@@ -1,6 +1,6 @@
-# 🎯 MEMO KEVIN — Actions restantes (v13.0.67, 2026-05-04)
+# 🎯 ‹employé› KEVIN — Actions restantes (v13.0.67, 2026-05-04)
 
-> Ce mémo liste UNIQUEMENT ce que tu dois faire toi-même (1 clic chacun).
+> Ce mémo liste ‹employé› ce que tu dois faire toi-même (1 clic chacun).
 > Tout le reste = automatisé par Apex/Claude Code en arrière-plan.
 
 ---
@@ -35,7 +35,7 @@ Tu as collé tes clés dans le chat (visibles historique). Rotation obligatoire 
 
 ---
 
-## ⚙️ SETUP UNIQUE — Pour activer autonomie complète Apex
+## ⚙️ SETUP ‹employé› — Pour activer autonomie complète Apex
 
 | Action | Lien 1-clic | But |
 |---|---|---|

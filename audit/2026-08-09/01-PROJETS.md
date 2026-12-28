@@ -1,11 +1,11 @@
-# 01 — CHAQUE PROJET, INDIVIDUELLEMENT · Audit 2026-08-09
+# 01 — ‹employé› PROJET, INDIVIDUELLEMENT · Audit 2026-08-09
 
 Un bloc par projet : ce qu'il fait · son état mesuré · ses problèmes (avec `fichier:ligne`) · ce qui peut devenir meilleur. Priorités `[P0]` faille/crash · `[P1]` dégrade fort · `[P2]` net · `[P3]` confort.
 
 ---
 
 ## P01 · CMCteams — `cmcteams.kd-mc.com` 🟠
-**Ce que ça fait** : le planning du Casino de Monaco. Import du PDF SBM, planning par employé/équipe, pit boss live, chat, RGPD, back-office admin.
+**Ce que ça fait** : le planning du Casino de Monaco. Import du PDF SBM, planning par employé/équipe, pit boss live, chat, ‹employé›, back-office admin.
 **Mesuré** : 3,35 Mo / 49 844 lignes · 1 464 fonctions · 102 vues · 96 routes · 145 `innerHTML` pour 1 160 `esc(` · 41 `setInterval` / 30 `clearInterval`.
 
 - **[P0] ✅ CORRIGÉ (v9.885)** — La règle n°1 (« tout nom du PDF a un planning ») **ne s'exécutait plus**. `index.html:24660` faisait `.toUpperCase()` sur un **objet** (`cmc_import_src_<key>` est écrit `{txt,…}` l.40194) → TypeError avalé par un `catch` muet → l'écran certifiait « ok » sans avoir rien vérifié, dès qu'on rechargeait la page. Correctif + test `test:planning-guarantee` qui **exécute** l'extraction.
@@ -53,7 +53,7 @@ Un bloc par projet : ce qu'il fait · son état mesuré · ses problèmes (avec 
 
 ## P05 · Chez Lolo — `chez-lolo.kd-mc.com` 🔴
 **Ce que ça fait** : boutique cosmétique + impression à la demande (Printify), panier local, encaissement manuel.
-- **[P0]** **Le worker de commande n'est pas authentifié** : `shops/la-detente/worker-order/worker.js:162` ne vérifie qu'un `Origin` + un en-tête statique — deux choses qui se forgent en une ligne. Or `POST /validate` (`:144`) **met en production et paie** chez Printify.
+- **[P0]** **Le worker de commande n'est pas authentifié** : `shops/la-detente/worker-order/worker.js:162` ne vérifie qu'un `Origin` + un en-tête statique — deux choses qui se forgent en une ligne. Or `‹employé› /validate` (`:144`) **met en production et paie** chez Printify.
 - **[P0]** `GET /cost` (`:56`) **sans aucun contrôle** : chaque appel **crée puis supprime un vrai produit Printify**.
 - **[P0]** **Fail-open commercial** : `chez-lolo/index.html:561` — la commande est enregistrée et poussée en production **au clic sur le lien PayPal**, avant tout encaissement.
 - **[P1]** Injection HTML : `:362` ré-injecte l'image telle quelle si elle commence par `<img`, contournant `esc()`.
@@ -118,7 +118,7 @@ Un bloc par projet : ce qu'il fait · son état mesuré · ses problèmes (avec 
 ---
 
 ## P13 · Bot crypto — `bot.kd-mc.com` 🟢
-- **✅ La seule vraie porte serveur du lot** : `index.html:211` → `POST /__admin/login` renvoie un laissez-passer signé, rejoué en en-tête. Non contournable en console.
+- **✅ La seule vraie porte serveur du lot** : `index.html:211` → `‹employé› /__admin/login` renvoie un laissez-passer signé, rejoué en en-tête. Non contournable en console.
 - **[P2]** Le laissez-passer est en clair et sans expiration côté client → un vol de `localStorage` = accès durable.
 
 ---
@@ -181,7 +181,7 @@ Un bloc par projet : ce qu'il fait · son état mesuré · ses problèmes (avec 
 | kdmc-apis | ✅ | 🟡 clés payantes protégées par le seul en-tête `Origin` (forgeable hors navigateur) |
 | kdmc-router | ✅ | 🟡 `/__lingua/*` ouvert (CORS `*`, sans auth) → proxy IA payant public |
 | kdmc-crea-ai | ✅ | 🟡 routes IA payantes sans auth |
-| kdmc-access | ✅ | 🟡 `POST /log` sans auth → journal « qui se connecte » falsifiable |
+| kdmc-access | ✅ | 🟡 `‹employé› /log` sans auth → journal « qui se connecte » falsifiable |
 | apex-auth-worker | ✅ | 🟡 CORS `*` sur des routes qui renvoient des jetons |
 | kdmc-live · kdmc-balances · kdmc-mail · kdmc-monaco · kdmc-outlook · kdmc-rag | ✅ | 🟢 sains (fail-closed vérifié) |
 | apex-v13-backend · chat-svc · sentinels-svc · vault-svc · sourcing-proxy | ❌ non déployés | 🟡 à durcir **avant** tout déploiement |

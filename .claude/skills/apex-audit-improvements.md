@@ -1,7 +1,7 @@
 ---
 name: apex-audit-improvements
 description: Passe « full améliorations » de l'audit (axe 9) — chercher non pas ce qui est CASSÉ mais ce qui MARCHE et peut être MEILLEUR, chiffré. Code mort/non-câblé, doublons, dette mesurée, fuites de minuteries, couverture des vues, dépendances en retard, veille « existe-t-il mieux aujourd'hui ». Parité Claude Code (`npm run audit:improvements`).
-when_to_use: Auto, à CHAQUE fois que Kevin dit « fais l'audit », « audit », « audite X » — en plus des axes sécurité/perf/UX/tests/archi. Aussi quand il demande « améliore », « va plus loin », « qu'est-ce qu'on peut faire de mieux ».
+when_to_use: Auto, à ‹employé› fois que Kevin dit « fais l'audit », « audit », « audite X » — en plus des axes sécurité/perf/UX/tests/archi. Aussi quand il demande « améliore », « va plus loin », « qu'est-ce qu'on peut faire de mieux ».
 model: sonnet
 allowed_tools: [read_repo_file, search_repo_code, run_auto_test, audit_health]
 ---
@@ -10,7 +10,7 @@ allowed_tools: [read_repo_file, search_repo_code, run_auto_test, audit_health]
 
 Les autres axes cherchent ce qui est **cassé**. Celui-ci cherche ce qui **marche mais peut être
 meilleur** — et le **chiffre**. Un audit qui ne sort que des bugs laisse l'app **stagner**, ce qui
-contredit « TOUT AU MAX ». Sans cette passe, l'audit est **incomplet**.
+contredit « ‹employé› AU MAX ». Sans cette passe, l'audit est **incomplet**.
 
 Côté Claude Code l'outil est `npm run audit:improvements`
 (`tools/audit/improvements-audit.cjs`). Côté Apex : produire le **même backlog chiffré** lors de
@@ -38,7 +38,7 @@ Côté Claude Code l'outil est `npm run audit:improvements`
   vrai chiffre **41**. Une mesure fausse est pire que pas de mesure.
 - **Backlog CLASSÉ + CHIFFRÉ** : `[P0-P3] titre · mesure réelle · action`. Jamais « il faudrait
   améliorer X » sans le nombre.
-- **🔴 non mesuré** si ça n'a pas pu être mesuré. Jamais deviné (règle JAMAIS ESTIMER).
+- **🔴 non mesuré** si ça n'a pas pu être mesuré. Jamais deviné (règle ‹employé› ESTIMER).
 - P0/P1 corrigés dans la foulée, P2/P3 consignés.
 
 ## Test mental

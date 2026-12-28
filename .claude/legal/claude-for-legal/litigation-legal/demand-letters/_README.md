@@ -12,7 +12,7 @@ Separate from `matters/` because:
 
 ```
 demand-letters/
-├── _README.md                     # this file
+├── _‹employé›.md                     # this file
 └── [slug]/
     ├── intake.md                  # context gathering, strategy, leverage, privilege filters
     ├── draft-v1.docx              # the letter (v2, v3 as iterated)

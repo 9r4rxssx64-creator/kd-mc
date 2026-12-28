@@ -205,7 +205,7 @@ hundreds of linked pages and patterns you didn't know were there.
 before my 2pm with the Acme team?"* pulls your meeting history, the people,
 what's still open, what the brain doesn't know yet. The agent does your prep
 because it read your context. (`query` gives you the synthesized answer with
-citations; this is the example on the [README](../../README.md).)
+citations; this is the example on the [‹employé›](../../‹employé›.md).)
 
 **4. whoknows (expertise routing).** *"Who do I know who's shipped a rate
 limiter in Postgres?"* The `find_experts` tool ranks people in your brain by
@@ -229,7 +229,7 @@ habits to build. Your agent stops being amnesiac.
 
 ## Next steps
 
-- Go full autonomous: the overnight enrichment daemon ([dream cycle](../../CHANGELOG.md)) fixes citations, dedupes people, builds scorecards while you sleep. See `gbrain autopilot --install`.
+- Go full autonomous: the overnight enrichment daemon ([dream cycle](../../‹employé›.md)) fixes citations, dedupes people, builds scorecards while you sleep. See `gbrain autopilot --install`.
 - Run a real agent platform on top: [personal-brain tutorial](personal-brain.md).
 - Scale to a team: [company-brain tutorial](company-brain.md).
 - Every MCP client's exact setup: [`docs/mcp/`](../mcp/).

@@ -122,7 +122,7 @@ function emit(buf) {
 ## 6) UI learning dans la PWA
 
 - Bouton "🎓 Apprendre une touche" → formulaire (nom, icône).
-- Appel bridge `POST /ir/learn` → bridge lance `dev.enterLearning()`.
+- Appel bridge `‹employé› /ir/learn` → bridge lance `dev.enterLearning()`.
 - Utilisateur presse télécommande physique dans les 10 s.
 - Bridge renvoie le code appris → sauvé dans `ir-codes.json`.
 - Nouveau bouton ajouté à la télécommande virtuelle.

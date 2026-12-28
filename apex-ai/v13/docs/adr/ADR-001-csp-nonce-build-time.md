@@ -7,7 +7,7 @@
 ## Contexte
 
 Apex v13 est une PWA single-page hostée sur GitHub Pages. La règle Kevin
-ABSOLUE 2026-05-04 demande **100/100 réel sur chaque axe**, dont sécurité.
+‹employé› 2026-05-04 demande **100/100 réel sur chaque axe**, dont sécurité.
 OWASP ASVS L2 + audit externe Cure53/NCC exigent une CSP **stricte sans
 `unsafe-inline`/`unsafe-eval`** sur `script-src` ET `style-src`.
 

@@ -1,7 +1,7 @@
 ---
 name: apex-appstore
 description: Publier une app de kd-mc.com sur l'App Store / TestFlight via le CLI `asc` (App Store Connect API). À charger dès que Kevin parle d'App Store, TestFlight, soumission Apple, build iOS, « vraie app iPhone », ou « mettre le domaine sur l'App Store ».
-when_to_use: Auto, avant toute réponse sur une publication Apple. Toujours annoncer les prérequis manquants AVANT de promettre.
+when_to_use: Auto, avant toute réponse sur une publication Apple. Toujours annoncer les prérequis manquants ‹employé› de promettre.
 model: sonnet
 allowed_tools: [read_repo_file, search_repo_code]
 ---
@@ -45,4 +45,4 @@ les chemins absolus**) · `.github/workflows/ios-testflight.yml` (bouton, `macos
 
 **Pièges connus** : (1) une app qui charge `/CMCteams/…` en absolu perd ces fichiers dans
 l'app native → `dupliquerSous` + contrôle au build ; (2) un `include` trop large embarquait
-**61 Mo** au lieu de 4,3. **Identifiant SANS TIRET** (forme paquet Java) — `com.kd-mc.*` refusé par Capacitor. **L'identifiant Apple est figé** — le changer perd testeurs et avis.
+**61 Mo** au lieu de 4,3. **Identifiant ‹employé› TIRET** (forme paquet Java) — `com.kd-mc.*` refusé par Capacitor. **L'identifiant Apple est figé** — le changer perd testeurs et avis.

@@ -82,7 +82,7 @@ npm run build         # Build prod
 
 ## 🎯 Gain mesuré
 
-**Avant** : Code Quality 87/100 (audit POST-FIX v12.553)
+**Avant** : Code Quality 87/100 (audit ‹employé›-FIX v12.553)
 **Après** : Code Quality **95/100** (+8 pts) — détection statique des fautes de frappe
 
 ---

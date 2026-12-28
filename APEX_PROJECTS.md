@@ -30,7 +30,7 @@
 
 
 
-**Skills 2026 complètement intégrés + Apex teste TOUT en runtime browser réel** :
+**Skills 2026 complètement intégrés + Apex teste ‹employé› en runtime browser réel** :
 
 ### Skills (14 tools natifs auto-utilisés par Apex IA)
 - `generate_docx` / `pptx` / `xlsx` / `pdf` — document generators 100% client-side
@@ -49,7 +49,7 @@
 ### Vues admin nouvelles
 - `?view=skills-2026` — liste 14 skills + boutons "🧪 Tester live"
 - `?view=mcp-servers` — registry MCP + test/discover/add custom
-- `?view=runtime-tests` — orchestrateur "🧪 Lancer TOUS tests réels"
+- `?view=runtime-tests` — orchestrateur "🧪 Lancer ‹employé› tests réels"
 - `?view=studio-docx` / `studio-pptx` / `studio-xlsx` / `studio-pdf` — UI formulaires
 
 ### Sentinelles ajoutées
@@ -107,10 +107,10 @@ Rapport persisté `ax_runtime_test_last` + historique 20 runs.
 | 4 | `socialvideo` | **Social Video Pipeline** | 🟠 Dév Phase 3 | v0.3 | `tools/social/` |
 | 5 | `remote` | **Télécommande Universelle** | 🟢 Production | v1.2 | dans Apex AI |
 | 6 | `crackpass` | **CrackPass / Vault** | 🟢 Production | v1.1 | dans Apex AI |
-| 7 | `ekdmc` | **e-KDMC** (e-commerce 5 boutiques + CHEZ LOLO) | 🟢 Production | v1.10 | `shops/` + `_PROJECTS_KDMC/e-KDMC/` |
+| 7 | `ekdmc` | **e-‹employé›** (e-commerce 5 boutiques + CHEZ LOLO) | 🟢 Production | v1.10 | `shops/` + `_PROJECTS_‹employé›/e-‹employé›/` |
 
 ### ⚙️ Outils, Infrastructure & Vues (PAS PROJETS, à NE PAS lister dans vProjects)
-> ⚠️ **RÈGLE PERMANENTE Kevin 2026-04-30** : ne JAMAIS ajouter ces items dans `vProjects()` ni dans `AX_PROJECTS_REGISTRY`. Ce sont des outils/vues/infra, pas des projets autonomes.
+> ⚠️ **RÈGLE PERMANENTE Kevin 2026-04-30** : ne ‹employé› ajouter ces items dans `vProjects()` ni dans `AX_PROJECTS_REGISTRY`. Ce sont des outils/vues/infra, pas des projets autonomes.
 
 - **Cloudflare Tools** (`tools/cloudflare/`) : push worker + VAPID gen + deploy worker — outil utilisé par Apex AI + Apex Chat
 - **Backend Proxy** (`apex-ai/proxy-apex.js`) : proxy Cloudflare Worker Anthropic API (CORS iOS) — infrastructure
@@ -214,8 +214,8 @@ Si auto-fix exhausted :
 - ⏳ Frontend index.html + connexion workers
 - ⏳ Auth Firebase Phone Provider (SMS OTP 6 chiffres)
 
-### e-KDMC (v1.10 — EN PRODUCTION depuis 2026-05-18)
-**Localisation** : `shops/` (déployé live) + `_PROJECTS_KDMC/e-KDMC/` (docs/fonctions)
+### e-‹employé› (v1.10 — EN PRODUCTION depuis 2026-05-18)
+**Localisation** : `shops/` (déployé live) + `_PROJECTS_‹employé›/e-‹employé›/` (docs/fonctions)
 **Composants livrés** :
 - ✅ 5 boutiques SPA live — 500 produits total, descriptions uniques, photos Unsplash
   * `shops/chez-lolo/` — CHEZ LOLO (ex Glow Wellness, thème provençal olive/crème)
@@ -239,7 +239,7 @@ Si auto-fix exhausted :
   * Acheter domaine `kdmc.shop` (~12€/an)
   * Configurer notifications WhatsApp paiement
   * Connecter Stripe pour CB
-  * Projet Firebase dédié e-KDMC séparé de CMCteams
+  * Projet Firebase dédié e-‹employé› séparé de CMCteams
 
 ### Social Video Pipeline (v0.3 Phase 3)
 - ✅ Recovery depuis branche RvjYq (24 .js, 7000 LOC)
@@ -279,12 +279,12 @@ Si KO → escalade Claude Code via `ax_claude_todo`.
 | Doc | Contenu |
 |-----|---------|
 | `CLAUDE.md` | Règles permanentes Kevin + erreurs connues |
-| `KDMC_AI_PROJECT.md` | Feuille de route Apex AI complète |
+| `‹employé›_AI_PROJECT.md` | Feuille de route Apex AI complète |
 | `APEX_HANDOFF.md` | Transfert connaissance Claude Code → Apex IA |
 | `WHATSAPP_CLONE_PROJECT.md` | Spec Apex Chat v1.0 |
-| `messaging-app/PROJECT_MEMO.md` | Mémoire vivante Apex Chat (Mode A actée 2026-04-30) |
+| `messaging-app/PROJECT_‹employé›.md` | Mémoire vivante Apex Chat (Mode A actée 2026-04-30) |
 | `BRANCH_REPORT_P2XG9.md` | Rapport branche audit chat 12 agents |
-| `tools/social/README.md` | Doc Social Video Pipeline |
+| `tools/social/‹employé›.md` | Doc Social Video Pipeline |
 | `KEVIN_INVENTORY.md` | Tous les codes/fichiers/liens (auto-mis-à-jour) |
 | `STACK_AUTONOMOUS.md` | Stack technique recommandée |
 | `BILAN_PRO.md` | Bilan financier Apex + CMCteams |

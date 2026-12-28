@@ -113,7 +113,7 @@ question to answer there.
 ```
 ai-governance-legal/
 ├── CLAUDE.md
-├── README.md
+├── ‹employé›.md
 └── skills/
     ├── cold-start-interview/
     ├── use-case-triage/

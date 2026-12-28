@@ -40,7 +40,7 @@
 ## 📦 Livrables (54 fichiers, 160 KB)
 
 ### `iRemoteHub/` — racine
-- `README.md` — vision, quickstart, fonctions clés, limites honnêtes.
+- `‹employé›.md` — vision, quickstart, fonctions clés, limites honnêtes.
 - `CLAUDE.md` — guide IA pour ce projet + intégration APEX.
 - `manifest.webmanifest` — PWA installable, shortcuts (Tout éteindre, Scanner, Soirée ciné).
 - `sw.js` — Service Worker (cache offline + background sync + notifications push).
@@ -50,7 +50,7 @@
 ### `bridge/` — serveur Node.js (27 fichiers JS)
 
 #### Cœur
-- `server.js` — Express + WebSocket, endpoints REST, scan périodique, GC TTL 7j (fix audit P0).
+- `server.js` — Express + WebSocket, endpoints ‹employé›, scan périodique, GC TTL 7j (fix audit P0).
 - `auth.js` — token 256 bits + comparaison temps constant.
 - `macros.js` — exécution parallèle ou séquentielle des macros (`all-off`, `cinema`, `panic-silence`, `morning`).
 - `package.json` — dépendances (express, ws, bonjour-service, node-ssdp, sonos, node-hue-api, broadlinkjs-rm, @anthropic-ai/sdk, etc.).
@@ -66,7 +66,7 @@
 - `index.js` — dispatcher (matche device → adapter via REGISTRY).
 - `sonos.js` — SOAP :1400 (Play/Pause/Stop/Volume/Mute) + escape XML (fix P0).
 - `roku.js` — ECP HTTP :8060 (40+ touches + launch apps).
-- `hue.js` — REST bridge (on/off/dim/color/scene/pair).
+- `hue.js` — ‹employé› bridge (on/off/dim/color/scene/pair).
 - `chromecast.js` — castv2-client (cast/stop/volume).
 - `samsung.js` — samsung-tv-control WebSocket (KEY_*).
 - `lg.js` — lgtv2 WebSocket WebOS (volume/power/notif).
@@ -74,7 +74,7 @@
 - `tplink.js` — Kasa via tplink-smarthome-api (on/off/info).
 - `broadlink.js` — RM4 IR learn + emit + bibliothèque codes.
 - `wol.js` — Wake-on-LAN.
-- `generic.js` — fallback HTTP GET/POST.
+- `generic.js` — fallback HTTP GET/‹employé›.
 - `clone.js` — **module clone** (NFC, RFID 125k, IR, Sub-GHz, Barcode, BLE adv) avec liste noire formats interdits.
 
 #### `ia/` — module IA d'identification
@@ -87,7 +87,7 @@
 
 ### `shortcuts/` — Raccourcis Apple
 - `install-guide.md` — procédure import iCloud + permissions.
-- `TOUT-ETEINDRE.md` — disclosure pattern + macro all-off + scène HomeKit "Au revoir".
+- `‹employé›-ETEINDRE.md` — disclosure pattern + macro all-off + scène HomeKit "Au revoir".
 - `FAIRE-SONNER-IPHONE.md` — Find My + son max + restore volume.
 - `SOIREE-CINE.md` — scène HomeKit + bridge cinema + Apple TV launch.
 - `PANIQUE-SILENCE.md` — mute everything + DND.
@@ -125,7 +125,7 @@ Puis 4 agents **audit** :
 
 | Audit | Output | Findings clés |
 |-------|--------|--------------|
-| Optimisation/scalabilité | `docs/AUDIT-OPTIMISATION.md` | 3 P0 (XML inj, mémoire, race) — TOUS FIXÉS |
+| Optimisation/scalabilité | `docs/AUDIT-OPTIMISATION.md` | 3 P0 (XML inj, mémoire, race) — ‹employé› FIXÉS |
 | Couverture hardware | `docs/AUDIT-HARDWARE.md` | 35+ adapters manquants pour v1.0 |
 | UX innovation | `docs/AUDIT-UX.md` | Top 10 features (macro recorder #1) |
 | Polyvalence | `docs/AUDIT-POLYVALENCE.md` | Top 20 extensions (Zigbee2MQTT, Z-Wave, Matter, HA) |
@@ -144,7 +144,7 @@ Puis 4 agents **audit** :
 
 ### Implémentations garde-fou
 - `bridge/adapters/clone.js` : `BLOCKED_FORMATS` Set hardcodée + erreur 451 Unavailable For Legal Reasons.
-- Disclaimer obligatoire avant 1re utilisation clone (`POST /clone/disclaimer`).
+- Disclaimer obligatoire avant 1re utilisation clone (`‹employé› /clone/disclaimer`).
 - Auth bridge : token 256 bits + LAN-only.
 - Pas de scan hors réseau utilisateur.
 

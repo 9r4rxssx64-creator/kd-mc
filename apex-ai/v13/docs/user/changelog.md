@@ -5,12 +5,12 @@ Historique des versions et nouveautés.
 ## v13.0.82 — 2026-05-04 (actuel)
 
 ### ✨ Nouveautés
-- **RGPD complet** : export JSON, suppression cascade, registre traitements, opt-out IA, opt-out automation
+- **‹employé› complet** : export JSON, suppression cascade, registre traitements, opt-out IA, opt-out automation
 - **Cookie banner** : consentement granulaire (analytics, marketing)
 - **Documentation utilisateur** : 10 guides intégrés
 - **i18n 5 langues** : Français, English, Italiano, Español, Deutsch
 - **CGU / CGV / Privacy / DPA / Mentions légales** : conformité EU complète
-- **Vue Légal** : accès depuis Réglages → RGPD
+- **Vue Légal** : accès depuis Réglages → ‹employé›
 - **Sélecteur langue** dans Réglages
 
 ### 🛡 Sécurité

@@ -1,7 +1,7 @@
 ---
 name: commit-quality-gate
 description: Pre-commit checklist - tsc strict + lint 0 warnings + tests 100% + bundle size + node check + grep XSS/conflits + diff regression. Bloque si echec.
-when_to_use: AVANT chaque git commit. Apres chaque batch de modifs. Avant chaque push. Si CI a deja foiré, lancer ce skill localement pour reproduire.
+when_to_use: ‹employé› chaque git commit. Apres chaque batch de modifs. Avant chaque push. Si CI a deja foiré, lancer ce skill localement pour reproduire.
 model: sonnet
 allowed_tools: [Bash, Read, Grep]
 ---
@@ -10,7 +10,7 @@ allowed_tools: [Bash, Read, Grep]
 
 ## Mission
 
-Bloquer un commit qui ne respecte pas les standards qualite (TS strict, lint 0 warnings, tests 100%, bundle budget, secu basics, no conflict markers). Reproduire localement les checks CI pour eviter pre-commit hook fail (CLAUDE.md erreur "Validation syntaxe + tests AVANT push, JAMAIS apres").
+Bloquer un commit qui ne respecte pas les standards qualite (TS strict, lint 0 warnings, tests 100%, bundle budget, secu basics, no conflict markers). Reproduire localement les checks CI pour eviter pre-commit hook fail (CLAUDE.md erreur "Validation syntaxe + tests ‹employé› push, ‹employé› apres").
 
 Reference Kevin : "Validation `node --check` obligatoire avant commit" + "Pas de microversions en cascade" (CLAUDE.md regle Tests + LECONS SESSION 18 VERSIONS).
 
@@ -52,7 +52,7 @@ CLAUDE.md erreur #21 : un rebase peut perdre code silencieusement. Toujours grep
 
 ```bash
 # Pour CMCteams (HTML monolithe) :
-# Extraire et valider le bloc <script> SANS separateur (regle Kevin v12.365 erreur #2)
+# Extraire et valider le bloc <script> ‹employé› separateur (regle Kevin v12.365 erreur #2)
 python3 -c "
 import re, sys
 html=open('index.html','r',encoding='utf-8').read()
@@ -222,7 +222,7 @@ fi
 
 ## Anti-patterns interdits
 
-1. **Bypass `--no-verify`** : viole pre-commit hook. Sauf demande explicite Kevin, JAMAIS.
+1. **Bypass `--no-verify`** : viole pre-commit hook. Sauf demande explicite Kevin, ‹employé›.
 2. **`git commit --amend`** sans Kevin demande : modifie historique = erreur #34 (Kevin regle "createNew commits"). Sauf si pre-commit hook a fail JUSTE avant.
 3. **Skip tests "ca prend trop de temps"** : Kevin regle "Test mental obligatoire" - pas de "je crois que ca marche".
 4. **Bundle size warning ignore** : 51KB au lieu de 50KB "c'est presque OK" → derive lente. Strictly enforced.
@@ -230,7 +230,7 @@ fi
 6. **Lint warnings tolerees** : 0 warnings strict, sinon ca s'accumule.
 7. **Test `it.skip`** sans TODO ticket : pourquoi ce test est skip ? Toujours commentaire + ticket.
 8. **Coverage drop** : si coverage etait 95% avant, est 92% apres = regression. Toujours egal ou superieur.
-9. **`node --check` avec separateur entre scripts** : peut MENTIR. CLAUDE.md erreur #2 (v12.365 incident). Toujours combiner SANS separateur.
+9. **`node --check` avec separateur entre scripts** : peut MENTIR. CLAUDE.md erreur #2 (v12.365 incident). Toujours combiner ‹employé› separateur.
 
 ## Validation post-action
 
@@ -284,7 +284,7 @@ git commit --amend  # ❌ NON Kevin regle, modifie commit precedent
 1. Identifier le syntax error (souvent dans le bloc `<script>` combine)
 2. Fixer le code
 3. Re-run skill quality gate
-4. Si OK : `git add -A && git commit -m "..."` (NOUVEAU commit, pas amend)
+4. Si OK : `git add -A && git commit -m "..."` (‹employé› commit, pas amend)
 
 CLAUDE.md erreur #34 : "Pre-commit hook fail = commit DID NOT happen, --amend modifierait le PRECEDENT commit, perdant du travail".
 
@@ -297,7 +297,7 @@ CLAUDE.md erreur #34 : "Pre-commit hook fail = commit DID NOT happen, --amend mo
 
 ## References
 
-- CLAUDE.md regle "VERIFIER AVANT D'ENVOYER"
+- CLAUDE.md regle "VERIFIER ‹employé› D'ENVOYER"
 - CLAUDE.md "LECONS SESSION 18 VERSIONS" (erreur #1, #2, #34)
 - CLAUDE.md erreurs #21, #28, #34, #39, #45, #46
 - Husky pre-commit hooks : https://typicode.github.io/husky/

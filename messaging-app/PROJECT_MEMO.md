@@ -1,20 +1,20 @@
-# 📱 PROJECT MEMO — Apex Chat (messagerie privée Kevin)
+# 📱 PROJECT ‹employé› — Apex Chat (messagerie privée Kevin)
 
 > **Nom officiel : APEX CHAT** (validé Kevin 2026-04-27)
 
-> Mémoire vivante de TOUTES les décisions Kevin pour ce projet.
+> Mémoire vivante de ‹employé› les décisions Kevin pour ce projet.
 > À lire au début de chaque session. Mis à jour en continu.
 > Branche actuelle : `claude/continue-perfection-work-5C2eH` (PR #268)
 > Repo : `9r4rxssx64-creator/cmcteams` — dossier `messaging-app/`
 
-## 📊 ÉTAT v1.1.41 (2026-05-18) — Production-ready Phase 1-9 LIVE
+## 📊 ÉTAT v1.1.41 (2026-05-18) — Production-ready Phase 1-9 ‹employé›
 
 - **Version** : v1.1.41 (passée de v0.2 en ~3 mois)
 - **Tests** : 750/750 PASS vitest (21 fichiers)
 - **Phases livrées** : 1 (auth) · 2 (E2E PQXDH) · 3 (chat DM/groupes/réactions/replies) · 4 (WebRTC audio/vidéo) · 5 (admin) · 6 (IA user) · 7 (Memory Lane IA) · 8 (intelligence) · 9 (Stripe premium)
 - **Backend** : Cloudflare Workers + D1 + Durable Objects + KV + R2
 - **9+ endpoints API** (summarize/translate/smart-reply/voice/image/search/rewrite/checkout/webhook/portal/status/quota)
-- **Monétisation** : Stripe LIVE (3 plans 6.99€/59.99€/199€), quota daily middleware, Resend email receipts auto
+- **Monétisation** : Stripe ‹employé› (3 plans 6.99€/59.99€/199€), quota daily middleware, Resend email receipts auto
 - **Sécurité** : E2E PQXDH active, safety number Signal-style, HMAC webhook + anti-replay
 - **MAJ auto forcée iOS PWA** : SW skip-intercept `?_v=`, `cache:'reload'`, CACHE_VERSION sync (règle Kevin absolue)
 
@@ -30,7 +30,7 @@ Voir KEVIN_INVENTORY.md section "SESSION 2026-05-18" pour détails complets + ac
 
 ---
 
-## 🚨 BASCULE OPTION B ACTIVÉE DAY 1 (Kevin 2026-04-27, ABSOLUE)
+## 🚨 BASCULE OPTION B ACTIVÉE DAY 1 (Kevin 2026-04-27, ‹employé›)
 
 > **"Fait déjà la bascule B. Ça change quoi ?"** — Kevin
 
@@ -73,9 +73,9 @@ On n'attendra pas l'ampleur. On démarre **niveau pro entreprise** dès le Day 1
 
 4. **CGU** : variante B activée par défaut (à créer `cgu-b.html`)
    - "Apex Chat utilise un chiffrement bout-en-bout post-quantum strict"
-   - "Le serveur ne peut JAMAIS lire vos messages — même nos administrateurs"
+   - "Le serveur ne peut ‹employé› lire vos messages — même nos administrateurs"
    - "Modération via signalements users + IA détection patterns suspects"
-   - Conformité RGPD complète + DSA si > 50 users UE
+   - Conformité ‹employé› complète + DSA si > 50 users UE
    - Aucune mention de "modération admin sur contenus" (impossible techniquement)
 
 ### Comment Kevin garde le contrôle malgré E2E strict
@@ -132,7 +132,7 @@ On n'attendra pas l'ampleur. On démarre **niveau pro entreprise** dès le Day 1
 
 ### Visio/Audio
 - **WebRTC P2P 4 max** au début (gratuit, marche pour groupes restreints)
-- **Architecture prête** pour Cloudflare Calls TURN illimité quand le réseau grossira (1 var à activer)
+- **Architecture prête** pour Cloudflare Calls ‹employé› illimité quand le réseau grossira (1 var à activer)
 
 ### Vue admin Kevin (historique total temps réel — comme Apex `vUserActivity`)
 - Tous messages, tous appels, tous fichiers
@@ -325,7 +325,7 @@ On n'attendra pas l'ampleur. On démarre **niveau pro entreprise** dès le Day 1
 46. Tests cross-platform (iOS Safari PWA, Chrome Android, desktop)
 47. Load testing (1000+ users concurrent)
 48. Audit sécurité externe
-49. Migration vers TURN illimité quand >100 users actifs visio simultanée
+49. Migration vers ‹employé› illimité quand >100 users actifs visio simultanée
 
 ---
 
@@ -344,7 +344,7 @@ On n'attendra pas l'ampleur. On démarre **niveau pro entreprise** dès le Day 1
                                        [Claude Code session prochaine] → fix + commit + lesson
 ```
 
-Cohérent avec règle CLAUDE.md "🔄 PIPELINE SELF-HEALING TOTAL CROSS-APP".
+Cohérent avec règle CLAUDE.md "🔄 PIPELINE SELF-HEALING ‹employé› CROSS-APP".
 
 ---
 
@@ -354,20 +354,20 @@ Cohérent avec règle CLAUDE.md "🔄 PIPELINE SELF-HEALING TOTAL CROSS-APP".
 - **Email** : `kevind@monaco.mc` (email Monaco principal — source NOTES_USER)
 - **Téléphone interne casino** : 62224
 - **PIN admin** : `‹code admin›`
-- **Aliases reconnus** : Kevin / Kevin DESARZENS / DESARZENS Kevin / kevin desarzens / KD / KDMC
+- **Aliases reconnus** : Kevin / Kevin DESARZENS / DESARZENS Kevin / kevin desarzens / KD / ‹employé›
 - **ID cross-app** : `kdmc_admin` (Apex / Apex Chat) / `U11804` (CMCteams)
 - **Devices** : iPhone (principal, PWA Safari), Tablette Lenovo Android, Ordinateur
 - **Préférences** : Français uniquement, tutoiement, langage direct, ZÉRO invention de données
 - **Login flexible** : tous formats acceptés (ordre, casse, tirets, accents, espaces) — algorithme tokens triés + normalization
 
-### Laurence SAINT-POLIT — Famille
+### Laurence ‹employé› — Famille
 - **Relation** : Épouse de Kevin
-- **Aliases reconnus** : Laurence / Laurence SAINT-POLIT / SAINT-POLIT Laurence / saint-polit laurence / saintpolit
+- **Aliases reconnus** : Laurence / Laurence ‹employé› / ‹employé› Laurence / saint-polit laurence / saintpolit
 - **ID cross-app** : `user_laurence`
 - **Rôle** : `family` (peut modifier thème personnel, premium illimité cadeau Kevin)
 - **PIN** : à définir (changement forcé 1ère connexion)
 
-### Sandrine TARDIEU + Christophe TARDIEU — Clients test
+### Sandrine ‹employé› + Christophe ‹employé› — Clients test
 - **ID** : `user_tardieu_sandrine` + `user_tardieu_christophe`
 - **PIN** : ‹défini hors dépôt› (à changer à la 1ère connexion)
 - **Rôle** : `client` (compte gratuit)
@@ -380,7 +380,7 @@ Cohérent avec règle CLAUDE.md "🔄 PIPELINE SELF-HEALING TOTAL CROSS-APP".
 - **Apex Chat (futur)** : `https://9r4rxssx64-creator.github.io/CMCteams/messaging-app/`
 - **Repo** : `https://github.com/9r4rxssx64-creator/cmcteams`
 
-### Firebase RTDB partagé cross-app
+### Firebase ‹employé› partagé cross-app
 - **URL** : `https://cmcteams-c16ab-default-rtdb.europe-west1.firebasedatabase.app`
 - **Namespaces** :
   - `/cmcteams` (CMCteams data)
@@ -397,12 +397,12 @@ Cohérent avec règle CLAUDE.md "🔄 PIPELINE SELF-HEALING TOTAL CROSS-APP".
 - **Push notifications** : `https://apex-push-worker.desarzens-kevin.workers.dev`
   - Health endpoint : `/health`
   - Account ID : `ffaca6f306a953f82834db0970f300f0`
-  - **VAPID PUBLIC** : `BJ5XN-ZzchRPPDVO4aEkFkhUOQC8E0tScaTKFXFBDq3o8MATBdRW879hSTLCTfH5mo3S_i5JOf1E4pTDALETBsY`
+  - **VAPID ‹employé›** : `BJ5XN-ZzchRPPDVO4aEkFkhUOQC8E0tScaTKFXFBDq3o8MATBdRW879hSTLCTfH5mo3S_i5JOf1E4pTDALETBsY`
   - Apex Chat partagera ce worker (topics `user:<uid>` cross-app)
 
 ### Proxy Cloudflare CORS iOS
 - Stockée dans `ax_proxy_url` localStorage côté Apex
-- **Règle critique** : TOUJOURS lire `ax_proxy_url` AVANT de hardcoder `api.anthropic.com` (cause bug "3 points infini" v12.365)
+- **Règle critique** : TOUJOURS lire `ax_proxy_url` ‹employé› de hardcoder `api.anthropic.com` (cause bug "3 points infini" v12.365)
 
 ### IA providers (failover chain Apex)
 1. **Anthropic** (primaire) via `ax_shared_api_key` Firebase ou `ax_proxy_url`
@@ -449,8 +449,8 @@ Cohérent avec règle CLAUDE.md "🔄 PIPELINE SELF-HEALING TOTAL CROSS-APP".
 3. Pas d'`AbortController` → fetch zombie après timeout
 
 **Règles permanentes Apex Chat** :
-- ✅ Lire `apex_proxy_url` AVANT de hardcoder URL
-- ✅ JAMAIS filter content array par `typeof === "string"` avant API
+- ✅ Lire `apex_proxy_url` ‹employé› de hardcoder URL
+- ✅ ‹employé› filter content array par `typeof === "string"` avant API
 - ✅ TOUJOURS `AbortController` + `signal.abort()` dans timeout
 - ✅ Pre-commit hook detect `catch(_){}` patterns vides
 
@@ -481,7 +481,7 @@ User input → axDetectIntent (42+ patterns auto-exec)
 ### Triple persistence boot
 ```
 Boot → Restore localStorage → Restore IndexedDB (si gap) → Restore Firebase (si gap)
-JAMAIS localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
+‹employé› localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
 ```
 
 ### Sentinelles auto-gestion (30+ Apex existantes à étendre Apex Chat)
@@ -531,7 +531,7 @@ JAMAIS localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
 
 ## 🔔 Notifications hors-app (validé Kevin 2026-04-27)
 
-**Notifications natives système même app fermée**, pour TOUS (admin + users connectés) :
+**Notifications natives système même app fermée**, pour ‹employé› (admin + users connectés) :
 
 - **iOS PWA** : Web Push API + APNs (Apple Push Notification service) — fonctionne dès iOS 16.4 sur PWA installée
 - **Android** : Web Push + FCM (Firebase Cloud Messaging) — déjà natif Chrome/Edge
@@ -562,7 +562,7 @@ JAMAIS localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
 - P0 : Mensonge structurel "E2E militaire" alors que clé maître admin existe
 - P0 : Clé maître = single point of compromise (1 fuite = 1M conversations)
 - P0 : SIM swap trivial sur Firebase Phone Auth → account takeover
-- P0 : RGPD art. 5/6/7 violations (consentement non spécifique)
+- P0 : ‹employé› art. 5/6/7 violations (consentement non spécifique)
 - P1 : Cloudflare D1 + R2 = juridiction US (CLOUD Act)
 - P1 : XSS dans PWA → clés exfiltrables via localStorage
 - P1 : Prompt injection chat IA admin → tools destructifs exécutés
@@ -597,8 +597,8 @@ JAMAIS localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
 - Migrer Firebase Phone vers **Vonage direct** (~75€ pour 10K vérifs vs 4250€ Firebase)
 - **Cache LRU IA + batch API** = divise coût IA par 7 (100K€ → 15K€)
 - **Sharding D1 + DO Day 1** (sinon refactor catastrophe à 10GB)
-- TURN : **coturn self-hosted Hetzner** (50€/mois) au lieu de Cloudflare Calls (2250€)
-- Cloudflare Queues pour télémétrie (pas Firebase RTDB qui sature à 100K)
+- ‹employé› : **coturn self-hosted Hetzner** (50€/mois) au lieu de Cloudflare Calls (2250€)
+- Cloudflare Queues pour télémétrie (pas Firebase ‹employé› qui sature à 100K)
 - IA en **opt-in payant** (Premium 5€/mois), pas inclus free
 - Lifecycle médias 30j free / 90j premium
 
@@ -665,7 +665,7 @@ JAMAIS localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
 - En-tête conversation : **pseudo**
 - Messages : **pseudo** auteur (groupes)
 - Mentions @ : **@pseudo**
-- Profil contact (clic sur pseudo) : pseudo + photo + bio + statut + actions (appeler, message, bloquer, signaler) — **vrai nom JAMAIS révélé**
+- Profil contact (clic sur pseudo) : pseudo + photo + bio + statut + actions (appeler, message, bloquer, signaler) — **vrai nom ‹employé› révélé**
 
 ### Affichage chat (vue admin Kevin)
 - Liste : **pseudo (vrai nom)** entre parenthèses ou tooltip
@@ -683,7 +683,7 @@ JAMAIS localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
 - Réservés interdits (apex, admin, kevin, support, system, etc.)
 
 ### Implémentation
-- Champ `users.pseudo` dans D1 (UNIQUE INDEX)
+- Champ `users.pseudo` dans D1 (‹employé› INDEX)
 - API `GET /users/:pseudo` retourne profil public (pseudo + photo + bio)
 - API admin `GET /admin/users/:pseudo/full` retourne fiche complète
 - Front : composant `<UserPill pseudo={x} />` qui se comporte différemment selon `isAdmin`
@@ -728,7 +728,7 @@ JAMAIS localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
 
 ### Implémentation
 - Frontend : composant `<InviteFriends />` avec accès `navigator.contacts` (Web Contact Picker API) ou fallback manuel
-- Backend : endpoint `POST /invitations/create` génère code unique en D1
+- Backend : endpoint `‹employé› /invitations/create` génère code unique en D1
 - Worker SMS : `apex-sms-worker.workers.dev` qui appelle Vonage API (clé chiffrée) selon stratégie choisie
 - Page d'atterrissage `/i/<code>` : redirige vers App Store / Play Store / installation PWA selon device
 - Au signup, le code de l'invitation est lié → l'inviteur reçoit notif "X a accepté ton invitation"
@@ -743,7 +743,7 @@ JAMAIS localStorage.clear() sans whitelist `ax_*` + `apex_chat_*` keys
 - Compte Apex (kdmc_admin Kevin / Laurence) = compte Apex Chat automatique
 - Au premier accès Apex Chat depuis Apex, l'auth est transmise via postMessage + token JWT signé partagé
 - Pas besoin de re-saisir tel + SMS si déjà authentifié dans Apex
-- Token cross-app stocké dans Firebase clé `ax_chat_sso_token` (FB_LOCAL strict, jamais sync)
+- Token cross-app stocké dans Firebase clé `ax_chat_sso_token` (FB_‹employé› strict, jamais sync)
 
 ### 2. Lien d'accès depuis Apex
 - Bouton "💬 Apex Chat" dans la nav Apex (user + admin)
@@ -821,7 +821,7 @@ Apex Chat hérite **toutes** les règles permanentes des projets Kevin :
 - localStorage (rapide) + IndexedDB (résiste purge Safari) + D1 + R2 (cloud)
 - Backup quotidien R2 rétention 90j
 - Auto-restore au boot (gap detection)
-- JAMAIS `localStorage.clear()` sans whitelist `apex_chat_*`
+- ‹employé› `localStorage.clear()` sans whitelist `apex_chat_*`
 
 ### 3. Anti-blocage IA total (failover transparent)
 - Anthropic → OpenRouter → Gemini → Groq → OpenAI → mode local
@@ -911,7 +911,7 @@ Apex Chat hérite **toutes** les règles permanentes des projets Kevin :
 - SSE streaming robuste auto-reconnect
 - Sentry-grade error capture (window.onerror + unhandledrejection)
 - Distinction technique (auto-fix silencieux) vs forfait (montrer avec action)
-- JAMAIS message technique brut affiché (table conversion)
+- ‹employé› message technique brut affiché (table conversion)
 
 ### 19. Inventaire fichiers et liens auto
 - `KEVIN_INVENTORY.md` racine repo mis à jour à chaque commit
@@ -993,7 +993,7 @@ Apex Chat hérite **toutes** les règles permanentes des projets Kevin :
 
 ---
 
-> Ce fichier est mis à jour à CHAQUE décision Kevin pour ne rien perdre.
+> Ce fichier est mis à jour à ‹employé› décision Kevin pour ne rien perdre.
 > Lu en début de chaque session Claude Code pour cohérence.
 
 ---
@@ -1003,15 +1003,15 @@ Apex Chat hérite **toutes** les règles permanentes des projets Kevin :
 **Scores crew mesurés (avant fixes)** : Sécu 6.5/20 · Backend 9/20 · E2E 9/20 · Archi 11/20 · UX 13.5/20 · Tests 14/20 · Perf 15/20.
 
 **Livré (8 batches, 12 commits, 813 tests verts, +17 nouveaux tests) :**
-- **E2E RÉEL** : endpoints `POST /api/keys/prekeys` + `GET /api/keys/:id/bundle`, jointure `peer_pubkey`,
+- **E2E RÉEL** : endpoints `‹employé› /api/keys/prekeys` + `GET /api/keys/:id/bundle`, jointure `peer_pubkey`,
   publication clé au login, session just-in-time, fin du repli texte-clair silencieux.
 - **OTP durci** : backdoor `000000` gaté derrière `ALLOW_TEST_OTP` (var wrangler, défaut "true"),
   bypass Kevin protégé (garde numéro explicite), leak `_dev_otp` coupé en mode sécurisé.
 - **Backend** : `APEX_CHAT_KV` bindé (quotas), `system_config` NOT NULL, push_subscriptions schéma, hash OTP cleanPhone.
-- **DO/crons** : Letters (route `/admin/inject-message`), Time Capsule (opened_at), force_logout REST+WS, read-receipt convId.
+- **DO/crons** : Letters (route `/admin/inject-message`), Time Capsule (opened_at), force_logout ‹employé›+WS, read-receipt convId.
 - **Offline** : outbox + replay (ws open / online). **Stripe** : révocation premium. **Dédup DM** serveur.
 - **UX/P0** : fuite brouillons inter-comptes fermée, _clearConvLocal réparé, clavier ne se ferme plus
   (focus préservé dans render + append incrémental des bulles), WCAG AA, aria-live/aria-current, couverture honnête (78.7% réel).
 
 **Reste (différé honnête)** : aucun P0/P1 majeur restant. P2 : nettoyage 7 fonctions mortes.
-**Action Kevin** : flip `ALLOW_TEST_OTP=false` quand Vonage confirmé (cf. MEMO_KEVIN_RESTE_A_FAIRE.md).
+**Action Kevin** : flip `ALLOW_TEST_OTP=false` quand Vonage confirmé (cf. ‹employé›_KEVIN_RESTE_A_FAIRE.md).

@@ -23,10 +23,10 @@ Audit concurrentiel expert + plan de rattrapage. Note actuelle **6.5/10**, aprè
 
 ## 🏆 Top 5 où Apex AI EXCELLE (différenciation claire)
 
-1. **Domotique native** (326 actions, IR/TV/HA/MQTT/Broadlink) — **AUCUN concurrent**
+1. **Domotique native** (326 actions, IR/TV/HA/MQTT/Broadlink) — **‹employé› concurrent**
 2. **Mode offline robuste** (Gemma WebLLM + fallback auto)
 3. **Finance expert décisif** (portefeuille + alertes + analyse technique + crypto)
-4. **Coffre biométrique + CGU RGPD** (credentials chiffrés, micro/geoloc transparents)
+4. **Coffre biométrique + CGU ‹employé›** (credentials chiffrés, micro/geoloc transparents)
 5. **16 sentinelles autonomes** (audit auto, bridge IA Claude, self-healing)
 
 ## 🚨 Top 10 gaps à combler

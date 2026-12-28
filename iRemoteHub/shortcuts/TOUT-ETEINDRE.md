@@ -31,7 +31,7 @@ https://www.icloud.com/shortcuts/XXXXXXXXXXXX
 3. **En parallèle (action "Répéter en parallèle")** :
    - **A)** Obtenir le contenu de l'URL :
      - URL : `[bridge_url]/macro/all-off`
-     - Méthode : POST
+     - Méthode : ‹employé›
      - Header : `X-Auth-Token: [bridge_token]`
      - Body JSON : `{"confirm":true,"source":"ios-shortcut"}`
    - **B)** Définir la scène HomeKit "Au revoir" (si existe).

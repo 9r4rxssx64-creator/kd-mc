@@ -39,14 +39,14 @@ en cours**, pas des travaux abandonnés : il est normal qu'ils ne soient pas enc
 
 | Dernier commit | Patchs inédits | Branche (sommet de la famille) | Zones touchées | SHA |
 |---|---:|---|---|---|
-| 2026-09-06 | 5 | `claude/sarzance-family-tree-3jxi7i` | .github,KEVIN_INVENTORY.md,MEMO_RESUME.md | `e0af90a64` |
+| 2026-09-06 | 5 | `claude/sarzance-family-tree-3jxi7i` | .github,KEVIN_INVENTORY.md,‹employé›_RESUME.md | `e0af90a64` |
 | 2026-09-06 | 10 | `claude/surveillance-domaine-26-adresses` | .claude,.github,APEX_HANDOFF.md | `e0e78c0c0` |
-| 2026-09-06 | 1 | `claude/verify-cmcteams-light-data-rzlvau` | LESSONS.md,MEMO_RESUME.md,pipeline | `c4658457f` |
-| 2026-09-05 | 1 | `claude/lingua-prenom-nom` | MEMO_RESUME.md,lingua,node_modules | `9c0ba94b7` |
-| 2026-09-05 | 1 | `claude/miroir-pour-chaque` | .github,KEVIN_INVENTORY.md,MEMO_RESUME.md | `30f390022` |
+| 2026-09-06 | 1 | `claude/verify-cmcteams-light-data-rzlvau` | ‹employé›.md,‹employé›_RESUME.md,pipeline | `c4658457f` |
+| 2026-09-05 | 1 | `claude/lingua-prenom-nom` | ‹employé›_RESUME.md,lingua,node_modules | `9c0ba94b7` |
+| 2026-09-05 | 1 | `claude/miroir-pour-chaque` | .github,KEVIN_INVENTORY.md,‹employé›_RESUME.md | `30f390022` |
 | 2026-08-14 | 1 | `claude/lsf-recolte-31761807096` | lingua | `e99b54354` |
 | 2026-08-13 | 1 | `claude/monegasque-sources-31695914322` | "audit,audit | `4eefab11b` |
-| 2026-08-13 | 41 | `claude/sources-langues-31725316505` | .github,.uptime,LESSONS.md | `51219ede0` |
+| 2026-08-13 | 41 | `claude/sources-langues-31725316505` | .github,.uptime,‹employé›.md | `51219ede0` |
 | 2026-08-11 | 133 | `claude/cmcteams-clicking-issue-rmli6m` | .github,.uptime,CLAUDE.md | `cdec9e362` |
 | 2026-08-11 | 157 | `claude/lingua-donkey-art-2` | .github,.uptime,CLAUDE.md | `80d41e830` |
 | 2026-08-11 | 160 | `claude/lingua-donkey-video-2` | .github,.uptime,CLAUDE.md | `028a6eea9` |
@@ -67,7 +67,7 @@ en cours**, pas des travaux abandonnés : il est normal qu'ils ne soient pas enc
 | 2026-08-04 | 1 | `claude/bee-mascot-art` | lingua | `db062b10b` |
 | 2026-07-17 | 1 | `claude/monaco-kv-frugal` | tools | `96e7c672c` |
 | 2026-07-14 | 2 | `claude/account-statements-analysis-9sebdc` | .github,CLAUDE.md,services | `81600f722` |
-| 2026-07-04 | 3 | `claude/free-apis-analysis-c4sy5d` | CLAUDE.md,MEMO_RESUME.md,apex-ai | `70f2f2865` |
+| 2026-07-04 | 3 | `claude/free-apis-analysis-c4sy5d` | CLAUDE.md,‹employé›_RESUME.md,apex-ai | `70f2f2865` |
 | 2026-06-24 | 1 | `claude/note-canari-todo` | KEVIN_ACTIONS_TODO.md | `d1b6848be` |
 | 2026-06-22 | 22 | `claude/ld-logo-gen` | .github,shops | `2d4180904` |
 | 2026-06-22 | 19 | `claude/ld-logo-img` | .github,shops | `369cb895a` |
@@ -83,11 +83,11 @@ en cours**, pas des travaux abandonnés : il est normal qu'ils ne soient pas enc
 | 2026-05-22 | 10 | `claude/apex-installation-setup-VCzUl` | .claude,CLAUDE.md,VEILLE_OUTILS.md | `27757d8da` |
 | 2026-05-22 | 5 | `claude/code-review-debug-bhYZP` | .claude,.github,FIREBASE_SECURITY.md | `ae889e475` |
 | 2026-05-22 | 1 | `claude/dossier-reprise-markdown-C2d0J` | DOSSIER_REPRISE.md | `1a8d504f1` |
-| 2026-05-22 | 3 | `claude/fix-firebase-backup-tests-oTgtn` | .claude,CLAUDE.md,MEMO_RESUME.md | `b31ffb2d7` |
+| 2026-05-22 | 3 | `claude/fix-firebase-backup-tests-oTgtn` | .claude,CLAUDE.md,‹employé›_RESUME.md | `b31ffb2d7` |
 | 2026-05-22 | 6 | `claude/new-session-evcB9` | apex-ai,apex-ai-v13 | `fb175ec20` |
-| 2026-05-22 | 2 | `claude/session-final-docs` | .claude,CLAUDE.md,MEMO_RESUME.md | `3e8485623` |
+| 2026-05-22 | 2 | `claude/session-final-docs` | .claude,CLAUDE.md,‹employé›_RESUME.md | `3e8485623` |
 | 2026-05-22 | 195 | `claude/test-699LQ` | .claude,.github,.session | `9ee676104` |
-| 2026-05-22 | 13 | `claude/ultra-review-per-project-7foEI` | .gitignore,_PROJECTS_KDMC,apex-ai | `549c70043` |
+| 2026-05-22 | 13 | `claude/ultra-review-per-project-7foEI` | .gitignore,_PROJECTS_‹employé›,apex-ai | `549c70043` |
 
 ---
 

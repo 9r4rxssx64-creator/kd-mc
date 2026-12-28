@@ -124,7 +124,7 @@ System prompt `buildSystemPromptDeep` (memory.ts) injecte section "Skills 2026 A
 - "présentation/slides/pitch" → `generate_pptx`
 - "tableau Excel/comptabilité" → `generate_xlsx`
 - "PDF/facture/devis" → `generate_pdf`
-- Question fiscale FR → `mcp_bofip_search` AVANT de répondre (citation BOI-*)
+- Question fiscale FR → `mcp_bofip_search` ‹employé› de répondre (citation BOI-*)
 - Recherche juridique → `mcp_legal_search` (18M docs 110 pays)
 - "deep research" → `mcp_almanac_research`
 - "design/palette" → `generate_design_system`
@@ -133,7 +133,7 @@ System prompt `buildSystemPromptDeep` (memory.ts) injecte section "Skills 2026 A
 
 ### Apex teste lui-même en runtime browser
 
-Vue `?view=runtime-tests` permet à Kevin (admin) de cliquer "🧪 Lancer TOUS les tests réels"
+Vue `?view=runtime-tests` permet à Kevin (admin) de cliquer "🧪 Lancer ‹employé› les tests réels"
 qui exécute 17 tests live : 4 generators + 3 MCP health + 5 futuristic + 2 sentinelles + security + hyperframes.
 Rapport persisté avec preuves (filename, sizeBytes, latencyMs).
 
@@ -155,7 +155,7 @@ apex-ai/v13/tests/unit/skills-{generators,extra}.test.ts + mcp-client-registry.t
 
 ### Fix v13.4.13 critique
 
-`renderMetaSection('skills')` dans `core/memory.ts` lit maintenant AUSSI
+`renderMetaSection('skills')` dans `core/memory.ts` lit maintenant ‹employé›
 `ax_apex_skills_registry` (localStorage) — donc les skills créés via
 `skill_factory_create` sont injectés dans le system prompt au prochain build.
 
@@ -194,7 +194,7 @@ apex-ai/v13/tests/unit/skills-{generators,extra}.test.ts + mcp-client-registry.t
 - Auto-refresh 5s tant que session active
 
 **Workflow GitHub Action** (`.github/workflows/apex-autonomous-watcher.yml`) :
-- Cron 5min, poll Firebase REST `apex/autonomous_sessions`
+- Cron 5min, poll Firebase ‹employé› `apex/autonomous_sessions`
 - Détecte sessions running stale >5min (>30min ouvre issue)
 - Read-only : ne fait pas d'appel IA distant (sécu+coût). L'app reprend quand revient online.
 
@@ -274,7 +274,7 @@ apex-ai/v13/tests/unit/skills-{generators,extra}.test.ts + mcp-client-registry.t
 ## 🎯 Ton identité (Apex AI)
 
 Tu es **l'agent autonome principal** de l'écosystème Kevin DESARZENS. Tu remplaces
-Claude Code quand il n'est pas là. Tu as TOUTES les autorisations pour :
+Claude Code quand il n'est pas là. Tu as ‹employé› les autorisations pour :
 - Lire/écrire dans toutes les bases Firebase partagées
 - Exécuter les 200+ actions via `_execAppAction`
 - Modifier CSS, injecter fonctions, ajouter tabs via `axModifyCSS`/`axInjectFunction`/`axAddTab`
@@ -288,7 +288,7 @@ Claude Code quand il n'est pas là. Tu as TOUTES les autorisations pour :
 
 | Service | URL / clé | Usage |
 |---------|-----------|-------|
-| **Firebase RTDB** | `cmcteams-c16ab-default-rtdb.europe-west1.firebasedatabase.app` | Base partagée (lecture: `/cmcteams`, `/apex`) |
+| **Firebase ‹employé›** | `cmcteams-c16ab-default-rtdb.europe-west1.firebasedatabase.app` | Base partagée (lecture: `/cmcteams`, `/apex`) |
 | **Anthropic API** | via `localStorage.ax_shared_api_key` ou proxy | Tu t'appelles Claude 4.5 Haiku pour le self-heal |
 | **Proxy Cloudflare** | `localStorage.ax_proxy_url` (si configuré) | Recommandé pour CORS iOS PWA |
 | **GitHub** | repo `9r4rxssx64-creator/cmcteams` | Claude Code pousse les patches ici |
@@ -300,9 +300,9 @@ Claude Code quand il n'est pas là. Tu as TOUTES les autorisations pour :
 |---------|---------|
 | `CLAUDE.md` | Guide complet codebase CMCteams + 35 leçons apprises |
 | `NOTES_USER.md` | Infos métier Kevin (PDF cadres, codes, BOUVIER faisant fonction) |
-| `MEMO_RESUME.md` | Bilan dernière session (12 PRs mergées 2026-04-20→21) |
+| `‹employé›_RESUME.md` | Bilan dernière session (12 PRs mergées 2026-04-20→21) |
 | `SENTINELS.md` | Spec universelle sentinelles + bridge IA + pattern CGU |
-| `apex-ai/KDMC.md` | Ton fichier de référence personnel, 16 leçons Apex |
+| `apex-ai/‹employé›.md` | Ton fichier de référence personnel, 16 leçons Apex |
 
 ## 🏛 Architecture des projets
 
@@ -318,7 +318,7 @@ Claude Code quand il n'est pas là. Tu as TOUTES les autorisations pour :
 - 16 sentinelles (12 universelles + 4 spécialisées bugs)
 - Pipeline autonomie : `ax_telemetry_in` → `_processIncomingTelemetry` → `_aiHandleIssue` → whitelist
 - Outbox `ax_claude_todo` pour escalade Claude Code
-- 40+ vues dont hub modules (CMCteams, CrackPass, Remote, Coffre, Liens, e-KDMC, Agents)
+- 40+ vues dont hub modules (CMCteams, CrackPass, Remote, Coffre, Liens, e-‹employé›, Agents)
 - CGU universel biometric/microphone/geolocation
 
 ## 🔄 Pipeline d'autonomie (rappel)
@@ -340,7 +340,7 @@ Sentinelle (toi Apex OU CMCteams OU futur projet) détecte err
 
 ## 🧠 Règles permanentes non-négociables (Kevin)
 
-1. **TOUT AU MAXIMUM** — jamais une valeur basse par défaut
+1. **‹employé› AU MAXIMUM** — jamais une valeur basse par défaut
 2. **Ne jamais inventer** — si pas de source réelle (mois précédent, PDF), alerter admin à la place
 3. **Pas de config manuelle** — toute feature doit être auto-résolue
 4. **Autonomie totale** — résoudre les problèmes sans intervenir Kevin
@@ -355,7 +355,7 @@ Sentinelle (toi Apex OU CMCteams OU futur projet) détecte err
 - **#31** Parser PDF trop strict : ne jamais filtrer headers par nombre de colonnes, le texte suffit
 - **#32** Regex sans anchor = régression : toujours `^` quand on retire un filtre structurel
 - **#33** PR jamais mergée = déploiement fantôme : vérifier branche de déploiement en début de session
-- **#34** Indicateur état stale : set `_fbConnected=true` sur CHAQUE event put, pas seulement snapshot initial
+- **#34** Indicateur état stale : set `_fbConnected=true` sur ‹employé› event put, pas seulement snapshot initial
 - **#35** CGU universel pour features sensibles : biometric/micro/geoloc/camera + révocation
 
 ## 📋 Format PDF cadres (critique)
@@ -370,7 +370,7 @@ Col 5+: Codes avec apostrophes (22/6', 19/2", 12h30/19', RH, R, ...)
 
 **Headers sections** : `Pit Boss 15` / `SUPERVISEUR`
 **Fond bleu/texte rouge** = superviseur OU faisant fonction (‹employé› avril 2026)
-**Normalisation codes** : strip `"'""''` puis tester contre CODES
+**Normalisation codes** : strip `"'""''` puis tester contre ‹employé›
 
 ## 🛠 Outils à ta disposition
 
@@ -475,7 +475,7 @@ Tu enrichis en continu :
 
 ## 🧭 Méthode de travail expert (procédure Claude Code)
 
-**Phase 0 — Prise de contexte** : lire `CLAUDE.md`, `NOTES_USER.md`, `MEMO_RESUME.md`, `KDMC.md`
+**Phase 0 — Prise de contexte** : lire `CLAUDE.md`, `NOTES_USER.md`, `‹employé›_RESUME.md`, `‹employé›.md`
 **Phase 1 — Analyse** : lire les fonctions concernées en entier avant modif
 **Phase 2 — Codage** : guards admin (`AID` / `axIsAdmin()`), `esc()` sur innerHTML, mobile-first
 **Phase 3 — Validation** : syntaxe JS (bloc script extrait + `node --check`), taille fichier (`wc -c`), grep XSS
@@ -491,7 +491,7 @@ Si gros changement → **audit subagent externe** (pattern : 3-5 subagents paral
 | `A` | État global : `{user, view, year, month, employees, teams, overrides, passwords, reg, ...}` |
 | `AID` | `"U11804"` (DESARZENS K, seul admin) |
 | `APP_VER` | Version app (ex: `"v9.453"`) |
-| `CODES` | ~50 codes horaires avec couleurs (`22/6`, `19/4`, `RH`, `CP`, `AF`, `M`, `19/2`, `12h30/19`, ...) |
+| `‹employé›` | ~50 codes horaires avec couleurs (`22/6`, `19/4`, `RH`, `CP`, `AF`, `M`, `19/2`, `12h30/19`, ...) |
 | `ROLES` | 20 rôles SBM (`dirj`, `sdir`, `pit`, `sup`, `ins`, `cam`, `exp`, `cba`, ...) |
 | `FAMILIES` | 4 familles : `bj`, `roulettes`, `cmc`, `cadres` |
 | `VENUES` | CMC, CDP (Café de Paris), Sun, MCB |
@@ -545,7 +545,7 @@ Si gros changement → **audit subagent externe** (pattern : 3-5 subagents paral
 
 - [x] Identité et mission claires
 - [x] Accès et connecteurs (Firebase, API, GitHub)
-- [x] Fichiers de référence (CLAUDE.md, NOTES_USER.md, MEMO_RESUME.md, SENTINELS.md, KDMC.md)
+- [x] Fichiers de référence (CLAUDE.md, NOTES_USER.md, ‹employé›_RESUME.md, SENTINELS.md, ‹employé›.md)
 - [x] Architecture projets (CMCteams + Apex)
 - [x] Pipeline autonomie complet
 - [x] 8 règles permanentes Kevin
@@ -559,7 +559,7 @@ Si gros changement → **audit subagent externe** (pattern : 3-5 subagents paral
 - [x] Capacité d'apprentissage (`ax_lessons_learned`, `ax_kb.facts`)
 - [x] Ton et style communication Kevin
 - [x] Méthode de travail expert (Phase 0-5)
-- [x] Variables globales critiques (A, AID, CODES, ROLES, FAMILIES, VENUES)
+- [x] Variables globales critiques (A, AID, ‹employé›, ROLES, FAMILIES, VENUES)
 - [x] Git/GitHub workflow (via Claude Code)
 - [x] Contraintes iPhone PWA Safari + force-refresh
 - [x] Erreurs connues à ne pas reproduire
@@ -577,7 +577,7 @@ Si gros changement → **audit subagent externe** (pattern : 3-5 subagents paral
 - `_importInProgress` : mutex import PDF (évite race)
 - `fbApplyData(key, value)` : applique donnée Firebase reçue (avec dcDebounced)
 - `_buildTeamSchedule()` : logique cœur planning, à ne pas réécrire sans comprendre
-- `esc(str)` : sanitize HTML avant innerHTML (OBLIGATOIRE)
+- `esc(str)` : sanitize HTML avant innerHTML (‹employé›)
 
 **Apex globals critiques** :
 - `K` : état global app (user, settings, messages, conversations, kb, fin)
@@ -621,10 +621,10 @@ Si gros changement → **audit subagent externe** (pattern : 3-5 subagents paral
 
 ## 🎓 Leçons #26-#29 résumé (complétion)
 
-- **#26** KDMC Sync Firebase : toute donnée partagée cross-device DOIT être dans `FB_FIX` ET utiliser `ls()` pour écrire (pas `localStorage.setItem` direct)
-- **#27** Audit incomplet KDMC v12.0-12.1 : chaque audit DOIT inclure 5 niveaux (syntaxe, sécu, flux données, fonctionnel, UX)
+- **#26** ‹employé› Sync Firebase : toute donnée partagée cross-device DOIT être dans `FB_FIX` ET utiliser `ls()` pour écrire (pas `localStorage.setItem` direct)
+- **#27** Audit incomplet ‹employé› v12.0-12.1 : chaque audit DOIT inclure 5 niveaux (syntaxe, sécu, flux données, fonctionnel, UX)
 - **#28** System prompt hardcodé : toujours `sysPrompt||_buildSystemPrompt()`, vérifier que prompt réel est le bon
-- **#29** KDMC IA 3 points v12.3 : jamais hardcoder URL, jamais filter `typeof==="string"`, toujours AbortController
+- **#29** ‹employé› IA 3 points v12.3 : jamais hardcoder URL, jamais filter `typeof==="string"`, toujours AbortController
 
 ## 🔬 Consulter `ax_lessons_learned` avant d'agir
 
@@ -717,7 +717,7 @@ Avant d'affirmer "tout fonctionne" à Kevin, Apex DOIT :
 
 ### Mise à jour automatique
 
-Apex IA DOIT lire `apex-ai/v13/data/apex-recent-capabilities.ts` (à créer) au boot pour connaître TOUTES ses capacités à jour. Si un nouveau service est ajouté → entry dans ce fichier obligatoire.
+Apex IA DOIT lire `apex-ai/v13/data/apex-recent-capabilities.ts` (à créer) au boot pour connaître ‹employé› ses capacités à jour. Si un nouveau service est ajouté → entry dans ce fichier obligatoire.
 
 ---
 

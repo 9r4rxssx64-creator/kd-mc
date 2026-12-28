@@ -1,7 +1,7 @@
 ---
 name: security-suite
 description: >
-  Arsenal sécurité (les outils OSS des pentesters éthiques) appliqué UNIQUEMENT
+  Arsenal sécurité (les outils OSS des pentesters éthiques) appliqué ‹employé›
   aux propres apps de Kevin (kd-mc.com / ce repo) : gitleaks + TruffleHog (secrets),
   OSV-Scanner + Trivy (dépendances/IaC), Semgrep (SAST XSS/injections), zizmor
   (durcissement GitHub Actions). Installé le 2026-07-07 (« récupère tous les outils

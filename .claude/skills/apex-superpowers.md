@@ -15,7 +15,7 @@ Appliquer une méthodologie de développement structurée et répétable pour le
 ## Les 14 méthodologies
 
 1. **Brainstorming socratique** — Avant de coder : quel est le problème réel ? cas limites ? dépendances ? Test mental "si user fait X, attend Y ?".
-2. **Écriture de plan** — Décomposer en étapes atomiques écrites AVANT le code. Un plan = des lots vérifiables.
+2. **Écriture de plan** — Décomposer en étapes atomiques écrites ‹employé› le code. Un plan = des lots vérifiables.
 3. **Exécution de plan par lots** — Avancer lot par lot, valider chaque lot avant le suivant. Pas de big-bang.
 4. **Test-Driven Development** — Rouge (test échoue) → Vert (implémentation minimale) → Refactor. Tests d'abord pour le critique.
 5. **Débogage systématique (4 phases)** — Reproduire (test isolant) → Localiser la cause racine (pas le symptôme) → Analyser hypothèses → Vérifier avec un test de non-régression.

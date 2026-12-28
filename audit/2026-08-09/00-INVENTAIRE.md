@@ -15,7 +15,7 @@
 - **CMCteams** : SPA **vanilla mono-fichier**, `index.html` = **3 347 549 o / 49 844 lignes** ✅ (`wc`). Pas de framework, pas de build. + `sw.js`.
 - **Apex v13** : TypeScript vanilla + Vite, **1090 fichiers .ts**, **634 fichiers de test** ✅. Build servi dans `apex-ai-v13/` (**292 .js = 3,53 Mo brut / 1,13 Mo gzip** + **289 .map = 9,46 Mo**) ✅.
 - **Apex Chat** : PWA mono-fichier 828 Ko + 4 workers (D1 + R2 + Durable Objects) ✅.
-- **Boutiques / outils perso** : pages HTML autonomes, données en `localStorage` + Firebase RTDB.
+- **Boutiques / outils perso** : pages HTML autonomes, données en `localStorage` + Firebase ‹employé›.
 
 ## Outillage de garde existant (mesuré)
 ✅ **98** scripts `test:*` (dont **75** dans `test:ci`) · **156** workflows GitHub Actions · **627** tests unitaires Apex · 2 hooks locaux.
@@ -23,7 +23,7 @@
 ## Méthode
 1. **6 auditeurs en parallèle** (règle « multi-subagents »), un par groupe de projets, en lecture seule, obligés de citer `fichier:ligne` + preuve.
 2. **Triage systématique** : chaque finding grave re-vérifié par moi avant d'être rapporté ou corrigé (règle #83/#131). Les faux positifs sont écartés **avec leur raison**.
-3. **Passe LIVE réelle** : `audit-live.yml` déclenché → run **31291474500 = success** ✅ (vraies pages kd-mc.com dans un vrai Chromium).
+3. **Passe ‹employé› réelle** : `audit-live.yml` déclenché → run **31291474500 = success** ✅ (vraies pages kd-mc.com dans un vrai Chromium).
 4. **Passe sécu** : `security-suite.yml` → run **31291477999 = success** ✅ (gitleaks, TruffleHog, OSV, Trivy, Semgrep, zizmor).
 5. **Passes mesurées** : `audit:improvements` (axe 9) + `audit:rules` (conformité des règles).
 

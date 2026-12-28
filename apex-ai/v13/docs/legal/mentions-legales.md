@@ -101,7 +101,7 @@ En cas de litige relatif aux données personnelles :
 - **Général** : kevin.desarzens@gmail.com
 - **Support technique** : (selon plan, voir CGU)
 - **Presse** : kevin.desarzens@gmail.com
-- **Légal / RGPD** : kevin.desarzens@gmail.com
+- **Légal / ‹employé›** : kevin.desarzens@gmail.com
 
 ---
 

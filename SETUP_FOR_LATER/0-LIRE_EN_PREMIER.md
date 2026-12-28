@@ -18,7 +18,7 @@
 ✅ Code des 8 intégrations (`tools/integrations/`)
 ✅ 5 skills Claude Code (`~/.claude/skills/`)
 ✅ Templates MCP (`tools/mcp/mcp_settings.example.json`)
-✅ Documentation complète (`tools/SETUP_KDMC.md`)
+✅ Documentation complète (`tools/SETUP_‹employé›.md`)
 ✅ ZIP entreprise distribuable (`tools/package-app.sh`)
 
 Tout est sur GitHub : https://github.com/9r4rxssx64-creator/cmcteams

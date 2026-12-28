@@ -56,7 +56,7 @@ Variables critiques :
 - `ADMIN_MODE` : `A` | `B` | `C`
 - `KEVIN_INVISIBLE_ADMIN` : `true` | `false`
 - `AUTH_PROVIDER` : `firebase` | `vonage`
-- `TURN_PROVIDER` : `p2p-only` | `local-coturn` | `cloudflare-calls`
+- `‹employé›_PROVIDER` : `p2p-only` | `local-coturn` | `cloudflare-calls`
 - `MEDIA_LIFECYCLE_FREE_DAYS` : `30` | `90`
 - `MAX_GROUP_SIZE` : `1024` | `5000`
 - `MAX_INVITATIONS_PER_DAY` : `50` | `100`
@@ -108,7 +108,7 @@ UPDATE system_config SET value='false', updated_at=strftime('%s','now')*1000, up
 
 ### Étape 3 — Trigger job rotation ratchets
 ```js
-// POST /api/admin/migration/rotate-all-ratchets
+// ‹employé› /api/admin/migration/rotate-all-ratchets
 await env.PIPELINE_FIX_QUEUE.send({
   task: 'rotate-all-ratchets',
   reason: 'A→B migration',
@@ -209,16 +209,16 @@ Vue admin spécifique :
 ### 6.2 Variante B — `cgu-b.html` (à créer Phase 9 avant bascule)
 Sections clés :
 - "Apex Chat utilise un chiffrement bout-en-bout post-quantum"
-- "Le serveur ne peut JAMAIS lire vos messages — même nos administrateurs"
+- "Le serveur ne peut ‹employé› lire vos messages — même nos administrateurs"
 - "Modération via signalements users + IA détection patterns"
 - "Aucun accès aux contenus sauf demande judiciaire (pas possible techniquement)"
 - "Données de gestion (numéros, pseudos) accessibles à l'équipe technique"
-- Conformité RGPD complète + DSA si > 50 users UE
+- Conformité ‹employé› complète + DSA si > 50 users UE
 
 ### 6.3 Variante C — `cgu-c.html` (à créer si pivot B2B)
 Sections clés (selon secteur) :
 - **Casinos** : conformité Loi anti-blanchiment + Loi monégasque sur les jeux
-- **Banques** : conformité PSD2 + RGPD financier
+- **Banques** : conformité PSD2 + ‹employé› financier
 - **Santé** : conformité HDS + secret médical
 - Audit trimestriel obligatoire
 - Modération par compliance officer du tenant
@@ -302,7 +302,7 @@ Newsletter : "Vous êtes désormais protégés par le chiffrement post-quantum s
 | Users perdent accès historique | Faible | Moyen | Backup E2E avant bascule + clé recovery user |
 | Régression performance | Moyen | Moyen | Load test post-bascule + monitoring sentinelles |
 | Communication user incomprise | Élevé | Faible | Banner + push + email + tutoriel vidéo |
-| Conformité RGPD nouvelle | Faible | Élevé | DPO consulté + DPIA mis à jour |
+| Conformité ‹employé› nouvelle | Faible | Élevé | DPO consulté + DPIA mis à jour |
 
 ---
 

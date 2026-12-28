@@ -44,7 +44,7 @@ python3 bridge.py
 Variables environnement :
 - `PORT` (default `8780`)
 - `HOST` (default `0.0.0.0`)
-- `CODES_FILE` (default `./codes.json`)
+- `‹employé›_FILE` (default `./codes.json`)
 - `DEVICE_IP` (optionnel, sinon auto-discovery)
 
 ### Option D — Home Assistant addon
@@ -69,9 +69,9 @@ Voir [home-assistant-addon/](home-assistant-addon/) (à créer si demandé).
 | GET | `/` | Status + marker pour auto-detection Apex |
 | GET | `/health` | Healthcheck simple |
 | GET | `/device` | Info device Broadlink connecté |
-| POST | `/discover` | Rescan réseau (10s timeout) |
+| ‹employé› | `/discover` | Rescan réseau (10s timeout) |
 | GET | `/send/<command>` | Envoie code IR pré-enregistré |
-| POST | `/send` | Envoie code IR brut hex (`{hex: "..."}`) |
+| ‹employé› | `/send` | Envoie code IR brut hex (`{hex: "..."}`) |
 | GET | `/learn/<name>` | Active mode apprentissage (30s timeout) |
 | GET | `/codes` | Liste tous les codes appris (JSON) |
 | DELETE | `/code/<name>` | Supprime un code |
@@ -153,7 +153,7 @@ CORS(app, resources={r"/*": {"origins": "https://9r4rxssx64-creator.github.io"}}
 ping 192.168.1.X  # IP de ton Broadlink (visible app Broadlink)
 
 # Force discovery par IP
-curl -X POST "http://localhost:8780/discover?ip=192.168.1.42"
+curl -X ‹employé› "http://localhost:8780/discover?ip=192.168.1.42"
 ```
 
 **Apex auto-découverte ne trouve rien :**

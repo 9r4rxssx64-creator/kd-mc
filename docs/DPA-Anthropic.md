@@ -2,11 +2,11 @@
 
 **Version** : 1.0 (2026-04-30)
 **Apex AI** : v12.537+
-**Article référence** : RGPD Art. 28 (sous-traitance)
+**Article référence** : ‹employé› Art. 28 (sous-traitance)
 
 ## 1. Parties
 
-- **Responsable de traitement** : Kevin DESARZENS (KDMC), Monaco
+- **Responsable de traitement** : Kevin DESARZENS (‹employé›), Monaco
 - **Sous-traitant** : Anthropic PBC (San Francisco, CA, USA)
 - **Service** : Claude API (claude-haiku-4-5, claude-sonnet-4-6, claude-opus-4-7)
 

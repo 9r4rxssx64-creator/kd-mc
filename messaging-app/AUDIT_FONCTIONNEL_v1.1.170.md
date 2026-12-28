@@ -10,9 +10,9 @@
 | Métrique | Valeur |
 |---|---|
 | Frontend `index.html` | 12 842 lignes |
-| Worker REST `api-worker.js` | 4 206 lignes |
+| Worker ‹employé› `api-worker.js` | 4 206 lignes |
 | Durable Object WS `ConversationDO.js` | 600 lignes |
-| Endpoints REST exposés | 51 |
+| Endpoints ‹employé› exposés | 51 |
 | Types de messages WebSocket | 10 |
 | Vues principales (`K.sv`) | 6 + 9 sous-vues admin |
 | Modales (`K.openXxx`) | 12 |
@@ -23,12 +23,12 @@
 
 | Endpoint | Méthode | Statut code |
 |---|---|---|
-| `/api/auth/send-otp` | POST | ✅ implémenté (Vonage SMS) |
-| `/api/auth/verify-otp` | POST | ✅ implémenté (+ bypass admin via `KEVIN_PHONE_E164` + direct-signup `otp:'000000'`) |
-| `/api/auth/check-phone` | POST | ✅ ajouté v1.1.162 (anti-énumération minimal : `exists` + `first_name`) |
-| `/api/auth/magic-login` | POST | ✅ implémenté (JWT magic-token pour invitations) |
-| `/api/auth/sso-from-apex` | POST | ✅ implémenté (cross-app SSO avec Apex AI) |
-| `/api/cgu/accept` | POST | ✅ implémenté |
+| `/api/auth/send-otp` | ‹employé› | ✅ implémenté (Vonage SMS) |
+| `/api/auth/verify-otp` | ‹employé› | ✅ implémenté (+ bypass admin via `KEVIN_PHONE_E164` + direct-signup `otp:'000000'`) |
+| `/api/auth/check-phone` | ‹employé› | ✅ ajouté v1.1.162 (anti-énumération minimal : `exists` + `first_name`) |
+| `/api/auth/magic-login` | ‹employé› | ✅ implémenté (JWT magic-token pour invitations) |
+| `/api/auth/sso-from-apex` | ‹employé› | ✅ implémenté (cross-app SSO avec Apex AI) |
+| `/api/cgu/accept` | ‹employé› | ✅ implémenté |
 
 **Frontend correspondant** :
 - `K.login(user, token)` → orchestrate post-login
@@ -51,15 +51,15 @@
 | Endpoint | Méthode | Statut |
 |---|---|---|
 | `/api/conversations` | GET | ✅ liste paginée |
-| `/api/conversations` | POST | ✅ create DM/group/community/channel |
+| `/api/conversations` | ‹employé› | ✅ create DM/group/community/channel |
 | `/api/conversations/:id` | DELETE | ✅ + tombstone client-side |
-| `/api/conversations/:id/members` | POST/DELETE | ✅ |
+| `/api/conversations/:id/members` | ‹employé›/DELETE | ✅ |
 | `/api/conversations/:id/role` | PATCH | ✅ |
 | `/api/conversations/:id/ws` | WS upgrade | ✅ vers `ConversationDO` |
 | `/api/conversations/:id/ws-diag` | GET | ✅ diagnostic (auth, member, exception) |
 
 **Auto-features ajoutées récemment** :
-- ✅ v1.1.161 `POST /api/admin/configure-core-pair` : Kevin↔Laurence pré-câblés
+- ✅ v1.1.161 `‹employé› /api/admin/configure-core-pair` : Kevin↔Laurence pré-câblés
 - ✅ v1.1.166 `K._refreshConvs` : auto-dedup conv locale fantôme → serveur
 - ✅ v1.1.168 polling 60s + visibilitychange + focus
 
@@ -88,7 +88,7 @@ Tous protégés par `is_admin=1` côté D1 :
 - `/api/admin/sentinels` : journal alerts
 - `/api/admin/timeline` : audit log
 - `/api/admin/configure-core-pair` : Kevin↔proche pré-câblé (v1.1.161)
-- `/api/admin/force-update` (POST) + `force-update-ts` (GET) + `force-update-via-token` (POST avec `X-Apex-Admin-Token`) — v1.1.163
+- `/api/admin/force-update` (‹employé›) + `force-update-ts` (GET) + `force-update-via-token` (‹employé› avec `X-Apex-Admin-Token`) — v1.1.163
 - `/api/admin/user-toggles` : per-user feature toggles (v1.1.169)
 - `/api/admin/toggles` : feature toggles globaux
 - `/api/admin/whitelist-bulk` : import contacts en masse
@@ -191,10 +191,10 @@ Sous-vues admin :
 
 ---
 
-## 10. Autofix / autonomie (CLAUDE.md « TOUT AUTO »)
+## 10. Autofix / autonomie (CLAUDE.md « ‹employé› AUTO »)
 
 ✅ Force-update auto à chaque deploy (workflow `apex-chat-auto-force-update.yml` v1.1.163)
-✅ Reauth WS silencieuse pour TOUS users (v1.1.162)
+✅ Reauth WS silencieuse pour ‹employé› users (v1.1.162)
 ✅ Auto-refresh conv au boot + 60s + visibility + focus (v1.1.168)
 ✅ Auto-dedup conv locale → serveur (v1.1.166)
 ✅ Auto-sync avatar profil → serveur + fetch lazy peer (v1.1.164)
@@ -227,7 +227,7 @@ Pour tester ça en réel : Playwright dans un workflow GitHub Actions (le sandbo
 ## Conclusion
 
 Le code Apex Chat v1.1.170 est **fonctionnellement complet** :
-- 51 endpoints REST + 10 handlers WS
+- 51 endpoints ‹employé› + 10 handlers WS
 - 21 vues frontend + 12 modales
 - SEO Google/Twitter/JSON-LD complet
 - Autonomie totale (force-update + reauth + refresh conv tous auto)

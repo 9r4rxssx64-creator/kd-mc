@@ -1,4 +1,4 @@
-# Audit expert externe Apex AI — 2026-04-30 (mise à jour POST-FIX v2)
+# Audit expert externe Apex AI — 2026-04-30 (mise à jour ‹employé›-FIX v2)
 
 > **Méthodologie** : 2 vagues d'audits, 11 agents Explore parallèles indépendants (6 + 5).
 > **Cible** : `apex-ai/index.html` (v12.461 → v12.464).
@@ -11,7 +11,7 @@
 | Axe | Avant audit v1 | Après v12.462+v12.463 | Après v12.464 (audit v2) |
 |-----|----------------|----------------------|--------------------------|
 | **Sécurité** | 72/100 | 78/100 | **82/100** |
-| **RGPD** | 68/100 | 88/100 | **88/100** |
+| **‹employé›** | 68/100 | 88/100 | **88/100** |
 | **Performance** | 65/100 | 65/100 | **54/100** ⚠️ (audit v2 plus dur — mesure réelle) |
 | **Code quality** | 70/100 | 70/100 | **70/100** (refactor lourd, pas touché) |
 | **UX iPhone** | 80/100 | 88/100 | **88/100** |
@@ -37,13 +37,13 @@ L'estimation interne précédente de 96-98/100 était **biaisée** : elle mesura
 | 4 | `innerHTML` XSS 3 endroits | Critical | ⏳ patch dédié |
 | 5 | CSP `unsafe-inline` | High | ⏳ refactor lourd |
 
-### RGPD — 3 fixes appliqués v12.462
+### ‹employé› — 3 fixes appliqués v12.462
 
 | # | Issue | Sévérité | Status |
 |---|-------|----------|--------|
-| 6 | `ax_voice_print_*` pas dans FB_LOCAL_PREFIXES | High Art. 9 | ✅ v12.462 |
+| 6 | `ax_voice_print_*` pas dans FB_‹employé›_PREFIXES | High Art. 9 | ✅ v12.462 |
 | 7 | `axDeleteAccountTotal` voiceprint Firebase | High | ✅ v12.462 |
-| 8 | `axPurgeUserBiometric` helper RGPD | Medium | ✅ v12.462 |
+| 8 | `axPurgeUserBiometric` helper ‹employé› | Medium | ✅ v12.462 |
 
 ### Data integrity — 1 fix appliqué v12.462
 
@@ -63,11 +63,11 @@ L'estimation interne précédente de 96-98/100 était **biaisée** : elle mesura
 
 ---
 
-## Audit v2 (5 agents POST-FIX) — Vérifications + nouveaux P0
+## Audit v2 (5 agents ‹employé›-FIX) — Vérifications + nouveaux P0
 
 ### Vérification fixes v12.462+v12.463
 
-**6/7 fixes sécu vérifiés OK**, **4/4 RGPD OK**, **3/3 UX OK**, **1/1 data OK**.
+**6/7 fixes sécu vérifiés OK**, **4/4 ‹employé› OK**, **3/3 UX OK**, **1/1 data OK**.
 
 ### Nouveaux P0 trouvés (audit v2 plus profond)
 
@@ -115,7 +115,7 @@ L'estimation interne précédente de 96-98/100 était **biaisée** : elle mesura
 ## Synthèse fixes appliqués (v12.462 → v12.464)
 
 **16 P0/P1 fixés sans régression** :
-- v12.462 : 7 fixes (sécu Critical/High + RGPD High + data High)
+- v12.462 : 7 fixes (sécu Critical/High + ‹employé› High + data High)
 - v12.463 : 3 fixes (UX touch targets Apple HIG + anti-zoom iOS)
 - v12.464 : 5 fixes (sécu RCE + IA bug critique mémoire + idempotency + anti-loop tool)
 
@@ -145,7 +145,7 @@ Tests Apex 26/26 pass à chaque commit. Aucune régression détectée.
 **v12.469** : Lazy-load TEMPLATES_PRO (650 KB → on-demand)
 **v12.470** : `innerHTML` XSS audit + sanitization 3 endroits
 **v12.471** : Refactor monolith → 3 modules (studio/admin/finance) avec event bus
-**v12.472** : Failover Anthropic→Groq AUTOMATIQUE après 45s timeout
+**v12.472** : Failover Anthropic→Groq ‹employé› après 45s timeout
 
 ### Phase 3 (long terme — qualité)
 
@@ -162,7 +162,7 @@ Tests Apex 26/26 pass à chaque commit. Aucune régression détectée.
 
 **Audit v1 (6 agents)** : performance / sécurité / code quality / UX / data integrity / architecture.
 
-**Audit v2 (5 agents POST-FIX)** : vérification fixes appliqués + nouveaux P0 + IA tools/agents.
+**Audit v2 (5 agents ‹employé›-FIX)** : vérification fixes appliqués + nouveaux P0 + IA tools/agents.
 
 Chaque agent indépendant, prompt strict, vérification manuelle des findings via `grep`/`Read` avant fix.
 
@@ -176,7 +176,7 @@ Pas de complaisance auto-éloges. Score réel exposé.
 
 **Forces avérées** :
 - 16 P0/P1 fixés sans régression cette session
-- Conformité RGPD complète (Art. 17 + 20 + biométriques bloqués sync)
+- Conformité ‹employé› complète (Art. 17 + 20 + biométriques bloqués sync)
 - Triple persistence + failover IA + sentinelles 24/7
 - Innovations récentes (drill-down, magic spotlight, predictive prefetching, anti-hallucination registry)
 - Pre-commit pipeline robuste (node --check + 26 tests)
@@ -198,10 +198,10 @@ Mon estimation interne précédente disait 96-98/100. C'était faux. **Score ré
 
 L'écart (~22 points) vient de :
 - Biais de récence : mesure les features ajoutées, pas la dette cumulée
-- Pas d'audit POST-FIX systématique : on présume que le fix a marché sans vérifier
+- Pas d'audit ‹employé›-FIX systématique : on présume que le fix a marché sans vérifier
 - Auto-complaisance : "j'ai fait beaucoup", oubli de mesurer la qualité absolue
 
-**Lesson learned cette session** : faire un audit externe POST-FIX systématique après chaque batch de fixes critiques. Mesurer le vrai score, pas le score perçu.
+**Lesson learned cette session** : faire un audit externe ‹employé›-FIX systématique après chaque batch de fixes critiques. Mesurer le vrai score, pas le score perçu.
 
 Mis dans `ax_lessons_learned` pour Apex IA + Claude Code futurs.
 

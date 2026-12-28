@@ -61,7 +61,7 @@
 | Multi-provider failover | 150 h | 15 000 € |
 | Offline IA + persistence | 150 h | 15 000 € |
 | Testing + sécurité + PWA optim | 300 h | 30 000 € |
-| **TOTAL** | **2 300 h** | **230 000 €** |
+| **‹employé›** | **2 300 h** | **230 000 €** |
 
 ### Valeur de revente / acquisition
 

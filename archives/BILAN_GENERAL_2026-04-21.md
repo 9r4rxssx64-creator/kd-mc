@@ -44,7 +44,7 @@
 - Spotify OAuth + search + devices + 12 playlists
 - Web NFC + Web Bluetooth + Siri Shortcuts + Apple Pay
 - Bodyguard sécurité (audit IP/fingerprint chaque login)
-- CGU + RGPD complets · SEO · backup auto
+- CGU + ‹employé› complets · SEO · backup auto
 
 ### Règles permanentes accumulées dans CLAUDE.md
 
@@ -76,7 +76,7 @@
 | Design UI/UX (30h × 80€) | 2 400 € |
 | Testing QA (40h × 60€) | 2 400 € |
 | Rédaction docs + formation | 2 000 € |
-| **TOTAL build** | **86 800 € (freelance) — 127 000 € (agence)** |
+| **‹employé› build** | **86 800 € (freelance) — 127 000 € (agence)** |
 
 ### Coût d'exploitation (running cost annuel)
 
@@ -88,7 +88,7 @@
 | **Anthropic API** (IA Pit Boss) | ~50€/mois en usage modéré (10 admins) = **600 €/an** |
 | **Domaine custom** (optionnel) | 12 €/an |
 | **Sentry monitoring** (optionnel) | 0-29 €/mois |
-| **TOTAL exploitation** | **~900 €/an** en usage modéré |
+| **‹employé› exploitation** | **~900 €/an** en usage modéré |
 
 ### Valeur économique pour SBM (si c'était un achat)
 
@@ -134,7 +134,7 @@
 | **Design + UX** | 3 000 € |
 | **Tests + QA** | 2 000 € |
 | **Docs + marketing** | 2 000 € |
-| **TOTAL build** | **57 000 €** |
+| **‹employé› build** | **57 000 €** |
 
 ### Coût d'exploitation par client payant
 
@@ -144,7 +144,7 @@
 | **Firebase Blaze quota** | 0.30 € |
 | **Cloudflare Workers** | 0.10 € |
 | **Stripe fees** (1.4% + 0.25€) | 0.80 € (Pro) / 1.25 € (Biz) |
-| **TOTAL coût direct** | **3.2 € (Pro) / 5.6 € (Biz)** |
+| **‹employé› coût direct** | **3.2 € (Pro) / 5.6 € (Biz)** |
 
 ### Revenus estimés selon scaling
 
@@ -205,9 +205,9 @@
 |--------|--------|----------------------|-----------------|
 | **CMCteams** | Production SBM | 100 k€ | 500 k€ (licensing casinos) |
 | **Apex AI** | Prêt monétisation | 80 k€ | 3 M€ (1000 clients) |
-| **e-KDMC** (e-commerce) | Draft v0.1 | 5 k€ | 200 k€ (selon niche) |
-| **IA-KDMC** | À démarrer | 0 € | Variable |
-| **TOTAL** | | **~185 k€** | **~4 M€** |
+| **e-‹employé›** (e-commerce) | Draft v0.1 | 5 k€ | 200 k€ (selon niche) |
+| **IA-‹employé›** | À démarrer | 0 € | Variable |
+| **‹employé›** | | **~185 k€** | **~4 M€** |
 
 ### Stratégie recommandée (mon analyse)
 

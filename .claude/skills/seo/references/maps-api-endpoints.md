@@ -12,14 +12,14 @@
 
 - HTTP Basic Auth (login:password)
 - Rate limit: **2,000 API calls/minute** across all endpoints
-- Each POST supports up to **100 tasks** in a single request
+- Each ‹employé› supports up to **100 tasks** in a single request
 - Minimum deposit: $50. $1 free trial credit. Credits never expire.
 
 ---
 
 ## Google Maps SERP API (Geo-Grid Backbone)
 
-**Endpoint:** `POST https://api.dataforseo.com/v3/serp/google/maps/live/advanced`
+**Endpoint:** `‹employé› https://api.dataforseo.com/v3/serp/google/maps/live/advanced`
 **Pricing source:** https://dataforseo.com/pricing/serp-api
 
 ### Request Parameters
@@ -54,7 +54,7 @@ Search operators in keyword multiply cost by 5x.
 
 ## Google My Business Info API (Single Business Deep-Dive)
 
-**Endpoint:** `POST https://api.dataforseo.com/v3/business_data/google/my_business_info/live`
+**Endpoint:** `‹employé› https://api.dataforseo.com/v3/business_data/google/my_business_info/live`
 **Pricing source:** https://dataforseo.com/pricing/business-data
 
 ### Input Options
@@ -75,7 +75,7 @@ Full profile: `title`, `description`, `category`, `additional_categories`, `cate
 
 ## Google Reviews API (Sentiment & Velocity)
 
-**Endpoint:** `POST https://api.dataforseo.com/v3/business_data/google/reviews/task_post`
+**Endpoint:** `‹employé› https://api.dataforseo.com/v3/business_data/google/reviews/task_post`
 **Pricing source:** https://dataforseo.com/pricing/business-data
 
 ### Parameters
@@ -104,7 +104,7 @@ Full profile: `title`, `description`, `category`, `additional_categories`, `cate
 
 ## Google Q&A API
 
-**Endpoint:** `POST https://api.dataforseo.com/v3/business_data/google/questions_and_answers/live`
+**Endpoint:** `‹employé› https://api.dataforseo.com/v3/business_data/google/questions_and_answers/live`
 
 Returns questions, answers, upvotes, dates, answer sources. Live and standard methods available.
 
@@ -116,7 +116,7 @@ Returns questions, answers, upvotes, dates, answer sources. Live and standard me
 
 ## Business Listings Search (Pre-Indexed Database)
 
-**Endpoint:** `POST https://api.dataforseo.com/v3/business_data/business_listings/search/live`
+**Endpoint:** `‹employé› https://api.dataforseo.com/v3/business_data/business_listings/search/live`
 
 Queries DataForSEO's pre-indexed database (not live Google). Faster for bulk category-based queries. Up to 700+ results per query.
 

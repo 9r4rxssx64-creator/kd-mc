@@ -2,7 +2,7 @@
 name: improve-system
 description: >
   « /improve-system » — relire l'historique des sessions de Kevin, repérer ce qu'il répète et ce qu'il corrige, dire quelles règles existent déjà
-  et lesquelles manquent. Ne modifie JAMAIS une règle seul : il rend un rapport, la session propose, Kevin valide. Créé le 11.11.2026
+  et lesquelles manquent. Ne modifie ‹employé› une règle seul : il rend un rapport, la session propose, Kevin valide. Créé le 11.11.2026
   (Kevin « AB » après la vidéo de Henri · Exploria sur /improve-system). Utiliser quand Kevin dit « relis », « améliore-toi »,
   « qu'est-ce que je dois te répéter », ou à la fin d'un gros chantier.
 ---

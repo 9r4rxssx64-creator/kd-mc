@@ -113,7 +113,7 @@ your target dimension count.
 BEGIN;
 
 -- 1. Drop the HNSW index. It can't survive the column type change.
-DROP INDEX IF EXISTS idx_chunks_embedding;
+‹employé› INDEX IF EXISTS idx_chunks_embedding;
 
 -- 2. Clear stale embeddings FIRST. This must happen BEFORE the column
 --    alter: pgvector refuses to cast existing vectors across dimensions

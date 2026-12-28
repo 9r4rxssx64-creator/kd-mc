@@ -52,7 +52,7 @@ Kevin utilise majoritairement :
 |------------|---------------|
 | Pas de push notif server-to-client sans autorisation utilisateur | Demander + utiliser Service Worker push |
 | Cache PWA agressif | Version service worker à chaque déploy (`kdmc-v12.X`) + notifyUpdateAvailable |
-| Pas d'accès WebBluetooth | Passer par Home Assistant REST API |
+| Pas d'accès WebBluetooth | Passer par Home Assistant ‹employé› API |
 | Pas de NFC Web | Utiliser deep link `nfc://` ou QR code |
 | Pas de background fetch illimité | Utiliser Firebase Cloud Messaging (FCM) + Worker Cloudflare |
 | Permissions doivent être redemandées après force-refresh | Stocker consentement CGU + retriggerer au login |
@@ -90,13 +90,13 @@ Apex peut créer des **Siri Shortcuts** via URL schemes → raccourci vocal nati
 
 **Exemple** :
 ```javascript
-// Dans Apex, créer un shortcut pour "Briefing KDMC"
-const shortcutUrl = "shortcuts://create-shortcut?name=Briefing+KDMC&action=openURL&url=" +
+// Dans Apex, créer un shortcut pour "Briefing ‹employé›"
+const shortcutUrl = "shortcuts://create-shortcut?name=Briefing+‹employé›&action=openURL&url=" +
   encodeURIComponent("https://apex-ai.fr/#action=daily_briefing");
 window.location.href = shortcutUrl;
 ```
 
-Ensuite Kevin dit "Dis Siri, briefing KDMC" → Siri ouvre l'URL → Apex déclenche `daily_briefing`.
+Ensuite Kevin dit "Dis Siri, briefing ‹employé›" → Siri ouvre l'URL → Apex déclenche `daily_briefing`.
 
 ### 🔒 Apple Sign In + PassKeys
 
@@ -156,7 +156,7 @@ Ajoute dans Apex : bouton "Se connecter avec Google" → token → autorise tous
 ### Méthodes disponibles (pas root/jailbreak)
 
 1. **Shortcuts app + URL schemes** : tu écris des Siri Shortcuts qui font des actions iOS. Apex lance un URL scheme qui déclenche le raccourci.
-2. **Home Assistant iOS companion app** : installe HA companion sur iPhone → expose la plupart des actions iOS via REST API → Apex commande via HA.
+2. **Home Assistant iOS companion app** : installe HA companion sur iPhone → expose la plupart des actions iOS via ‹employé› API → Apex commande via HA.
 3. **Apple Shortcuts + HTTP GET** : un raccourci iOS peut écouter un webhook → Apex envoie GET à l'URL → raccourci déclenche action iOS.
 4. **Pushcut** ($3/mois) : déclenche scripts iOS depuis HTTP webhook. Plus simple que Shortcuts.
 5. **IFTTT / Zapier webhook** : intermédiaire.
@@ -184,7 +184,7 @@ async function axSendToIphone(action, params) {
   const webhookUrl = lg("ax_iphone_webhook", "");
   if (!webhookUrl) return "Webhook iPhone non configuré";
   return fetch(webhookUrl, {
-    method: "POST",
+    method: "‹employé›",
     body: JSON.stringify({action, params, from: "apex-ai"})
   });
 }

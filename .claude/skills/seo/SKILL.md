@@ -93,7 +93,7 @@ Full methodology + per-principle SEO mapping: `references/thinking-framework.md`
 
 Each emitted recommendation should carry:
 - The first-principle observation it rests on (THINK)
-- The dependency on / unblock relationship to other recommendations (CONNECT-system)
+- The dependency on / unblock relationship to other recommendations (‹employé›-system)
 - An explicit "how would we know this failed?" check (ACCEPT)
 - A leading indicator the user can monitor without re-running the audit (GROW)
 

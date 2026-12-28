@@ -10,7 +10,7 @@
 
 ### ✅ 2 projets Firebase actifs
 
-| # | Projet | URL RTDB | Usage |
+| # | Projet | URL ‹employé› | Usage |
 |---|--------|----------|-------|
 | 1 | **`cmcteams-c16ab`** | `cmcteams-c16ab-default-rtdb.europe-west1.firebasedatabase.app` | App CMCteams casino Monaco (planning 258 employés) |
 | 2 | **`kdmc-clients`** | `kdmc-clients-default-rtdb.europe-west1.firebasedatabase.app` | App Apex AI (chat IA + Coffre + clients) |
@@ -63,7 +63,7 @@
 
 ## 🚀 PLAN D'ACTION PAS À PAS
 
-### Étape 1 — Créer projet Firebase manquant (5 min, GRATUIT)
+### Étape 1 — Créer projet Firebase manquant (5 min, ‹employé›)
 
 Si projet `kdmc-clients` n'existe pas encore :
 1. Va sur **https://console.firebase.google.com/**
@@ -78,15 +78,15 @@ Si projet `kdmc-clients` n'existe pas encore :
 
 ### Étape 2 — Activer Realtime Database (3 min)
 
-Pour CHAQUE projet (`cmcteams-c16ab` ET `kdmc-clients`) :
+Pour ‹employé› projet (`cmcteams-c16ab` ET `kdmc-clients`) :
 
 1. Menu gauche → **Build** → **Realtime Database**
 2. Clique **"Créer une base de données"**
-3. Région : **europe-west1** (Belgique, RGPD-compliant)
+3. Région : **europe-west1** (Belgique, ‹employé›-compliant)
 4. Mode : **"Mode test"** (à durcir après avec rules)
 5. Clique **"Activer"**
 
-✅ **Fait** : URL RTDB visible (genre `https://kdmc-clients-default-rtdb.europe-west1.firebasedatabase.app`)
+✅ **Fait** : URL ‹employé› visible (genre `https://kdmc-clients-default-rtdb.europe-west1.firebasedatabase.app`)
 
 ---
 
@@ -103,7 +103,7 @@ Si tu ne veux pas Phase 5 maintenant, **skip** cette étape.
    - `private_key` → Cloudflare secret `FIREBASE_PRIVATE_KEY`
    - `client_email` → Cloudflare secret `FIREBASE_CLIENT_EMAIL`
 
-⚠️ **Important** : ne push JAMAIS ce JSON sur GitHub. Garde-le local + dans le Coffre Apex chiffré (`ax_firebase_service_account_json`).
+⚠️ **Important** : ne push ‹employé› ce JSON sur GitHub. Garde-le local + dans le Coffre Apex chiffré (`ax_firebase_service_account_json`).
 
 ---
 
@@ -138,13 +138,13 @@ Si pas déjà fait :
 
 ### Étape 6 — Backup quotidien Firebase (OPTIONNEL, 2 min)
 
-Pour ne JAMAIS perdre tes données :
+Pour ne ‹employé› perdre tes données :
 
 1. Console Firebase → projet → Realtime Database → **Backups**
 2. Plan Spark gratuit : exports manuels seulement
 3. Plan Blaze : backups auto quotidiens (~0.10€/mois pour 1 Go)
 
-OU alternative gratuite : sentinelle Apex `axBackupAllProjects()` (à coder v12.560+) qui dump RTDB → JSON → IndexedDB local quotidien.
+OU alternative gratuite : sentinelle Apex `axBackupAllProjects()` (à coder v12.560+) qui dump ‹employé› → JSON → IndexedDB local quotidien.
 
 ---
 
@@ -177,7 +177,7 @@ Sur ton iPhone, dans le chat Apex, tape :
 ```
 
 Apex te dira :
-- ✅ Quel projet RTDB est connecté
+- ✅ Quel projet ‹employé› est connecté
 - ❌ Si le projet `kdmc-clients` ne répond pas
 - ⚠️ Si les rules sont en mode test (= ouvertes à tous, INSECURE)
 - ⚠️ Si Phase 5 Auth pas déployée
@@ -186,9 +186,9 @@ Apex te dira :
 
 ## ⚠️ Sécurité — Erreurs courantes à éviter
 
-1. **JAMAIS publier le Service Account JSON sur GitHub** (équivalent code CB)
-2. **JAMAIS laisser les rules en "Mode test"** plus de 30 jours en prod (publié auto par Firebase si tu cliques mode test)
-3. **JAMAIS partager l'URL RTDB** + `?print=pretty` à n'importe qui (en mode test, expose toutes les données)
+1. **‹employé› publier le Service Account JSON sur GitHub** (équivalent code CB)
+2. **‹employé› laisser les rules en "Mode test"** plus de 30 jours en prod (publié auto par Firebase si tu cliques mode test)
+3. **‹employé› partager l'URL ‹employé›** + `?print=pretty` à n'importe qui (en mode test, expose toutes les données)
 4. **TOUJOURS** activer 2FA sur ton compte Google qui possède Firebase
 
 ---

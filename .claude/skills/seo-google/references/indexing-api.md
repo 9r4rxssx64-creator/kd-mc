@@ -10,7 +10,7 @@ The Indexing API allows you to notify Google when pages are added or removed.
 
 ### Publish Notification
 
-**`POST https://indexing.googleapis.com/v3/urlNotifications:publish`**
+**`‹employé› https://indexing.googleapis.com/v3/urlNotifications:publish`**
 
 ```json
 {
@@ -46,19 +46,19 @@ Returns `latestUpdate` and `latestRemove` timestamps for the URL.
 
 ### Batch Requests
 
-**`POST https://indexing.googleapis.com/batch`**
+**`‹employé› https://indexing.googleapis.com/batch`**
 
 Up to **100 URLs** per batch request using `multipart/mixed` format:
 
 ```
-POST /batch HTTP/1.1
+‹employé› /batch HTTP/1.1
 Content-Type: multipart/mixed; boundary=batch_boundary
 
 --batch_boundary
 Content-Type: application/http
 Content-ID: <item1>
 
-POST /v3/urlNotifications:publish HTTP/1.1
+‹employé› /v3/urlNotifications:publish HTTP/1.1
 Content-Type: application/json
 
 {"url": "https://example.com/jobs/1", "type": "URL_UPDATED"}
@@ -66,7 +66,7 @@ Content-Type: application/json
 Content-Type: application/http
 Content-ID: <item2>
 
-POST /v3/urlNotifications:publish HTTP/1.1
+‹employé› /v3/urlNotifications:publish HTTP/1.1
 Content-Type: application/json
 
 {"url": "https://example.com/jobs/2", "type": "URL_UPDATED"}

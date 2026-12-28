@@ -16,7 +16,7 @@
 | **Agent Claude 24/7** | ⚠️ cron bloqué | GitHub Actions workflow créé — secret manquant |
 | **Anthropic API** | ✅ OK | configuré dans env Vercel |
 | **Telegram Bot** | ⚠️ chat_id à vérifier | erreur `chat not found` vue |
-| **Firebase RTDB** | ✅ OK | `cmcteams-c16ab` |
+| **Firebase ‹employé›** | ✅ OK | `cmcteams-c16ab` |
 | **Sentry** (monitoring) | ❌ pas de compte | à créer pour alerte crashes |
 | **Notion / Figma** | ⚪ optionnels | si besoin futur |
 
@@ -41,7 +41,7 @@
 ### 👆 Étape 1.2 — Activer le workflow (si pas déjà actif)
 
 1. **Ouvre :** 🔗 https://github.com/9r4rxssx64-creator/CMCteams/actions
-2. **Tu vas voir :** la liste des workflows dont **"Agent KDMC — Cron 24/7"**
+2. **Tu vas voir :** la liste des workflows dont **"Agent ‹employé› — Cron 24/7"**
 3. **Si marqué "Disabled"** → clique dessus, puis bouton **"Enable workflow"**
 4. **Test manuel immédiat :** onglet **"Run workflow"** (à droite) → bouton vert **"Run workflow"**
 5. **Tu verras :** un job qui démarre, puis ✅ vert après ~30 s si tout est bon
@@ -99,7 +99,7 @@
 2. **Tu vas voir :** "Get started with Sentry" — 3 champs
 3. **✅ Action :**
    - **Email** : ton email
-   - **Password** : génère-en un fort avec le trousseau iCloud (ne recopie JAMAIS un mot de passe écrit dans un document — ce dépôt est public)
+   - **Password** : génère-en un fort avec le trousseau iCloud (ne recopie ‹employé› un mot de passe écrit dans un document — ce dépôt est public)
    - **Organization** : `kdmc` ou `cmcteams`
 4. **Clique "Sign up"**
 

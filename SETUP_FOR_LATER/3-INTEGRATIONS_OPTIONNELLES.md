@@ -28,7 +28,7 @@
 
 **Étapes résumées** :
 1. Aller sur https://console.cloud.google.com
-2. Créer projet `KDMC-Integrations`
+2. Créer projet `‹employé›-Integrations`
 3. Activer **Gmail API**
 4. Créer credentials OAuth Desktop → télécharger `credentials.json`
 5. Mettre `credentials.json` dans `tools/integrations/gmail/`
@@ -41,7 +41,7 @@
 **Test** :
 ```bash
 cd tools/integrations/gmail
-node -e "import('./client.js').then(m=>m.sendEmail('kevind@monaco.mc','Test KDMC','✅ Gmail OAuth fonctionne'))"
+node -e "import('./client.js').then(m=>m.sendEmail('kevind@monaco.mc','Test ‹employé›','✅ Gmail OAuth fonctionne'))"
 ```
 
 ---
@@ -129,7 +129,7 @@ Réutilise l'app Meta Developer créée pour Facebook (token partagé).
 
 ## 7. WhatsApp Business (le plus complexe)
 
-**Quand l'activer** : si tu fais de l'e-commerce (e-KDMC) et veux notifier les clients.
+**Quand l'activer** : si tu fais de l'e-commerce (e-‹employé›) et veux notifier les clients.
 
 📁 Voir `tools/integrations/whatsapp/setup.md`.
 
@@ -146,7 +146,7 @@ Réutilise l'app Meta Developer créée pour Facebook (token partagé).
 - 1000 conversations gratuites/mois
 - Au-delà : 0,03-0,06 €/conversation selon pays
 
-⚠️ Pas avant le démarrage du projet **e-KDMC** (commerce en ligne).
+⚠️ Pas avant le démarrage du projet **e-‹employé›** (commerce en ligne).
 
 ---
 
@@ -161,7 +161,7 @@ Pour Kevin avec son contexte :
 5. ⏸ **Outlook 365** (si compte SBM Outlook utilisé)
 6. ⏸ **Facebook Pages** (si tu as une page Casino ou perso pro)
 7. ⏸ **Instagram Business** (si présence Insta business)
-8. ⏸ **WhatsApp Business** (uniquement quand e-KDMC démarre)
+8. ⏸ **WhatsApp Business** (uniquement quand e-‹employé› démarre)
 
 ---
 

@@ -18,7 +18,7 @@ Inventaire des fonctions de vue v12 (`vXxx`) **présentes en v12 mais absentes o
 | `vGeolocation` | ✅ Ajouté | `services/geolocation.ts` (24 méthodes) | `features/geo/index.ts` |
 | `vSecuritePerso` (partage GPS) | ✅ Couvert via geo | `geolocation.share` | inline view |
 
-## 🔴 P0 — À PORTER EN PRIORITÉ ABSOLUE (impact business direct Kevin)
+## 🔴 P0 — À PORTER EN PRIORITÉ ‹employé› (impact business direct Kevin)
 
 | # | Feature v12 | Description | Estimation |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Inventaire des fonctions de vue v12 (`vXxx`) **présentes en v12 mais absentes o
 | 19 | `vMapAdmin` | Carte admin avec live positions users + heatmap | Absent v13 |
 | 20 | `vQRGenerator` | Générateur QR codes avec custom colors + logo | Absent v13 |
 
-## 🟡 P2 — À PORTER POUR COMPLÉTUDE (monitoring/admin avancé)
+## 🟡 P2 — À PORTER ‹employé› COMPLÉTUDE (monitoring/admin avancé)
 
 | # | Feature v12 | Description | Estimation |
 |---|---|---|---|

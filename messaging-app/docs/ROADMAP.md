@@ -1,6 +1,6 @@
 # 🗺 Apex Chat — Roadmap 9 phases
 
-> ⚠️ **Document daté du 27.04.2026 (conception initiale).** L'état RÉEL (version, tailles, ce qui est livré) est dans `messaging-app/README.md` (bloc mesuré en haut), `MEMO_RESUME.md` (entrées du jour) et `LESSONS.md`. Les changements d'octobre 2026 : sécurité des comptes et codes SMS, quota gratuit (lectures D1, stockage R2), santé annonçant la version, publication par le dépôt public.
+> ⚠️ **Document daté du 27.04.2026 (conception initiale).** L'état RÉEL (version, tailles, ce qui est livré) est dans `messaging-app/‹employé›.md` (bloc mesuré en haut), `‹employé›_RESUME.md` (entrées du jour) et `‹employé›.md`. Les changements d'octobre 2026 : sécurité des comptes et codes SMS, quota gratuit (lectures D1, stockage R2), santé annonçant la version, publication par le dépôt public.
 
 
 > Version 1.0 — 2026-04-27
@@ -12,8 +12,8 @@
 
 ### Livrables
 - ✅ Scaffold PWA (`index.html` monofichier, `sw.js` 3 caches, `manifest.json`)
-- ✅ CGU variante A + Charte privée RGPD-compliant
-- ✅ Pages utils (force-update, force-logout, diag, robots, sitemap, README)
+- ✅ CGU variante A + Charte privée ‹employé›-compliant
+- ✅ Pages utils (force-update, force-logout, diag, robots, sitemap, ‹employé›)
 - ✅ Schéma D1 complet 16 tables (`d1-migrations/0001_init.sql`)
 - ✅ Comptes pré-configurés Kevin (`kdmc_admin`) + Laurence (`user_laurence`) + Tardieu × 2
 - ✅ Conv DM Kevin↔Laurence pré-créée et opérationnelle Day 1
@@ -47,7 +47,7 @@
 ### Livrables
 - Génération paires identité Ed25519 + Curve25519 + Kyber-768 au signup
 - Upload pubkeys + bundle prekeys (X3DH + Kyber prekey) vers `users.identity_key_pub` / `pq_key_pub`
-- Endpoint `POST /api/keys/prekeys` (refresh)
+- Endpoint `‹employé› /api/keys/prekeys` (refresh)
 - Endpoint `GET /api/keys/:userId/bundle`
 - `addRecipientsToRatchet(conv, members)` lit flag `KEVIN_INVISIBLE_ADMIN`
 - Fonction `rotateRatchetWithoutMaster(convId)` codée mais non appelée (prête bascule B)
@@ -127,13 +127,13 @@
 - Activities embedded : iframe sandbox postMessage (whiteboard, watch-party YouTube/Netflix sync)
 - Live transcription via `ia-worker /stt-stream`
 - Replay intelligent (Cloudflare Stream upload + résumé IA fin d'appel)
-- TURN coturn Hetzner config (50€/mois, déclenché flag `TURN_PROVIDER`)
+- ‹employé› coturn Hetzner config (50€/mois, déclenché flag `‹employé›_PROVIDER`)
 - Sonneries personnalisées + screen sharing
 - Recording opt-in (chiffré côté client, stocké R2)
 
 ### Critères de fin
 - Appel à 4 stable 30 minutes
-- Bascule TURN testée en condition NAT symétrique
+- Bascule ‹employé› testée en condition NAT symétrique
 - Activities embedded fonctionnelles (jeu, watch-party)
 
 ### KPI
@@ -307,8 +307,8 @@
 - Stories abusées (spam) → rate limit + signalements
 
 ### Phase 5
-- TURN coûteux → coturn Hetzner d'abord, Cloudflare Calls plus tard
-- Recording légal RGPD → consentement explicite tous participants
+- ‹employé› coûteux → coturn Hetzner d'abord, Cloudflare Calls plus tard
+- Recording légal ‹employé› → consentement explicite tous participants
 
 ### Phase 6
 - Backdoor admin découverte → bascule B prête
@@ -341,7 +341,7 @@
 ## ❌ Innovations abandonnées (gadgets selon audit UX)
 
 ❌ **Streaks** (toxique, anxiogène — Snapchat-style abandonné)
-❌ **Mood detection** (intrusif, RGPD-toxique)
+❌ **Mood detection** (intrusif, ‹employé›-toxique)
 ❌ **Privacy heatmap + Conversation health score** (KPI émotionnel anxiogène)
 ❌ **Sealed messages / geocaching** (gadget niche, complexifie UI)
 ❌ **Salons audio Clubhouse-like** (mort en 2022, complexité énorme)
@@ -353,4 +353,4 @@
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — vue technique
 - [SECURITY.md](./SECURITY.md) — modèle sécurité
 - [PIVOT_PLAN_B_C.md](./PIVOT_PLAN_B_C.md) — bascule modèle admin
-- [PROJECT_MEMO.md](../PROJECT_MEMO.md) — mémoire vivante décisions Kevin
+- [PROJECT_‹employé›.md](../PROJECT_‹employé›.md) — mémoire vivante décisions Kevin

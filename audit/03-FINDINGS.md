@@ -47,7 +47,7 @@
 ### [P2] F-H1 — vRGPD / rétention des données personnel SBM non couvertes par test
 - **Axe** : H — Données & confidentialité
 - **Preuve** 🔴 SUPPOSÉ : `vRGPD` existe mais aucun test dédié ; la politique de rétention (noms, matricules, plannings, présence, géoloc `vGeolocationCMC`) n'est pas vérifiée automatiquement.
-- **Impact** : données de personnel (RGPD) — accès admin-only via 399 gardes, mais pas de preuve de purge/rétention.
+- **Impact** : données de personnel (‹employé›) — accès admin-only via 399 gardes, mais pas de preuve de purge/rétention.
 - **Correctif** : test qui vérifie (a) données personnel jamais dans le dépôt/tests, (b) `vRGPD` expose export + effacement, (c) géoloc opt-in.
 - **Effort** : M.
 
@@ -75,23 +75,23 @@
 ## Mise à jour PASSE 5 (2026-07-14) — 2 derniers « non fait » de la passe 4 traités
 
 ### Comportement des 95 vues (angle mort passe 2 « rendu ≠ comportement ») → RÉSOLU (filet)
-`test:view-behavior` : session admin, monte CHAQUE vue (sv→dc) puis **clique chaque bouton** de `#content` (hors destructifs) → échoue si un clic lève une exception JS ou vide la coquille. **99 boutons cliqués sur 95 vues, 0 crash** (2 runs stables). Dialogs/modals/popups auto-fermés, budget borné (cap 20/vue, loggé). C'est un **filet anti-crash comportemental** (pas une preuve fonctionnelle exhaustive de chaque bouton — un bouton peut réagir sans crasher mais mal agir ; ça resterait un E2E par bouton). Câblé bloquant dans `test:ci`.
+`test:view-behavior` : session admin, monte ‹employé› vue (sv→dc) puis **clique chaque bouton** de `#content` (hors destructifs) → échoue si un clic lève une exception JS ou vide la coquille. **99 boutons cliqués sur 95 vues, 0 crash** (2 runs stables). Dialogs/modals/popups auto-fermés, budget borné (cap 20/vue, loggé). C'est un **filet anti-crash comportemental** (pas une preuve fonctionnelle exhaustive de chaque bouton — un bouton peut réagir sans crasher mais mal agir ; ça resterait un E2E par bouton). Câblé bloquant dans `test:ci`.
 
 ### F-B1 mono-fichier (P3) → MIS SOUS CONTRÔLE (ratchet)
 Aucune découpe sûre possible en une passe (globals partagés ; **0 doublon de fonction global** — v9.807 les a supprimés ; les 9 « doublons » restants sont des helpers LOCAUX homonymes, pas du code mort — ✅ VÉRIFIÉ). → `test:file-size-guard` : plafond ratchet (3 430 000 o / 51 000 lignes, ~3 % de marge sur le baseline 3 330 288 o / 49 631 lignes) → **la dette ne peut plus EMPIRER**. Objectif = faire BAISSER les plafonds au fil des extractions, jamais les monter. Discriminant (✅ VÉRIFIÉ : plafond abaissé → EXIT 1). Câblé bloquant dans `test:ci`.
 
-## Mise à jour PASSE 4 (2026-07-14) — angles morts restants fermés (LIVE + second avis + runtime + dette)
+## Mise à jour PASSE 4 (2026-07-14) — angles morts restants fermés (‹employé› + second avis + runtime + dette)
 
-### 🌐 PASSE LIVE RÉELLE exécutée (le gros manquant des passes 1-3)
+### 🌐 PASSE ‹employé› RÉELLE exécutée (le gros manquant des passes 1-3)
 `audit-live.yml` déclenché sur `main` → **vraies pages kd-mc.com dans un vrai Chromium** (runner CI, réseau ouvert — ce que l'agent ne peut pas atteindre, lecon #135). Run `29350567341`, 14 surfaces balayées. **Triage** :
-- **[P1] F-LIVE1 — `apex-ai.kd-mc.com` : `/assets/js/rescue.js` → HTTP 404** (188 erreurs console). ✅ VÉRIFIÉ (log CI). **Cause** : le build Apex déploie `rescue.js` dans `apex-ai-v13/js/` alors que le HTML référence `assets/js/rescue.js` (la SOURCE `apex-ai/v13/` est cohérente ; c'est l'étape de build qui déplace l'asset). **Hors périmètre CMCteams** (app Apex AI, dossier build-régénéré lecon #128 → un patch manuel serait écrasé ; `rescue.js` = script de secours, la page charge). **Action** : corriger le pipeline de build Apex (non fait ici : autre projet + non vérifiable en live depuis l'agent = « ne rien casser »).
+- **[P1] F-‹employé›1 — `apex-ai.kd-mc.com` : `/assets/js/rescue.js` → HTTP 404** (188 erreurs console). ✅ VÉRIFIÉ (log CI). **Cause** : le build Apex déploie `rescue.js` dans `apex-ai-v13/js/` alors que le HTML référence `assets/js/rescue.js` (la SOURCE `apex-ai/v13/` est cohérente ; c'est l'étape de build qui déplace l'asset). **Hors périmètre CMCteams** (app Apex AI, dossier build-régénéré lecon #128 → un patch manuel serait écrasé ; `rescue.js` = script de secours, la page charge). **Action** : corriger le pipeline de build Apex (non fait ici : autre projet + non vérifiable en live depuis l'agent = « ne rien casser »).
 - **✅ Toléré / cosmétique** (pas des échecs) : CSP `frame-ancestors` via `<meta>` ignorée (bénin) ; Google Fonts bloqué par CSP → repli polices système ; World Monitor/OSINT CORS `adsb.lol`/Shodan (connu, lecon #127 — repli gratuit) ; CMCteams 356 req tierces/abortées (SSE/tuiles à la navigation) ; beacon Cloudflare CSP.
 - **CMCteams lui-même : ✅ chargé sans erreur bloquante** (aucune exception JS, aucun asset 404 propre au projet).
 
 ### 🤝 SECOND AVIS INDÉPENDANT (non-Claude) exécuté
 `security-suite.yml` déclenché sur `main` (gitleaks + TruffleHog + OSV-Scanner + Trivy + **Semgrep** SAST + zizmor). Run `29350578034`. Findings triés dans `05-JOURNAL.md` (analyse déterministe indépendante de Claude = le second avis exigé par la règle « fais ton audit »).
 
-### F-C1 — preuve RUNTIME du routage (angle mort passe 3 fermé)
+### F-C1 — preuve ‹employé› du routage (angle mort passe 3 fermé)
 `test:ia-proxy-routing` (Playwright) pilote `_cmcAiHandleIssue` (pattern `isProxy` partagé) : **proxy configuré ⇒ requête vers le proxy, 0 `x-api-key`, 0 appel direct Anthropic** ; sans proxy ⇒ repli direct assumé (documenté). **Prouvé discriminant** (retirer le garde `if(!isProxy)` → EXIT 1). Complète le garde statique `test:ia-key-privacy`.
 
 ### F-D1 — `loading="lazy"` (dette P3 fermée, sans rien casser)
@@ -99,11 +99,11 @@ Aucune découpe sûre possible en une passe (globals partagés ; **0 doublon de 
 
 ## Mise à jour PASSE 3 (2026-07-14) — F-K1 + F-C1 fermés (code testé)
 - **F-K1 (gate rouge)** → **RÉSOLU** : `verify-finances-as-kevin` fiabilisé (fermeture drill/doc overlay entre actions, désambiguïsation onglet « Bilan », signal d'activation stable `#ai-off`). **3 runs → 47 OK / 0 P0** ; `npm run test:ci` **EXIT 0 end-to-end**. Bonus : bug réel corrigé (input `select.catsel` 12px→16px = plus de zoom iOS, +HIG 44px, Finances v0.12.1).
-- **F-C1 (clé IA en clair)** → **MITIGÉ par garde CI** : `test:ia-key-privacy` (statique, discriminant) VERROUILLE les 2 seuls vecteurs de fuite (cmc_ia_key ∈ FB_LOCAL, jamais dans FB_FIX ; `_adminCfgBackup` ne pousse pas la clé vers la DB Firebase ouverte) → interdit toute réintroduction du **P0 lecon #787**. Le chiffrement au repos (théâtre device-local, lecon #55) et le proxy-par-défaut (couperait l'IA sans proxy = « ne rien casser ») restent **écartés volontairement** — documentés au JOURNAL.
+- **F-C1 (clé IA en clair)** → **MITIGÉ par garde CI** : `test:ia-key-privacy` (statique, discriminant) VERROUILLE les 2 seuls vecteurs de fuite (cmc_ia_key ∈ FB_‹employé›, jamais dans FB_FIX ; `_adminCfgBackup` ne pousse pas la clé vers la DB Firebase ouverte) → interdit toute réintroduction du **P0 lecon #787**. Le chiffrement au repos (théâtre device-local, lecon #55) et le proxy-par-défaut (couperait l'IA sans proxy = « ne rien casser ») restent **écartés volontairement** — documentés au JOURNAL.
 
 ## Mise à jour PASSE 2 (2026-07-14) — corrections livrées (code testé)
 - **F-C2 (XSS)** → **RÉSOLU** : garde CI `test:xss-guard` (ratchet baseline 10) câblé dans `test:ci`. Tout nouvel `innerHTML` non échappé casse le gate.
-- **F-H1 (RGPD)** → **RÉSOLU (test)** : `test:rgpd` (6/6) prouve export self, garde d'accès cross-user, admin protégé, confirmation « EFFACER », hash mdp redacté. (La *politique* de rétention reste un point produit, mais le mécanisme est testé.)
+- **F-H1 (‹employé›)** → **RÉSOLU (test)** : `test:rgpd` (6/6) prouve export self, garde d'accès cross-user, admin protégé, confirmation « EFFACER », hash mdp redacté. (La *politique* de rétention reste un point produit, mais le mécanisme est testé.)
 - **Angle mort « ~60 vues »** → **RÉSOLU** : `test:render-views` (95/95, 0 crash) câblé au gate.
 - **Design non mesuré** → **RÉSOLU (baseline)** : `test:a11y` (axe-core, 0 critique) câblé au gate.
 - **Cas conflit table/CMC+CDP** → **RECLASSÉ N/A par construction** (1 code = 1 lieu/jour ; pas de placement table/heure dans le modèle).
@@ -131,7 +131,7 @@ ici plutôt que de « nettoyer » les documents, parce que dans les deux cas net
 **ne changerait rien au problème réel** — ça donnerait seulement l'impression que c'est réglé
 (exactement le « faux vert » de la leçon #103).
 
-### F-P1 [P2] — Des noms de tiers sont dans le dépôt PUBLIC, mais c'est le CODE qui les porte, pas les docs
+### F-P1 [P2] — Des noms de tiers sont dans le dépôt ‹employé›, mais c'est le CODE qui les porte, pas les docs
 
 **Ce que j'ai mesuré le 6.09.2026** (dépôt `9r4rxssx64-creator/CMCteams`, **public**) :
 
@@ -149,7 +149,7 @@ personne — et deux rappels valent pour tout le reste de ce document :
 1. **Masquer n'efface pas l'historique git.** Ce qui a été publié une fois est à considérer
    comme connu, définitivement.
 2. Ce sont des **données de tiers** (collègues, proches) qui n'ont rien demandé — donc c'est un
-   sujet RGPD réel, pas une coquetterie.
+   sujet ‹employé› réel, pas une coquetterie.
 
 **Ce que ça demande comme décision (Kevin, pas moi)** — 3 options, de la moins à la plus lourde :
 - **(a) Assumer** : le dépôt reste public avec l'effectif nominatif dedans. C'est un choix
@@ -169,5 +169,5 @@ la forme **us-central1**. Un relevé Lighthouse réel prouve que cette adresse *
 
 Je n'ai pas d'accès réseau à la console Google : je **ne peux pas** trancher, donc je n'affirme
 ni l'un ni l'autre. J'ai retiré la certitude fausse et écrit la vérification en 1 clic dans le
-document. **Tant que Kevin n'a pas ouvert la console, ce DPA ne doit servir d'argument RGPD
+document. **Tant que Kevin n'a pas ouvert la console, ce DPA ne doit servir d'argument ‹employé›
 devant personne.** Détail complet : encadré du §3 de `docs/DPA-Firebase.md`.

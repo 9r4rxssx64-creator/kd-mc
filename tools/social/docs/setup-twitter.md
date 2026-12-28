@@ -24,12 +24,12 @@
 
 1. https://developer.x.com → Sign in
 2. Souscrire au tier **Basic** ($100/mois)
-3. Créer un nouveau projet : `KDMC Social Video`
+3. Créer un nouveau projet : `‹employé› Social Video`
 
 ### 2. Créer une app
 
 1. Dans le projet → "Add app"
-2. App name : `KDMC Video Bot`
+2. App name : `‹employé› Video Bot`
 3. Récupérer :
    - `API Key` (Consumer Key)
    - `API Secret`

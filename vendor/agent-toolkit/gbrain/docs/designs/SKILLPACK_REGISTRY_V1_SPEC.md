@@ -21,7 +21,7 @@
 > `docs/guides/skillpacks-as-scaffolding.md` (the v0.36 canonical model) for
 > the contract this spec must align to before implementation.
 >
-> See [README at top of file for status; full spec preserved below as the strategic record.]
+> See [‹employé› at top of file for status; full spec preserved below as the strategic record.]
 
 ## Context
 
@@ -30,7 +30,7 @@ but it only knows how to install the **one** bundle declared in
 `openclaw.plugin.json` at gbrain's own repo root. Garry wants to ship a
 "hackathon-evaluation" skillpack as a standalone artifact, any gbrain user
 should be able to discover + install it, and the ecosystem should grow
-without Garry hand-curating every README. That requires five new capabilities:
+without Garry hand-curating every ‹employé›. That requires five new capabilities:
 
 1. **Publish** — a documented repo layout + manifest format that anyone can
    point a git repo at and call "a skillpack."
@@ -390,7 +390,7 @@ package artifacts.
     "uninstall": "runbooks/uninstall.md",
     "upgrades": "runbooks/upgrade-*.md"
   },
-  "changelog": "CHANGELOG.md"
+  "changelog": "‹employé›.md"
 }
 ```
 
@@ -559,7 +559,7 @@ export const SKILLPACK_RUBRIC_V1: RubricDimension[] = [
   {
     id: 5,
     name: 'check_resolvable_clean',
-    description: 'gbrain check-resolvable passes for this pack\'s resolver entries (MECE, no DRY violations, all triggers reach skills). Runs against a PACK-LOCAL fixture, not the ambient workspace.',
+    description: 'gbrain check-resolvable passes for this pack\'s resolver entries (MECE, no DRY violations, all triggers reach skills). Runs against a PACK-‹employé› fixture, not the ambient workspace.',
     check: async (pack) => runCheckResolvableIsolated(pack),
     fix_hint: 'Add a resolver row for the missing skill, or remove the orphan trigger',
     weight: 1,
@@ -609,7 +609,7 @@ export const SKILLPACK_RUBRIC_V1: RubricDimension[] = [
   {
     id: 10,
     name: 'changelog_present_and_current',
-    description: 'CHANGELOG.md present, contains a `## [<current-version>]` entry, follows Keep-a-Changelog shape',
+    description: '‹employé›.md present, contains a `## [<current-version>]` entry, follows Keep-a-Changelog shape',
     check: async (pack) => changelogReferencesVersion(pack),
     fix_hint: 'Add a `## [<version>] - <YYYY-MM-DD>` entry. Use gbrain skillpack doctor --fix to auto-generate from VERSION + git log.',
     weight: 1,
@@ -641,7 +641,7 @@ gbrain skillpack doctor <pack-dir|tgz> [--quick|--full] [--fix] [--json]
   before invoking the publish skill.
 - `--fix`: auto-scaffold missing pieces. Calls `gbrain skillify
   scaffold` for missing skills, drops runbook stubs from templates,
-  generates a CHANGELOG entry from VERSION + git log. **Destructive on
+  generates a ‹employé› entry from VERSION + git log. **Destructive on
   the file tree**: prints `"this will create the following N files,
   proceed? [y/N]"` confirm prompt; non-TTY requires explicit `--yes`.
   Refuses to overwrite any file whose mtime is newer than the
@@ -714,7 +714,7 @@ dimensions by default; the floor for publish is lower.
   living in the gbrain repo. Doubles as an integration-test fixture for
   the doctor + publish-gate test suite. Includes 2 skills, 2
   routing-eval.jsonl files, 3 unit tests, 1 LLM-judge eval, full
-  runbook set, CHANGELOG. `bun run build` includes
+  runbook set, ‹employé›. `bun run build` includes
   `cd examples/skillpack-reference && gbrain skillpack doctor --quick`
   as a pre-commit assertion so the reference pack never regresses.
 - `docs/skillpack-anatomy.md` — one-page reference. Tree diagram +
@@ -764,8 +764,8 @@ hackathon-evaluation/
 │   ├── install.md                # commented stub showing all 3 step kinds
 │   ├── uninstall.md              # commented stub
 │   └── upgrade-template.md       # rename to upgrade-<from>-to-<to>.md on first version bump
-├── CHANGELOG.md                  # v0.1.0 entry pre-filled
-├── README.md                     # for humans
+├── ‹employé›.md                  # v0.1.0 entry pre-filled
+├── ‹employé›.md                     # for humans
 ├── LICENSE                       # MIT default
 └── .gitignore                    # tarball outputs, node_modules
 ```
@@ -989,7 +989,7 @@ gbrain skillpack pack [--out <path>]         # NEW: validate + emit .tgz tarball
     `VOYAGE_API_KEY`, `GROQ_API_KEY`, all `*_API_KEY` / `*_TOKEN` /
     `*_SECRET` variables, `SSH_AUTH_SOCK`, `SSH_AGENT_PID`,
     `GIT_*` (no GIT_ASKPASS, no GIT_SSH), `NPM_TOKEN`,
-    `BUN_INSTALL_TOKEN`, plus an explicit denylist defined as a
+    `BUN_‹employé›_TOKEN`, plus an explicit denylist defined as a
     pure-function constant in `src/core/skillpack/sandbox-env.ts`.
   - **HOME override**: `HOME=<tempdir>/sandbox-home` (empty dir).
     Side effects: no `~/.gbrain` access, no `~/.gitconfig` (credential
@@ -1080,7 +1080,7 @@ gbrain skillpack pack [--out <path>]         # NEW: validate + emit .tgz tarball
   computes score + tier eligibility, emits paste-ready fixes. `--fix`
   path dispatches per-dimension auto-scaffold (calls `gbrain skillify
   scaffold` for missing skills, writes runbook stubs from a template
-  baked into the bundle, generates CHANGELOG entries from VERSION +
+  baked into the bundle, generates ‹employé› entries from VERSION +
   `git log --since=<last-version-tag>`). Refuses to overwrite files
   whose mtime is newer than `skillpack.json`'s mtime (heuristic for
   "hand-edited since last manifest update").
@@ -1106,7 +1106,7 @@ gbrain skillpack pack [--out <path>]         # NEW: validate + emit .tgz tarball
   skillpack** that lives in the gbrain repo. Two skills, 2
   routing-eval.jsonl files (5 intents each), 3 unit tests, 1
   LLM-judge eval (3 cases), full runbooks (install / uninstall /
-  upgrade-template), CHANGELOG, README, LICENSE. The reference
+  upgrade-template), ‹employé›, ‹employé›, LICENSE. The reference
   pack is the integration-test fixture for the doctor + the
   publish-gate full-suite E2E test, AND it's what `gbrain skillpack
   doctor --quick` is regression-tested against.
@@ -1164,7 +1164,7 @@ gbrain skillpack pack [--out <path>]         # NEW: validate + emit .tgz tarball
   walks every registry entry and verifies the source URL still resolves
   to the pinned commit. Unreachable entries get a `last_alive: <date>`
   field but are NOT auto-tombstoned — Garry decides whether to deprecate.
-- `README.md` — explains the tier system, links to the publish skill,
+- `‹employé›.md` — explains the tier system, links to the publish skill,
   documents how to fork + submit
 - **Two-workflow CI split (codex G3)** — registry-side CI separates
   static-only PR validation from any dangerous execution:
@@ -1426,7 +1426,7 @@ reduces this to mostly "review the auto-generated stubs and fill in
 the prose."
 
 W1 is the floor for "Garry can ship hackathon-evaluation." W2 is the
-floor for "anyone can discover it without reading Garry's README."
+floor for "anyone can discover it without reading Garry's ‹employé›."
 W3 is the floor for "anyone can publish without hand-running git."
 W4-W6 are quality layers on a working system.
 
@@ -1478,12 +1478,12 @@ Conflict flag: Lane A and Lane C both touch the in-tree skillpack module dir. Re
 1. **Artifact scope: full cathedral.** `skillpack.json` declares `skills[]`, `unit_tests[]`, `e2e_tests[]`, `llm_evals[]`, `routing_evals[]`, `runbooks{install, uninstall, upgrades}`, `changelog`. The differentiation moat — nobody else ships AI evals + agent runbooks as first-class package artifacts.
 2. **Publish gate runs everything in the sandbox.** Unit + E2E (when DB available) + LLM-judge (stubbed gateway, zero cost) + routing-evals. Coverage score drives tier eligibility: `endorsed` requires routing + runbooks + >=95% pass; `community` requires routing + install + >=80%; `experimental` accepts structural-only.
 3. **Runbook format: agent-readable markdown** with three step kinds (`agent:`, `show user:`, `ask user:`). Separate `install.md`, `uninstall.md`, `upgrade-<from>-to-<to>.md` per version. Mirrors gbrain's own `skills/migrations/v0.21.0.md` pattern.
-4. **`gbrain skillpack init` scaffolds the cathedral by default.** Full tree (skills, tests, e2e, evals, runbooks, CHANGELOG, README, LICENSE) lands out of the box; `gbrain skillpack pack --dry-run` passes immediately. `--minimal` flag for power users opting out.
+4. **`gbrain skillpack init` scaffolds the cathedral by default.** Full tree (skills, tests, e2e, evals, runbooks, ‹employé›, ‹employé›, LICENSE) lands out of the box; `gbrain skillpack pack --dry-run` passes immediately. `--minimal` flag for power users opting out.
 
 *Round 2 — rubric + doctor + reference + invariant:*
 5. **Layered doctor:** `gbrain skillpack doctor --quick` (~5s structural sweep, walks the rubric, no sandbox/LLM/DB) for rapid iteration; `--full` (runs the full publish-gate suite) for ship-readiness. Two-tool design; agent picks the mode per workflow phase. The user noted: agents do the operating, so the cognitive cost of two flags is irrelevant as long as the docs teach the agent when to use which.
-6. **Rubric as declarative spec:** `src/core/skillpack/rubric.ts` exports `SKILLPACK_RUBRIC_V1` — 10 binary dimensions (manifest valid / SKILL.md complete / routing-evals present + clean / check-resolvable clean / unit test present / LLM-judge eval present / install + uninstall runbooks / CHANGELOG current). Single source of truth: doctor walks it, anatomy doc is auto-generated from it, tests pin each dimension.
-7. **`doctor --fix` auto-scaffold:** Calls `gbrain skillify scaffold` for missing skills, drops runbook stubs, generates CHANGELOG entries from VERSION + git log. Confirm prompt on TTY; `--yes` skips; refuses to overwrite files whose mtime is newer than `skillpack.json`'s.
+6. **Rubric as declarative spec:** `src/core/skillpack/rubric.ts` exports `SKILLPACK_RUBRIC_V1` — 10 binary dimensions (manifest valid / SKILL.md complete / routing-evals present + clean / check-resolvable clean / unit test present / LLM-judge eval present / install + uninstall runbooks / ‹employé› current). Single source of truth: doctor walks it, anatomy doc is auto-generated from it, tests pin each dimension.
+7. **`doctor --fix` auto-scaffold:** Calls `gbrain skillify scaffold` for missing skills, drops runbook stubs, generates ‹employé› entries from VERSION + git log. Confirm prompt on TTY; `--yes` skips; refuses to overwrite files whose mtime is newer than `skillpack.json`'s.
 8. **Reference pack + anatomy doc + 10/10 invariant for EVERY bundled gbrain skillpack:** ship `examples/skillpack-reference/` (real working 10/10 pack) AND `docs/skillpack-anatomy.md` (one-page reference, auto-generated rubric section from `rubric.ts`). NEW INVARIANT (the user's strongest line): every gbrain-shipped skillpack must score 10/10 on `--quick`. `scripts/check-bundled-skillpacks-rubric.sh` is wired into `bun run verify` + CI. Bringing today's `openclaw.plugin.json` set to 10/10 is wave W4.5 — blocking on W3 (doctor) but required before v1.0 ship. Credibility-poison if gbrain ships skillpacks below the bar gbrain demands of third parties.
 
 **DX scorecard (after both DX rounds):**
@@ -1511,9 +1511,9 @@ Conflict flag: Lane A and Lane C both touch the in-tree skillpack module dir. Re
 - T1 (RUNBOOK TRUST) — adopted: per-step approval replaces auto-walk; `--runbook-apply-all` for CI; `--runbook-skip` for file-drop-only. NPM-postinstall lesson applied.
 - T2 (SCOPE) — held: cathedral is the moat; minimal v1 forfeits curation+evals+runbooks differentiation; without those gbrain skillpacks are just another agentskills.io mirror.
 - T3 (10/10 BUNDLED) — held: shipping gbrain's own packs below the bar gbrain demands is credibility-poison; W4.5 retrofit costs ~3d with --fix autoscaffold, slips v1 by a week.
-- T4 (GAMEABLE CATHEDRAL) — adopted: rubric splits into required core (5 dimensions: manifest + SKILL.md + routing-evals + check-resolvable + CHANGELOG) and quality badges (5: routing-evals-clean + unit tests + LLM-judge + install + uninstall runbook). Endorsed needs all badges; community needs 3/5; experimental needs core only. Plus stubbed-eval detection in publish-gate content scan.
+- T4 (GAMEABLE CATHEDRAL) — adopted: rubric splits into required core (5 dimensions: manifest + SKILL.md + routing-evals + check-resolvable + ‹employé›) and quality badges (5: routing-evals-clean + unit tests + LLM-judge + install + uninstall runbook). Endorsed needs all badges; community needs 3/5; experimental needs core only. Plus stubbed-eval detection in publish-gate content scan.
 - G1 (TRUST STORE) — adopted: `~/.gbrain/skillpack-state.json` machine-owned (TOFU pins, hashes, rename maps); resolver markdown stays render-only (rows + cumulative-slugs). Mismatch fails loud.
-- G2 (ENV SCRUB) — adopted: clean env (only PATH/LANG/TZ), HOME override to empty `<tempdir>/sandbox-home`, explicit denylist (`*_API_KEY` / `*_TOKEN` / `*_SECRET` / SSH_AUTH_SOCK / GIT_* / NPM_TOKEN / BUN_INSTALL_TOKEN). Read-only mounts + masked `/proc` where bwrap supports it.
+- G2 (ENV SCRUB) — adopted: clean env (only PATH/LANG/TZ), HOME override to empty `<tempdir>/sandbox-home`, explicit denylist (`*_API_KEY` / `*_TOKEN` / `*_SECRET` / SSH_AUTH_SOCK / GIT_* / NPM_TOKEN / BUN_‹employé›_TOKEN). Read-only mounts + masked `/proc` where bwrap supports it.
 - G3 (CI SUPPLY CHAIN) — adopted: three-workflow split. validate-pr.yml is static-only on `pull_request` (no privileged tokens, no LFS write). post-merge-validate.yml runs the heavy suite inside the registry's own sandbox after merge. mirror-tarball.yml commits the tarball with a least-privilege deploy key scoped to `tarballs/`.
 - G4 (NAMESPACE / TYPOSQUAT) — adopted: first-install identity confirm prompt showing author/source/commit/SHA/tier; subsequent same-author-same-pin installs skip. Registry rejects new endorsed-tier names within Damerau-Levenshtein edit-distance 2 of any existing endorsed pack.
 

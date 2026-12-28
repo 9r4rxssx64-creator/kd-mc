@@ -70,14 +70,14 @@ Le client n'a pas de routeur d'URL : il bascule via `K.sv('<vue>')`. Six vues me
 
 | ID | Route / fonction | Couverture |
 |---|---|---|
-| **F20** | `POST /api/auth/send-otp` | ✅ `api-worker-otp`, `sms-worker` |
-| **F21** | `POST /api/auth/verify-otp` | ✅ `api-worker-otp-complete`, **`admin-bypass-mfa`** |
-| **F22** | `POST /api/auth/check-phone` | ✅ `api-worker-otp` |
-| **F23** | `POST /api/auth/magic-login` | ✅ `api-worker-handlers` |
-| **F24** | `POST /api/auth/sso-from-kdmc` — **chemin admin normal** | ✅ `api-worker-sso-kdmc` |
-| **F25** | `POST /api/auth/sso-from-apex` | ✅ `api-worker-sso-kdmc` |
-| **F26** | `POST /api/auth/ws-ticket` — ticket WebSocket usage unique | ✅ **`ws-ticket-usage-unique`** (discriminant prouvé) |
-| **F27** | `POST /api/auth/media-ticket` — ticket média à portée limitée | ✅ **`media-ticket-portee-limitee`** (discriminant prouvé) |
+| **F20** | `‹employé› /api/auth/send-otp` | ✅ `api-worker-otp`, `sms-worker` |
+| **F21** | `‹employé› /api/auth/verify-otp` | ✅ `api-worker-otp-complete`, **`admin-bypass-mfa`** |
+| **F22** | `‹employé› /api/auth/check-phone` | ✅ `api-worker-otp` |
+| **F23** | `‹employé› /api/auth/magic-login` | ✅ `api-worker-handlers` |
+| **F24** | `‹employé› /api/auth/sso-from-kdmc` — **chemin admin normal** | ✅ `api-worker-sso-kdmc` |
+| **F25** | `‹employé› /api/auth/sso-from-apex` | ✅ `api-worker-sso-kdmc` |
+| **F26** | `‹employé› /api/auth/ws-ticket` — ticket WebSocket usage unique | ✅ **`ws-ticket-usage-unique`** (discriminant prouvé) |
+| **F27** | `‹employé› /api/auth/media-ticket` — ticket média à portée limitée | ✅ **`media-ticket-portee-limitee`** (discriminant prouvé) |
 | **F28** | Porte admin `X-Apex-Admin-Token` (anti-lock-out) | ✅ **`admin-bypass-mfa`** (discriminant prouvé) |
 | **F29** | Verrou Face ID / passkey côté client | 🟡 e2e `faceid-app-lock` |
 
@@ -85,7 +85,7 @@ Le client n'a pas de routeur d'URL : il bascule via `K.sv('<vue>')`. Six vues me
 
 | ID | Fonction | Couverture |
 |---|---|---|
-| **F30** | `GET/POST /api/conversations` | ✅ `api-worker-handlers` |
+| **F30** | `GET/‹employé› /api/conversations` | ✅ `api-worker-handlers` |
 | **F31** | `ConversationDO` — WebSocket temps réel | ✅ `conversation-do`, `api-do-two-clients` (100 % couvert) |
 | **F32** | `PresenceDO` — présence | ✅ `conversation-do` (100 %) |
 | **F33** | `BroadcastDO` — diffusion | ✅ `conversation-do` (100 %) |
@@ -106,7 +106,7 @@ Le client n'a pas de routeur d'URL : il bascule via `K.sv('<vue>')`. Six vues me
 | **F43** | Galerie médias (`lib/media-gallery.js`) | ✅ `media-gallery` (100 %), e2e `media-gallery` |
 | **F44** | Auto-réparation d'un média cassé | 🟡 e2e `media-bigger-heal` |
 | **F45** | `GET /api/gif` (recherche GIF) | ✅ `gif`, `api-worker-gif` (100 %) |
-| **F46** | `POST /api/users/me/avatar` | 🟡 e2e `avatar-refresh` |
+| **F46** | `‹employé› /api/users/me/avatar` | 🟡 e2e `avatar-refresh` |
 | **F47** | Gestes (balayer pour répondre, `lib/gesture-core.js`) | ✅ `gesture-core` (100 %), e2e `swipe-reply` |
 
 ## F. Fonctions sociales (F48–F55)
@@ -126,9 +126,9 @@ Le client n'a pas de routeur d'URL : il bascule via `K.sv('<vue>')`. Six vues me
 
 | ID | Fonction | Couverture |
 |---|---|---|
-| **F56** | `GET /api/turn` — identifiants TURN | ✅ `api-turn` |
+| **F56** | `GET /api/turn` — identifiants ‹employé› | ✅ `api-turn` |
 | **F57** | `GET /api/turn/health` | ✅ `api-turn` |
-| **F58** | `POST /api/admin/turn-config` | ✅ `api-turn` |
+| **F58** | `‹employé› /api/admin/turn-config` | ✅ `api-turn` |
 | **F59** | Maillage WebRTC (`lib/visio-mesh.js`) | ✅ `visio-mesh` (100 %) |
 
 ## H. IA (F60–F67)
@@ -207,7 +207,7 @@ pas une fuite. Elles sont consignées comme telles au `05-JOURNAL.md` plutôt qu
   (`ban`/`unban` : 0 test par la route), `heartbeat`, `location/:id`, `admin/commands`, `whitelist-bulk`, `heal-dm`,
   `configure-core-pair`, fiche `contact/:id` ×4, `members` ×3, conv `PATCH/DELETE`, `ws-diag`, `force-update` ×3, `test/*`.
 - **Nouvelles fonctions (v1.1.290)** : **F79** `DELETE /api/users/me` (suppression de compte, cascade D1/R2/KV) ✅ 3 tests ·
-  **F80** `GET /api/users/me/export` (export RGPD) ✅ 2 tests · **F81** `e2e_strict` appliqué par le DO ✅ 2 tests ·
+  **F80** `GET /api/users/me/export` (export ‹employé›) ✅ 2 tests · **F81** `e2e_strict` appliqué par le DO ✅ 2 tests ·
   **F82** renvoi du code SMS (client) 🟡 sans test · **F83** signalement côté utilisateur (client) 🟡 sans test ·
   **F84** sauvegarde chiffrée + rotation ✅ 5 tests · **F85** alarme de flush DO ✅ 5 tests.
 - **Bilan mesuré** (passe tests) : 53 fonctions fixées par un test de comportement, 12 partielles (e2e seul, assertion

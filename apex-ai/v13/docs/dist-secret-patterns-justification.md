@@ -42,7 +42,7 @@ Ces fichiers contiennent les regex de détection / validation / redaction des cr
 | `chunks/apex-kb-*.js` | KB des credentials avec liens dashboard | `sk-ant`, `ghp_`, `gsk_` |
 | `chunks/monitoring-*.js` | Logger redaction PII (remplace les secrets par `[REDACTED]`) | `sk-ant`, `ghp_`, `gsk_` |
 | `chunks/memory-bridge-*.js` | Sanitize avant push memory cross-app | `sk-ant`, `ghp_` |
-| `chunks/message-fact-extractor-*.js` | Détecte secrets dans messages user pour blocage RGPD | `ghp_`, `AKIA` |
+| `chunks/message-fact-extractor-*.js` | Détecte secrets dans messages user pour blocage ‹employé› | `ghp_`, `AKIA` |
 | `chunks/unknown-credential-resolver-*.js` | Match prefix → service inconnu pour découverte auto | `sk-ant`, `ghp_`, `AKIA`, `gsk_` |
 | `chunks/apex-execute-*.js` | `redactParams()` : redige tout argument qui ressemble à secret | `ghp_` (dans regex multi-prefix) |
 | `chunks/index-*.js` (validators) | `isApiKeyAnthropic()`, `isApiKeyGitHubPat()` etc. | `sk-ant`, `ghp_` |
@@ -151,7 +151,7 @@ inline `/^(sk-|pk_|xkeysib-|ghp_|gho_|github_pat_)/.test(r)` — légitime mais 
    ```
 
 3. **CI sentinel** : ajouter une étape CI qui détecte les vraies clés leakées
-   (séquences de 30+ chars alphanum après préfixe SANS échappement regex `\d`,
+   (séquences de 30+ chars alphanum après préfixe ‹employé› échappement regex `\d`,
    `[A-Za-z]`, `{`) — `gitleaks` ou `trufflehog` recommandés.
 
 ---

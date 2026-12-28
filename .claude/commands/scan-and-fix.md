@@ -25,8 +25,8 @@ preuve réelle, zéro faux positif, 1 clic max / tout auto pour Kevin).
   **côté worker** (secret renvoyé au client, CORS `*` sur endpoint sensible, endpoint admin sans
   auth, SSRF/open-proxy).
 
-## 2. TRIAGE — vérifie AVANT d'agir (règle #59/#83, la plus importante)
-- Pour CHAQUE finding (CI ou subagent) : relis la ligne exacte et confirme que la donnée est
+## 2. TRIAGE — vérifie ‹employé› d'agir (règle #59/#83, la plus importante)
+- Pour ‹employé› finding (CI ou subagent) : relis la ligne exacte et confirme que la donnée est
   vraiment attaquant/user-contrôlée. Écarte les faux positifs : HTML statique sans interpolation,
   `onclick` sans interpolation, contenu déjà échappé/`textContent`, host déjà dans la CSP, clé
   Firebase Web publique, relais public read-only (AIS/feeds) en CORS `*` = intentionnel, endpoint
@@ -58,5 +58,5 @@ preuve réelle, zéro faux positif, 1 clic max / tout auto pour Kevin).
 ## 6. RAPPORT à Kevin (simple, iPhone, sans jargon)
 - Ce qui a été scanné, ce qui a été CORRIGÉ (avec la preuve), ce qui reste (reco/action Kevin
   ex. révoquer une clé), et le fait que c'est rejouable en 1 commande (`/scan-and-fix`).
-- JAMAIS déclarer « sécurisé » sans avoir lu un résultat réel. Statut par affirmation : ✅ vérifié
+- ‹employé› déclarer « sécurisé » sans avoir lu un résultat réel. Statut par affirmation : ✅ vérifié
   (commande exécutée) / 🟡 déduit (lecture) / 🔴 supposé (+ comment le confirmer).

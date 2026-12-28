@@ -28,7 +28,7 @@ Toutes admin-only par défaut (vérif via `auth.isAdminSync()` dans `check()`).
 | 12 | `performance-watch` | 30min | LCP/FCP/INP/CLS measure | log warn si dégradation |
 | 13 | `security-watch` | 1h | Chain hash audit log + PIN fails | ✓ rebuildChainFrom si tamper |
 | 14 | `presence-watch` | 30min | Heartbeat 2min user actif | ✓ heartbeat() si stale |
-| 15 | `compliance-watch` | 24h | Consent CGU + RGPD | ✓ auto-fix essential consent |
+| 15 | `compliance-watch` | 24h | Consent CGU + ‹employé› | ✓ auto-fix essential consent |
 | 16 | `conflict-watch` | 15min | Changements simultanés multi-device | ✓ force fb pull + merge |
 | 17 | `anti-regression-watch` | 24h | Subset tests vitest critical sur prod | alerte si fail |
 | 18 | `self-test` | 1h | Health checks complets | escalade si fail |
@@ -72,9 +72,9 @@ Source : `core/bootstrap.ts` ligne ~480-560.
 - `admin` : panneau admin principal
 - `credentials` : registre 130+ patterns
 - `sentinels` : monitoring sentinelles
-- `runtime-tests` : v13.4.13 — Apex teste TOUT en réel browser
+- `runtime-tests` : v13.4.13 — Apex teste ‹employé› en réel browser
 - `apex-audits-live` : v13.4.183 — audits historique
-- `audit-log-viewer` : **v13.4.211 NOUVEAU** — audit log chain hash viewer
+- `audit-log-viewer` : **v13.4.211 ‹employé›** — audit log chain hash viewer
 - `rgpd-admin`, `consumption-dashboard`, `financial-bilan`, `health-dashboard`, etc.
 
 ---

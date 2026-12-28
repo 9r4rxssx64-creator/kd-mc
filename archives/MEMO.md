@@ -49,7 +49,7 @@ Branche : `claude/automate-social-media-videos-RvjYq`
   - `gemma-integration`, `kairos`, `ultraplan`, `coordinator`
 - ✅ **`~/.claude/CLAUDE.md`** — méthodologie globale (tous projets)
 - ✅ **`~/.claude/settings.json`** — permissions + hooks mis à jour
-- ✅ **`~/.claude/session-start.sh`** — hook qui affiche MEMO.md/NOTES_USER.md
+- ✅ **`~/.claude/session-start.sh`** — hook qui affiche ‹employé›.md/NOTES_USER.md
 - ✅ **`NOTES_USER.md`** — tes préférences chargées automatiquement
 - ✅ **3 guides API détaillés** (YouTube, TikTok, X/Twitter)
 
@@ -57,13 +57,13 @@ Branche : `claude/automate-social-media-videos-RvjYq`
 - ❌ **KAIROS/ULTRAPLAN/Coordinator Mode** : features Anthropic leakées mais **pas shippées** (planif mai 2026). J'ai créé des **simulations** utilisables.
 - ❌ **Créer des comptes sociaux pour toi** : impossible (vérif SMS/CAPTCHA/ID)
 - ❌ **Publier sans tes clés API** : besoin que tu les fournisses
-- ❌ **Me rappeler ce soir activement** : je n'existe pas entre sessions. Ce MEMO EST le rappel.
+- ❌ **Me rappeler ce soir activement** : je n'existe pas entre sessions. Ce ‹employé› EST le rappel.
 
 ---
 
-## 🎯 ACTIONS POUR TOI CE SOIR (ordre priorité)
+## 🎯 ACTIONS ‹employé› TOI CE SOIR (ordre priorité)
 
-### ⭐ ÉTAPE 1 — Clé Google AI Studio (5 min) — **OBLIGATOIRE**
+### ⭐ ÉTAPE 1 — Clé Google AI Studio (5 min) — **‹employé›**
 
 **Pourquoi** : Gemma 4 génère des scripts uniques. YouTube démonétise les chaînes qui reposent sur des templates IA génériques depuis juillet 2025.
 
@@ -99,7 +99,7 @@ Si ça fonctionne, tu vois un nouveau script ajouté à `config/content-library.
 **Guide complet** : `tools/social/docs/setup-youtube.md`
 
 **Résumé rapide** :
-1. https://console.cloud.google.com/ → **Nouveau projet** `KDMC-Social-Video`
+1. https://console.cloud.google.com/ → **Nouveau projet** `‹employé›-Social-Video`
 2. API et services → **Bibliothèque** → activer **YouTube Data API v3**
 3. API et services → **Écran de consentement OAuth** → Externe → remplir → ajouter ton email comme testeur
 4. API et services → **Identifiants** → créer **ID client OAuth** type **Application de bureau**
@@ -272,7 +272,7 @@ Ou laisse-les s'activer automatiquement selon tes demandes.
 
 Tape simplement :
 ```
-reprend MEMO.md
+reprend ‹employé›.md
 ```
 
 Je relirai ce fichier + NOTES_USER.md + check où on en est.
@@ -281,23 +281,23 @@ Je relirai ce fichier + NOTES_USER.md + check où on en est.
 
 ## 📞 Je ne peux pas te rappeler activement
 
-Je n'ai **aucune mémoire entre les sessions**. Ce MEMO est le rappel.
+Je n'ai **aucune mémoire entre les sessions**. Ce ‹employé› est le rappel.
 
 Pour un vrai rappel actif, mets ça dans ton crontab :
 ```bash
 # Rappel tous les jours à 20h
-0 20 * * * notify-send "KDMC MEMO" "Lire /home/user/CMCteams/MEMO.md"
+0 20 * * * notify-send "‹employé› ‹employé›" "Lire /home/user/CMCteams/‹employé›.md"
 ```
 
 Ou utilise un app de rappel sur ton téléphone (Google Keep, etc.) avec le lien vers ce fichier.
 
 ---
 
-## 📈 Maintenance du MEMO
+## 📈 Maintenance du ‹employé›
 
 Ce fichier est mis à jour par Claude à la **fin de chaque session** si quelque chose change :
 - Actions faites → déplacées de "à faire" vers "fait"
 - Nouvelles actions → ajoutées à la liste "à faire"
 - Blocages → notés explicitement avec raison
 
-Si tu veux forcer une mise à jour : `mets à jour MEMO.md`.
+Si tu veux forcer une mise à jour : `mets à jour ‹employé›.md`.

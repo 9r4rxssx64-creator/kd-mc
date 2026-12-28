@@ -10,8 +10,8 @@ Ce guide configure l'accès Gmail via OAuth 2.0 pour le compte `kevind@monaco.mc
 ## 1. Créer le projet Google Cloud
 
 1. Aller sur https://console.cloud.google.com/
-2. En haut, cliquer sur le sélecteur de projet → **NOUVEAU PROJET**
-3. Nom : `KDMC-Gmail` (ou ce que tu veux)
+2. En haut, cliquer sur le sélecteur de projet → **‹employé› PROJET**
+3. Nom : `‹employé›-Gmail` (ou ce que tu veux)
 4. Organisation : laisser vide (compte perso) ou `monaco.mc` si dispo
 5. Cliquer **CRÉER**
 
@@ -26,7 +26,7 @@ Ce guide configure l'accès Gmail via OAuth 2.0 pour le compte `kevind@monaco.mc
 1. **APIs et services** → **Écran de consentement OAuth**
 2. Type d'utilisateur : **Externe** → **CRÉER**
 3. Remplir :
-   - Nom de l'application : `KDMC Gmail`
+   - Nom de l'application : `‹employé› Gmail`
    - Email d'assistance utilisateur : `kevind@monaco.mc`
    - Email du développeur : `kevind@monaco.mc`
 4. **ENREGISTRER ET CONTINUER**
@@ -43,12 +43,12 @@ Ce guide configure l'accès Gmail via OAuth 2.0 pour le compte `kevind@monaco.mc
 1. **APIs et services** → **Identifiants**
 2. **+ CRÉER DES IDENTIFIANTS** → **ID client OAuth**
 3. Type d'application : **Application de bureau**
-4. Nom : `KDMC Desktop CLI`
+4. Nom : `‹employé› Desktop CLI`
 5. **CRÉER** → **TÉLÉCHARGER LE JSON**
 6. Renommer le fichier en `credentials.json`
 7. Le placer ici : `/home/user/CMCteams/tools/integrations/gmail/credentials.json`
 
-> ⚠️ **JAMAIS** commit ce fichier. Il est dans `.gitignore`.
+> ⚠️ **‹employé›** commit ce fichier. Il est dans `.gitignore`.
 
 ## 5. Lancer le setup OAuth
 
@@ -111,5 +111,5 @@ si les variables d'env ne sont pas définies.
 ## Sécurité
 
 - `credentials.json` et `token.json` sont gitignorés
-- Ne JAMAIS partager le `refresh_token` (équivalent à un mot de passe permanent)
+- Ne ‹employé› partager le `refresh_token` (équivalent à un mot de passe permanent)
 - Pour révoquer : https://myaccount.google.com/permissions

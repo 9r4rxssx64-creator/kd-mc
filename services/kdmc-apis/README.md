@@ -22,7 +22,7 @@ gratuites, sans recâbler chaque app.** Clés côté serveur (jamais dans le nav
 | `GET /geo?q&limit` | compte | — | Géocodage Nominatim (OSM) |
 | `GET /geoip` | compte | — | Géoloc par IP (ipwho.is) |
 | `GET /time?tz` | compte | — | Heure/fuseau timeapi.io |
-| `GET /translate?q&from&to` | compte | — | Traduction MyMemory (RGPD) |
+| `GET /translate?q&from&to` | compte | — | Traduction MyMemory (‹employé›) |
 | `GET /wiki?title&lang` | compte | — | Résumé Wikipedia |
 | `GET /pwned?prefix` | compte | — | Pwned Passwords (k-anonymity) |
 | `GET /entreprise?q` | compte | — | Recherche entreprise FR (SIREN/SIRET) |
@@ -30,8 +30,8 @@ gratuites, sans recâbler chaque app.** Clés côté serveur (jamais dans le nav
 | `GET /iban?value` | compte | — | Validation IBAN (openiban) |
 | `GET /vat?country&number` | compte | — | Validation TVA UE (VIES) |
 | `GET /crypto?ids&vs` | compte | — | Prix crypto CoinGecko (keyless) |
-| `POST /ai` | compte + origine | aucune requise* | Chat IA failover + **Workers AI** |
-| `GET\|POST /search?q` | compte + origine | TAVILY / BRAVE | Recherche web |
+| `‹employé› /ai` | compte + origine | aucune requise* | Chat IA failover + **Workers AI** |
+| `GET\|‹employé› /search?q` | compte + origine | TAVILY / BRAVE | Recherche web |
 | `GET /finance?symbol` | compte + origine | FINNHUB | Cours bourse |
 | `GET /images?q` | compte + origine | PEXELS | Photos |
 | `GET /printify/<path>` | compte + origine | PRINTIFY | Catalogue print-on-demand |

@@ -97,7 +97,7 @@ drwxr-xr-x  15 user staff 480 ...          my-project/
 -rw-r--r--   1 user staff 1234 ...          +-- src/ (8 files)
 -rw-r--r--   1 user staff 567 ...           |   +-- main.rs
 ...40 lignes de plus...                     +-- Cargo.toml
-                                            +-- README.md
+                                            +-- ‹employé›.md
 ```
 
 ---
@@ -316,7 +316,7 @@ rtk git log [args...]    # Supporte --oneline, --graph, --all, -n, etc.
 commit abc123def... (HEAD -> main)           abc123 Fix token counting bug
 Author: User <user@email.com>               def456 Add vitest support
 Date:   Mon Jan 15 10:30:00 2024            789abc Refactor filter engine
-                                             012def Update README
+                                             012def Update ‹employé›
     Fix token counting bug                   345ghi Initial commit
 ...
 ```
@@ -1319,7 +1319,7 @@ FAILED: 2/15 tests
 
 ## Telemetrie
 
-RTK peut envoyer un ping anonyme une fois par jour (23h d'intervalle) pour des statistiques d'utilisation. La telemetrie est **desactivee par defaut** et requiert un consentement explicite (RGPD Art. 6, 7).
+RTK peut envoyer un ping anonyme une fois par jour (23h d'intervalle) pour des statistiques d'utilisation. La telemetrie est **desactivee par defaut** et requiert un consentement explicite (‹employé› Art. 6, 7).
 
 **Donnees envoyees :** hash de device (SHA-256 d'un sel aleatoire), version, OS, architecture, nombre de commandes/24h, top commandes, pourcentage de reduction de sortie bash.
 

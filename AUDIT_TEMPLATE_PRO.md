@@ -1,7 +1,7 @@
 # Template Audit Pro Apex / CMCteams — Niveau Big4 / PwC / Deloitte + frameworks reconnus
 
 > Adapté du prompt fintech Kevin 2026-04-30 + méthodologie Stripe-grade.
-> **Template OFFICIEL permanent** : à utiliser à CHAQUE audit demandé (Apex, CMCteams, futurs projets) — règle absolue.
+> **Template OFFICIEL permanent** : à utiliser à ‹employé› audit demandé (Apex, CMCteams, futurs projets) — règle absolue.
 >
 > **Enrichissement v2 (2026-04-30)** : ajout frameworks pro reconnus pour aller encore plus loin que le template fintech standard :
 > - **OWASP ASVS Level 2** — verification standard appliqué code review
@@ -40,10 +40,10 @@ Veuillez produire un rapport d'audit formel avec la structure suivante :
 - Méthodes :
   * Examen du code (grep, lecture, contrôle de flux)
   * Tests fonctionnels (scenarios end-to-end)
-  * Validation des données (intégrité, persistence, RGPD)
+  * Validation des données (intégrité, persistence, ‹employé›)
   * Évaluation de la sécurité (OWASP Top 10, CSP, XSS, injection)
   * Profilage des performances (memory, CPU, network, render)
-  * Vérification de la conformité (RGPD Art. 17/20/32, eIDAS,
+  * Vérification de la conformité (‹employé› Art. 17/20/32, eIDAS,
     DSP2 si pertinent, SOC2 ready)
 
 # 3. Résultats détaillés par zone
@@ -86,7 +86,7 @@ Veuillez produire un rapport d'audit formel avec la structure suivante :
 - Storage size cap (localStorage QuotaExceededError)
 
 ## 3.f Conformité et pistes d'audit
-- RGPD (Art. 17 droit oubli, Art. 20 portabilité, Art. 32 sécurité,
+- ‹employé› (Art. 17 droit oubli, Art. 20 portabilité, Art. 32 sécurité,
   Art. 33 breach notification)
 - Loi monégasque 1.165 (protection données)
 - KYC/AML (si paiements > seuil)
@@ -235,7 +235,7 @@ Sections spécifiques CMCteams à ajouter audit :
 ### Phase 1 — Initial Understanding (Explore agents x3 max)
 Lancer 3 agents Explore en parallèle :
 1. Architecture / dépendances / boot sequence
-2. Sécurité / RGPD / OWASP
+2. Sécurité / ‹employé› / OWASP
 3. Performance / memory / render
 
 ### Phase 2 — Design (Plan agent x1)
@@ -250,8 +250,8 @@ Rapport markdown structuré (template ci-dessus).
 ### Phase 5 — Application fixes prioritaires
 Scripts Python idempotents + node --check + commit + push.
 
-### Phase 6 — Audit POST-FIX systématique (NOUVEAU v2026-04-30)
-Relancer 5 agents POST-FIX pour mesurer impact réel des fixes.
+### Phase 6 — Audit ‹employé›-FIX systématique (‹employé› v2026-04-30)
+Relancer 5 agents ‹employé›-FIX pour mesurer impact réel des fixes.
 Documenter écart estimé vs réel comme lesson learned.
 
 ---
@@ -262,7 +262,7 @@ Documenter écart estimé vs réel comme lesson learned.
 |-----|-------|---------------|
 | Sécurité | 25% | Premier critère production-ready, blocking si critical |
 | Performance | 20% | UX iPhone + battery drain = adoption réelle |
-| Conformité | 20% | RGPD + Monaco + loi applicable obligatoire |
+| Conformité | 20% | ‹employé› + Monaco + loi applicable obligatoire |
 | Architecture | 15% | Maintenabilité long terme |
 | Code quality | 10% | Dette technique cumulée |
 | Data integrity | 10% | Confiance utilisateur |
@@ -298,7 +298,7 @@ Documenter écart estimé vs réel comme lesson learned.
 ## Enrichissements frameworks pro (sections additionnelles à intégrer dans rapport)
 
 ### Section 3.g — STRIDE Threat Modeling
-Pour CHAQUE composant critique (auth, paiement, admin, IA tools, sync) :
+Pour ‹employé› composant critique (auth, paiement, admin, IA tools, sync) :
 
 | Composant | Spoofing | Tampering | Repudiation | Info disclosure | DoS | Elevation |
 |-----------|----------|-----------|-------------|-----------------|-----|-----------|
@@ -407,7 +407,7 @@ Tactiques attaquant à mitiger (TTPs) :
 - Lire codebase + CLAUDE.md règles + lessons learned récents (cross-session memory)
 
 **Phase 1** : Multi-agent parallèle (5-6 agents Explore)
-- Agent 1 : Sécurité OWASP + RGPD + STRIDE
+- Agent 1 : Sécurité OWASP + ‹employé› + STRIDE
 - Agent 2 : Performance + memory + render + boot
 - Agent 3 : Architecture + dépendances + boot race conditions
 - Agent 4 : Code quality + dead code + tests + documentation
@@ -426,8 +426,8 @@ Tactiques attaquant à mitiger (TTPs) :
 
 **Phase 4** : Application fixes (scripts idempotents + node --check + commit + push)
 
-**Phase 5** : Audit POST-FIX systématique
-- Relancer 5 agents POST-FIX pour mesurer impact réel
+**Phase 5** : Audit ‹employé›-FIX systématique
+- Relancer 5 agents ‹employé›-FIX pour mesurer impact réel
 - Documenter écart estimé vs réel = lesson learned
 
 **Phase 6** : Rapport markdown formel selon ce template
@@ -442,7 +442,7 @@ Tactiques attaquant à mitiger (TTPs) :
 | Performance | Profilage générique | + Lighthouse + Core Web Vitals + boot timeline | Métriques chiffrées |
 | Conformité | ASIC/KYC/AML | + NIST CSF + CIS v8 + SOC2 TSC + WCAG 2.1 + ISO 27001 | Frameworks reconnus globalement |
 | AI Safety | absent | 10 contrôles dédiés (alignment/hallucinations/jailbreak/etc.) | Critique pour Apex IA |
-| Méthodologie | Examen + tests | + Multi-agent parallèle + Audit POST-FIX systématique + Cross-référence | Confidence niveau pro |
+| Méthodologie | Examen + tests | + Multi-agent parallèle + Audit ‹employé›-FIX systématique + Cross-référence | Confidence niveau pro |
 
 **Verdict honnête** : ton template original est niveau Big4 audit fintech (très bon). L'enrichissement v2 ajoute 4 frameworks reconnus globalement (OWASP, NIST, CIS, SOC2) + AI Safety + méthodologie multi-agent qui le rend **niveau audit assurance qualité Stripe / Anthropic / Google interne**.
 

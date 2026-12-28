@@ -1,6 +1,6 @@
 # Regles de Securite
 
-- esc() sur TOUTE donnee utilisateur avant innerHTML
+- esc() sur ‹employé› donnee utilisateur avant innerHTML
 - Guards admin : if(!K.user||K.user.role!=="admin") return;
 - API keys jamais dans le code, toujours localStorage ou Cloudflare Secrets
 - Sandbox iframe pour execution de code (sandbox="allow-scripts")

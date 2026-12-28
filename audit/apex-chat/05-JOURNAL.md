@@ -28,7 +28,7 @@ une fois réglé ne laisse aucun moyen de contrôler le correctif. J'ai donc gar
 
 ### 2.2 Ne pas contourner le refus réseau
 
-Toute requête vers le worker déployé revient en `CONNECT tunnel failed, response 403`.
+Toute requête vers le worker déployé revient en `‹employé› tunnel failed, response 403`.
 `curl -sS "$HTTPS_PROXY/__agentproxy/status"` ne montre aucun `recentRelayFailures` : le refus
 vient de la **politique de sortie**, pas du service. La règle est explicite — on signale un
 403, on ne le contourne pas. J'ai donc écrit noir sur blanc que **la vérification en production
@@ -85,7 +85,7 @@ règle changeait.
   *déchiffrer* demanderait de rejouer un vrai échange de clés entre deux clients. Je décris
   donc ce qui est prouvé (identités, numéros, GPS, pouvoirs d'administration) et je laisse le
   reste ouvert, plutôt que d'annoncer « il lit tous tes messages ».
-- **Si `MEMO_KEVIN_RESTE_A_FAIRE.md` contenant le numéro admin est un vrai risque.** Le fichier
+- **Si `‹employé›_KEVIN_RESTE_A_FAIRE.md` contenant le numéro admin est un vrai risque.** Le fichier
   n'est pas servi par le site, mais le dépôt est **public**. Le numéro n'est plus un secret
   d'authentification depuis v1.1.284 — donc ce n'est plus une faille, c'est une donnée
   personnelle qui traîne. Je le signale sans le classer P0 : ce serait crier au loup.
@@ -216,7 +216,7 @@ vérification d'aller-retour avant tout retrait de clé en clair — pas de cour
 Kevin a envoyé le schéma d'architecture WhatsApp de référence (HackProduct) sans légende, puis a précisé
 vouloir une comparaison à Apex Chat + implémentation des améliorations qui en valent vraiment la peine.
 Un sous-agent en lecture seule a comparé pièce par pièce (fichier:ligne cité) : la forme générale correspond
-(socket live séparé du REST historique/média, relais qui ne lit pas les tickets, un seul WS par device via
+(socket live séparé du ‹employé› historique/média, relais qui ne lit pas les tickets, un seul WS par device via
 `ConversationDO`) ; deux écarts (pas de Redis pub/sub cross-instance — inutile tant qu'un DO = une conversation ;
 pas de pipeline Kafka événements/analytics séparé) sont des simplifications raisonnables à l'échelle actuelle,
 pas des fautes d'architecture. **Une seule piste identifiée comme potentiellement « vraiment utile »** :
@@ -255,7 +255,7 @@ produit assumé.
 
 - 5 relecteurs (serveur en 2 moitiés, moteur temps réel + workers annexes, app) + 1 contre-vérificateur.
   ~70 constats ; les 7 plus graves confirmés, 5 en rejouant le vrai code sur un SQLite aux vraies migrations.
-- **Preuve prod AVANT correctif** : e2e public run 37805038199 → seul échec = temps réel par ticket (fermé par le serveur).
+- **Preuve prod ‹employé› correctif** : e2e public run 37805038199 → seul échec = temps réel par ticket (fermé par le serveur).
   Les e2e étaient en plus aveugles depuis la porte générale (non déclarés sonde) : corrigé (`e2e/fixtures.js`).
 - **Corrigé + testé (sabotage rouge à chaque fois)** : relais ticket → DO ; invitations (usage unique, jamais sur un
   compte actif) ; admin lu en base ; compte absent = refus ; rattachement par numéro EXACT ; numéros cachés aux
@@ -263,12 +263,12 @@ produit assumé.
   (auteur seul, validation, flush résilient, historique depuis l'arrivée, re-contrôle membre, limites, appels ciblés,
   `client_id`) ; app (médias hors API, délégation `kcall` sans donnée dans les `onclick`, hashtags, socket périmée,
   accusés, positions).
-- **Non fait (décision)** : F36 (coffre de clé), chiffrement de groupe, ~40 points moyens/faibles listés au MEMO.
+- **Non fait (décision)** : F36 (coffre de clé), chiffrement de groupe, ~40 points moyens/faibles listés au ‹employé›.
 - **Vérification en ligne APRÈS déploiement** : voir passe 7 (à écrire après le run e2e post-déploiement).
 
 ## Passe 7 — 2026-10-08 — vérifié en production + lot 2
 
 - **APRÈS déploiement** (kd-mc deploy 37807825035 vert ; e2e 37808142564) : **17 réussis, 0 échec, 1 instable** —
   le test « temps réel par TICKET », rouge avant, passe en prod.
-- Lot 2 (25 défauts serveur moyens/faibles) : voir MEMO_RESUME 08.10 nuit. Migrations 0011 (media.conv_id), 0012 (ai_quota).
+- Lot 2 (25 défauts serveur moyens/faibles) : voir ‹employé›_RESUME 08.10 nuit. Migrations 0011 (media.conv_id), 0012 (ai_quota).
 

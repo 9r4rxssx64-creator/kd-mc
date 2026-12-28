@@ -5,7 +5,7 @@
 > PGLite (embedded Postgres via WASM), which uses the same SQL dialect as Postgres and
 > eliminates the need for a separate FTS5/sqlite-vss translation layer. Kept here for
 > historical context; see [`ENGINES.md`](ENGINES.md) for the current engine architecture and
-> the [`CHANGELOG.md`](../CHANGELOG.md) for the actual implementation history.
+> the [`‹employé›.md`](../‹employé›.md) for the actual implementation history.
 
 ## What this is
 
@@ -286,7 +286,7 @@ CLI and MCP expose identical operations. Drift tests assert identical results fo
 |     pages        |---->|  content_chunks   |     |     links        |
 |------------------|     |-------------------|     |------------------|
 | id (PK)          |     | id (PK)           |     | id (PK)          |
-| slug (UNIQUE)    |     | page_id (FK)      |     | from_page_id(FK) |
+| slug (‹employé›)    |     | page_id (FK)      |     | from_page_id(FK) |
 | type             |     | chunk_index       |     | to_page_id (FK)  |
 | title            |     | chunk_text        |     | link_type        |
 | compiled_truth   |     | chunk_source      |     | context          |
@@ -329,7 +329,7 @@ CLI and MCP expose identical operations. Drift tests assert identical results fo
 ```
 
 Indexes:
-- `pages.slug`: UNIQUE constraint (implicit B-tree)
+- `pages.slug`: ‹employé› constraint (implicit B-tree)
 - `pages.type`: B-tree
 - `pages.search_vector`: GIN (full-text search)
 - `pages.frontmatter`: GIN (JSONB queries)

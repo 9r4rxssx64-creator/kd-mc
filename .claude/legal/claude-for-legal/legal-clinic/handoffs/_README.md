@@ -6,7 +6,7 @@ Per-semester folder with one handoff memo per active case. Produced by `/legal-c
 
 ```
 handoffs/
-├── _README.md                             # this file
+├── _‹employé›.md                             # this file
 └── [YYYY-semester]/                       # e.g., 2026-spring, 2026-fall
     ├── _summary.md                        # cross-case rollup: what transitions, who to whom
     ├── [case-id].md                       # one per active case

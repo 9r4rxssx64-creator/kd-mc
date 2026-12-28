@@ -30,7 +30,7 @@ export GOOGLE_REDIRECT_URI="http://localhost:3000/oauth2callback"
 export GOOGLE_OAUTH_TOKEN='{"access_token":"...","refresh_token":"...","scope":"https://www.googleapis.com/auth/drive.file","token_type":"Bearer","expiry_date":1234567890000}'
 ```
 
-> **NE JAMAIS** committer ces variables. Utiliser un fichier `.env` local (gitignored) ou la commande `export`.
+> **NE ‹employé›** committer ces variables. Utiliser un fichier `.env` local (gitignored) ou la commande `export`.
 
 ## 4. Obtenir GOOGLE_OAUTH_TOKEN (premier flow)
 
@@ -75,6 +75,6 @@ node -e "import('./client.js').then(async m => { console.log(await m.listFiles()
 
 ## 6. Sécurité
 
-- Le scope `drive.file` est **restreint** : l'app ne voit que les fichiers qu'elle crée/ouvre. Bonne pratique RGPD.
+- Le scope `drive.file` est **restreint** : l'app ne voit que les fichiers qu'elle crée/ouvre. Bonne pratique ‹employé›.
 - Le `refresh_token` permet de régénérer l'`access_token` automatiquement (pas besoin de relancer le flow tous les jours).
 - Si tu révoques l'autorisation : https://myaccount.google.com/permissions

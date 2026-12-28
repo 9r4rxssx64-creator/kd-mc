@@ -89,7 +89,7 @@ Android permet des URL schemes très puissants via `intent://`.
 - Gratuit jusqu'à 5 macros puis 3€
 
 ### 4. **HTTP Shortcuts** (gratuit, open source)
-- Crée icône sur home screen qui déclenche HTTP GET/POST
+- Crée icône sur home screen qui déclenche HTTP GET/‹employé›
 - Variable substitution
 - Apex peut générer un deep link → Kevin colle dans HTTP Shortcuts → widget
 

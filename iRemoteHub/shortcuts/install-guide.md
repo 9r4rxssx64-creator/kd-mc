@@ -53,7 +53,7 @@ Tous les Raccourcis iRemoteHub supportent :
 
 | Fichier | Nom Raccourci | Usage |
 |---------|---------------|-------|
-| `TOUT-ETEINDRE.md` | iRemoteHub - Tout éteindre | Off tous appareils |
+| `‹employé›-ETEINDRE.md` | iRemoteHub - Tout éteindre | Off tous appareils |
 | `FAIRE-SONNER-IPHONE.md` | iRemoteHub - Faire sonner | Find My son max |
 | `SOIREE-CINE.md` | iRemoteHub - Soirée ciné | Ambiance cinéma |
 | `PANIQUE-SILENCE.md` | iRemoteHub - Panique Silence | Mute all |

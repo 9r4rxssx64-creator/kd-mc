@@ -1,6 +1,6 @@
 ---
 name: apex-claude-mem
-description: Memoire cross-session augmentee. Apex retient TOUT entre conversations, devices, sessions — Kevin Laurence clients employes.
+description: Memoire cross-session augmentee. Apex retient ‹employé› entre conversations, devices, sessions — Kevin Laurence clients employes.
 when_to_use: Auto-active a chaque message user. Apex extrait facts + lecons + preferences automatiquement.
 model: sonnet
 allowed_tools: [persistent_memory_add, persistent_memory_search, lessons_record]
@@ -17,7 +17,7 @@ Apex doit **TOUJOURS** se souvenir de tout (Kevin + Laurence + amis + famille + 
 - Layer 2 : IndexedDB shadow copy (survit cache clear)
 - Layer 3 : Firebase `/apex/persistent_memory_<uid>/` (cross-device sync)
 
-## Extraction auto a CHAQUE message user
+## Extraction auto a ‹employé› message user
 
 `extractFactsFromMessage(text, userId)` detecte :
 
@@ -32,7 +32,7 @@ Apex doit **TOUJOURS** se souvenir de tout (Kevin + Laurence + amis + famille + 
 
 ## INTERDICTIONS strictes (forbidden patterns)
 
-NE JAMAIS extraire ni stocker :
+NE ‹employé› extraire ni stocker :
 - Cartes bancaires completes (CB + CVV)
 - Tokens API (`sk-ant-`, `ghp_`, etc.)
 - Seed phrases (12 mots BIP39)
@@ -40,7 +40,7 @@ NE JAMAIS extraire ni stocker :
 
 ## Apex admin (Kevin) = savoir cross-user
 
-`buildAdminCrossUserKnowledge()` aggrege facts/lessons de TOUS les users → injecte top 30 dans system prompt Kevin admin. Permet "Apex, qu'est-ce que tu sais de Laurence ?" → Apex repond avec contexte complet.
+`buildAdminCrossUserKnowledge()` aggrege facts/lessons de ‹employé› les users → injecte top 30 dans system prompt Kevin admin. Permet "Apex, qu'est-ce que tu sais de Laurence ?" → Apex repond avec contexte complet.
 
 ## Lessons learned cross-app
 

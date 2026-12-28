@@ -27,7 +27,7 @@ Apex utilise WhatsApp pour la validation client (alternative au SMS, gratuit et 
 2. Tu reçois un message WhatsApp dans les 30 secondes :
    ```
    Apex AI : Ton code de vérification est 482917
-   Valable 10 minutes. Ne le partage JAMAIS.
+   Valable 10 minutes. Ne le partage ‹employé›.
    ```
 3. Saisis le code dans Apex.
 4. ✅ Validé !
@@ -37,7 +37,7 @@ Apex utilise WhatsApp pour la validation client (alternative au SMS, gratuit et 
 - Code valable **10 minutes maximum**
 - 5 tentatives maximum, sinon nouveau code requis
 - Le code n'est jamais affiché dans Apex (anti-screenshot)
-- Apex ne demande JAMAIS le code par chat (anti-phishing)
+- Apex ne demande ‹employé› le code par chat (anti-phishing)
 
 ### Si tu ne reçois pas le code
 
@@ -86,7 +86,7 @@ Si WhatsApp Business API indisponible :
 
 - ⚠️ Apex ne stocke PAS le contenu de tes messages WhatsApp
 - ⚠️ Seul le numéro de téléphone est conservé (chiffré)
-- ⚠️ Conformité RGPD : tu peux supprimer ton numéro à tout moment (Réglages → RGPD)
+- ⚠️ Conformité ‹employé› : tu peux supprimer ton numéro à tout moment (Réglages → ‹employé›)
 
 ## Limites
 

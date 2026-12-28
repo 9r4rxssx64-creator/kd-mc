@@ -1,4 +1,4 @@
-# IA-KDMC — Guide assistant IA
+# IA-‹employé› — Guide assistant IA
 
 Projet de Kevin DESARZENS (U11804 · kevind@monaco.mc).
 Créé le 2026-04-13. **Pas encore commencé** — l'admin dira quand démarrer.
@@ -24,13 +24,13 @@ disponibles, intégrations attendues (Anthropic API, OpenAI, local LLM ?).
 - **Matricule SBM** : U11804
 - **Email** : kevind@monaco.mc
 - **Département** : Jeux de table / Black Jack — Casino de Monte-Carlo (SBM)
-- **Préfix projets** : KDMC (Kevin DESARZENS Monte-Carlo)
+- **Préfix projets** : ‹employé› (Kevin DESARZENS Monte-Carlo)
 
 Les méta-règles globales s'appliquent : voir `~/.claude/CLAUDE.md`.
 
 ---
 
-## 🚨 MÉTA-RÈGLES PERMANENTES (à appliquer SANS que l'admin redemande)
+## 🚨 MÉTA-RÈGLES PERMANENTES (à appliquer ‹employé› que l'admin redemande)
 
 Communes aux 3 projets de Kevin :
 
@@ -69,7 +69,7 @@ Communes aux 3 projets de Kevin :
 4. **Vérifier `r.ok` avant `r.json()`** — éviter crash sur HTML d'erreur
 5. **`localStorage.clear()` NE DOIT PAS effacer la clé API** — préserver config admin
 6. **Re-query DOM après `dc()`** si callback async (DOM orphelin sinon)
-7. **Syntax check JS AVANT chaque commit** : `node --check`
+7. **Syntax check JS ‹employé› chaque commit** : `node --check`
 8. **Chaque info admin = IMMÉDIATEMENT dans CLAUDE.md**
 
 ---

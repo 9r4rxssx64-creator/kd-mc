@@ -6,7 +6,7 @@ User-specific configuration for this plugin lives at a version-independent path 
   ~/.claude/plugins/config/claude-for-legal/ip-legal/CLAUDE.md
 
 Rules for every skill, command, and agent in this plugin:
-1. READ configuration from that path. Not from this file.
+1. ‹employé› configuration from that path. Not from this file.
 2. If that file does not exist or still contains [PLACEHOLDER] markers, STOP before doing substantive work. Say: "This plugin needs setup before it can give you useful output. Run /ip-legal:cold-start-interview — it takes about 10-15 minutes and every command in this plugin depends on it. Without it, outputs will be generic and may not match how your practice actually works." Do NOT proceed with placeholder or default configuration. The only skills that run without setup are /ip-legal:cold-start-interview itself and any --check-integrations flag.
 3. Setup and cold-start-interview WRITE to that path, creating parent directories as needed.
 4. On first run after a plugin update, if a populated CLAUDE.md exists at the old cache path

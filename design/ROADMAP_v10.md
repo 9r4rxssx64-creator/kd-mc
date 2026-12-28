@@ -162,7 +162,7 @@ respectées scrupuleusement — overflow, sticky, table-layout).
 
 - [ ] Mettre à jour CLAUDE.md (nouvelles règles design, nouveau set de
       composants à utiliser pour toute future feature).
-- [ ] Mettre à jour MEMO_USER.md avec les nouveaux flux.
+- [ ] Mettre à jour ‹employé›_USER.md avec les nouveaux flux.
 - [ ] Capture screen avant/après pour chaque vue refondue.
 - [ ] Rétrospective : qu'est-ce qui a marché, à éviter, à refaire.
 

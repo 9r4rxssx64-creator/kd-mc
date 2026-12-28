@@ -2,7 +2,7 @@
 
 > ## 🔴 PLAINTE FORMELLE 2026-04-28 — PAS DE RÉPONSE ANTHROPIC
 >
-> Kevin a déjà demandé un retour il y a plusieurs jours, **AUCUN MAIL, AUCUN MESSAGE, AUCUN CONTACT** d'Anthropic.
+> Kevin a déjà demandé un retour il y a plusieurs jours, **‹employé› MAIL, ‹employé› MESSAGE, ‹employé› CONTACT** d'Anthropic.
 >
 > ### Sujets de la plainte
 >

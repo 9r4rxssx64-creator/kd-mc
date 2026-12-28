@@ -1,13 +1,13 @@
-# KDMC AI — Fichier Reference Persistant
+# ‹employé› AI — Fichier Reference Persistant
 
-> Ce fichier est la memoire de l'app KDMC. L'IA le lit et le met a jour automatiquement.
+> Ce fichier est la memoire de l'app ‹employé›. L'IA le lit et le met a jour automatiquement.
 > Derniere MAJ: 2026-04-20 — v12.3
 
 ---
 
 ## Identite
 
-- **Nom**: KDMC AI
+- **Nom**: ‹employé› AI
 - **Version**: v12.1
 - **Createur**: Kevin DESARZENS (kevind@monaco.mc)
 - **Hebergement**: GitHub Pages (9r4rxssx64-creator.github.io/CMCteams/apex-ai/)
@@ -16,16 +16,16 @@
 
 ---
 
-## Projets geres depuis KDMC
+## Projets geres depuis ‹employé›
 
 | Projet | Statut | Description |
 |--------|--------|-------------|
-| KDMC AI | Production v12.1 | Cette app — assistant IA premium |
+| ‹employé› AI | Production v12.1 | Cette app — assistant IA premium |
 | CMCteams | Production v9.303 | Planning casino 258 employes |
-| e-KDMC | Developpement v0.1 | E-commerce automatise |
+| e-‹employé› | Developpement v0.1 | E-commerce automatise |
 | Remote | Integre | Telecommande universelle IR/TV/HA |
 | CrackPass | Integre | Generateur/testeur MDP |
-| IA-KDMC | A demarrer | Projet IA personnel |
+| IA-‹employé› | A demarrer | Projet IA personnel |
 
 ---
 
@@ -86,20 +86,20 @@
 11. **SYNC FIREBASE** — toute donnee partagee (ex: ax_shared_api_key) DOIT etre dans FB_FIX ET utiliser ls() pas localStorage.setItem directement. TOUJOURS verifier le flux complet: ecriture → fbShouldSync → Firebase → fbLoadAll → lecture client
 12. **Audit insuffisant** — verifier les GUARDS ne suffit pas. Il faut aussi verifier le FLUX DE DONNEES bout-en-bout (ecriture → sync → lecture). Un guard OK avec un flux casse = bug invisible
 13. **Format ls/lg** — ls() stocke en JSON (ajoute des quotes), localStorage.setItem stocke brut. _getApiKey doit gerer les deux formats
-14. **Audits a faire** — CHAQUE audit doit inclure: (1) syntaxe JS, (2) guards securite, (3) flux de donnees complet, (4) format donnees, (5) cross-device sync
+14. **Audits a faire** — ‹employé› audit doit inclure: (1) syntaxe JS, (2) guards securite, (3) flux de donnees complet, (4) format donnees, (5) cross-device sync
 15. **IA bloquee "3 petits points a l'infini" (v12.3 fix definitif)** — 3 causes cumulatives:
     (a) `_callClaudeAPI` ignorait `ax_proxy_url` → CORS silent hang sur iOS Safari PWA. FIX: lire `localStorage.getItem("ax_proxy_url")` et utiliser en priorite.
     (b) Tool-use recursion droppait les messages a `content` tableau (filtrage `typeof==="string"`) → API recevait conversation cassee → 400/loop silencieux. FIX: preserver `Array.isArray(m.content)` aussi.
     (c) Pas d'`AbortController` → fetch zombie apres timeout. FIX: AbortController signal sur chaque fetch + abort() dans le timeout.
     Idem pour `_mcSend` et `axUploadImage` (images en array).
-    **Regle permanente** : JAMAIS hardcoder `https://api.anthropic.com/v1/messages` directement, TOUJOURS passer par `ax_proxy_url`-or-default. JAMAIS filtrer par `typeof content === "string"` dans les messages API.
+    **Regle permanente** : ‹employé› hardcoder `https://api.anthropic.com/v1/messages` directement, TOUJOURS passer par `ax_proxy_url`-or-default. ‹employé› filtrer par `typeof content === "string"` dans les messages API.
 16. **Health check proactif** — _healthCheck check si `isStreaming` dure > 45s et push un message visible "(IA debloquee automatiquement)" + dc() pour que l'utilisateur voit immediatement que c'est reglable.
 
 ---
 
-## Procedure d'audit obligatoire (CHAQUE session)
+## Procedure d'audit obligatoire (‹employé› session)
 
-> **REGLE ABSOLUE** : Ne JAMAIS valider sans cet audit complet.
+> **REGLE ‹employé›** : Ne ‹employé› valider sans cet audit complet.
 
 ### Niveau 1 — Syntaxe (automatique)
 - [ ] node --check → JS OK
@@ -112,7 +112,7 @@
 - [ ] innerHTML sans esc() → 0
 - [ ] new Function / eval → sandboxe ou admin-only
 
-### Niveau 3 — Flux de donnees (NOUVEAU — celui qui manquait)
+### Niveau 3 — Flux de donnees (‹employé› — celui qui manquait)
 - [ ] Chaque donnee partagee est dans FB_FIX ou FB_PRE
 - [ ] Chaque ecriture partagee utilise ls() pas localStorage.setItem
 - [ ] fbShouldSync retourne true pour chaque cle partagee
@@ -137,7 +137,7 @@
 
 ## Regles permanentes
 
-1. TOUT AU MAXIMUM — jamais de valeur basse par defaut
+1. ‹employé› AU MAXIMUM — jamais de valeur basse par defaut
 2. Agents en permanence — 26+ workers actifs surveillent tout
 3. Auto-apprentissage — apprend des reactions, des erreurs, s'ameliore
 4. Auto-nettoyage — nettoie convs anciennes, erreurs, queue
@@ -145,14 +145,14 @@
 6. Centralisation — toutes les donnees dans Firebase + localStorage
 7. Securite 5 couches — PIN, guard admin, chiffrement, audit, kill switch
 8. Self-modify — peut modifier son CSS, ses fonctions, ses tabs en direct
-9. Multi-projet — gere KDMC + CMCteams + e-KDMC + Remote + CrackPass
+9. Multi-projet — gere ‹employé› + CMCteams + e-‹employé› + Remote + CrackPass
 10. Anticipation — prevoit les bugs avant qu'ils arrivent
 11. AUDIT 5 NIVEAUX — syntaxe + securite + flux donnees + fonctionnel + UX
 12. FLUX DE DONNEES — verifier bout-en-bout, pas juste les guards
 13. LECONS APPRISES — chaque erreur = nouvelle lecon notee ici et dans ax_lessons_learned
-14. **NE JAMAIS INVENTER DE DONNEES** — si pas de source reelle (mois precedent, PDF), NE PAS mettre de pattern par defaut. Alerter l'admin a la place. Les donnees doivent TOUJOURS venir d'une source verifiee.
-15. **Test de flux reel** — un audit qui verifie la syntaxe et les guards n'est PAS suffisant. Il faut tester le flux REEL.
-16. **JAMAIS DE STREAMING SSE** — Safari iOS PWA ne supporte PAS getReader() correctement en mode standalone. Le streaming BLOQUE l'app (3 points infinis). Mode JSON UNIQUEMENT. Ne PLUS JAMAIS remettre le streaming. C'est la 3e fois que ce bug se reproduit.
+14. **NE ‹employé› INVENTER DE DONNEES** — si pas de source reelle (mois precedent, PDF), NE PAS mettre de pattern par defaut. Alerter l'admin a la place. Les donnees doivent TOUJOURS venir d'une source verifiee.
+15. **Test de flux reel** — un audit qui verifie la syntaxe et les guards n'est PAS suffisant. Il faut tester le flux ‹employé›.
+16. **‹employé› DE STREAMING SSE** — Safari iOS PWA ne supporte PAS getReader() correctement en mode standalone. Le streaming BLOQUE l'app (3 points infinis). Mode JSON ‹employé›. Ne PLUS ‹employé› remettre le streaming. C'est la 3e fois que ce bug se reproduit.
 
 ---
 
@@ -176,7 +176,7 @@
 ## Connexions configurables
 
 - Claude API (sk-ant-...)
-- Firebase RTDB
+- Firebase ‹employé›
 - Sentry monitoring
 - Stripe paiement
 - Telegram bot
@@ -192,18 +192,18 @@
 
 ---
 
-## Methodologie de travail (appliquee a CHAQUE interaction)
+## Methodologie de travail (appliquee a ‹employé› interaction)
 
-1. **TodoWrite AVANT de coder** — planifier, decomposer, suivre
+1. **TodoWrite ‹employé› de coder** — planifier, decomposer, suivre
 2. **Subagents pour auditer** — verifier chaque modification par un agent independant
-3. **Syntax check AVANT commit** — node --check obligatoire
+3. **Syntax check ‹employé› commit** — node --check obligatoire
 4. **esc() sur toute donnee utilisateur** — securite XSS
 5. **Guards admin sur fonctions sensibles** — if(!axIsAdmin())return
 6. **Tester sur mobile 375px** — iPhone SE = reference
-7. **Ne jamais oublier une demande** — tout noter dans TodoWrite + KDMC.md
+7. **Ne jamais oublier une demande** — tout noter dans TodoWrite + ‹employé›.md
 8. **Auto-apprentissage** — chaque erreur = lecon apprise automatiquement
 9. **Auto-nettoyage** — conversations >60j, erreurs >40, queue sync
-10. **MAJ tous les fichiers apres chaque session** — KDMC.md, MEMO_RESUME.md, NOTES_USER.md
+10. **MAJ tous les fichiers apres chaque session** — ‹employé›.md, ‹employé›_RESUME.md, NOTES_USER.md
 
 ## Self-repair (auto-reparation)
 
@@ -217,7 +217,7 @@ L'app detecte et corrige les problemes en autonomie:
 - **API timeout** → lecon apprise + suggestion reduire le prompt
 - **Worker crashe** → restart auto au prochain interval
 
-## Fonctions de gestion des projets (depuis KDMC)
+## Fonctions de gestion des projets (depuis ‹employé›)
 
 | Action | Fonction | Description |
 |--------|----------|-------------|
@@ -235,7 +235,7 @@ L'app detecte et corrige les problemes en autonomie:
 | MOTD CMCteams | cmcSetMotd(text) | Message du jour |
 | Chat CMCteams | cmcSendChat(msg) | Envoyer un message |
 
-## Checklist pre-livraison (appliquer CHAQUE fois)
+## Checklist pre-livraison (appliquer ‹employé› fois)
 
 - [ ] node --check /tmp/t.js → JS OK
 - [ ] wc -c index.html → taille coherente
@@ -248,13 +248,13 @@ L'app detecte et corrige les problemes en autonomie:
 
 ---
 
-*Ce fichier est mis a jour automatiquement par les workers KDMC.*
+*Ce fichier est mis a jour automatiquement par les workers ‹employé›.*
 *Derniere verification: tous les audits PASS (2026-04-20)*
 
 
-## 🚨 REGLE UX ERREURS (Kevin 2026-04-21, OBLIGATOIRE)
+## 🚨 REGLE UX ERREURS (Kevin 2026-04-21, ‹employé›)
 
-JAMAIS afficher message erreur technique brut a l utilisateur final.
+‹employé› afficher message erreur technique brut a l utilisateur final.
 TOUJOURS remplacer par message actionnable clair.
 
 | Technique (interdit) | User-friendly (attendu) |

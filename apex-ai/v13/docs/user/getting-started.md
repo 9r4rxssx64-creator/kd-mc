@@ -71,8 +71,8 @@ Touche une conversation pour la reprendre.
 - ✅ Active FaceID/TouchID
 - ✅ Active la **reconnaissance vocale** pour 2FA
 - ✅ Sauvegarde tes clés API dans le **Coffre** (chiffré AES-GCM 256)
-- ❌ Ne donne JAMAIS ton PIN à quelqu'un
-- ❌ Ne stocke JAMAIS de seed phrase crypto dans Apex (utilise un hardware wallet)
+- ❌ Ne donne ‹employé› ton PIN à quelqu'un
+- ❌ Ne stocke ‹employé› de seed phrase crypto dans Apex (utilise un hardware wallet)
 
 ## 9. Aide en continu
 

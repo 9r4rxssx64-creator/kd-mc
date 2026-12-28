@@ -18,7 +18,7 @@ When given a URL and a FLOW stage (find, leverage, optimize, win, or local):
    - Technical or authority issues detected
 4. Apply each selected prompt to the page content — fill in the prompt for this specific site
 5. Return structured output with:
-   - Stage label (FIND / LEVERAGE / OPTIMIZE / WIN / LOCAL)
+   - Stage label (FIND / LEVERAGE / OPTIMIZE / WIN / ‹employé›)
    - Prompts applied (file names + one-line rationale for each selection)
    - Per-prompt findings (structured, evidence-tagged)
    - Evidence requirements: what data would validate or strengthen each finding

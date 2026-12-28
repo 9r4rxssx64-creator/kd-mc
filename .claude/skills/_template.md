@@ -43,7 +43,7 @@ Exemple : Auditer la securite OWASP ASVS L2 d'un module sensible (auth, vault, p
 
 ### Phase 4 - Documentation
 1. Mettre a jour CLAUDE.md "Erreurs connues" si nouveau bug detecte
-2. Mettre a jour MEMO_RESUME.md si action significative
+2. Mettre a jour ‹employé›_RESUME.md si action significative
 3. Mettre a jour KEVIN_INVENTORY.md si nouveau fichier cree
 
 ## Anti-patterns interdits

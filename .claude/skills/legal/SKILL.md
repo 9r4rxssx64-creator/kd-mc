@@ -1,6 +1,6 @@
 ---
 name: legal
-description: "Section Avocat / Droit — suite juridique officielle Anthropic (claude-for-legal). Revue de contrats/NDA, M&A & diligence, droit du travail, RGPD/privacy, contentieux, réglementaire, propriété intellectuelle, gouvernance IA, droit produit. Déclencheurs : contrat, NDA, clause, avocat, droit, juridique, litige, contentieux, RGPD/GDPR, DPA, conformité, M&A, due diligence, marque, brevet, licenciement, mise en demeure, CGU/CGV, légal."
+description: "Section Avocat / Droit — suite juridique officielle Anthropic (claude-for-legal). Revue de contrats/NDA, M&A & diligence, droit du travail, ‹employé›/privacy, contentieux, réglementaire, propriété intellectuelle, gouvernance IA, droit produit. Déclencheurs : contrat, NDA, clause, avocat, droit, juridique, litige, contentieux, ‹employé›/GDPR, DPA, conformité, M&A, due diligence, marque, brevet, licenciement, mise en demeure, CGU/CGV, légal."
 user-invokable: true
 argument-hint: "[domaine] [document/question]"
 license: Apache-2.0
@@ -24,7 +24,7 @@ Suite juridique **officielle Anthropic** vendorée dans ce repo :
 | ⚖️ **Commercial** | `commercial-legal/` (12) | contrat fournisseur, NDA, SaaS, CGV/CGU, renouvellement, playbook achat/vente |
 | 🏢 **Corporate / M&A** | `corporate-legal/` (13) | due diligence, M&A, tableau de revue, board minutes, conformité entité |
 | 👥 **Droit du travail** | `employment-legal/` (20) | contrat de travail, licenciement, embauche, harcèlement, politique RH |
-| 🔐 **Privacy / RGPD** | `privacy-legal/` (9) | RGPD/GDPR, DPA, PIA/AIPD, DSAR, transfert de données, registre traitements |
+| 🔐 **Privacy / ‹employé›** | `privacy-legal/` (9) | ‹employé›/GDPR, DPA, PIA/AIPD, DSAR, transfert de données, registre traitements |
 | 🥊 **Contentieux** | `litigation-legal/` (19) | litige, mise en demeure, subpoena, chronologie, dépôt, legal hold, privilège |
 | 📋 **Réglementaire** | `regulatory-legal/` (9) | veille réglementaire, gap analysis, refonte de politique, commentaires |
 | 💡 **Propriété intellectuelle** | `ip-legal/` (12) | marque, brevet, copyright, licence, claim chart, FTO |
@@ -62,4 +62,4 @@ Pour activer les modules comme **plugins Claude Code** (commandes `/<module>:...
 
 ## Références
 - Source : `anthropics/claude-for-legal` (Apache-2.0) — `.claude/legal/claude-for-legal/`
-- `QUICKSTART.md`, `README.md`, `CLAUDE.md` du dépôt vendoré pour le détail par module.
+- `QUICKSTART.md`, `‹employé›.md`, `CLAUDE.md` du dépôt vendoré pour le détail par module.

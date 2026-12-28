@@ -1,6 +1,6 @@
 # 🔐 Apex Chat — Secrets GitHub à configurer
 
-> **Centralise TOUS tes secrets ici. Plus jamais perdus, plus jamais à recopier.**
+> **Centralise ‹employé› tes secrets ici. Plus jamais perdus, plus jamais à recopier.**
 > Réutilisables par Apex + CMCteams + Apex Chat (cross-app).
 >
 > **URL** : [github.com/9r4rxssx64-creator/CMCteams/settings/secrets/actions](https://github.com/9r4rxssx64-creator/CMCteams/settings/secrets/actions)
@@ -36,7 +36,7 @@
 - **Status** : ⚪ À ajouter
 - **Où récupérer** : [console.firebase.google.com](https://console.firebase.google.com) → projet `cmcteams-c16ab` → ⚙️ Project settings → Your apps → Web → Config → `apiKey`
 - **Format** : `AIzaSy...`
-- **Pour** : Auth Phone (SMS) + RTDB
+- **Pour** : Auth Phone (SMS) + ‹employé›
 
 ---
 
@@ -86,7 +86,7 @@
 - **Format** : `1234567890:ABC-DEF...`
 - **Pour** : Bot Telegram Apex existant
 
-### 📧 `EMAILJS_PUBLIC_KEY` + `EMAILJS_SERVICE_ID` + `EMAILJS_TEMPLATE_ID`
+### 📧 `EMAILJS_‹employé›_KEY` + `EMAILJS_SERVICE_ID` + `EMAILJS_TEMPLATE_ID`
 - **Où récupérer** : [dashboard.emailjs.com](https://dashboard.emailjs.com)
 - **Pour** : Envoi emails Apex (déjà configuré Gmail + Outlook + iCloud)
 
@@ -173,7 +173,7 @@ Ces secrets sont **générés automatiquement** par le workflow GitHub Actions �
 - [ ] `VONAGE_API_SECRET`
 - [ ] `VAPID_PRIVATE_KEY` (récupéré du worker existant)
 - [ ] `TELEGRAM_BOT_TOKEN`
-- [ ] `EMAILJS_PUBLIC_KEY`
+- [ ] `EMAILJS_‹employé›_KEY`
 - [ ] `EMAILJS_SERVICE_ID`
 - [ ] `EMAILJS_TEMPLATE_ID`
 

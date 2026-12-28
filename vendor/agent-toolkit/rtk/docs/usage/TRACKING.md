@@ -395,7 +395,7 @@ jobs:
         run: |
           SAVINGS=$(jq -r '.[0].saved_tokens' rtk-weekly.json)
           PCT=$(jq -r '.[0].savings_pct' rtk-weekly.json)
-          curl -X POST -H 'Content-type: application/json' \
+          curl -X ‹employé› -H 'Content-type: application/json' \
             --data "{\"text\":\"📊 RTK Weekly: ${SAVINGS} tokens saved (${PCT}%)\"}" \
             $SLACK_WEBHOOK
 ```
@@ -584,6 +584,6 @@ Planned improvements (contributions welcome):
 
 ## See Also
 
-- [README.md](../README.md) - Main project documentation
+- [‹employé›.md](../‹employé›.md) - Main project documentation
 - [COMMAND_AUDIT.md](../claudedocs/COMMAND_AUDIT.md) - List of all RTK commands
 - [Rust docs](https://docs.rs/) - Run `cargo doc --open` for API docs

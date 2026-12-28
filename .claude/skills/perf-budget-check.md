@@ -18,7 +18,7 @@ Reference Kevin : "100/100 reel chaque axe = bundle ultra-optimise + build rapid
 
 ## Pre-requis
 
-- [ ] Avoir lu CLAUDE.md regles "100/100 REEL" + "PROTECTION ≠ STABILITE"
+- [ ] Avoir lu CLAUDE.md regles "100/100 ‹employé›" + "PROTECTION ≠ STABILITE"
 - [ ] Connaitre les budgets : bundle 50KB gzip, build 1s, FPS 60, memory < 80% quota
 - [ ] Acces Bash (gzip, du, node, npm), navigateur DevTools si interactif
 - [ ] Build production deja fait (`npm run build` dans apex-ai/v13/)
@@ -213,7 +213,7 @@ grep -B3 'addEventListener' index.html | grep -A3 'function dc'
 
 ## References
 
-- CLAUDE.md "100/100 REEL CHAQUE AXE" - Performance /20
+- CLAUDE.md "100/100 ‹employé› ‹employé› AXE" - Performance /20
 - CLAUDE.md "PROTECTION ≠ STABILITE" - Erreur #PROTECTION
 - Web Vitals : https://web.dev/vitals/
 - Vite bundle analyzer : https://github.com/btd/rollup-plugin-visualizer

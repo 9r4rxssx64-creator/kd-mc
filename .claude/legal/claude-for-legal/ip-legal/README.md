@@ -128,7 +128,7 @@ ip-legal/
 ├── .claude-plugin/plugin.json
 ├── .mcp.json
 ├── CLAUDE.md                    # Your practice profile — written by cold-start, edited by you
-├── README.md
+├── ‹employé›.md
 ├── agents/
 │   └── ip-renewal-watcher.md
 ├── skills/

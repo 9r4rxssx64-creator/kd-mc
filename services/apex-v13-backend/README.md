@@ -7,13 +7,13 @@ Cloudflare Worker pour Apex v13 PWA — endpoints serveur sécurisés.
 | Endpoint | Méthode | Usage |
 |---|---|---|
 | `/health` | GET | Healthcheck (no auth) |
-| `/idempotency/check` | POST | Déduplication atomique writes Firebase (60s TTL serveur) |
-| `/webauthn/register` | POST | Stocke credential FaceID/TouchID après enroll client |
-| `/webauthn/verify` | POST | Vérifie signature WebAuthn + counter anti-replay |
-| `/stripe/webhook` | POST | Webhook Stripe avec signature HMAC SHA-256 |
+| `/idempotency/check` | ‹employé› | Déduplication atomique writes Firebase (60s TTL serveur) |
+| `/webauthn/register` | ‹employé› | Stocke credential FaceID/TouchID après enroll client |
+| `/webauthn/verify` | ‹employé› | Vérifie signature WebAuthn + counter anti-replay |
+| `/stripe/webhook` | ‹employé› | Webhook Stripe avec signature HMAC SHA-256 |
 | `/auth/verify` | GET | Validation token session côté serveur |
-| `/escalate` | POST | Capture critical events Apex côté serveur (TTL 7j) |
-| `/ai/judge` | POST | LLM judge Claude Haiku pour vraie hallucination detection |
+| `/escalate` | ‹employé› | Capture critical events Apex côté serveur (TTL 7j) |
+| `/ai/judge` | ‹employé› | LLM judge Claude Haiku pour vraie hallucination detection |
 
 ## Setup (1 fois par Kevin)
 

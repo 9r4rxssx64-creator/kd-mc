@@ -19,7 +19,7 @@ Reference : Kevin v13 = 95% statements + 90% branches minimum, 100% pour code cr
 ## Pre-requis
 
 - [ ] Avoir vitest/jest configure (`apex-ai/v13/` ou suite tests CMCteams)
-- [ ] Specifier la feature precisement (entree/sortie/edge cases) AVANT d'ecrire un test
+- [ ] Specifier la feature precisement (entree/sortie/edge cases) ‹employé› d'ecrire un test
 - [ ] Connaitre les patterns existants (lire 1-2 specs voisines pour le style)
 - [ ] Acces Bash pour lancer les tests en watch mode
 
@@ -83,7 +83,7 @@ Avec tous les tests verts :
 2. Renommer variables clairement
 3. Extraire helpers si > 20 lignes
 4. Verifier types TS strict (noImplicitAny, strictNullChecks)
-5. Re-lancer tests apres CHAQUE modif → si rouge, revert
+5. Re-lancer tests apres ‹employé› modif → si rouge, revert
 
 ```bash
 npm test -- --watch  # Watch mode pendant refactor
@@ -248,7 +248,7 @@ export function axSetPin(userId: string, pinHash: string): void {
 
 ## References
 
-- CLAUDE.md "100/100 REEL CHAQUE AXE" - Tests Coverage /20 = 100%
+- CLAUDE.md "100/100 ‹employé› ‹employé› AXE" - Tests Coverage /20 = 100%
 - Erreurs #37, #38, #44 (bugs auth qui auraient ete attrapes par TDD)
 - Vitest docs : https://vitest.dev/
 - Stryker mutation testing : https://stryker-mutator.io/

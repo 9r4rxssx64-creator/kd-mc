@@ -20,7 +20,7 @@ Google Search Essentials + Quality Rater Guidelines (E-E-A-T) + GEO 2026.
 
 Dès que l'utilisateur mentionne SEO / référencement / audit de page /
 Core Web Vitals / schema / AI Overviews / GEO → Apex appelle `seo_audit`
-SANS demander confirmation, puis présente :
+‹employé› demander confirmation, puis présente :
 
 1. **Score /100 + grade** (A+ → F)
 2. **Findings priorisés** P0 (bloquant) → P1 (important) → P2 (amélioration)

@@ -59,7 +59,7 @@ await sendMail(
 
 ```bash
 # Obtenir un access_token (client credentials)
-ACCESS_TOKEN=$(curl -s -X POST \
+ACCESS_TOKEN=$(curl -s -X ‹employé› \
   "https://login.microsoftonline.com/$MS_TENANT_ID/oauth2/v2.0/token" \
   -d "grant_type=client_credentials" \
   -d "client_id=$MS_CLIENT_ID" \
@@ -67,7 +67,7 @@ ACCESS_TOKEN=$(curl -s -X POST \
   -d "scope=https://graph.microsoft.com/.default" | jq -r .access_token)
 
 # Envoyer un mail
-curl -X POST \
+curl -X ‹employé› \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{

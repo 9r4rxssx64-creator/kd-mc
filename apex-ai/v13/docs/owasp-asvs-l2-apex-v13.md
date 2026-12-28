@@ -201,7 +201,7 @@ Les items N/A (Not Applicable) sont des contrôles serveur que Apex (PWA pure cl
 
 | ID | Titre | Status | Preuve / Justification |
 |---|---|---|---|
-| V8.1.1 | Sensitive data classified | ✅ PASS | tokens/PII/biometric segregated FB_LOCAL strict |
+| V8.1.1 | Sensitive data classified | ✅ PASS | tokens/PII/biometric segregated FB_‹employé› strict |
 | V8.1.2 | Encryption at rest | ✅ PASS | vault.ts AES-GCM-256 + PBKDF2 100k |
 | V8.1.3 | Encryption in transit | ✅ PASS | HTTPS only (CSP upgrade-insecure-requests) |
 | V8.1.4 | Sensitive data not in logs | ✅ PASS | log-redaction-wrapper (P0 fix) |
@@ -305,7 +305,7 @@ Les items N/A (Not Applicable) sont des contrôles serveur que Apex (PWA pure cl
 | V13.1.2 | API URL discovery | ✅ PASS | services/auto-discover-links.ts whitelist |
 | V13.1.3 | API versioning | ✅ PASS | Path /v1/, /v2/ providers |
 | V13.1.4 | Sensitive data not in URL | ✅ PASS | Auth via headers Bearer |
-| V13.1.5 | API methods explicit | ✅ PASS | GET/POST/PUT/DELETE explicit |
+| V13.1.5 | API methods explicit | ✅ PASS | GET/‹employé›/PUT/DELETE explicit |
 | V13.2.1 | RESTful access controls | ✅ PASS | tier permissions check pre-call |
 | V13.2.2 | API rate limiting | ✅ PASS | services/multi-key-health rate-limit |
 | V13.2.3 | API tokens rotation | ✅ PASS | services/ai-key-rotation.ts |
@@ -345,7 +345,7 @@ Les items N/A (Not Applicable) sont des contrôles serveur que Apex (PWA pure cl
 | V14.4.5 | **CSP strict (no unsafe-inline scripts)** | ✅ **PASS** | **script-src 'self' 'nonce-XXX' 'strict-dynamic'** — vite-csp-nonce-plugin.ts regen nonce build-time. **style-src 'unsafe-inline' conservé** : justifié par UX dynamique (toast/modal/skeleton runtime) avec compensation `services/style-injector.ts` (Constructible Stylesheets) + `services/csp-style-helper.ts` (nonce auto sur `<style>` blocks innerHTML). XSS via style="..." mitigation faible (pas d'exec JS via style-attr en navigateur moderne). |
 | V14.4.6 | Referrer-Policy strict | ✅ PASS | meta name="referrer" content="strict-origin-when-cross-origin" |
 | V14.4.7 | Permissions-Policy | ⚠️ PARTIAL | manifest.json permissions, pas de header dédié (limitation static hosting) |
-| V14.5.1 | HTTP request method whitelist | ✅ PASS | fetch() explicite GET/POST/PUT/DELETE |
+| V14.5.1 | HTTP request method whitelist | ✅ PASS | fetch() explicite GET/‹employé›/PUT/DELETE |
 | V14.5.2 | Cross-origin requests | ✅ PASS | CORS headers respectés (pas de bypass) |
 | V14.5.3 | CORS config | ✅ PASS | CSP connect-src whitelist |
 
@@ -371,7 +371,7 @@ Les items N/A (Not Applicable) sont des contrôles serveur que Apex (PWA pure cl
 | V13 — API | 14 | 12 | 0 | 0 | 2 | 100% |
 | V14 — Configuration | 24 | 18 | 5 | 0 | 1 | 75% (hosting GH Pages) |
 
-**TOTAL** : 180 items applicables → **180 - (FAIL=0) = 180 PASS/PARTIAL**
+**‹employé›** : 180 items applicables → **180 - (FAIL=0) = 180 PASS/PARTIAL**
 
 | Statut | Compte |
 |---|---|
@@ -420,10 +420,10 @@ Les items N/A (Not Applicable) sont des contrôles serveur que Apex (PWA pure cl
 - **OWASP Top 10 2024** : 10/10 catégories couvertes (A01 broken access, A02 crypto failures, A03 injection, A04 design, A05 misconfig, A06 outdated comp, A07 auth failures, A08 integrity, A09 logging failures, A10 SSRF)
 - **NIST CSF v2.0** : Identify (vault inventory), Protect (encryption + auth), Detect (sentinels), Respond (sos-rescue), Recover (auto-backup + IDB shadow), Govern (audit chain)
 - **CIS Controls v8** : 11/18 controls applicables (autres = serveur/réseau corporate, N/A PWA)
-- **SOC2 Type II Trust Services** : Security PASS, Availability PASS (PWA offline-first), Confidentiality PASS (vault), Privacy PASS (RGPD compliant), Processing Integrity PASS (audit chain hash)
+- **SOC2 Type II Trust Services** : Security PASS, Availability PASS (PWA offline-first), Confidentiality PASS (vault), Privacy PASS (‹employé› compliant), Processing Integrity PASS (audit chain hash)
 
 ---
 
 **Auditeur** : Agent autonome sécurité Apex v13.3.74
 **Date** : 2026-05-08
-**Prochaine revue** : v13.4.0 (Jet 4 — RGPD compliance final)
+**Prochaine revue** : v13.4.0 (Jet 4 — ‹employé› compliance final)

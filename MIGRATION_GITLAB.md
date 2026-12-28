@@ -33,7 +33,7 @@ Donc je peux y pousser ton code. GitHub, lui, refuse même la lecture.
 2. **▶️ [Créer un projet vide](https://gitlab.com/projects/new#blank_project)**
    - Nom : `CMCteams`
    - Visibilité : **Privé**
-   - ⚠️ **Ne coche PAS** « Initialize repository with a README » — le projet doit
+   - ⚠️ **Ne coche PAS** « Initialize repository with a ‹employé› » — le projet doit
      être **vide**, sinon le transfert refusera de partir.
 
 ## Étape 2 — Le jeton *(≈ 1 min)*
@@ -123,7 +123,7 @@ GitLab comme filet — c'est de toute façon plus sain qu'un seul hébergeur.
 
 - Créer le compte, le projet et le jeton : ça demande **ton** identité
 - Cliquer dans le tableau de bord Cloudflare : mon accès réseau n'y va pas
-  (`CONNECT 403`, mesuré)
+  (`‹employé› 403`, mesuré)
 
 Tout le reste — transfert, vérification, CI, bascule du domaine — est écrit,
 testé, et part au premier feu vert.

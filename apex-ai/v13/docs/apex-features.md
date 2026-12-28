@@ -2,7 +2,7 @@
 
 > **Version courante** : v13.3.41
 > **Mis à jour** : 2026-05-07
-> **Mission** : Préparation commercialisation e-Apex (Kevin règle "TOUT AU MAX")
+> **Mission** : Préparation commercialisation e-Apex (Kevin règle "‹employé› AU MAX")
 
 ---
 
@@ -22,7 +22,7 @@ Apex est l'IA qui **agit pour toi** : pose une question, scan un papier, dis "Di
 | **OpenAI** | Code, traduction | ✅ |
 | **Gemini** | Vision, multimodal | ✅ |
 | **Groq** | Latence ultra-rapide | ✅ |
-| **Mistral** | Français natif, RGPD-friendly | ✅ |
+| **Mistral** | Français natif, ‹employé›-friendly | ✅ |
 
 Si un provider tombe → bascule auto vers le suivant. Aucune interruption utilisateur.
 
@@ -93,7 +93,7 @@ Si un provider tombe → bascule auto vers le suivant. Aucune interruption utili
 | **`innovation-watch`** | **7j** | **Scan npm/IA/HF + auto-update** |
 | `persistence-watch` | 1h | Restore from IDB shadow |
 | `conflict-watch` | 5min | Force fb pull + merge |
-| `RGPD compliance-watch` | 1j | Re-fix consent |
+| `‹employé› compliance-watch` | 1j | Re-fix consent |
 | `anti-régression-watch` | 1j | Revert dernier commit fautif |
 | `multi-key-health` | 30min | Re-test failing keys |
 | `link-validation-watch` | 1j | HEAD test tous URLs |
@@ -139,8 +139,8 @@ Si un provider tombe → bascule auto vers le suivant. Aucune interruption utili
 - Aucun tracking analytics tiers
 - Aucune télémétrie sans consentement explicite
 
-### RGPD (Règlement européen 2018/679)
-- Export complet JSON 1-clic (Réglages → RGPD)
+### ‹employé› (Règlement européen 2018/679)
+- Export complet JSON 1-clic (Réglages → ‹employé›)
 - Suppression compte = effacement total < 24h
 - Consentement opt-in pour chaque feature sensible
 - Audit log immutable de tous les accès

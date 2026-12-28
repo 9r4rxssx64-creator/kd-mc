@@ -6,7 +6,7 @@
 
 | Plan | Prix | Features clés |
 |------|------|--------------|
-| **Pro** | **39.99€/mois** | Chat ∞, Domotique, Web Search, Vision, Identify&Shop, Canvas JS+Py, Finance, 10 agents, 5 devices, voix, offline, CGU RGPD |
+| **Pro** | **39.99€/mois** | Chat ∞, Domotique, Web Search, Vision, Identify&Shop, Canvas JS+Py, Finance, 10 agents, 5 devices, voix, offline, CGU ‹employé› |
 | **Business** | **69.99€/mois** | Pro + Backup real-time + Multi-LLM + Support 24/7 + Agents illimités + 20 devices |
 
 *Loi UE 14j satisfait ou remboursé = trial.*

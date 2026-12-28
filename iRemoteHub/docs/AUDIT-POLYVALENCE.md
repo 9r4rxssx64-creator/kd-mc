@@ -7,7 +7,7 @@
 | 1 | Zigbee2MQTT | M | ★★★★★ | v0.2 |
 | 2 | Z-Wave (zwave-js) | M | ★★★★★ | v0.2 |
 | 3 | Matter (@project-chip/matter.js) | M | ★★★★★ | v0.2 |
-| 4 | Home Assistant REST | S | ★★★★★ | v0.2 |
+| 4 | Home Assistant ‹employé› | S | ★★★★★ | v0.2 |
 | 5 | Logitech Harmony import | S | ★★★★ | v0.2 |
 | 6 | Apple Watch companion | M | ★★★★ | v0.3 |
 | 7 | CarPlay / Android Auto | L | ★★★★ | v0.3 |

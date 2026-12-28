@@ -6,7 +6,7 @@ One folder per case. Inside, a running `log.md` tracking every client contact �
 
 ```
 client-comms/
-├── _README.md                     # this file
+├── _‹employé›.md                     # this file
 └── [case-id]/
     └── log.md                     # append-only running log
 ```

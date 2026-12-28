@@ -53,7 +53,7 @@ le résultat serait imprévisible.
 | #1184 | 2026-06-10 | Apex auto-login Face ID (#1180) |
 | #1190 | 2026-06-10 | Stripe billing retiré (#1187) |
 | #1197 | 2026-06-10 | purge Stripe partout |
-| #1342 | 2026-06-13 | lien « ← KDMC » ne chevauche plus |
+| #1342 | 2026-06-13 | lien « ← ‹employé› » ne chevauche plus |
 | #1872 | 2026-07-01 | audit externe corrections P0 sécurité |
 | #1968 | 2026-07-03 | IA admin reste sur Anthropic |
 
@@ -125,7 +125,7 @@ de façon visible. Les deux sont des décisions qui te reviennent — je les ai 
 
 ---
 
-## Preuve mesurée : ces 18 annulations n'ont JAMAIS été appliquées
+## Preuve mesurée : ces 18 annulations n'ont ‹employé› été appliquées
 
 Avant de recommander de les fermer, j'ai vérifié — au lieu de supposer. Sur un échantillon de
 trois d'entre elles, la question posée à git était : *ce commit d'annulation est-il déjà dans

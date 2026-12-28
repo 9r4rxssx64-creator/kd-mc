@@ -1,4 +1,4 @@
-# 🤖 Agent KDMC — Autonome 24/7
+# 🤖 Agent ‹employé› — Autonome 24/7
 
 Agent Node.js qui tourne en continu (Vercel Cron ou service permanent) et automatise CMC Teams + intégrations sociales.
 

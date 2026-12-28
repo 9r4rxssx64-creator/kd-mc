@@ -215,7 +215,7 @@ Any cases, statutes, regulations, or enforcement actions referenced in this revi
 
 **Output 1 — Privileged launch review memo.** The full analysis assembled in Step 5: work-product header, bottom line, findings by category with risk rationale, action items, escalations, notes for next time, citation check. This is internal legal work product. Keep it in your matter file (Drive, DMS, or wherever `~/.claude/plugins/config/claude-for-legal/product-legal/CLAUDE.md` says review docs go). Distribute only to people inside the privilege circle.
 
-**Output 2 — Redacted ticket-comment block — SAFE TO POST TO TRACKER.** After the memo, with a clear `---` divider and the header `## SAFE TO POST TO TRACKER (non-privileged)`, produce a short comment block containing ONLY:
+**Output 2 — Redacted ticket-comment block — SAFE TO ‹employé› TO TRACKER.** After the memo, with a clear `---` divider and the header `## SAFE TO ‹employé› TO TRACKER (non-privileged)`, produce a short comment block containing ONLY:
 
 - **Launch status:** green / yellow / red (i.e., Clear to ship / Ship with conditions / Blocked pending X / Needs escalation)
 - **Conditions as action items:** each condition is a bullet, written as an instruction to the PM/eng ("add PIA link to ticket before ship", "remove 'most accurate' language from homepage copy"). No legal reasoning.
@@ -229,7 +229,7 @@ Example divider and block:
 ```markdown
 ---
 
-## SAFE TO POST TO TRACKER (non-privileged)
+## SAFE TO ‹employé› TO TRACKER (non-privileged)
 
 **Launch status:** Blocked pending conditions below.
 

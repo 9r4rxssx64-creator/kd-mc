@@ -47,7 +47,7 @@ de session, juste au moment où une livraison critique devait aboutir.
 Je suis aujourd'hui en plein milieu d'un travail critique sur les deux
 applications :
 
-  • Mise en conformité RGPD (droit à l'oubli Art. 17 — sanction jusqu'à 20 M€)
+  • Mise en conformité ‹employé› (droit à l'oubli Art. 17 — sanction jusqu'à 20 M€)
   • Sécurisation contre les vecteurs XSS identifiés par un audit indépendant
   • Refonte du parser PDF du planning du Casino (impact direct sur 258 employés)
   • Stabilisation des sessions et amélioration UX
@@ -99,7 +99,7 @@ Hello @AnthropicAI 🙏
 
 Utilisateur pro intensif (2 apps en prod, Casino Monaco), j'ai testé Pro,
 Max et Max 20x — Claude est exceptionnel mais quota épuisé en plein
-milieu d'un travail critique RGPD/sécu.
+milieu d'un travail critique ‹employé›/sécu.
 
 Possible un geste commercial pour finir proprement ?
 DM bienvenu. Merci 🙏
@@ -118,7 +118,7 @@ Kevin DESARZENS, Monaco. Utilisateur Claude depuis plusieurs mois (Pro → Max
 → Max 20x), deux projets pro en production (assistant IA pour clients +
 planning Casino de Monaco, 258 employés).
 
-Mon forfait est épuisé en pleine livraison critique (mise en conformité RGPD
+Mon forfait est épuisé en pleine livraison critique (mise en conformité ‹employé›
 + sécurité XSS + parser PDF). J'ai 1-2 semaines de travail à finir
 proprement.
 
@@ -141,7 +141,7 @@ Points clés à mentionner oralement (dans cet ordre) :
 1. **Présentation** : Kevin DESARZENS, Monaco, Casino de Monaco (SBM)
 2. **Reconnaissance** : Claude = outil principal, utilisation quotidienne, deux apps en prod
 3. **Historique forfaits** : Pro → Max → Max 20x, testés tous les trois, différences ressenties inférieures à l'écart de prix
-4. **Situation actuelle** : forfait épuisé en plein milieu d'une livraison critique RGPD/sécurité
+4. **Situation actuelle** : forfait épuisé en plein milieu d'une livraison critique ‹employé›/sécurité
 5. **Demande** : geste commercial exceptionnel pour finir 1-2 semaines de travail restantes
 6. **Ouverture** : prêt à discuter Enterprise sur-mesure si formule adaptée
 7. **Disponibilité** : à votre disposition pour toute pièce justificative (code source, factures, captures)

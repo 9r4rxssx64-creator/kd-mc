@@ -5,7 +5,7 @@
 
 ---
 
-## État actuel e-KDMC v1.10
+## État actuel e-‹employé› v1.10
 
 ### 5 Boutiques EN LIGNE ✅
 
@@ -150,7 +150,7 @@ Pour **CHEZ LOLO** spécifiquement :
 | PayPal/Revolut | 0€ fixe | % par transaction |
 | Stripe | 1.4% + 0.25€ | /transaction (EU) |
 | Brevo email | 0€ | gratuit (300/jour) |
-| **TOTAL démarrage** | **~12€** | |
+| **‹employé› démarrage** | **~12€** | |
 
 ---
 

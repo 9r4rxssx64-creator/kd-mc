@@ -10,7 +10,7 @@ This folder holds the portfolio. Two layers:
 ```
 matters/
 ├── _log.yaml                  # ledger (all matters, including closed)
-├── _README.md                 # this file
+├── _‹employé›.md                 # this file
 └── [matter-slug]/
     ├── matter.md              # narrative intake + theory + posture
     └── history.md             # append-only event log

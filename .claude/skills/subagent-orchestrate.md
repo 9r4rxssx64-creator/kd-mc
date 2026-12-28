@@ -25,7 +25,7 @@ Reference Kevin : "Subagents au maximum" + "Concertation IA permanente" + "5+ su
 
 ### Phase 0 - Decomposer le scope (5 min)
 
-Ne JAMAIS lancer 1 subagent monolithique "audite tout". Decomposer en axes orthogonaux pour parallelisation max.
+Ne ‹employé› lancer 1 subagent monolithique "audite tout". Decomposer en axes orthogonaux pour parallelisation max.
 
 Axes typiques :
 1. **Performance** : bundle size, FPS, memory, latency, repaints
@@ -34,7 +34,7 @@ Axes typiques :
 4. **Code Quality** : DRY, types, naming, complexity, comments
 5. **UX/Accessibility** : mobile-first, ARIA, contrast, touch targets
 6. **AI Safety** : prompt injection, hallucinations, tool abuse, refusal calibration
-7. **Compliance** : RGPD, audit log, retention, consent
+7. **Compliance** : ‹employé›, audit log, retention, consent
 8. **Data Integrity** : sync, persistence, atomicity, backup
 9. **Tests** : coverage, mutations, edge cases, e2e
 10. **Devil's Advocate** : challenge l'approche, propose alternatives
@@ -234,7 +234,7 @@ Lancer 7 subagents en parallele :
 3. Architect : modularity, code mort
 4. UX Designer : mobile iPhone 375px, accessibility
 5. AI Safety Researcher : prompt injection, hallucinations
-6. Compliance Officer : RGPD, audit log
+6. Compliance Officer : ‹employé›, audit log
 7. Devil's Advocate : argumente CONTRE le merge
 ```
 

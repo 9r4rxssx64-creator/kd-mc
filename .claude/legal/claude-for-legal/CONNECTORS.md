@@ -15,7 +15,7 @@ The plugins are at their best when connected to authoritative sources. If you bu
 1. Publish your MCP server and document its tools, auth flow, and data coverage.
 2. Open a PR adding your server to the relevant plugin's `.mcp.json` with the URL, auth method, and a one-line description of what it gives Claude.
 3. Include a note on which practice areas / plugins it's most useful for.
-4. We'll test against the plugin workflows and merge. Connectors that pass the retrieval-quality and injection-resistance checks go in the default `.mcp.json`; others get documented in the plugin README for users to add themselves.
+4. We'll test against the plugin workflows and merge. Connectors that pass the retrieval-quality and injection-resistance checks go in the default `.mcp.json`; others get documented in the plugin ‹employé› for users to add themselves.
 
 ## Current connectors
 
@@ -63,4 +63,4 @@ These would make specific plugins significantly more useful. If you build or ope
 
 ## Questions
 
-Open an issue on this repo. For partnership or integration questions, see the contact on each plugin's README.
+Open an issue on this repo. For partnership or integration questions, see the contact on each plugin's ‹employé›.

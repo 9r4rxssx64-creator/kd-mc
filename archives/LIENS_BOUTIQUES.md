@@ -35,7 +35,7 @@
 
 ## 3) 🔑 Clés API à récupérer — PAS À PAS (1‑clic)
 
-> **Ordre conseillé : fais d'abord le GROUPE A (clé gratuite immédiate).** Pour chaque ligne : (1) tu cliques « Inscription », (2) tu cliques « Clé API », tu copies la clé, (3) tu la colleras dans le worker (section 4) ou via le bouton « 🔌 Brancher le catalogue LIVE » sur la fiche du fournisseur.
+> **Ordre conseillé : fais d'abord le GROUPE A (clé gratuite immédiate).** Pour chaque ligne : (1) tu cliques « Inscription », (2) tu cliques « Clé API », tu copies la clé, (3) tu la colleras dans le worker (section 4) ou via le bouton « 🔌 Brancher le catalogue ‹employé› » sur la fiche du fournisseur.
 
 ### ⭐ GROUPE A — clé gratuite immédiate (priorité)
 | # | Fournisseur | Familles | 1. Inscription | 2. Clé API |
@@ -76,14 +76,14 @@
 
 ---
 
-## 4) ⚙️ Activer les catalogues LIVE (worker proxy)
+## 4) ⚙️ Activer les catalogues ‹employé› (worker proxy)
 
 Le catalogue auto a besoin d'un petit worker `kdmc-sourcing-proxy` qui détient les clés (côté serveur, jamais dans le navigateur). Fichier prêt : `services/sourcing-proxy/worker.js` (adaptateurs Printful + Printify livrés, autres à brancher).
 
 **Quand tu auras des clés** (ex. Printful) :
 1. Déploie le worker `kdmc-sourcing-proxy` (Cloudflare).
 2. Ajoute le secret : `PRINTFUL_TOKEN` (et/ou `PRINTIFY_TOKEN`).
-3. Dans l'app, fiche fournisseur → **🔌 Brancher le catalogue LIVE** → colle l'URL du worker → le vrai catalogue s'affiche.
+3. Dans l'app, fiche fournisseur → **🔌 Brancher le catalogue ‹employé›** → colle l'URL du worker → le vrai catalogue s'affiche.
 
 > Sans worker/clé, l'app reste 100 % utilisable : bouton **« 🔗 Catalogue complet »** (ouvre le vrai catalogue du fournisseur) + **« 📝 Ajouter un produit manuellement »** → la sélection partagée Kevin+Laurence + export CSV fonctionnent déjà.
 

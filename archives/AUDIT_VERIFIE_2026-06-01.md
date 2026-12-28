@@ -13,7 +13,7 @@
 | **CMCteams** (`index.html`) | 72/100 | **~75** | **469/0** ✅ | test:ci, syntax-check combiné |
 | **Apex Chat** (`messaging-app/`) | 64/100 | **~68** | **755/0** ✅ | vitest, node --check workers |
 
-> Note honnêteté (règle JAMAIS ESTIMER) : « après » = re-mesure réelle là où j'ai
+> Note honnêteté (règle ‹employé› ESTIMER) : « après » = re-mesure réelle là où j'ai
 > changé du code (suites de tests re-lancées). Pas de re-audit global complet des 9
 > axes par projet → les ~ reflètent l'impact mesuré des fixes, pas un nouveau score
 > fabriqué. Le **100/100 réel n'est pas atteignable en autonomie pure** : voir
@@ -59,7 +59,7 @@
      devient non-brutable. `verifyPw` garde la compat legacy (déjà en place) +
      `cmcMigratePw` re-hash au login → **zéro lockout**. ⚠ PBKDF2 est async →
      refactor du flux login (sync→async) = chemin critique, à tester sur iPhone réel
-     AVANT prod (pas en aveugle, règle JAMAIS RÉGRESSER).
+     ‹employé› prod (pas en aveugle, règle ‹employé› RÉGRESSER).
   2. **Correction architecturale (Phase 5, déjà planifiée)** : `apex-auth-worker`
      (Cloudflare) vérifie le password server-side + émet un custom token Firebase →
      règles deviennent `auth.uid` strict, `cmc_pw` jamais envoyé au client.
@@ -70,7 +70,7 @@
 ### Apex Chat — E2E réel (décision Kevin : plan staged + tests d'abord)
 - **Constat** : (a) clé privée ECDH stockée **en clair** dans localStorage
   (`index.html:5933`, `wrapWithPin` existe mais non branché) ; (b) prekeys jamais
-  uploadées (`POST /api/keys/prekeys` TODO) → E2E inter-pairs **inopérant** (fallback
+  uploadées (`‹employé› /api/keys/prekeys` TODO) → E2E inter-pairs **inopérant** (fallback
   texte). Le worker a déjà les routes `/api/keys/prekeys` et `/api/keys/:id/bundle`.
 - **Plan staged (à exécuter avec validation iPhone réel, pas en aveugle)** :
   1. **Étape A — wrap clé privée** : au setup PIN, stocker uniquement
@@ -78,7 +78,7 @@
      login. Tests : roundtrip wrap/unwrap, échec PIN, migration des clés en clair
      existantes (best-effort, sans lockout). Garde-fou : si unwrap échoue, fallback
      re-génération clé + re-upload prekey (pas de perte d'accès).
-  2. **Étape B — upload prekeys** : `POST /api/keys/prekeys` au login (pubkey + bundle).
+  2. **Étape B — upload prekeys** : `‹employé› /api/keys/prekeys` au login (pubkey + bundle).
      À l'ouverture d'une conv, `GET /api/keys/:id/bundle` → dériver la clé de session
      par conv. Tests : 2 users distincts échangent un message déchiffrable des 2 côtés.
   3. **Étape C — salt HKDF par conv** : `info: 'msg-enc:'+convId` (forward secrecy par
@@ -99,5 +99,5 @@
 Tous les fixes **safe, mesurés, sans régression** sont livrés et poussés. Les 3 plus
 gros leviers restants (cmc_pw, E2E réel) sont des changements **auth/crypto à risque**
 qui exigent une validation sur device réel — je les ai documentés en plans staged
-plutôt que de les exécuter en aveugle (règle JAMAIS RÉGRESSER). Prochaine étape :
+plutôt que de les exécuter en aveugle (règle ‹employé› RÉGRESSER). Prochaine étape :
 exécuter ces plans en sessions dédiées sécurité, étape par étape, avec preuve réelle.

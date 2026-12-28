@@ -19,14 +19,14 @@
 | Service | Plan actuel | Limite | Après ? |
 |---------|-------------|--------|---------|
 | **GitHub Pages** | Free | 100 GB bandwidth/mois, 1 GB stockage, 10 builds/h | Largement OK pour 1000+ users |
-| **Firebase RTDB Spark (free)** | Free | **1 GB stockage, 10 GB downloads/mois, 100 connexions simultanées, 20k writes/jour** | ⚠️ Saturé rapidement avec 100+ users actifs |
+| **Firebase ‹employé› Spark (free)** | Free | **1 GB stockage, 10 GB downloads/mois, 100 connexions simultanées, 20k writes/jour** | ⚠️ Saturé rapidement avec 100+ users actifs |
 | **Cloudflare Workers** | Free | 100k requests/jour, 10ms CPU/request | OK pour proxy Anthropic jusqu'à ~5000 users/jour |
 | **Anthropic API** | **Pay-as-you-go obligatoire** | Aucun free tier. Prix : Haiku 4.5 = 1$/1M tokens input, 5$/1M output. Sonnet = 3$/15$ | ⚠️ Seul coût inévitable |
 | **Sentry (monitoring)** | Free | 5k errors/mois, 10k performance events | OK |
 | **Stripe** | Free (commission 1.4% + 0.25€/transaction EU) | Aucune limite | Prélève sur chaque paiement |
 | **EmailJS** | Free | 200 emails/mois | Upgrade 5$/mois = 1000 emails |
 
-### ⚠️ Goulot d'étranglement principal : **Firebase RTDB free tier**
+### ⚠️ Goulot d'étranglement principal : **Firebase ‹employé› free tier**
 
 - 100 connexions simultanées = **limite CRITIQUE** à 100 users
 - 20k writes/jour = plan planning casino peut saturer vite
@@ -150,7 +150,7 @@ Verdict expert : "Positionnement agressif, -25% vs ChatGPT avec plus de features
 | IBAN / coordonnées bancaires Stripe | ⚠️ À faire par Kevin |
 | Webhook Stripe → activation abonnements | ⚠️ À coder |
 | Politique remboursement + mécanisme | ⚠️ À coder |
-| CGU / Mentions légales / RGPD | ⚠️ À rédiger |
+| CGU / Mentions légales / ‹employé› | ⚠️ À rédiger |
 | Firebase Blaze (pay-as-you-go) | ⚠️ À activer par Kevin quand > 50 users |
 | Page d'accueil marketing (landing) | ⚠️ Présente mais perfectible |
 | SEO + Google Search Console | ⚠️ À faire |

@@ -61,7 +61,7 @@ Ordre recommandé :
 - [ ] **C4** — Outlook 365 (si compte SBM Office 365)
 - [ ] **C5** — Facebook Pages (si page business)
 - [ ] **C6** — Instagram Business (si compte business)
-- [ ] **C7** — WhatsApp Business (uniquement pour e-KDMC)
+- [ ] **C7** — WhatsApp Business (uniquement pour e-‹employé›)
 
 ---
 
@@ -69,7 +69,7 @@ Ordre recommandé :
 
 - [ ] **D1** — Sauvegarder secrets dans Notes iPhone + Bitwarden
 - [ ] **D2** — Mirror repo sur GitLab (backup)
-- [ ] **D3** — Programmer rappel iPhone "Vérifier tokens KDMC" tous les 3 mois
+- [ ] **D3** — Programmer rappel iPhone "Vérifier tokens ‹employé›" tous les 3 mois
 - [ ] **D4** — Tester health-check Vercel + Firebase 1× par mois
 - [ ] **D5** — Faire un export backup CMC complet 1× par mois
 

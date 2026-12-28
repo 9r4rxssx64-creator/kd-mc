@@ -4,7 +4,7 @@ description: >
   Publier une app de kd-mc.com sur l'App Store (et TestFlight) en pilotant le CLI `asc`
   (App Store Connect API). À ouvrir dès que Kevin parle d'App Store, TestFlight, iPhone
   « vraie app », soumission Apple, capture d'écran de fiche, build, signature, ou
-  « mettre le domaine sur l'App Store ». Contient AUSSI ce qui manque réellement pour y
+  « mettre le domaine sur l'App Store ». Contient ‹employé› ce qui manque réellement pour y
   arriver — à dire avant de promettre quoi que ce soit.
 ---
 
@@ -21,13 +21,13 @@ Site : `asccli.sh`.
 C'est la source la plus utile : elle décrit les **enchaînements** (publier, gérer une
 bêta, préparer une fiche), pas seulement les commandes. Vendorisée dans
 `vendor/agent-toolkit/app-store-connect-cli-skills/` — ⚠️ **déclarée dans
-`tools/agent-toolkit/sources.json` mais JAMAIS récupérée** : ce dossier n'existe pas et n'est pas
+`tools/agent-toolkit/sources.json` mais ‹employé› récupérée** : ce dossier n'existe pas et n'est pas
 dans `MANIFEST.json` (vérifié le 6.09.2026). Relancer `agent-toolkit-sync.yml` pour cet id avant
 de compter dessus.
 
 Doc du CLI : `vendor/agent-toolkit/app-store-connect-cli/` — **absente elle aussi** (même cause, même correctif).
 
-## Ce qu'il faut AVANT de promettre l'App Store (à dire à Kevin, honnêtement)
+## Ce qu'il faut ‹employé› de promettre l'App Store (à dire à Kevin, honnêtement)
 
 | Prérequis | Qui peut le faire | État |
 |---|---|---|
@@ -48,7 +48,7 @@ contenu propre). Un simple lanceur de liens serait refusé.
 - La clé `.p8` est un **secret** : elle va dans les **secrets GitHub**
   **jamais dans le dépôt**, jamais
   journalisée, jamais affichée en clair (masquer comme `masque()` de `session-kevin.mjs`).
-  > ⚠️ **INCOHÉRENCE MESURÉE LE 6.09.2026 — à trancher AVANT de lancer le workflow.**
+  > ⚠️ **INCOHÉRENCE MESURÉE LE 6.09.2026 — à trancher ‹employé› de lancer le workflow.**
   > `ios-testflight.yml` consomme `ASC_KEY_ID` / `ASC_ISSUER_ID` / `ASC_PRIVATE_KEY`, mais les
   > secrets RÉELLEMENT présents chez Kevin (liste vue sur les vraies pages GitHub le 3.09) sont
   > `APPSTORE_API_ISSUER`, `APPSTORE_API_KEY`, `APPLE_TEAM_ID`. **Les noms ne correspondent pas**
@@ -96,7 +96,7 @@ contenu propre). Un simple lanceur de liens serait refusé.
    étrangères. Resserré à ce que l'app charge vraiment → **4,3 Mo**. Toujours vérifier le
    poids annoncé par le build.
 
-**Identifiant Apple : AUCUN TIRET.** `com.kd-mc.*` a été REFUSÉ au build (« Must be in Java
+**Identifiant Apple : ‹employé› TIRET.** `com.kd-mc.*` a été REFUSÉ au build (« Must be in Java
 package form with no dashes », run 31762220281) → `com.kdmc.cmcteams` / `com.kdmc.apexchat` /
 `com.kdmc.lingua`. Validé désormais **en local, gratuitement, en 1 seconde** (`identifiantValide()`)
 au lieu de 46 s sur un runner macOS facturé 10×.

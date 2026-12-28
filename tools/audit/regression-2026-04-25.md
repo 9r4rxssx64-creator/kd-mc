@@ -38,7 +38,7 @@
 22. **Fix Coffre crayon** (v12.174).
 23. **Login wallpaper discret** (v12.173).
 24. **Resiliation clients** (v12.170).
-25. **Rebrand KDMC -> APEX** (v12.171).
+25. **Rebrand ‹employé› -> APEX** (v12.171).
 26. **Génération vidéo/musique/logo IA** (v12.179).
 27. **Coffre + Groq + Cohere** (v12.178).
 28. **Theme clair WCAG AAA** (v12.161).
@@ -60,7 +60,7 @@
 | Status credentials vs Sync Firebase | OK — `ax_credential_status` dans FB_FIX |
 | Sentinelles vs Storage cleanup | OK — `_globalIntervals` tracé pour cleanup |
 | Push notif vs Service Worker | OK — sw.js handlers push (l324), notificationclick (l355), pushsubscriptionchange (l398) |
-| FB_FIX Apex (107 clés) vs FB_LOCAL (11 clés) | OK — pas de doublons détectés |
+| FB_FIX Apex (107 clés) vs FB_‹employé› (11 clés) | OK — pas de doublons détectés |
 | innerHTML usage | 73 (Apex) / 79 (CMC) — tous sur templates contrôlés ou wrappés |
 
 ## 4. Vues et routing (Apex vMain switch)

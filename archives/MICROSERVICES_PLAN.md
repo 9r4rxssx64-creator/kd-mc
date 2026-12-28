@@ -27,7 +27,7 @@ Avec les microservices, on **coupe en 4 morceaux** qui parlent ensemble — comm
 ### 3. 🔒 `vault-svc`
 **Rôle** : "coffre-fort de banque" — stocke tes clés API/mots de passe avec une clé maître que **personne** ne voit, même pas dans le navigateur.
 **Endpoints** : `/v1/get`, `/v1/set`, `/v1/list`, `/v1/del`
-**Gain** : Sécurité +5 pts + Compliance RGPD audit trail accès secrets.
+**Gain** : Sécurité +5 pts + Compliance ‹employé› audit trail accès secrets.
 
 ### 4. 🤖 `sentinels-svc`
 **Rôle** : "vigile de nuit" — chaque lundi 2h du matin, vérifie automatiquement :
@@ -43,7 +43,7 @@ Si oui → te notifie + escalade Claude Code via `ax_claude_todo`.
 ## 🚀 Pour Kevin : déploiement
 
 ### Option A : Tout d'un coup (recommandé)
-1. Suis `services/README.md` étape par étape pour les 4 services
+1. Suis `services/‹employé›.md` étape par étape pour les 4 services
 2. Compte ~30 minutes par service (4 × 30min = 2h total)
 3. Tu peux faire ça sur 4 jours différents (1 service/jour) si plus facile
 
@@ -58,7 +58,7 @@ Si oui → te notifie + escalade Claude Code via `ax_claude_todo`.
 
 ```
 services/
-├── README.md                    # Guide global déploiement
+├── ‹employé›.md                    # Guide global déploiement
 ├── apex-auth-worker/            # v12.554 (déjà fait)
 │   ├── src/index.js             # Login + custom token Firebase RS256
 │   ├── wrangler.toml

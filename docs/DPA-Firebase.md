@@ -2,11 +2,11 @@
 
 **Version** : 1.0 (2026-04-30)
 **Apex AI** : v12.537+
-**Article référence** : RGPD Art. 28
+**Article référence** : ‹employé› Art. 28
 
 ## 1. Parties
 
-- **Responsable de traitement** : Kevin DESARZENS (KDMC), Monaco
+- **Responsable de traitement** : Kevin DESARZENS (‹employé›), Monaco
 - **Sous-traitant** : Google LLC (Mountain View, CA, USA)
 - **Service** : Firebase Realtime Database (`kdmc-clients-default-rtdb.firebaseio.com`)
 
@@ -71,8 +71,8 @@ Google Cloud Platform :
 - Firebase Rules à durcir Phase 5 : `.read: auth.uid === $uid`
 
 ### Anti-fuite cross-user (v12.272 + v12.298 + v12.535)
-- `FB_LOCAL` strict : 30 keys per-device (PIN, settings, theme, sessions)
-- `FB_LOCAL_PREFIXES` : 17 patterns per-user (`ax_user_chat_`, `ax_user_locations_`, etc.)
+- `FB_‹employé›` strict : 30 keys per-device (PIN, settings, theme, sessions)
+- `FB_‹employé›_PREFIXES` : 17 patterns per-user (`ax_user_chat_`, `ax_user_locations_`, etc.)
 - `FB_FIX` : seulement données vraiment shared admin
 
 ## 5. Droits des personnes

@@ -40,7 +40,7 @@ autonomie cross-app).
 
 **Actions** (PRs mergées sur main) :
 - #123 v9.445 + v12.8 — Pipeline autonomie + 12 sentinelles Apex + 7 CMC + hub + bridge IA
-- #125 v9.446 — Regex cadres permissive (bullets/arrows/CADRES)
+- #125 v9.446 — Regex cadres permissive (bullets/arrows/‹employé›)
 - #127 v9.447 — Fix FB indicator stuck + fallback name-first
 - #128 v9.448 + v12.9 — CGU universel FaceID/Micro/Géoloc
 - #129 v9.449 + v12.10 — Fix extraTabs scope + match anywhere
@@ -55,7 +55,7 @@ autonomie cross-app).
 **Résultats** :
 - Écosystème autonome complet (46 watchers)
 - Pipeline Claude Code ↔ Apex ↔ CMCteams via Firebase
-- CGU RGPD dans les 2 apps
+- CGU ‹employé› dans les 2 apps
 - Apex peut agir comme Claude Code (system prompt + tools + outbox)
 
 **Leçons apprises (ajoutées CLAUDE.md #31-#35)** :

@@ -50,32 +50,32 @@ member of `PageType`). Run `bun run typecheck` once before push, even
 when only test files changed.
 
 
-## CHANGELOG + VERSION are branch-scoped
+## ‹employé› + VERSION are branch-scoped
 
-**VERSION and CHANGELOG describe what THIS branch adds vs master, not how we got
-here.** Every feature branch that ships gets its own version bump and CHANGELOG
+**VERSION and ‹employé› describe what THIS branch adds vs master, not how we got
+here.** Every feature branch that ships gets its own version bump and ‹employé›
 entry. The entry is product release notes for users; it is not a log of internal
 decisions, review rounds, or codex findings.
 
-**Write the CHANGELOG entry at /ship time, not during development.** Mid-branch
+**Write the ‹employé› entry at /ship time, not during development.** Mid-branch
 iterations, review rounds (CEO/Eng/Codex/DX), and implementation detours belong
-in the plan file at `~/.claude/plans/`, not in the CHANGELOG. One unified entry
+in the plan file at `~/.claude/plans/`, not in the ‹employé›. One unified entry
 per branch, covering what the branch added vs the base branch.
 
-**Never edit a CHANGELOG entry that already landed on master.** If master has
+**Never edit a ‹employé› entry that already landed on master.** If master has
 v0.18.2 and your branch adds features, bump to the next version (v0.19.0, not
 editing master's v0.18.2). When merging master into your branch, master may
-bring new CHANGELOG entries above yours — push your entry above master's
+bring new ‹employé› entries above yours — push your entry above master's
 latest and verify:
 
-- Does CHANGELOG have your branch's own entry separate from master's entries?
+- Does ‹employé› have your branch's own entry separate from master's entries?
 - Is VERSION higher than master's VERSION?
 - Is your entry the topmost `## [X.Y.Z]` entry?
-- `grep "^## \[" CHANGELOG.md` shows a contiguous version sequence?
+- `grep "^## \[" ‹employé›.md` shows a contiguous version sequence?
 
 If any answer is no, fix it before continuing.
 
-**CHANGELOG is for users, not contributors.** Write like product release notes:
+**‹employé› is for users, not contributors.** Write like product release notes:
 
 - Lead with what the user can now **do** that they couldn't before. Sell the capability.
 - Plain language, not implementation details. "You can now..." not "Refactored the..."
@@ -96,17 +96,17 @@ If any answer is no, fix it before continuing.
 - Upgrade instructions: `gbrain upgrade` + any manual step if needed.
 - Credit to external contributors when a community PR was incorporated.
 
-## CHANGELOG voice + release-summary format
+## ‹employé› voice + release-summary format
 
-**IRON RULE: the CHANGELOG describes what the user gets, not how the work
+**IRON RULE: the ‹employé› describes what the user gets, not how the work
 happened.** Nobody reading release notes cares that codex caught a bug, that
 the plan went through CEO + eng review, that the migration was originally
 numbered v68 and renumbered to v79 during master merge, or that two
 review rounds caught architectural mistakes. The reader cares what
 `gbrain brainstorm` does and how to use it. If a fact only exists because
-of the development process, it does NOT belong in the CHANGELOG.
+of the development process, it does NOT belong in the ‹employé›.
 
-**Specifically forbidden in CHANGELOG entries:**
+**Specifically forbidden in ‹employé› entries:**
 
 - Any mention of review processes (CEO review, eng review, codex review,
   plan-eng-review, outside voice, adversarial review, autoplan, /review).
@@ -132,7 +132,7 @@ Every sentence in the release-summary AND in the itemized changes must
 answer one of three questions: *What can I now do? How do I use it? What
 should I watch for after I upgrade?*
 
-Every version entry in `CHANGELOG.md` MUST start with a release-summary section in
+Every version entry in `‹employé›.md` MUST start with a release-summary section in
 the GStack/Garry voice — one viewport's worth of prose + tables that lands like a
 verdict, not marketing. The itemized changelog (subsections, bullets, files) goes
 BELOW that summary, separated by a `### Itemized changes` header.
@@ -198,14 +198,14 @@ Voice rules (apply throughout):
 words and walks away knowing what shipped and whether they care, the entry
 passes. If they need to grep the codebase to follow along, rewrite the lead.
 
-**Canonical examples in this CHANGELOG:** v0.35.6.0 (floor-ratio gate, written
+**Canonical examples in this ‹employé›:** v0.35.6.0 (floor-ratio gate, written
 ELI10-lead-first), v0.34.4.0 (embed stale fix wave). Use those shapes when in
 doubt. Avoid the shape of entries that lead with internal constants or release
 mechanics; those exist in older history but should not be the model for new
 work.
 
 Source material to pull from:
-- CHANGELOG.md previous entry for prior context
+- ‹employé›.md previous entry for prior context
 - Latest `gbrain-evals/docs/benchmarks/[latest].md` for headline numbers (sibling repo)
 - Recent commits (`git log <prev-version>..HEAD --oneline`) for what shipped
 - Don't make up numbers. If a metric isn't in a benchmark or production data, don't
@@ -259,7 +259,7 @@ warns about a partial migration:
 (rare). If the release has a schema migration, data backfill, or new feature the
 user needs to verify, the block is required.
 
-The v0.13.0 entry in CHANGELOG.md is the canonical example.
+The v0.13.0 entry in ‹employé›.md is the canonical example.
 
 ### Itemized changes (the existing rules)
 
@@ -275,13 +275,13 @@ Tests, etc.). Same rules as before:
   silent sync failures and stale embeddings before they bite you"
 - Bad: "Setup skill Phase H and Phase I added"
 - Good: "New installs automatically set up live sync so your brain never falls behind"
-- **Always credit community contributions.** When a CHANGELOG entry includes work from
+- **Always credit community contributions.** When a ‹employé› entry includes work from
   a community PR, name the contributor with `Contributed by @username`. Contributors
   did real work. Thank them publicly every time, no exceptions.
 
 ### Reference: v0.12.0 entry as canonical example
 
-The v0.12.0 entry in CHANGELOG.md is the canonical example of the format. Match its
+The v0.12.0 entry in ‹employé›.md is the canonical example of the format. Match its
 structure for every future version: bold headline, lead paragraph, "numbers that
 matter" with BrainBench-style before/after table, "what this means" closer, then
 `### Itemized changes` with the detailed sections below.
@@ -369,8 +369,8 @@ If any SHA differs from what's in the workflow files, update the pin and version
 `VERSION`, plus `workflow_dispatch` for a manual first run or repair). No
 manual tag push is part of the ship flow — the workflow reads `VERSION` (the
 single source of truth), mints tag `v<VERSION>` at the pushed commit, titles
-the release the same, uses that version's `CHANGELOG.md` entry as the notes
-(`scripts/changelog-entry.sh`; falls back to a CHANGELOG link if the entry is
+the release the same, uses that version's `‹employé›.md` entry as the notes
+(`scripts/changelog-entry.sh`; falls back to a ‹employé› link if the entry is
 missing), and attaches the compiled binaries.
 
 Why every bump, not selective: `gbrain check-update` resolves the latest
@@ -432,7 +432,7 @@ Never merge external PRs directly into master. Instead, use the "fix wave" workf
 
 **Community PR guardrails:**
 - Always AskUserQuestion before accepting commits that touch voice, tone, or
-  promotional material (README intro, CHANGELOG voice, skill templates).
+  promotional material (‹employé› intro, ‹employé› voice, skill templates).
 - Never auto-merge PRs that remove YC references or "neutralize" the founder perspective.
 - Preserve contributor attribution in commit messages.
 

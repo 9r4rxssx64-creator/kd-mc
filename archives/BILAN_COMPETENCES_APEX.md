@@ -11,7 +11,7 @@
 | Tools IA exécutables | 100+ | **105** | ✅ Production |
 | Intents auto-exécution | 42+ | 42+ | ✅ Production |
 | Studios pro | 15 | **10** | 🟡 5 ajoutés v13.0.76 |
-| Modules pro | 8 | **8** | ✅ TOUS portés EXPERT |
+| Modules pro | 8 | **8** | ✅ ‹employé› portés EXPERT |
 | Voix TTS | 50 | **61** | ✅ dépasse v12 |
 | Effets WebAudio | — | **12** | ✅ NEW v13 |
 | Langues traduction | 30+ | **56** | ✅ boost translator |

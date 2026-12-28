@@ -67,7 +67,7 @@ await deleteEvent("eventId123");
 ### Exemple curl (API directe)
 
 ```bash
-curl -X POST \
+curl -X ‹employé› \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{

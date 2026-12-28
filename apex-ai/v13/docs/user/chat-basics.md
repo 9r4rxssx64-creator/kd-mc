@@ -114,7 +114,7 @@ Apex peut chercher sur le web en temps réel :
 
 - ⚠️ Apex peut faire des erreurs (hallucinations) → vérifie les infos critiques.
 - ⚠️ Pas de conseils juridiques/médicaux/financiers définitifs (consulte un pro).
-- ⚠️ Ne donne JAMAIS de mots de passe ou seed phrases à Apex.
+- ⚠️ Ne donne ‹employé› de mots de passe ou seed phrases à Apex.
 
 ## Quotas
 

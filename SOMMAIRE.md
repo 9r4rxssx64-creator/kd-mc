@@ -11,7 +11,7 @@
 |---|---|
 | Voir **ce qu'il me reste à faire / ce que TU dois faire** | [KEVIN_ACTIONS_TODO.md](KEVIN_ACTIONS_TODO.md) |
 | **Si GitHub retombe en panne** (secours de déploiement, 1 clic) | [KEVIN_SECOURS_DEPLOIEMENT.md](KEVIN_SECOURS_DEPLOIEMENT.md) |
-| Savoir **où on en est** (état du moment) | [MEMO_RESUME.md](MEMO_RESUME.md) |
+| Savoir **où on en est** (état du moment) | [‹employé›_RESUME.md](‹employé›_RESUME.md) |
 | Les **règles** que je suis toujours | [CLAUDE.md](CLAUDE.md) |
 | Les **infos métier** (employés, codes, casino…) | [NOTES_USER.md](NOTES_USER.md) |
 
@@ -25,11 +25,11 @@ Ces documents sont **lus automatiquement** à chaque session. Ils sont la **mém
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | Toutes tes règles permanentes (ma façon de travailler) |
 | [NOTES_USER.md](NOTES_USER.md) | Infos métier : équipes, codes planning, casino SBM |
-| [MEMO_RESUME.md](MEMO_RESUME.md) | État courant : où on en est dans le travail |
+| [‹employé›_RESUME.md](‹employé›_RESUME.md) | État courant : où on en est dans le travail |
 | [KEVIN_ACTIONS_TODO.md](KEVIN_ACTIONS_TODO.md) | Ce qui attend une action de ta part |
 | [KEVIN_INVENTORY.md](KEVIN_INVENTORY.md) | Liste de tous les fichiers créés + liens |
 | [MEMORY_PERSISTENT.md](MEMORY_PERSISTENT.md) | Faits importants qui ne doivent jamais s'oublier |
-| [CHANGELOG.md](CHANGELOG.md) | Historique des versions |
+| [‹employé›.md](‹employé›.md) | Historique des versions |
 | [SENTINELS.md](SENTINELS.md) | Les agents/surveillances automatiques |
 
 ---
@@ -64,18 +64,18 @@ Ces documents sont **lus automatiquement** à chaque session. Ils sont la **mém
 | [UNIVERSAL_REMOTE.md](UNIVERSAL_REMOTE.md) | Télécommande universelle |
 | [NETWORK_CONNECTIVITY.md](NETWORK_CONNECTIVITY.md) | Réseau / connexions |
 | [AUDIT_TEMPLATE_PRO.md](AUDIT_TEMPLATE_PRO.md) | Modèle d'audit complet |
-| [KDMC_ADRESSES.md](KDMC_ADRESSES.md) | Adresses / coordonnées |
+| [‹employé›_ADRESSES.md](‹employé›_ADRESSES.md) | Adresses / coordonnées |
 | [.claude/skills/agent-toolkit/](.claude/skills/agent-toolkit/SKILL.md) | 🧰 Boîte à outils agents : les 6 dépôts de ton tableau (skills, mémoire, design, jetons, entreprise, LLM gratuit) |
 | [.claude/skills/domain-journal/](.claude/skills/domain-journal/SKILL.md) | 🗂️ « Qui se connecte » : le journal du domaine, un compte par personne, vie privée |
-| [.claude/skills/verif-reelle/](.claude/skills/verif-reelle/SKILL.md) | 🔎 Vérifier POUR DE VRAI le domaine, connecté en tant que toi (captures d'écran) |
-| [vendor/agent-toolkit/](vendor/agent-toolkit/README.md) | Le contenu récupéré des 6 dépôts (+ MANIFEST : version exacte, licence) |
+| [.claude/skills/verif-reelle/](.claude/skills/verif-reelle/SKILL.md) | 🔎 Vérifier ‹employé› DE VRAI le domaine, connecté en tant que toi (captures d'écran) |
+| [vendor/agent-toolkit/](vendor/agent-toolkit/‹employé›.md) | Le contenu récupéré des 6 dépôts (+ MANIFEST : version exacte, licence) |
 
 ---
 
 ## 🗄️ Tout le reste → [archives/](archives/)
 
 67 anciens documents (audits datés, bilans, lettres, vieux plans…) sont rangés là, classés par thème.
-**Rien n'est supprimé** — voir l'index : [archives/README.md](archives/README.md).
+**Rien n'est supprimé** — voir l'index : [archives/‹employé›.md](archives/‹employé›.md).
 
 ---
 

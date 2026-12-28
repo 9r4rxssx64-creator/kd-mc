@@ -23,12 +23,12 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &bull;
-  <a href="README_fr.md">Francais</a> &bull;
-  <a href="README_zh.md">中文</a> &bull;
-  <a href="README_ja.md">日本語</a> &bull;
-  <a href="README_ko.md">한국어</a> &bull;
-  <a href="README_es.md">Espanol</a>
+  <a href="‹employé›.md">English</a> &bull;
+  <a href="‹employé›_fr.md">Francais</a> &bull;
+  <a href="‹employé›_zh.md">中文</a> &bull;
+  <a href="‹employé›_ja.md">日本語</a> &bull;
+  <a href="‹employé›_ko.md">한국어</a> &bull;
+  <a href="‹employé›_es.md">Espanol</a>
 </p>
 
 ---
@@ -173,7 +173,7 @@ rtk discover                    # 发现遗漏的节省机会
 ## 文档
 
 - **[TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** - 解决常见问题
-- **[INSTALL.md](INSTALL.md)** - 详细安装指南
+- **[‹employé›.md](‹employé›.md)** - 详细安装指南
 - **[ARCHITECTURE.md](docs/contributing/ARCHITECTURE.md)** - 技术架构
 
 ## 贡献

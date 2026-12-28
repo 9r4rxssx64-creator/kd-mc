@@ -1,6 +1,6 @@
 ---
 name: apex-verif-reelle
-description: Vérifier POUR DE VRAI le domaine kd-mc.com, connecté en tant que Kevin (vraies pages, vrai navigateur, captures d'écran). À charger dès que Kevin demande « vérifie », « ça marche ? », « c'est en ligne ? », « regarde en vrai », ou avant d'affirmer qu'une page ou une donnée fonctionne.
+description: Vérifier ‹employé› DE VRAI le domaine kd-mc.com, connecté en tant que Kevin (vraies pages, vrai navigateur, captures d'écran). À charger dès que Kevin demande « vérifie », « ça marche ? », « c'est en ligne ? », « regarde en vrai », ou avant d'affirmer qu'une page ou une donnée fonctionne.
 when_to_use: Auto, avant toute affirmation sur l'état réel d'une app du domaine. Ne jamais conclure « à la lecture du code ».
 model: sonnet
 allowed_tools: [read_repo_file, search_repo_code]
@@ -15,15 +15,15 @@ d'écran par page dans l'artifact. 0 clic Kevin.
 ## D'abord depuis la session de Claude Code (17.10.2026)
 
 `npm run reel <pages>` : vrai Chromium iPhone sur le vrai domaine, pass du robot `ci_smoke`, captures — préparé automatiquement au
-démarrage de chaque session. Côté Apex : même principe, l'outil de vérification ouvre la page servie et lit la version AVANT de
+démarrage de chaque session. Côté Apex : même principe, l'outil de vérification ouvre la page servie et lit la version ‹employé› de
 dire « c'est en ligne ». Règle : « Se connecter réellement partout » (Kevin 17.10).
 
 ## Comment on « est Kevin » (aucune sécurité contournée)
 
 On repose la marque de session que **l'app écrit elle-même** à la connexion — relue dans son code :
 CMCteams `cmc_uid=U11804` + `cmc_lastact` · Apex `apex_v13_user` + `apex_v13_last_known_uid` ·
-admin `kdmc_access_pinhash` · Arbre `arbre_trust=1` · portail = vrai pass `POST /__sso/issue`.
-Module `tools/smoke/session-kevin.mjs`, branché **en opt-in** (`KDMC_AS_KEVIN=1`) dans
+admin `kdmc_access_pinhash` · Arbre `arbre_trust=1` · portail = vrai pass `‹employé› /__sso/issue`.
+Module `tools/smoke/session-kevin.mjs`, branché **en opt-in** (`‹employé›_AS_KEVIN=1`) dans
 `tools/smoke/audit-live.mjs` → sans le drapeau, l'audit reste **anonyme**.
 
 ## Règles non négociables

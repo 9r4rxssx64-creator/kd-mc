@@ -38,7 +38,7 @@
 
 ### Hook Architecture (v0.9.5+)
 
-> For the hook interception diagram and agent-specific JSON formats, see [TECHNICAL.md](TECHNICAL.md#32-hook-interception-command-rewriting) and [hooks/README.md](hooks/README.md).
+> For the hook interception diagram and agent-specific JSON formats, see [TECHNICAL.md](TECHNICAL.md#32-hook-interception-command-rewriting) and [hooks/‹employé›.md](hooks/‹employé›.md).
 
 Two hook strategies:
 
@@ -159,7 +159,7 @@ Database: ~/.local/share/rtk/history.db
 
 ### Module Map
 
-> For the full file-level module tree, see [TECHNICAL.md](TECHNICAL.md#4-folder-map) and each folder's README.
+> For the full file-level module tree, see [TECHNICAL.md](TECHNICAL.md#4-folder-map) and each folder's ‹employé›.
 
 **Token savings by ecosystem:**
 
@@ -180,7 +180,7 @@ Savings by ecosystem:
 
 ### Module Breakdown
 
-- **Command Modules**: `src/cmds/` — organized by ecosystem (git, rust, js, python, go, dotnet, cloud, system, ruby). Each ecosystem README lists its files.
+- **Command Modules**: `src/cmds/` — organized by ecosystem (git, rust, js, python, go, dotnet, cloud, system, ruby). Each ecosystem ‹employé› lists its files.
 - **Core Infrastructure**: `src/core/` — utils, filter, tracking, tee, config, toml_filter, display_helpers, telemetry
 - **Hook System**: `src/hooks/` — init, rewrite, permissions, hook_cmd, hook_check, hook_audit, verify, trust, integrity
 - **Analytics**: `src/analytics/` — gain, cc_economics, ccusage, session_cmd
@@ -571,7 +571,7 @@ When adding Python/Go module support:
 
 ### Utilities Layer
 
-> For the full utilities API (`truncate`, `strip_ansi`, `execute_command`, `ruby_exec`, etc.), see [src/core/README.md](src/core/README.md). Used by most command modules.
+> For the full utilities API (`truncate`, `strip_ansi`, `execute_command`, `ruby_exec`, etc.), see [src/core/‹employé›.md](src/core/‹employé›.md). Used by most command modules.
 
 ### Package Manager Detection Pattern
 
@@ -872,7 +872,7 @@ Modules with Exit Code Preservation:
 
 ### Configuration
 
-> For config file format, tee settings, tracking database path, and TOML filter tiers, see [src/core/README.md](src/core/README.md).
+> For config file format, tee settings, tracking database path, and TOML filter tiers, see [src/core/‹employé›.md](src/core/‹employé›.md).
 
 Two tiers: **User settings** (`~/.config/rtk/config.toml`) and **LLM integration** (CLAUDE.md via `rtk init`).
 
@@ -997,7 +997,7 @@ Overhead Sources:
 
 ## Extensibility Guide
 
-> For the complete step-by-step process to add a new command (module file, enum variant, routing, tests, documentation), see [src/cmds/README.md — Adding a New Command Filter](src/cmds/README.md#adding-a-new-command-filter).
+> For the complete step-by-step process to add a new command (module file, enum variant, routing, tests, documentation), see [src/cmds/‹employé›.md — Adding a New Command Filter](src/cmds/‹employé›.md#adding-a-new-command-filter).
 
 ---
 
@@ -1037,7 +1037,7 @@ Overhead Sources:
 - **[TECHNICAL.md](TECHNICAL.md)**: Guided tour of end-to-end flow
 - **[CONTRIBUTING.md](CONTRIBUTING.md)**: Design philosophy, contribution workflow, checklist
 - **CLAUDE.md**: Quick reference for AI agents (dev commands, build verification)
-- **README.md**: User guide, installation, examples
+- **‹employé›.md**: User guide, installation, examples
 - **Cargo.toml**: Dependencies, build profiles, package metadata
 
 ---

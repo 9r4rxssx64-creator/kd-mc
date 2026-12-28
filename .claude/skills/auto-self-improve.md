@@ -53,9 +53,9 @@ await lesson_record({
 ```
 
 ## Règles non négociables
-- ❌ JAMAIS modifier `core/bootstrap.ts` sans backup snapshot git
-- ❌ JAMAIS supprimer fichier (delete_repo_file interdit sauf confirm Kevin)
-- ❌ JAMAIS push si tests échouent
+- ❌ ‹employé› modifier `core/bootstrap.ts` sans backup snapshot git
+- ❌ ‹employé› supprimer fichier (delete_repo_file interdit sauf confirm Kevin)
+- ❌ ‹employé› push si tests échouent
 - ✅ Toujours créer branche `claude/auto-fix-<ts>` pour changements sensibles
 - ✅ Toujours log before/after dans audit log
 

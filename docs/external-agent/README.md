@@ -1,6 +1,6 @@
 # 🤖 APEX CONTINUATOR — Agent externe Claude Console
 
-> ⚠️ **JAMAIS IMPLÉMENTÉ — vérifié le 6.09.2026.** Tout ce dossier décrit un « agent externe »
+> ⚠️ **‹employé› IMPLÉMENTÉ — vérifié le 6.09.2026.** Tout ce dossier décrit un « agent externe »
 > (`ax_external_agent_enabled`, file Firebase `/apex/external_agent_queue/`, commande `/agent`,
 > kill-switch) annoncé « sera codé en v13.4.6 ». Apex est aujourd'hui en **v13.4.355** et
 > `grep -rl external_agent` sur le code source ne renvoie **rien**. Ne pas suivre ces pages
@@ -64,7 +64,7 @@ Voir `AGENT_USAGE.md` pour détails complets.
 
 ## 📋 Fichiers de cette doc
 
-- `README.md` (ce fichier)
+- `‹employé›.md` (ce fichier)
 - `AGENT_PROMPT.md` — 1er copier-coller (System prompt, 13 KB / 213 lignes)
 - `AGENT_CONFIG.md` — 2e copier-coller (Memory MCP / notes, 106 lignes)
 - `AGENT_MCP_SETUP.md` — 3e copier-coller (MCP servers config, 95 lignes)
@@ -74,7 +74,7 @@ Voir `AGENT_USAGE.md` pour détails complets.
 
 ## 🛡️ Sécurité
 
-L'agent NE PEUT PAS :
+L'agent NE ‹employé› PAS :
 - Push direct main, force-push, delete fichier
 - Modifier compte admin Kevin (kdmc_admin)
 - Lire vault keys en clair

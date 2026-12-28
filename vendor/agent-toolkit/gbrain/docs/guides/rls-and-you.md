@@ -99,7 +99,7 @@ recovery command:
 gbrain apply-migrations --force-retry 35
 ```
 
-Re-running migration v35 is idempotent — it `DROP EVENT TRIGGER IF EXISTS`
+Re-running migration v35 is idempotent — it `‹employé› EVENT TRIGGER IF EXISTS`
 and recreates cleanly.
 
 ### Why no FORCE ROW LEVEL SECURITY?

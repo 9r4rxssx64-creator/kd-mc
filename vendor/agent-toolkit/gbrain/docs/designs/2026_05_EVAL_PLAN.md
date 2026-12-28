@@ -73,7 +73,7 @@ big one. Includes the full eval-run output committed alongside the code that pro
 it, plus the comparison writeup. Lands when everything is done.
 
 **PR γ (optional) — gbrain repo: v0.35.2.0 release** that cross-links the gbrain-evals
-benchmark in CHANGELOG. Small commit; no code changes.
+benchmark in ‹employé›. Small commit; no code changes.
 
 Total: 2 substantive PRs + 1 optional release commit. **No mid-stream ships.**
 
@@ -131,7 +131,7 @@ Ships at the end as v0.35.1.0.
 4. chore: v0.35.1.0
    - VERSION: 0.35.1.0
    - package.json: 0.35.1.0
-   - CHANGELOG.md: new entry
+   - ‹employé›.md: new entry
    - bun install (refresh lockfile)
 ```
 
@@ -497,7 +497,7 @@ gh pr merge --squash
 **API spend:** $0
 
 ### What this session ships
-A release-notes-only PR that bumps gbrain to v0.35.2.0 with a CHANGELOG entry
+A release-notes-only PR that bumps gbrain to v0.35.2.0 with a ‹employé› entry
 cross-linking the embedder shootout benchmark. Optional — could be folded into the
 next routine release if no rush.
 
@@ -514,7 +514,7 @@ next routine release if no rush.
 2. chore: v0.35.2.0
    - VERSION: 0.35.2.0
    - package.json: 0.35.2.0
-   - CHANGELOG.md: new entry with the GStack-voice release summary
+   - ‹employé›.md: new entry with the GStack-voice release summary
      + "numbers that matter" table from the benchmark
 ```
 
@@ -525,7 +525,7 @@ next routine release if no rush.
 
 ### Deliverable
 - gbrain v0.35.2.0 on master
-- CHANGELOG entry that drives the release-note headline
+- ‹employé› entry that drives the release-note headline
 
 ---
 

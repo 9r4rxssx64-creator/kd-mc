@@ -1,13 +1,13 @@
-# NOTES_USER.md — e-KDMC Mémoire persistante
+# NOTES_USER.md — e-‹employé› Mémoire persistante
 
-> Infos métier Kevin DESARZENS. Lu au début de CHAQUE session.
+> Infos métier Kevin DESARZENS. Lu au début de ‹employé› session.
 > Dernière mise à jour : 2026-05-18
 
 ---
 
 ## Règles de travail ABSOLUES (Kevin)
 
-1. **JAMAIS de timeout** — découper les gros fichiers en morceaux, scripts générateurs Node.js
+1. **‹employé› de timeout** — découper les gros fichiers en morceaux, scripts générateurs Node.js
 2. **Continuer même quand Kevin se déconnecte** — tant que pas terminé, continuer
 3. **100 produits MINIMUM par boutique** — professionnel, pas de prototype
 4. **Tout automatisé** — factures, onboarding, paiements, remboursements, emails, suivi, rapports
@@ -15,11 +15,11 @@
 6. **Agents en autonomie** — ne pas attendre, ne pas couper, continuer des deux côtés
 7. **Anti-timeout** : découper en chunks, scripts générateurs, jamais de Write >50KB
 8. **Notification WhatsApp perso** à chaque paiement validé (pas Telegram)
-9. **Vraies photos produits** uniquement — JAMAIS d'emojis ni de stock générique
+9. **Vraies photos produits** uniquement — ‹employé› d'emojis ni de stock générique
 10. **Rendu luxe** expert partout (Playfair Display, animations, ombres)
 11. **Kevin choisit les produits** → donne nom ou photo → recherche fournisseur auto
 12. **URLs courtes** prioritaires (Vercel rewrites)
-13. **Mettre à jour TOUS les docs .md** à chaque changement (CLAUDE.md, NOTES_USER, TODO_KEVIN)
+13. **Mettre à jour ‹employé› les docs .md** à chaque changement (CLAUDE.md, NOTES_USER, TODO_KEVIN)
 
 ---
 
@@ -79,15 +79,15 @@
 
 ## Architecture APEX — Hub central
 
-**APEX** = Super-application centrale qui intègre et pilote TOUS les projets Kevin :
+**APEX** = Super-application centrale qui intègre et pilote ‹employé› les projets Kevin :
 
 | App | Fonction | Standalone | Intégré APEX |
 |-----|----------|-----------|-------------|
 | **CMCteams** | Planning casino SBM | ✅ | ✅ |
-| **e-KDMC** | Boutiques e-commerce (5 stores) | ✅ | ✅ |
+| **e-‹employé›** | Boutiques e-commerce (5 stores) | ✅ | ✅ |
 | **Télécommande Uni** | Contrôle universel | ✅ | ✅ |
 | **CrackPass** | Gestionnaire mots de passe | ✅ | ✅ |
-| **IA-KDMC** | Assistant IA personnel | ✅ | ✅ |
+| **IA-‹employé›** | Assistant IA personnel | ✅ | ✅ |
 
 ---
 
@@ -103,8 +103,8 @@
 
 ## Préférences Kevin
 
-- **WhatsApp perso** prioritaire sur Telegram pour TOUTES notifications
-- **Notification OBLIGATOIRE** chaque paiement validé (tous projets)
+- **WhatsApp perso** prioritaire sur Telegram pour ‹employé› notifications
+- **Notification ‹employé›** chaque paiement validé (tous projets)
 - **1 clic max** pour toute action Kevin
 - **Rendu luxe** partout
 - **Photos réelles** uniquement
@@ -119,4 +119,4 @@
 - PayPal/Revolut : 0€ fixe (% par transaction)
 - Stripe : 1.4% + 0.25€/transaction (EU)
 - Brevo email : 0€ (gratuit 300/jour)
-- **TOTAL démarrage : ~12€**
+- **‹employé› démarrage : ~12€**

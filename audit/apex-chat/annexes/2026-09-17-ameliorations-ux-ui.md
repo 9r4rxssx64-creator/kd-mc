@@ -3,7 +3,7 @@
 **Date** : 17/09/2026 · **Cible** : `messaging-app/index.html` (v1.1.290 au départ → **v1.1.291 en cours d'audit**, le fichier a été modifié par une autre session pendant la passe : 16 538 → 16 609 lignes ; les numéros de ligne ci-dessous sont donc approximatifs, les noms de fonctions/sélecteurs sont la référence fiable).
 **Méthode** : Chromium 1194 (Playwright 1.63) servi en HTTPS local (`tests/serve-https.sh`, port 4173), UA iPhone Safari 17.5, DPR 3, tactile, `serviceWorkers:'block'`, API `apex-chat-api…workers.dev` entièrement mockée par `page.route` (conversations, contacts, `/api/users/me`, config, premium ; `ws-ticket` → 503 ; `kd-mc.com` → abort). Session injectée dans `localStorage` (`apex_chat_user`, `apex_chat_token`, CGU + autorisations déjà acceptées, verrou récent). Numéros synthétiques `+336000000xx`, aucun code admin.
 **Viewports** : 375×812 (iPhone SE/mini, référence), 390×844 (14 Pro), 768×1024 (tablette). **Scénarios** : déconnecté (téléphone / OTP / pseudo / OTP mode « code affiché »), verrou PIN, connecté avec données (4 conv, 3 contacts, 14 messages), **admin** (`is_admin:true`), **vide** (0 conv / 0 contact), **réseau coupé** (toutes requêtes abandonnées), thèmes clair / minuit, 5 pages statiques, première ouverture, comptage de taps par clic réel.
-**Ce que mesure le script injecté** (`node_modules/.ux-audit-lib.mjs`) sur chaque vue : cibles tactiles < 44 px (bouton, lien, `[onclick]`, input, `summary`, `.conv-item`), contraste WCAG calculé sur `getComputedStyle` avec **fond composité** (alpha des ancêtres), police < 14 px (texte) et < 16 px (inputs → zoom iOS), débordement horizontal (`scrollWidth > clientWidth`) et éléments hors écran, chevauchements entre zones fixes (topbar, bannière, bnav, pilule KDMC, composer, modale, toasts), CLS (`PerformanceObserver layout-shift`), a11y (boutons sans nom, inputs sans label, `tabindex>0`, rôle des modales), grille 4/8 px, couleurs hex en style inline. **296 entrées** mesurées (110 vues à 375 px), 0 `pageerror` JS sur toutes les passes.
+**Ce que mesure le script injecté** (`node_modules/.ux-audit-lib.mjs`) sur chaque vue : cibles tactiles < 44 px (bouton, lien, `[onclick]`, input, `summary`, `.conv-item`), contraste WCAG calculé sur `getComputedStyle` avec **fond composité** (alpha des ancêtres), police < 14 px (texte) et < 16 px (inputs → zoom iOS), débordement horizontal (`scrollWidth > clientWidth`) et éléments hors écran, chevauchements entre zones fixes (topbar, bannière, bnav, pilule ‹employé›, composer, modale, toasts), CLS (`PerformanceObserver layout-shift`), a11y (boutons sans nom, inputs sans label, `tabindex>0`, rôle des modales), grille 4/8 px, couleurs hex en style inline. **296 entrées** mesurées (110 vues à 375 px), 0 `pageerror` JS sur toutes les passes.
 **Fichiers** : `results.json` (toutes les mesures), `results-extra.json`, `table.md` (296 lignes), `shots/` (296 captures), scripts `messaging-app/node_modules/.ux-audit-{lib,run,extra}.mjs`. Rien n'a été écrit dans le dépôt.
 
 ---
@@ -17,7 +17,7 @@
 5. **Le composer d'une conversation aligne 10 boutons de 40×40 px** sur une ligne de 351 px (contenu 454 px) : 2 boutons sont hors écran sans aucun indice de défilement ; les 10 sont sous 44 px. Les messages n'occupent que **64 % de l'écran** (topbar 61 + en-tête 55 + composer 169 + onglets 65 = 350 px de chrome).
 6. Sur la liste : 4 boutons « ⋯ » de **27×35 px**, badge et heure à **11,5 px**, aperçu à 13,6 px ; libellés de la barre d'onglets à **9,6 px** (375) / 10,9 px (390) ; version de la topbar à **8,8 px**.
 7. **Réseau coupé** : envoyer un message donne « 🔒 En attente de la clé du contact — sera chiffré puis envoyé » (faux : c'est le réseau), la bulle affiche « 🔒🕓 » sans texte ; l'écran push affiche « ⚠️ Erreur » mais propose quand même « Activer ». Le seul indicateur permanent est un point « ○ » gris de **10×18 px** dans la topbar, sans nom accessible.
-8. **Toasts** ancrés à `top:122px` : ils **recouvrent le titre de la vue** (mesuré : « Réglages » caché) au lieu de la zone libre ; la pilule « ← KDMC » (71×23 px) recouvre les lignes de réglages (816 px²) et la bannière « installer » (1 140 px²).
+8. **Toasts** ancrés à `top:122px` : ils **recouvrent le titre de la vue** (mesuré : « Réglages » caché) au lieu de la zone libre ; la pilule « ← ‹employé› » (71×23 px) recouvre les lignes de réglages (816 px²) et la bannière « installer » (1 140 px²).
 9. **25 `confirm()` natifs** (déconnexion, bloquer, supprimer une conv, effacer l'historique…), 3 `prompt()`, 2 `alert()` : boîtes système non stylées, non mesurables, qui cassent l'identité visuelle.
 10. **Onboarding** : 72 mots, la page fait **822 px sur 812** (le pied CGU est coupé sur SE), le bouton « Recevoir le code SMS » est **inerte** tant que la case n'est pas cochée (`pointer-events:none`, opacité 0,5 : un tap ne produit **rien**), et le second bouton « Mon compte kd-mc.com (Face ID, sans SMS) » est incompréhensible pour un invité extérieur. Temps jusqu'au formulaire : 154 ms (très bon).
 
@@ -25,10 +25,10 @@
 
 ## (a) Mesures brutes par vue — 375 × 812 (iPhone SE), toutes vues
 
-Colonnes : cibles tactiles < 44 px sur total ; échecs de contraste (ratio < 4,5:1, ou < 3:1 en grand texte) sur éléments vérifiés ; textes < 14 px ; inputs < 16 px ; débordement horizontal ; nombre de paires de zones fixes qui se chevauchent ; éléments de `#app` recouverts par la pilule KDMC ; CLS cumulé (session) ; % de hauteur utile hors topbar/bannière/onglets ; boutons sans nom accessible ; mots visibles ; capture dans `shots/`.
+Colonnes : cibles tactiles < 44 px sur total ; échecs de contraste (ratio < 4,5:1, ou < 3:1 en grand texte) sur éléments vérifiés ; textes < 14 px ; inputs < 16 px ; débordement horizontal ; nombre de paires de zones fixes qui se chevauchent ; éléments de `#app` recouverts par la pilule ‹employé› ; CLS cumulé (session) ; % de hauteur utile hors topbar/bannière/onglets ; boutons sans nom accessible ; mots visibles ; capture dans `shots/`.
 Nota : la mesure d'une modale inclut la vue derrière (les 8 cibles < 44 px de « chats » se retrouvent donc dans chaque modale ouverte depuis la liste). « NON ATTEINTE » = la vue n'a pas pu être rendue, raison indiquée.
 
-| scénario | vue | cibles <44 px / total | contraste KO / vérifiés | texte <14 px / vérifiés | inputs <16 px | débord. horiz. | chevauch. zones fixes | pilule KDMC recouvre | CLS | zone utile % | boutons sans nom | mots | capture |
+| scénario | vue | cibles <44 px / total | contraste KO / vérifiés | texte <14 px / vérifiés | inputs <16 px | débord. horiz. | chevauch. zones fixes | pilule ‹employé› recouvre | CLS | zone utile % | boutons sans nom | mots | capture |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | deconnecte | login-phone | 5/10 | 0/15 | 9/15 | 0 | non | 0 | 0 | 0 | 100 | 0 | 0 | 001-deconnecte-se-login-phone.png |
 | deconnecte | login-otp | 4/8 | 0/16 | 7/16 | 0 | non | 0 | 0 | 0.0265 | 100 | 0 | 0 | 002-deconnecte-se-login-otp.png |
@@ -78,7 +78,7 @@ Nota : la mesure d'une modale inclut la vue derrière (les 8 cibles < 44 px de �
 | connecte | contacts | 2/19 | 0/21 | 11/21 | 0 | non | 0 | 0 | 0.062 | 77.8 | 0 | 37 | 043-connecte-se-contacts.png |
 | connecte | contact-ajouter | 2/24 | 0/25 | 14/25 | 0 | non | 2 | 0 | 0 | 77.8 | 0 | 37 | 044-connecte-se-contact-ajouter.png |
 | connecte | contact-fiche | 2/21 | 1/23 | 12/23 | 0 | non | 2 | 0 | 0 | 77.8 | 0 | 37 | 045-connecte-se-contact-fiche.png |
-| connecte | contact-assistance | **NON ATTEINTE** : aucune modale rendue (toasts: 💬 Conv ouverte avec Assistance KDMC / 🆘 Conversation avec l'assistance ouverte | | | | | | | | | | | |
+| connecte | contact-assistance | **NON ATTEINTE** : aucune modale rendue (toasts: 💬 Conv ouverte avec Assistance ‹employé› / 🆘 Conversation avec l'assistance ouverte | | | | | | | | | | | |
 | connecte | appels | 2/14 | 0/27 | 11/27 | 0 | non | 0 | 0 | 0.124 | 77.8 | 0 | 43 | 046-connecte-se-appels.png |
 | connecte | reglages | 2/48 | 2/57 | 9/57 | 0 | non | 0 | 2 | 0.124 | 77.8 | 0 | 204 | 047-connecte-se-reglages.png |
 | connecte | reglages-profil | 3/64 | 2/76 | 25/76 | 0 | non | 4 | 2 | 0.014 | 77.8 | 0 | 204 | 048-connecte-se-reglages-profil.png |
@@ -171,7 +171,7 @@ barre d'attache : 10 boutons .chat-attach 40×40, scrollWidth 454 / clientWidth 
 réglages : 40 .card-row, hauteur 2 191 px, « Se déconnecter » à 2 128 px = 2,6 écrans ; 13 libellés jargon
 Apparence → Clair : body bg avant rgb(14,14,16) → après rgb(14,14,16) ; data-theme="light" posé ; règles CSS ciblant [data-theme] : 0
 toast : top 122 px (bannière finit à 115) ; recouvre « Réglages » (h2) ; pointer-events:none ; 14,4 px
-pilule KDMC : 71×23 px à (8,717) ; recouvre 2 lignes de réglages (473 + 816 px²) ; bannière « installer » (351×144) la recouvre de 1 140 px²
+pilule ‹employé› : 71×23 px à (8,717) ; recouvre 2 lignes de réglages (473 + 816 px²) ; bannière « installer » (351×144) la recouvre de 1 140 px²
 première ouverture : formulaire prêt en 154 ms ; 72 mots ; splash 822 px > 812 (défilement nécessaire) ; bouton SMS disabled + opacity .5 + pointer-events none ; un tap forcé donne « ☝ Coche « J'accepte les conditions » pour continuer » (11,5 px)
 événement offline : toast « Hors ligne — tes messages partiront dès reconnexion » + #conn-status « ○ » 10×18 px rgb(138,138,138) sans aria-label
 appel sortant (WS coupé) : écran noir plein « 🛜 Connexion temps réel… » + 📴 (bouton sans nom accessible) ; aucun délai maximal, aucun message d'échec
@@ -209,8 +209,8 @@ Format : `[Px] Titre · Vue · Mesure réelle · Amélioration proposée (CSS/JS
 
 - **[P1] Composer : 10 boutons de 40×40 sur une ligne qui déborde** · conversation · `.chat-attach-row` scrollWidth 454 / clientWidth 351, `scrollbar-width:none` (l. 303) ; 2 boutons hors écran, aucun indice ; 10 cibles < 44 px · Ne garder que 📷 🎙 😊 ➤ visibles (44×44), tout le reste derrière un « ＋ » (feuille d'actions) ; `.chat-attach{width:44px;height:44px}` · **M**
 - **[P1] Bouton « ⋯ » de la liste 27×35 px** · chats · 4 boutons `aria-label="Actions"` `padding:6px 4px` (l. ~7857) · `min-width:44px;min-height:44px;margin:-6px 0` ; ou remplacer par appui long + balayage (le menu existe déjà via `_openConvActionsMenu`) · **S**
-- **[P1] Toasts qui recouvrent le contenu** · toutes vues · `.toasts{top:calc(safe-top + 122px)}` (l. 394) : recouvre le h2 « Réglages » ; 2 toasts pour une action (« 💬 Conv ouverte avec Assistance KDMC » + « 🆘 Conversation avec l'assistance ouverte », `K._contactSupport`) · Ancrer en bas au-dessus des onglets (`bottom:calc(safe-bottom + 84px)`), 1 toast par action, 3,5 s max, pas de toast d'info après une navigation déjà visible · **S**
-- **[P1] Pilule « ← KDMC » flottante** · chats, réglages, modales · 71×23 px (< 44), 11 px, recouvre 2 lignes de réglages (816 px²) et la bannière « installer » (1 140 px²) ; disparaît seulement en conversation · La déplacer dans le menu ☰ (1 ligne « Retour au portail KDMC ») ou dans la topbar à gauche du ☰ ; supprimer l'élément fixe · **S**
+- **[P1] Toasts qui recouvrent le contenu** · toutes vues · `.toasts{top:calc(safe-top + 122px)}` (l. 394) : recouvre le h2 « Réglages » ; 2 toasts pour une action (« 💬 Conv ouverte avec Assistance ‹employé› » + « 🆘 Conversation avec l'assistance ouverte », `K._contactSupport`) · Ancrer en bas au-dessus des onglets (`bottom:calc(safe-bottom + 84px)`), 1 toast par action, 3,5 s max, pas de toast d'info après une navigation déjà visible · **S**
+- **[P1] Pilule « ← ‹employé› » flottante** · chats, réglages, modales · 71×23 px (< 44), 11 px, recouvre 2 lignes de réglages (816 px²) et la bannière « installer » (1 140 px²) ; disparaît seulement en conversation · La déplacer dans le menu ☰ (1 ligne « Retour au portail ‹employé› ») ou dans la topbar à gauche du ☰ ; supprimer l'élément fixe · **S**
 - **[P1] Recherche globale : input 15,2 px → zoom iOS** · recherche-globale · `#gs-input` font-size 15,2 px (seul input < 16 px de l'app) · `font-size:16px` · **S**
 - **[P1] 25 `confirm()` / 3 `prompt()` / 2 `alert()` natifs** · déconnexion (`K.logout`), bloquer (`_blockUser`), supprimer conv (`_deleteConv`), effacer (`_clearConvMessages`, `_wipeAllChatHistory`), tout marquer lu… · boîtes système non stylées, texte avec emojis et `\n` · Helper `K._confirmModal(title, text, {danger, label})` sur `_showModal` (déjà utilisé pour « Supprimer mon compte ») et remplacer les 25 appels · **M**
 - **[P1] Rouge d'action sous 4,5:1** · réglages, menu ⋯, bloquer, fiche contact · `.btn-err` blanc sur `#cf5f5f` **3,85:1** (« Se déconnecter », « Supprimer définitivement ») ; `#e63946` sur `#1a1a1f` **4,16:1** (« Supprimer mon compte », « Bloquer », « Effacer », « Fiche indisponible », erreurs admin) · `--ax-err:#b23a3a` (fond, blanc dessus 5,9:1) et `#ff6b6b` pour le texte rouge sur fond sombre (5,2:1) ; supprimer les 3 `#e63946` inline (`_openConvActionsMenu` l. ~4441) · **S**
@@ -240,7 +240,7 @@ Format : `[Px] Titre · Vue · Mesure réelle · Amélioration proposée (CSS/JS
 - **[P2] Thème « Minuit »** · midnight-chats · `--ax-text-3:#606068` sur `#08080e` = **3,21:1** (9 échecs : onglets, version, heures) · `#8a8a94` · **S**
 - **[P2] Bouton « Mon compte kd-mc.com (Face ID, sans SMS) »** · login · Pour un invité extérieur : nom de domaine inconnu + « Face ID » + « sans SMS » = 3 concepts ; le bouton est aussi haut que l'action principale · Le réduire en lien texte « Déjà membre du domaine kd-mc ? Se connecter » sous le bouton principal · **S**
 - **[P2] Modale d'actions de conversation : 21 boutons pleine largeur** · conv-actions-menu · 1 369 px de contenu dans 690 px, ordre non hiérarchisé (« Fuseau horaire peer », « Stats réactions » au même niveau que « Supprimer ») · 6 actions principales en grille d'icônes + « Plus… » · **M**
-- **[P2] Bannière « installer sur l'écran d'accueil »** · première session iOS hors PWA · 351×144 px sur la liste, 13,6 px, chevauche la pilule KDMC · La montrer une fois après le premier message envoyé (moment de valeur), en bas, 2 lignes · **S**
+- **[P2] Bannière « installer sur l'écran d'accueil »** · première session iOS hors PWA · 351×144 px sur la liste, 13,6 px, chevauche la pilule ‹employé› · La montrer une fois après le premier message envoyé (moment de valeur), en bas, 2 lignes · **S**
 
 ### P3 — confort
 
@@ -259,7 +259,7 @@ Format : `[Px] Titre · Vue · Mesure réelle · Amélioration proposée (CSS/JS
 4. **Écran de connexion : bouton SMS toujours réactif, page qui tient sur 812 px, un seul bouton principal** (P0).
 5. **Hors-ligne honnête** (P0) — bandeau « Hors ligne », statut « en attente de connexion » sous la bulle, plus de message « clé du contact » quand c'est le réseau.
 6. **Composer allégé : 4 boutons de 44 px + « ＋ »** (P1) — et aperçu/légende avant d'envoyer une photo, sans forcer l'appareil photo.
-7. **Retirer le bandeau vert permanent (54 px) et la pilule KDMC flottante** (P1) — +7 % d'écran utile, plus de recouvrements.
+7. **Retirer le bandeau vert permanent (54 px) et la pilule ‹employé› flottante** (P1) — +7 % d'écran utile, plus de recouvrements.
 8. **Remplacer les 25 `confirm()` natifs et le rouge 3,85:1** par la modale maison, couleurs d'alerte conformes (P1).
 9. **Boutons « ⋯ » à 44 px, textes de service ≥ 12 px, toasts en bas** (P1) — les trois irritants tactiles/lisibilité de la vue la plus utilisée.
 10. **Écran d'appel avec délai et échec explicite, vidéo à 1 tap** (P1) — aujourd'hui « Connexion… » peut rester à l'infini.
@@ -284,7 +284,7 @@ Format : `[Px] Titre · Vue · Mesure réelle · Amélioration proposée (CSS/JS
 
 ## Annexe — sorties brutes du script par vue principale (375 px, sélecteur · taille · ratio)
 
-Listes dédupliquées, bruit commun retiré (skip-link, pilule KDMC, libellés d'onglets déjà cités). Le détail complet de chaque vue est dans `results.json`.
+Listes dédupliquées, bruit commun retiré (skip-link, pilule ‹employé›, libellés d'onglets déjà cités). Le détail complet de chaque vue est dans `results.json`.
 
 ### deconnecte / login-phone (capture `001-deconnecte-se-login-phone.png`)
 
@@ -303,7 +303,7 @@ TEXTE < 14 px (9/15) :
   span «J'accepte les conditions d'utilisation e»  12.8px
   a «conditions d'utilisation»  12.8px
   label.label «Numéro de téléphone»  13.6px
-INPUTS SANS LABEL : input#auth-phone, input#auth-name
+INPUTS ‹employé› LABEL : input#auth-phone, input#auth-name
 GRILLE 4 px : 0/0 valeurs hors grille · styles inline : 0 · hex inline : 0 · CLS : 0
 ```
 
@@ -322,7 +322,7 @@ TEXTE < 14 px (18/30) :
   div#security-banner «🛡 Chiffrement de bout en bout · v  12.5px
   span.key «Chiffrement de bout en bout»  12.5px
   div.conv-last «À ce soir ! Tu rentres à quelle heure ?»  13.6px
-INPUTS SANS LABEL : input#conv-search-input
+INPUTS ‹employé› LABEL : input#conv-search-input
 GRILLE 4 px : 29/61 valeurs hors grille · styles inline : 18 · hex inline : 0 · CLS : 0
 ```
 
@@ -355,7 +355,7 @@ TEXTE < 14 px (23/43) :
   div#chat-header-subtitle «🔒 Chiffré (transit)»  10.9px
   div «Message numéro 6»  12.2px
 CHEVAUCHEMENTS : #bnav ∩ .chat-input = 24375 px²
-INPUTS SANS LABEL : textarea#msg-input
+INPUTS ‹employé› LABEL : textarea#msg-input
 GRILLE 4 px : 149/181 valeurs hors grille · styles inline : 10 · hex inline : 0 · CLS : 0.062
 ```
 
@@ -401,7 +401,7 @@ TEXTE < 14 px (9/57) :
   p «Apex Chat v1.1.291»  12px
   div#security-banner «🛡 Chiffrement de bout en bout · v  12.5px
   span.key «Chiffrement de bout en bout»  12.5px
-PILULE KDMC recouvre : div.card-row «📅Messages programmés›» (473 px²) ; div.card-row «📊Insights IA (statistique (816 px²)
+PILULE ‹employé› recouvre : div.card-row «📅Messages programmés›» (473 px²) ; div.card-row «📊Insights IA (statistique (816 px²)
 GRILLE 4 px : 124/134 valeurs hors grille · styles inline : 45 · hex inline : 1 · CLS : 0.124
 ```
 
@@ -423,7 +423,7 @@ TEXTE < 14 px (18/33) :
   div#security-banner «🛡 Chiffrement de bout en bout · v  12.5px
   span.key «Chiffrement de bout en bout»  12.5px
   div.conv-last «À ce soir ! Tu rentres à quelle heure ?»  13.6px
-INPUTS SANS LABEL : input#conv-search-input
+INPUTS ‹employé› LABEL : input#conv-search-input
 GRILLE 4 px : 29/64 valeurs hors grille · styles inline : 21 · hex inline : 0 · CLS : 0
 ```
 
@@ -461,7 +461,7 @@ TEXTE < 14 px (23/45) :
   div#chat-header-subtitle «🔒 Chiffré (transit)»  10.9px
   div «Message numéro 6»  12.2px
 CHEVAUCHEMENTS : #bnav ∩ .chat-input = 24375 px²
-INPUTS SANS LABEL : textarea#msg-input
+INPUTS ‹employé› LABEL : textarea#msg-input
 GRILLE 4 px : 149/181 valeurs hors grille · styles inline : 10 · hex inline : 0 · CLS : 0.062
 TOASTS : ⚠️ Temps réel indisponible (code 1006) — messages en mode local
 ```
@@ -479,7 +479,7 @@ TEXTE < 14 px (33/51) :
   div.lbl «Diagnostic + tests»  13.1px
   span «Mode»  13.6px
   strong «A»  13.6px
-INPUTS SANS LABEL : textarea#admin-ai-input
+INPUTS ‹employé› LABEL : textarea#admin-ai-input
 GRILLE 4 px : 98/122 valeurs hors grille · styles inline : 20 · hex inline : 0 · CLS : 0
 ```
 
@@ -528,7 +528,7 @@ TEXTE < 14 px (24/45) :
   div#chat-header-subtitle «🔒 Chiffré (transit)»  10.9px
   div «Message numéro 6»  12.2px
 CHEVAUCHEMENTS : #bnav ∩ .chat-input = 24375 px²
-INPUTS SANS LABEL : textarea#msg-input
+INPUTS ‹employé› LABEL : textarea#msg-input
 GRILLE 4 px : 154/187 valeurs hors grille · styles inline : 10 · hex inline : 0 · CLS : 0.062
 TOASTS : 🔒 En attente de la clé du contact — sera chiffré puis envoyé
 ```

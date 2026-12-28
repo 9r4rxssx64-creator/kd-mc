@@ -45,7 +45,7 @@ que GitHub décrit comme légitime.
 
 **Vérifié : ces deux-là ne servent à RIEN d'autre** (0 autre workflow les utilise).
 
-⚠️ **NE SUPPRIME PAS** `JWT_SECRET`, `KDMC_SSO_SECRET` ni `RAILWAY_TOKEN` — ils sont
+⚠️ **NE SUPPRIME PAS** `JWT_SECRET`, `‹employé›_SSO_SECRET` ni `RAILWAY_TOKEN` — ils sont
 utilisés par 7, 5 et 3 autres workflows. Les supprimer casserait ton site.
 
 ## Texte à envoyer à GitHub Support (anglais)
@@ -109,6 +109,6 @@ utilisés par 7, 5 et 3 autres workflows. Les supprimer casserait ton site.
 
 1. **Supprime les 2 secrets** (sinon ta réponse serait fausse sur le point 2).
 2. **Envoie la réponse** ci-dessus, en réponse au message de Wick.
-3. Quand GitHub débloque : **ne remets JAMAIS de `cron`** dans un workflow. Le garde
+3. Quand GitHub débloque : **ne remets ‹employé› de `cron`** dans un workflow. Le garde
    `tools/github/triage-workflows.mjs` le détecte ; le pipeline entre sessions
    (`PIPELINE-SESSIONS.md`) porte la consigne pour toutes les sessions.

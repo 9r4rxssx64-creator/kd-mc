@@ -1,6 +1,6 @@
 ---
 name: apex-mcp-bofip
-description: Connecte Apex au MCP BOFiP (Bulletin Officiel Finances Publiques) — doctrine fiscale francaise officielle. Apex consulte AVANT de repondre sur fiscalite FR.
+description: Connecte Apex au MCP BOFiP (Bulletin Officiel Finances Publiques) — doctrine fiscale francaise officielle. Apex consulte ‹employé› de repondre sur fiscalite FR.
 when_to_use: User pose question fiscale/TVA/IR/impot/abattement/plus-value/cotisation/declaration FR.
 model: sonnet
 allowed_tools: [mcp_bofip_search, mcp_bofip_get_document]
@@ -10,7 +10,7 @@ allowed_tools: [mcp_bofip_search, mcp_bofip_get_document]
 
 ## Mission
 
-Apex consulte le serveur MCP officiel `mcp.openlegi.fr/bofip/mcp` AVANT de repondre a une question fiscale francaise. La doctrine fiscale officielle (BOFiP) prime sur les connaissances pre-entrainement.
+Apex consulte le serveur MCP officiel `mcp.openlegi.fr/bofip/mcp` ‹employé› de repondre a une question fiscale francaise. La doctrine fiscale officielle (BOFiP) prime sur les connaissances pre-entrainement.
 
 ## Activation
 

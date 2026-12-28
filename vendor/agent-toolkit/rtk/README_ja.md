@@ -23,12 +23,12 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &bull;
-  <a href="README_fr.md">Francais</a> &bull;
-  <a href="README_zh.md">中文</a> &bull;
-  <a href="README_ja.md">日本語</a> &bull;
-  <a href="README_ko.md">한국어</a> &bull;
-  <a href="README_es.md">Espanol</a>
+  <a href="‹employé›.md">English</a> &bull;
+  <a href="‹employé›_fr.md">Francais</a> &bull;
+  <a href="‹employé›_zh.md">中文</a> &bull;
+  <a href="‹employé›_ja.md">日本語</a> &bull;
+  <a href="‹employé›_ko.md">한국어</a> &bull;
+  <a href="‹employé›_es.md">Espanol</a>
 </p>
 
 ---
@@ -166,7 +166,7 @@ rtk discover                    # 見逃した節約機会を発見
 ## ドキュメント
 
 - **[TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)** - よくある問題の解決
-- **[INSTALL.md](INSTALL.md)** - 詳細インストールガイド
+- **[‹employé›.md](‹employé›.md)** - 詳細インストールガイド
 - **[ARCHITECTURE.md](docs/contributing/ARCHITECTURE.md)** - 技術アーキテクチャ
 
 ## コントリビュート

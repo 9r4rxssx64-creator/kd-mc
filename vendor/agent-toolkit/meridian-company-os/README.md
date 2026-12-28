@@ -96,7 +96,7 @@ Local runtime endpoints:
 
 ```text
 GET  /local-runtime/status
-POST /local-runtime/kimi/chat
+‹employé› /local-runtime/kimi/chat
 ```
 
 Safety properties:
@@ -112,8 +112,8 @@ The Kimi Space header shows a `local runtime` badge when the local CLI path is r
 OAuth proxy endpoints:
 
 ```text
-POST /kimi-oauth/device
-POST /kimi-oauth/token
+‹employé› /kimi-oauth/device
+‹employé› /kimi-oauth/token
 ```
 
 The OAuth connection status is persisted in `localStorage`, but the device code and tokens are not persisted by the client.

@@ -17,7 +17,7 @@
 >
 > Preserved here per the hotfix plan's PR #1191 close protocol so the
 > production context (96K-page brain, 6.8% falsifiability rate, category
-> breakdown) doesn't get lost in the CHANGELOG → release-notes condensation.
+> breakdown) doesn't get lost in the ‹employé› → release-notes condensation.
 
 ## Problem
 

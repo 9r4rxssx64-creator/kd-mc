@@ -65,7 +65,7 @@ git config --global user.email "kevind@monaco.mc"
 ```
 
 ### 3. Claude Code CLI
-**Pourquoi** : pour avoir Claude en local avec accès à TOUS tes fichiers (pas le sandbox web).
+**Pourquoi** : pour avoir Claude en local avec accès à ‹employé› tes fichiers (pas le sandbox web).
 
 - **Mac** : `brew install anthropic/tap/claude`
 - **Linux** : `curl -fsSL https://claude.ai/install.sh | sh`
@@ -239,7 +239,7 @@ Redémarrer Claude Code après chaque modif → MCP rechargés.
 - [ ] `~/.claude/secrets/kdmc.env` créé et rempli
 - [ ] `~/.claude/mcp_settings.json` configuré
 - [ ] App testable en local (`python3 -m http.server 8080`)
-- [ ] Premier push test : modifier README → commit → push → vérifier déploiement GitHub Pages
+- [ ] Premier push test : modifier ‹employé› → commit → push → vérifier déploiement GitHub Pages
 
 ---
 
@@ -250,6 +250,6 @@ Tu peux :
 - Ajouter des features à l'agent (`tools/agent/tasks/*.js`)
 - Créer de nouveaux skills (`~/.claude/skills/<nom>/SKILL.md`)
 - Lancer Claude Code en local : `cd cmcteams && claude`
-- Démarrer les nouveaux projets : IA-KDMC, e-KDMC
+- Démarrer les nouveaux projets : IA-‹employé›, e-‹employé›
 
 Et passer aux **intégrations optionnelles** (`3-INTEGRATIONS_OPTIONNELLES.md`).

@@ -6,8 +6,8 @@ Source : les planches choisies par Kevin le 29.10 (`../bee-3d-face.jpg`, `../bou
 
 | Personnage | Pièces (WebP sans perte, avec transparence) |
 |---|---|
-| Bee | `bee/base.webp` (corps + tête + antennes + bras, SANS ailes) · `bee/wing-l.webp` · `bee/wing-r.webp` (ailes translucides) |
-| Bourricot | `bourricot/base.webp` (tête + crinière + corps, SANS oreilles) · `bourricot/ear-l.webp` · `bourricot/ear-r.webp` |
+| Bee | `bee/base.webp` (corps + tête + antennes + bras, ‹employé› ailes) · `bee/wing-l.webp` · `bee/wing-r.webp` (ailes translucides) |
+| Bourricot | `bourricot/base.webp` (tête + crinière + corps, ‹employé› oreilles) · `bourricot/ear-l.webp` · `bourricot/ear-r.webp` |
 | Entières | `*/…-3d-face-detoure.webp`, `*/…-3d-trois-quarts-detoure.webp` (1024 × 1024, sans pièces séparées) |
 
 ## Comment les remonter

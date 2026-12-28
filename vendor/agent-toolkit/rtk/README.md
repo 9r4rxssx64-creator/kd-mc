@@ -23,13 +23,13 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &bull;
-  <a href="README_fr.md">Francais</a> &bull;
-  <a href="README_zh.md">中文</a> &bull;
-  <a href="README_ja.md">日本語</a> &bull;
-  <a href="README_ko.md">한국어</a> &bull;
-  <a href="README_es.md">Espanol</a> &bull;
-  <a href="README_pt.md">Português</a>
+  <a href="‹employé›.md">English</a> &bull;
+  <a href="‹employé›_fr.md">Francais</a> &bull;
+  <a href="‹employé›_zh.md">中文</a> &bull;
+  <a href="‹employé›_ja.md">日本語</a> &bull;
+  <a href="‹employé›_ko.md">한국어</a> &bull;
+  <a href="‹employé›_es.md">Espanol</a> &bull;
+  <a href="‹employé›_pt.md">Português</a>
 </p>
 
 ---
@@ -438,7 +438,7 @@ brew uninstall rtk           # If installed via Homebrew
 ## Documentation
 
 - **[rtk-ai.app/guide](https://www.rtk-ai.app/guide)** — full user guide (installation, supported agents, what gets optimized, analytics, configuration, troubleshooting)
-- **[INSTALL.md](INSTALL.md)** — detailed installation reference
+- **[‹employé›.md](‹employé›.md)** — detailed installation reference
 - **[ARCHITECTURE.md](docs/contributing/ARCHITECTURE.md)** — system design and technical decisions
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — contribution guide
 - **[SECURITY.md](SECURITY.md)** — security policy

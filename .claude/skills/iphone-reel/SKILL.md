@@ -53,7 +53,7 @@ l'émulation iPhone de Playwright (WebKit, 390×664) et les robots publics `*-pl
 3. Dans Ubuntu : `sudo apt install usbmuxd`, puis l'installeur signé du dépôt (télécharger `install.sh` de la dernière version,
    le LIRE, puis `sh install.sh` : il vérifie la signature Ed25519 et le SHA-256).
 4. `iphone-control doctor` (chaque couche), puis `iphone-control wifi on` (ensuite plus besoin du câble).
-5. Brancher à Claude Code du Lenovo : serveur MCP `iphone-control mcp` (stdio). La page de contrôle reste LOCALE (jamais ouverte au réseau).
+5. Brancher à Claude Code du Lenovo : serveur MCP `iphone-control mcp` (stdio). La page de contrôle reste ‹employé› (jamais ouverte au réseau).
 6. Secours Windows : Apple Devices (Microsoft Store) → `go install github.com/danielpaulus/go-ios@latest` → `ios list` →
    KATOPTRON `node dist/cli/main.js doctor` puis `shot --backend ios-usb --out shot.png`.
 

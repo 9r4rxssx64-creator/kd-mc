@@ -725,7 +725,7 @@ Demande de Kevin (18.11) : « Sur la fiche de Davy il y a beaucoup d'incohérenc
 ## Arbre v3.215 — un prénom ajouté corrige tout seul les textes de la famille (2026-11-08)
 - Kevin : « on a rajouté le prénom de Juan, c'est Joseph : la modif se fait automatiquement ? sinon que tout soit auto après toute modification ». Constat : NON pour un prénom ajouté (seuls un prénom corrigé, un nom, une date, un lieu, un nombre d'enfants se propageaient) : le texte d'Annick disait encore « M. JUAN, dont le prénom reste à retrouver ».
 - Maintenant : un prénom AJOUTÉ à une fiche sans prénom corrige les textes des proches (3 pas) : « M. JUAN » → « Joseph JUAN », « dont le prénom reste à retrouver » disparaît, la ligne « – Le prénom de … » de « 🔎 À retrouver » est retirée (avec son titre s'il ne reste rien) ; aucun doute (un autre proche sans prénom de même nom) → on ne devine pas. Ça marche à l'enregistrement et à la réception d'une fiche changée ailleurs (autre compte, autre appareil).
-- Données : texte d'Annick TOURSEL corrigé (« avec Joseph JUAN », ligne retirée), écriture relue.
+- Données : texte d'Annick ‹employé› corrigé (« avec Joseph JUAN », ligne retirée), écriture relue.
 - Garde `tools/arbre/verify-prenom-ajoute.mjs` (rouge sur v3.214).
 
 ## Arbre v3.214 — la voix dit bien Saint-Poli, Scarlo, Dézarzin (2026-11-08)
@@ -788,7 +788,7 @@ Demande de Kevin (18.11) : « Sur la fiche de Davy il y a beaucoup d'incohérenc
 - **Garde** : `npm run test:crea-camera` 19 OK ; rouge (2 échecs) sur v9.22.11.
 
 ## Arbre v3.204 — une personne divorcée de deux conjoints : chaque enfant sous SON couple (2026-11-08)
-- Constat (Kevin, iPad, « Branche d'Annick TOURSEL », « après créations mauvaise implantation ») : Annick, divorcée de Patrick puis de Juan, était dessinée [Patrick, Juan, Annick] ; Juan cachait le trait Patrick–Annick et Laurence semblait fille de Juan.
+- Constat (Kevin, iPad, « Branche d'Annick ‹employé› », « après créations mauvaise implantation ») : Annick, divorcée de Patrick puis de Juan, était dessinée [Patrick, Juan, Annick] ; Juan cachait le trait Patrick–Annick et Laurence semblait fille de Juan.
 - Cause (mesurée) : (1) l'ordre des membres mettait les deux ex à gauche ; (2) le rapatriement visait le milieu du couple du SEUL premier enfant et glissait tout le bloc de 111 px.
 - Correctif : une personne qui n'a que des ex (au moins deux) se place au milieu (ex 1 · elle · ex 2) ; chaque enfant vise le milieu de SON couple. Garde `tools/arbre/verify-deux-ex.mjs` (rouge sur v3.203 : 6 échecs ; vert : ordre juste, enfants à 20 px du milieu de leur couple), + `verify-plan-centre` et `verify-lire-ici` verts.
 
@@ -1674,7 +1674,7 @@ Demande de Kevin (18.11) : « Sur la fiche de Davy il y a beaucoup d'incohérenc
   - **CMS_Novembre_V1.pdf intégré** (15 jours, 1 → 15 novembre, 34 séances). **CMS_Octobre_V2** (déjà en place, identique au fichier reçu) remplace bien l'ancienne CMS_Octobre : les écarts V1 → V2 ont été relevés (‹employé›, DERI W, ‹employé›, ‹employé›, AUDIBERT C, ‹employé› déplacés/retirés/ajoutés ; novembre reprend certains d'entre eux).
   - **Bug de lecture trouvé et corrigé** : dans le PDF de novembre le « 15 » est 1 point plus haut que les autres chiffres ; le lecteur regroupait les lignes par **arrondi** et perdait la colonne 15 — ses 4 personnes du matin (‹employé›, ‹employé›, ‹employé›, ‹employé›) étaient rangées au 14. Regroupement par **proximité** (leçon #231 reprise). Nouveau créneau **15h-16h** (3 novembre, ‹employé›) reconnu.
   - **Recoupement indépendant du PDF** : chaque personne du soir revient 3 jours plus tard le matin — vérifié sur toutes les séances d'octobre V2 et de novembre V1 (aucun écart), y compris le pont du 29 octobre au 1er novembre.
-  - **Vérifié en vrai navigateur, chaque personne, chaque jour** : light — 40 équipes d'octobre (9 672 cases, 138 badges 🎓) et 40 de novembre (9 360 cases, 99 badges) ; CMCteams — planning général d'octobre (251 personnes, 123 badges) et de novembre (270 personnes, 99 badges) ; export calendrier .ics de chaque inscrit (octobre + novembre). 4 noms de novembre ne sont dans aucun planning (CHOISIT D, LORENZI S, NARDI S, VERDINO C) : gardés tels quels, jamais rapprochés à l'aveugle.
+  - **Vérifié en vrai navigateur, chaque personne, chaque jour** : light — 40 équipes d'octobre (9 672 cases, 138 badges 🎓) et 40 de novembre (9 360 cases, 99 badges) ; CMCteams — planning général d'octobre (251 personnes, 123 badges) et de novembre (270 personnes, 99 badges) ; export calendrier .ics de chaque inscrit (octobre + novembre). 4 noms de novembre ne sont dans aucun planning (CHOISIT D, ‹employé› S, NARDI S, VERDINO C) : gardés tels quels, jamais rapprochés à l'aveugle.
   - Le texte « le planning de novembre arrive prochainement » devient « est disponible ».
   - Gardes : `test:heures-convention` (25 vérifs, sabotage), `test:seances` (49, sabotage : 6 échecs), `test:seances-individuel` (28), `test:heures` (37).
 

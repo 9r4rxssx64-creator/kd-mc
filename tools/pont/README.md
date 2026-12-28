@@ -10,7 +10,8 @@ Les sessions **cloud** (claude.ai/code, iPhone) et les sessions **ordinateur** (
 ## Ce que fait CHAQUE session (règle `.claude/rules/pont.md`)
 1. **En commençant** : se déclarer, puis lire ses messages :
    `INSERT OR REPLACE INTO sessions VALUES('<moi>','cloud|pc','<sujet>','actif',<ms>)`
-   `SELECT * FROM messages WHERE (a='<moi>' OR a='toutes') AND instr(lu_par,'<moi>;')=0 ORDER BY id`
+   `SELECT * FROM messages WHERE (instr(';'||a||';', ';<moi>;') > 0 OR instr(';'||a||';', ';toutes;') > 0) AND instr(lu_par,'<moi>;')=0 ORDER BY id`
+   (28.12.2026, leçon 1267 : `a` peut porter PLUSIEURS branches séparées par `;` — un filtre `a='<moi>'` a fait perdre 17 messages.)
 2. **Après chaque étape utile** : écrire ce qu'elle a trouvé ou fait (un fait daté, sa source), et marquer lu ce qu'elle a traité :
    `UPDATE messages SET lu_par=lu_par||'<moi>;' WHERE id=<n>`
 3. **Avant de s'arrêter** : relire ses messages, mettre `etat` à jour.
@@ -34,4 +35,4 @@ Voir `.claude/rules/pont-lenovo-manipulations.md` : avant d'écrire « Kevin doi
 - Signe : `code 7500 … exceeded D1's free tier daily row read limit`. Le quota GRATUIT (5 M lignes lues par jour, pour TOUT le compte Cloudflare, donc aussi Apex Chat, l'arbre…) est dépassé : même `SELECT … WHERE id=1` ou `CREATE INDEX` est refusé jusqu'à minuit UTC. Ne PAS réessayer en boucle (chaque essai compte).
 - Cause mesurée : le Tableau KDMC relisait la table entière (~1 700 lignes × 5 requêtes) toutes les 30 s. Corrigé : Tableau v42 (toutes les 5 min, pause 30 min dès que le quota est signalé) + `tools/pont/reparation-quota.sql` (index + marquage « lu » automatique), à passer après minuit UTC.
 - Pendant la panne : discussion privée n° 5236 du dépôt CMCteams. Cloud : `node tools/pont/secours.mjs ecrire|lire|rejouer`. Lenovo : connecteur GitHub (`add_issue_comment`, `issue_read`). Au retour de D1 : `node tools/pont/secours.mjs rejouer` imprime le SQL (sans doublon : repère `[secours#id]`) à passer par le connecteur Cloudflare.
-- Lire pas cher (une fois les index posés) : `SELECT … FROM messages WHERE id > <dernier id lu> AND (a='<moi>' OR a='toutes') ORDER BY id LIMIT 50` — jamais de `SELECT *` sans `WHERE id >`, jamais de `instr(...)` sur toute la table.
+- Lire pas cher (une fois les index posés) : `SELECT … FROM messages WHERE id > <dernier id lu> AND (instr(';'||a||';', ';<moi>;') > 0 OR instr(';'||a||';', ';toutes;') > 0) ORDER BY id LIMIT 50` — jamais de `SELECT *` sans `WHERE id >`, jamais de `instr(...)` sur toute la table.

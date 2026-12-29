@@ -1,5 +1,14 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.311 : la page Histoire ne cache plus trois sources de recherche — 29.12.2026
+
+- Son tableau de libellés ne connaissait ni la Savoie, ni le canton de Vaud, ni la Belgique, et la boucle
+  d'affichage filtre les clés inconnues : **170 recherches sur 532 étaient calculées puis jetées à
+  l'affichage** (la famille des leçons 1273 et 1275). Les trois libellés sont ajoutés.
+- Les chiffres du pont, que chaque livraison effaçait de `arbre/fabrication.json` depuis le 24.12, sont
+  remesurés et ne s'effacent plus (leçon 1277) : pont ouvert le 17.10.2026, 6722 messages, 44 sessions,
+  784 lignes de recherche.
+
 ## Arbre v3.286 : une série d'écritures ne fait plus retélécharger tout l'arbre toutes les 8 secondes — 23.12.2026
 
 - Facture Google : 56,71 € en décembre, 100 % base Firebase, environ 6 Go le 22.12. Cause : dès qu'une fiche changeait, chaque appareil ouvert (même un onglet caché) relisait tout le nœud au tour de 8 s suivant ; et le robot d'écriture recevait en écho chaque sauvegarde complète.

@@ -1,5 +1,53 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.314 : ce que l'audit a trouvé dans la vue neuve — 31.12.2026
+
+- **L'écran « Arbre » est posé par les DEUX portes d'ouverture.** Le bloc qui allume l'onglet 🌳 et
+  pose `data-vue="tree"` n'enveloppait que l'ouverture par nom de naissance ; la porte neuve de v3.313
+  le sautait, donc l'onglet « Famille » restait allumé pendant que l'ARBRE était dessiné, et toute la
+  feuille de style `body[data-vue="tree"]` restait éteinte (145 px de vide sous le dessin sur iPhone).
+- **Un compte sans branche n'ouvre plus un écran vide** : quand la branche ne fait pas deux personnes
+  (une fiche sans parent, sans enfant, sans conjoint — le cas de quelqu'un qu'on vient d'ajouter),
+  on retombe sur l'ouverture par nom de naissance.
+- **Le toucher qui ajoute garde la personne en valeur ET le bandeau** : il passait par `ajouterFamille`,
+  qui efface le focus — donc la mise en valeur disparaissait, et avec le bandeau s'en allaient le ✕,
+  le retour, « 📂 Fiche », « 🎯 Lire ici » et la porte de sortie « 👪 Une autre famille » ajoutée la veille.
+- **Deux identifiants dont l'un commence comme l'autre ne se confondent plus** (`br:q1` trouvé dans
+  `br:q11`) : les parts de la clé sont comparées une par une. Toucher sa PROPRE carte est un retour,
+  et toucher quelqu'un qui est déjà dessiné le met en valeur sans allonger la clé.
+- **Plus une écriture dans les réglages du compte à chaque toucher** : la clé composée est une vue de
+  travail, pas un réglage (quota gratuit : 1 000 écritures par jour pour tout le compte).
+- **Le ✕ d'une vue par nom revient d'où l'on venait** : le retour à « ma branche » ne vaut que pour une
+  vue faite de branches, pas pour « La famille X ».
+- **Le bouton de retour nomme la vue où il ramène** : « ↩ Revenir à Ma branche » quand c'est là qu'il
+  mène, « Ma famille » sinon.
+- **Sécurité : un prénom ne s'exécute plus.** Le libellé de la famille était posé dans la page sans
+  `esc()` ; depuis v3.313 un seul toucher y menait, pour tous les comptes.
+- **Cinq gardes recentrés** (clic sur une personne, vocabulaire, familles des conjoints, titres à
+  l'écran, ma branche) : ils portaient la règle d'avant ou se fournissaient à eux-mêmes l'état qu'ils
+  devaient mesurer.
+
+## Arbre v3.313 : l'arbre s'ouvre sur MA BRANCHE, et un clic ajoute une branche — 31.12.2026
+
+- **Une vue de plus, et c'est elle qui s'ouvre** (Kevin : « Fais en vue en plus et par défaut mais on garde
+  les autres »). « 🌿 Ma branche » = mes ancêtres de toutes les lignes jusqu'au plus haut, **tous** leurs
+  descendants (oncles, tantes, cousins), et mes conjoints — **sans la lignée des conjoints**.
+  `viewerId()` étant la personne reconnue, **chaque compte ouvre sur la sienne**.
+- **Rien n'est retiré** : « 🏠 Ma famille », « 🧬 Ma ligne directe », les vues Lignée / Arbre / Plan /
+  Paysage / Liens et la vue par nom sont toutes là. La vue par nom ne s'ouvre simplement plus d'office.
+- **Toucher un conjoint ajoute sa branche** au lieu de remplacer la vue ; le ✕ revient à **ma** branche.
+- **Porte de sortie pour tous** (Kevin) : un bouton « 👪 Une autre famille » dans le bandeau, visible sur
+  les sept écrans — surtout utile à qui n'a encore que deux ou trois fiches, le temps que les recherches
+  remplissent la sienne.
+- **Deux défauts corrigés, trouvés par l'essai et par les gardes** : le retour ouvrait les 1 350 cartes de
+  l'arbre entier ; le bouton 🔭 « tout voir » ne montrait que le noyau de la personne (**5 cartes sur 56**)
+  faute de `FOCUSSET`. Leçon 1290.
+- **Mesuré sur les 1 222 fiches** : ouverture d'avant 85 cartes, ouverture d'aujourd'hui **301**
+  (115 ancêtres + 121 descendants + 64 conjoints), **+110** après un clic sur un conjoint ; cinq comptes
+  différents ouvrent sur 301, 107, 8, 3 et 8 cartes, chacun centré sur lui.
+- **Gardes** : `tools/arbre/verify-ma-branche.mjs` (7 écrans, famille inventée, vert ; **rouge** sur la
+  version d'avant) et `verify-ouverture-naissance.mjs` recentré (32/32).
+
 ## Arbre v3.311 : la page Histoire ne cache plus trois sources de recherche — 29.12.2026
 
 - Son tableau de libellés ne connaissait ni la Savoie, ni le canton de Vaud, ni la Belgique, et la boucle

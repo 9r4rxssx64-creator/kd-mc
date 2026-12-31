@@ -1,5 +1,17 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.315 : le calendrier des anniversaires a un vrai bouton — 31.12.2026
+
+- **« Calendrier sans bouton »** (anomalie signalée par `pc-config` le 24.12, restée sans réponse) : le
+  calendrier des prochains anniversaires ne s'ouvrait qu'en **touchant le texte** du bandeau. Un texte
+  cliquable ne se devine pas et n'est pas annoncé comme un bouton. Un vrai bouton **📅 de 44 px** le
+  double, avec son `aria-label` ; le texte reste cliquable.
+- **Les deux autres anomalies du même message sont mesurées conformes** : « Appeler » et « SMS »
+  apparaissent **une seule fois** par personne, et **WhatsApp est bien proposé** — mais seulement quand le
+  numéro de la fiche est au format international (`+33…`), ce qui explique qu'il ait paru absent.
+- `verify-anniv-contact.mjs` mesure désormais ces trois points : il est **rouge sur v3.314** pour le bouton
+  du calendrier (0 px), vert ici (44 px).
+
 ## Arbre v3.314 : ce que l'audit a trouvé dans la vue neuve — 31.12.2026
 
 - **L'écran « Arbre » est posé par les DEUX portes d'ouverture.** Le bloc qui allume l'onglet 🌳 et

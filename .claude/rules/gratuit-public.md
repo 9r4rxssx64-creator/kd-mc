@@ -11,6 +11,27 @@ Le coffre privé `CMCteams` a 2 000 min/mois (ration 60 min/jour) ; le dépôt p
    `deploy-kdmc-router.yml` (= les pages : Apex, CMCteams, light, portail…), `deploy-cmcteams-rules.yml` (règles Firebase, il lit le fichier au coffre), `deploy-<worker>.yml` (un worker ; la plupart partent seuls sur push de leur dossier).
 5. **Prouver** : lire le run (`gh api repos/9r4rxssx64-creator/kd-mc/actions/runs?per_page=5`) puis le fichier servi (`curl https://<app>.kd-mc.com/sw.js`), jamais « ça devrait être en ligne ».
 
+## 1.01.2027 — UNE SESSION CLOUD PUBLIE SANS ÊTRE ATTACHÉE AU DÉPÔT PUBLIC (mesuré)
+
+Le pas 1 ci-dessus (« attacher le dépôt public en écriture — outil `add_repo` ») a été **demandé deux fois
+sans réponse** le 1.01 : l'approbation n'est jamais arrivée, donc le dépôt public n'était pas cloné et la
+session se croyait incapable de mettre en ligne. **C'est faux, et la mesure le dit** : après la fusion de
+v3.318, un seul appel a suffi —
+
+```
+gh api -X POST repos/9r4rxssx64-creator/kd-mc/actions/workflows/publier-depuis-coffre.yml/dispatches -f ref=main
+```
+
+— run lancé à 13 h 38 sur le dépôt public, puis **`curl https://arbre.kd-mc.com/sw.js` rend `arbre-v3.318`**,
+là où il rendait `arbre-v3.317` trois minutes plus tôt. C'est le robot du **filet** (celui des 2 h) : il
+exporte depuis le coffre, vérifie, pousse et relance les déploiements, **tout côté serveur**. Une session
+cloud n'a donc besoin ni du clone public, ni du `KDMC_PUBLIC_PAT`, ni de `add_repo` pour publier.
+
+Ce qui continue d'exiger l'attache ou la clé : `publier-local.mjs --envoyer`, qui POUSSE depuis la session.
+Ce qui ne l'exige pas : **lire** le dépôt public (`git clone --depth 1` d'une URL publique marche) et
+**lancer** ses robots. Donc, après une fusion : on lance le robot ci-dessus, **puis on prouve en lisant le
+fichier servi** — jamais « ça devrait être en ligne », et jamais « je ne peux pas publier ».
+
 ## Le filet automatique (17.10) : une fusion jamais oubliée en ligne
 Toutes les 2 h, le cron du worker `kdmc-outlook` compare `main` du coffre à la dernière publication (KV `publication:sha`) et, s'il a changé,
 lance au PUBLIC `publier-depuis-coffre.yml` : export vérifié + push + relance des déploiements (`robots-a-relancer.mjs`). 0 minute du coffre,

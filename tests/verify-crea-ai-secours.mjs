@@ -21,9 +21,11 @@ const src = readFileSync(new URL('../services/kdmc-crea-ai/worker.js', import.me
 /* --- 1. présence + ordre --- */
 const bloc = src.slice(src.indexOf('const TEXT_PROVIDERS'), src.indexOf('/* Appel « compatible OpenAI »'));
 const ids = [...bloc.matchAll(/id:\s*'([a-z]+)'/g)].map((m) => m[1]);
-const nouveaux = ['xai', 'perplexity', 'cerebras', 'nvidia', 'sambanova', 'huggingface',
+const nouveaux = ['xai', 'perplexity', 'nvidia', 'sambanova', 'huggingface',
   'scaleway', 'nebius', 'glm', 'qwen', 'openai'];
 nouveaux.forEach((n) => chk(ids.includes(n), `1. moteur « ${n} » branché`));
+/* Cerebras RETIRÉ (Kevin 20.11, HTTP 402, pont 2977) : il ne doit jamais revenir dans la cascade texte */
+chk(!ids.includes('cerebras'), "1. Cerebras (402, retiré par Kevin) n'est PAS dans la cascade texte");
 chk(ids.indexOf('groq') === 0, '1. l\'ordre existant est intact (groq reste 1er)');
 chk(ids.indexOf('openrouter') < ids.indexOf('xai'),
   '1. les nouveaux sont AJOUTÉS APRÈS les anciens (aucun passe-droit)');

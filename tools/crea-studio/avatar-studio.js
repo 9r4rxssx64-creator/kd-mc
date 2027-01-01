@@ -3,7 +3,7 @@
  *
  *   QUI ?    une PHOTO (le visage reste identique), une VIDÉO (on garde les meilleures images, et si on a fait le tour de la tête, la tête tourne),
  *            ou un PERSONNAGE (panda, lion, âne, abeille, chat, renard, ours, lapin) — ou un chien, un doudou, un dessin : on touche les yeux et la bouche.
- *   LOOK     Réel · Toon 3D · Anime · Marionnette en feutre · Peluche · Brique · Argile · BD (IA gratuite, le visage est ré-accroché au dessin) + filtres instantanés.
+ *   LOOK     Réel · Toon 3D · Anime · Marionnette en feutre · Marionnette en scène (feutre + épaules, mains, scène de bar) · Peluche · Brique · Argile · BD (IA gratuite, le visage est ré-accroché au dessin) + filtres instantanés.
  *   VIE      sa VOIX (texte lu, micro, fichier — et plus tard la voix clonée par l'autre branche) · SES GRIMACES (la caméra) · une humeur · il cligne tout seul.
  *   SORTIE   une vidéo à partager, un avatar gardé (« Mes avatars »), un paquet à donner à une autre application.
  *
@@ -153,7 +153,7 @@
   }
   var LOOKS_IA = [
     { id: 'toon3d', nom: 'Toon 3D', emoji: '🧊' }, { id: 'anime', nom: 'Anime', emoji: '🌸' }, { id: 'feutre', nom: 'Marionnette feutre', emoji: '🧦' },
-    { id: 'peluche', nom: 'Peluche', emoji: '🧸' }, { id: 'lego', nom: 'Brique', emoji: '🧱' }, { id: 'clay', nom: 'Argile', emoji: '🏺' },
+    { id: 'feutrescene', nom: 'Marionnette en scène', emoji: '🎸' }, { id: 'peluche', nom: 'Peluche', emoji: '🧸' }, { id: 'lego', nom: 'Brique', emoji: '🧱' }, { id: 'clay', nom: 'Argile', emoji: '🏺' },
     { id: 'bd', nom: 'BD', emoji: '💥' }, { id: 'sticker', nom: 'Sticker', emoji: '⭐' }
   ];
   var FONDS = [['#e9e4f5', '#c9bff0'], ['#d8f0ff', '#9ad0f5'], ['#dff7e6', '#9fdcb4'], ['#fff1cc', '#ffcf7a'], ['#2a2f55', '#12142b']];
@@ -166,7 +166,7 @@
     vues: [],                /* [{ img, w, h, pts, yaw, manuel, … , original }] — les images AVANT look */
     rigs: [],
     persoId: 'panda', teinte: 'normal', accessoire: 'aucun', fond: 0,
-    look: 'reel', humeur: 'neutre', humeurP: C.paramsNeutres(),
+    look: 'reel', scene: { decor: '', instrument: '', tenue: '', decor_libre: '', ressemblance: false }, humeur: 'neutre', humeurP: C.paramsNeutres(),
     mode: 'texte',           /* texte | micro | fichier | camera */
     voixId: 'domaine', hauteur: 'perso', texte: '',
     format: '9:16', nom: 'Mon avatar',
@@ -389,7 +389,7 @@
   /* ---------- les looks ---------- */
   async function appliquerLook(id) {
     if (S.source !== 'photo' || !S.vues.length || S.occupe) { if (S.source === 'perso') dire('Les personnages ont leurs teintes et accessoires.'); return; }
-    S.look = id; chipOn('avLooks', '.chip', id); S.vues.forEach(function (v) { v.ptsLook = null; });
+    S.look = id; chipOn('avLooks', '.chip', id); majScene(); S.vues.forEach(function (v) { v.ptsLook = null; });
     var ia = LOOKS_IA.filter(function (l) { return l.id === id; })[0];
     if (!ia) {                                              /* réel ou filtre instantané : rien à attendre */
       S.vues.forEach(function (v) { v.texture = id === 'reel' ? null : filtrer(v.original, id); v.pts2 = null; });
@@ -423,11 +423,37 @@
     if (/Failed to fetch|NetworkError|hors|offline/i.test(e)) return 'Pas de réseau : les looks IA ont besoin d\'internet (les filtres marchent hors ligne).';
     return 'L\'IA n\'a pas pu dessiner ce look (' + e.slice(0, 80) + '). Réessaie.';
   }
+  /* ---------- la scène « Marionnette en scène » : décor, instrument, tenue, ressemblance (clés = celles du Worker) ---------- */
+  var DECORS_UI = [['scene', '🎤', 'Scène'], ['tv', '📺', 'Plateau TV'], ['jardin', '🌳', 'Jardin'], ['plage', '🏖️', 'Plage'], ['rue', '🏙️', 'Rue'], ['neige', '⛄', 'Neige'], ['chambre', '🛋️', 'Chambre'], ['studio', '🎙️', 'Studio'], ['cirque', '🎪', 'Cirque'], ['espace', '🚀', 'Espace'], ['foret', '🌲', 'Forêt']];
+  var INSTRUMENTS_UI = [['micro', '🎤', 'Micro'], ['guitare', '🎸', 'Guitare'], ['guitare_electrique', '⚡', 'Guitare élec.'], ['batterie', '🥁', 'Batterie'], ['clavier', '🎹', 'Clavier'], ['basse', '🎶', 'Basse'], ['violon', '🎻', 'Violon'], ['trompette', '🎺', 'Trompette'], ['accordeon', '🪗', 'Accordéon'], ['aucun', '✋', 'Aucun']];
+  var TENUES_UI = [['tel_quel', '🙂', 'Comme sur la photo'], ['costume', '🤵', 'Costume'], ['rockstar', '🧑‍🎤', 'Rock star'], ['chef', '👨‍🍳', 'Chef'], ['casual', '👕', 'Décontracté'], ['gala', '✨', 'Gala'], ['pyjama', '😴', 'Pyjama'], ['casquette', '🧢', 'Casquette']];
+  function corpsCartoon(grand, petit, style) {
+    var c = { image: grand, image_petite: petit, style: style, avatar: true };
+    if (style === 'feutrescene' && S.scene) {
+      ['decor', 'instrument', 'tenue'].forEach(function (k) { if (S.scene[k]) c[k] = S.scene[k]; });
+      var libre = String(S.scene.decor_libre || '').replace(/\s+/g, ' ').trim().slice(0, 60); if (libre) c.decor_libre = libre;
+      if (S.scene.ressemblance === true) c.ressemblance = true;
+    }
+    return c;
+  }
+  function choisirScene(cle, conteneur, id) {
+    S.scene[cle] = S.scene[cle] === id ? '' : id;           /* retoucher le même choix l'enlève */
+    $(conteneur).querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('on', b.dataset.id === S.scene[cle]); });
+  }
+  function peindreScene() {
+    var def = [['avDecors', DECORS_UI, 'decor'], ['avInstruments', INSTRUMENTS_UI, 'instrument'], ['avTenues', TENUES_UI, 'tenue']];
+    def.forEach(function (d) { var c = $(d[0]); if (!c || c.__fait) return; c.__fait = true; d[1].forEach(function (x) { chip(c, x[0], x[1], x[2], function (id) { choisirScene(d[2], d[0], id); }, false); }); });
+    var lib = $('avDecorLibre'); if (lib && !lib.__fait) { lib.__fait = true; lib.addEventListener('input', function () { S.scene.decor_libre = lib.value; }); }
+    var r = $('avRessemblance'); if (r && !r.__fait) { r.__fait = true; r.onclick = function () { S.scene.ressemblance = !S.scene.ressemblance; r.classList.toggle('on', S.scene.ressemblance); r.setAttribute('aria-pressed', S.scene.ressemblance ? 'true' : 'false'); }; }
+    var f = $('avSceneRefaire'); if (f && !f.__fait) { f.__fait = true; f.onclick = function () { appliquerLook('feutrescene'); }; }
+  }
+  function majScene() { var p = $('avScene'); if (p) p.classList.toggle('hidden', !(S.look === 'feutrescene' && S.source === 'photo')); }
+
   async function dessinerLookIA(v, style) {
     var grand = v.original.toDataURL('image/jpeg', 0.9), petit = racine.petiteDepuisCanvas ? racine.petiteDepuisCanvas(v.original) : v.original.toDataURL('image/jpeg', 0.85);
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null, to = setTimeout(function () { try { ctrl && ctrl.abort(); } catch (e) { /* ok */ } }, 75000);
     var r;
-    try { r = await racine.aiFetch('/cartoon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: grand, image_petite: petit, style: style, avatar: true }), signal: ctrl ? ctrl.signal : undefined }); }
+    try { r = await racine.aiFetch('/cartoon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpsCartoon(grand, petit, style)), signal: ctrl ? ctrl.signal : undefined }); }
     finally { clearTimeout(to); }
     var ct = r.headers.get('content-type') || '';
     if (!r.ok || ct.indexOf('image') < 0) { var j = await r.json().catch(function () { return {}; }); throw new Error((j && (j.detail || j.error)) || ('http_' + r.status)); }
@@ -675,7 +701,7 @@
     var t = $('avTeintes'); if (t && !t.__fait) { t.__fait = true; Object.keys(A.TEINTES).forEach(function (id) { chip(t, id, A.TEINTES[id].emoji, A.TEINTES[id].nom, function (x) { S.teinte = x; chipOn('avTeintes', '.chip', x); }, id === 'normal'); }); }
     var ac = $('avAccess'); if (ac && !ac.__fait) { ac.__fait = true; Object.keys(A.ACCESSOIRES).forEach(function (id) { chip(ac, id, A.ACCESSOIRES[id].emoji, A.ACCESSOIRES[id].nom, function (x) { S.accessoire = x; chipOn('avAccess', '.chip', x); }, id === 'aucun'); }); }
     var fo = $('avFonds'); if (fo && !fo.__fait) { fo.__fait = true; FONDS.forEach(function (f, i) { var b = chip(fo, String(i), '', '', function (x) { S.fond = +x; chipOn('avFonds', '.chip', x); }, i === 0); b.style.background = 'linear-gradient(135deg,' + f[0] + ',' + f[1] + ')'; b.setAttribute('aria-label', 'Fond ' + (i + 1)); b.style.minWidth = '44px'; }); }
-    var lo = $('avLooks'); if (lo && !lo.__fait) {
+    peindreScene(); var lo = $('avLooks'); if (lo && !lo.__fait) {
       lo.__fait = true; chip(lo, 'reel', '📷', 'Réel', appliquerLook, true);
       Object.keys(FILTRES).forEach(function (id) { if (id !== 'reel') chip(lo, id, FILTRES[id].emoji, FILTRES[id].nom, appliquerLook, false); });
       LOOKS_IA.forEach(function (l) { chip(lo, l.id, l.emoji, l.nom, appliquerLook, false); });

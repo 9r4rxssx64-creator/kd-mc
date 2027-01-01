@@ -145,6 +145,34 @@ mock({ geminiOk: false }); r = await worker.fetch(req('/cartoon', { image: PIX, 
 const kN = aiCalls.find((c) => /flux-2-klein/.test(c.model)); const texteN = kN ? await new Response(kN.input.multipart.body).text() : '';
 chk(r.status === 200 && !/mouth closed/.test(texteN), 'K3) sans avatar:true, la consigne d\'avant est inchangée (pas de « bouche fermée »)');
 
+/* K4) 01.01.2027 Kevin : « des personnages animés dans ce style (marionnettes feutre, Studio Dorémi) à partir d'une photo » : le look « Marionnette en scène » garde la tête de face (pour l'animer) mais dessine une SCÈNE (pas de « fond simple ») ; « feutre » garde son fond simple */
+mock({ geminiOk: false }); r = await worker.fetch(req('/cartoon', { image: PIX, image_petite: PETITE, style: 'feutrescene', avatar: true }), env());
+const kS = aiCalls.find((c) => /flux-2-klein/.test(c.model)); const texteS = kS ? await new Response(kS.input.multipart.body).text() : '';
+chk(r.status === 200 && /frontal/.test(texteS) && /mouth closed/.test(texteS) && /felt/i.test(texteS) && /stage/i.test(texteS) && !/plain simple background/.test(texteS) && !/same background layout/.test(texteS) && r.headers.get('x-crea-style') === 'feutrescene', 'K4) look « Marionnette en scène » : tête de face, bouche fermée, feutre, scène, jamais « fond simple »');
+mock({ geminiOk: false }); r = await worker.fetch(req('/cartoon', { image: PIX, image_petite: PETITE, style: 'feutre', avatar: true }), env());
+const kF = aiCalls.find((c) => /flux-2-klein/.test(c.model)); const texteF = kF ? await new Response(kF.input.multipart.body).text() : '';
+chk(r.status === 200 && /plain simple background/.test(texteF), 'K4) le look « feutre » d\'avant garde son fond simple (rien n\'a changé pour lui)');
+
+/* K5) 01.01.2027 Kevin : « pouvoir choisir les décors etc, tout personnalisé avec max ressemblance » : la marionnette accepte un décor, un instrument, une tenue (listes fermées), un décor libre nettoyé et une clause « ressemblance maximale » */
+async function promptFeutre(extra) {
+  mock({ geminiOk: false });
+  const rr = await worker.fetch(req('/cartoon', Object.assign({ image: PIX, image_petite: PETITE, style: 'feutrescene', avatar: true }, extra)), env());
+  const c = aiCalls.find((x) => /flux-2-klein/.test(x.model));
+  return { status: rr.status, t: c ? await new Response(c.input.multipart.body).text() : '' };
+}
+let p5 = await promptFeutre({ decor: 'plage', instrument: 'batterie', tenue: 'rockstar' });
+chk(p5.status === 200 && /beach/i.test(p5.t) && /drum/i.test(p5.t) && /rock/i.test(p5.t) && !/dim bar/i.test(p5.t) && /felt/i.test(p5.t) && /frontal/.test(p5.t), 'K5) décor « plage » + batterie + tenue rockstar : dans la consigne, le bar par défaut a disparu, feutre et face gardés');
+p5 = await promptFeutre({ decor: 'n_importe_quoi', instrument: 'lance_flammes', tenue: 'x' });
+chk(p5.status === 200 && /stage/i.test(p5.t) && /dim bar|bar/i.test(p5.t) && !/n_importe_quoi|lance_flammes/.test(p5.t), 'K5) une clé inconnue est ignorée (jamais recopiée) : on retombe sur la scène par défaut');
+p5 = await promptFeutre({ decor_libre: 'un phare <b>breton</b> https://evil.example/x {{mal}} ' + 'z'.repeat(200) });
+chk(p5.status === 200 && /phare/.test(p5.t) && !/evil\.example|<b>|\{\{/.test(p5.t) && !/z{61}/.test(p5.t), 'K5) décor libre : adresse, balises et accolades retirées, 60 caractères au plus');
+p5 = await promptFeutre({ ressemblance: true });
+chk(p5.status === 200 && /MAXIMUM LIKENESS/.test(p5.t), 'K5) « ressemblance maximale » ajoute la clause de ressemblance');
+p5 = await promptFeutre({});
+chk(p5.status === 200 && !/MAXIMUM LIKENESS/.test(p5.t) && /stage/i.test(p5.t), 'K5) sans choix : ni clause de ressemblance, scène par défaut (rien n\'a changé)');
+p5 = await promptFeutre({ instrument: 'aucun' });
+chk(p5.status === 200 && /empty felt hands/i.test(p5.t), 'K5) instrument « aucun » : mains de feutre vides');
+
 /* J) EN DERNIER (la pause Gemini est une mémoire de module) : clé bloquée par Google (403) → UN seul appel Gemini, pas six, puis klein */
 mock({ geminiBloque: true }); r = await worker.fetch(req('/cartoon', { image: PIX, image_petite: PETITE, style: 'bd' }), env());
 chk(r.status === 200 && prompts.length === 1 && /klein/.test(r.headers.get('x-crea-provider') || ''), 'J) clé Gemini bloquée (403) → 1 seul appel Gemini (' + prompts.length + ') puis klein dessine');

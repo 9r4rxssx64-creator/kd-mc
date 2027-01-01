@@ -6,7 +6,7 @@
 - **Me copier** : une photo (ou une vidéo, ou un tour de la personne en vidéo) → la VRAIE photo est déformée sur un maillage de 478 points de visage (MediaPipe) : bouche, mâchoire, paupières, sourcils, regard, tête. Identité conservée (mesuré : écart 0,36/255 au repos).
 - **Personnage** : 8 personnages vectoriels (panda, lion, âne, abeille…) qui reçoivent les MÊMES 15 réglages d'expression.
 - **Un animal ou un dessin** : 3 touchés (œil gauche, œil droit, bouche) posent le rig à la main sur n'importe quelle image.
-- **Looks** : filtres (cinéma, noir et blanc, chaud, froid, pastel) + looks IA via le service `crea-ai` `/cartoon` avec `avatar:true` (toon3d, anime, feutre, peluche, lego, clay, bd, sticker) ; le visage est re-détecté sur l'image stylisée (accepté si l'écart moyen < 0,14 × distance des yeux, sinon on garde les points de la photo).
+- **Looks** : filtres (cinéma, noir et blanc, chaud, froid, pastel) + looks IA via le service `crea-ai` `/cartoon` avec `avatar:true` (toon3d, anime, feutre, feutrescene « Marionnette en scène » — style Studio Dorémi : tête de face conservée, feutre + épaules + mains + scène autour —, peluche, lego, clay, bd, sticker) ; le visage est re-détecté sur l'image stylisée (accepté si l'écart moyen < 0,14 × distance des yeux, sinon on garde les points de la photo).
 - **Vie** : texte (voix du service), micro, fichier son, ou caméra « je te copie en direct » ; humeurs (8), clignements, balancement.
 - **Sortie** : vidéo mp4/webm avec le son (9:16, 1:1, 16:9), partage, « Garder » (IndexedDB `crea_avatars`), export du paquet.
 

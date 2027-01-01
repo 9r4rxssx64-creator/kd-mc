@@ -210,15 +210,85 @@ const CARTOON_IA = {
   clay: 'Rebuild this photo as a claymation / stop-motion scene: everything modelled in plasticine with fingerprints and soft rounded shapes, miniature set, studio lighting, Aardman style.',
   /* 29.10.2026 — looks d'AVATAR (Studio Avatars & marionnettes) : le visage est animé ensuite, donc il doit rester reconnaissable. */
   feutre: 'Remake this person as a felt Muppet hand-puppet: the whole head and neck made of soft fuzzy felt in a warm skin colour with visible fibres and stitched seams, simplified rounded face, big expressive eyes with white eyeballs and dark pupils under felt eyelids, a small felt nose, a stitched mouth line, the same hair colour and hairstyle made of felt and yarn, warm studio lighting, plain background.',
+  /* 01.01.2027 — Kevin : « des personnages animés dans ce style (marionnettes feutre, Studio Dorémi) à partir d'une photo » : la marionnette EN SCÈNE (buste, mains, décor chaud de concert). */
+  feutrescene: 'Remake this person as a hand-made felt Muppet-style puppet performing on a cosy wooden stage in a warm dim bar: the head, neck, shoulders and hands made of soft fuzzy felt in a warm skin colour with visible fibres and stitched seams, big expressive eyes with white eyeballs and dark pupils under felt eyelids, a small felt nose, a stitched mouth, the same hair colour and hairstyle made of felt and yarn, the same clothes and accessories (glasses, hat, beard) rebuilt in felt and fabric, a microphone or a small musical instrument in the felt hands, warm golden cinematic lighting, glowing neon signs and string lights in the background, shallow depth of field, Henson and Pixar puppet-film look.',
   peluche: 'Remake this person as a cute plush toy doll: the head and face made entirely of soft velvety plush fabric (clearly not human skin), rounded squishy proportions, big glossy round eyes with eyelids, embroidered eyebrows, a tiny stitched mouth, visible seams, the same hair colour and hairstyle made of plush yarn, soft studio lighting, plain background.',
   lego: 'Remake this person as a plastic brick-toy minifigure head and torso: glossy yellow-toned moulded plastic, simple printed face with the same hair shape and colour as a moulded hairpiece, bright studio lighting, plain background.'
 };
 /* Un look d'avatar doit pouvoir être ANIMÉ après coup : tête de face, bouche fermée, même cadrage (MediaPipe doit retrouver le visage). */
 const KEEP_AVATAR = ' The head must stay perfectly frontal, centred, at the same size and position as in the photo, with a calm neutral expression: mouth closed, eyes open, looking straight ahead, ears and hair visible, plain simple background, so the face can be animated afterwards.';
-function promptCartoon(style, extra, avatar) {
-  const base = CARTOON_IA[String(style || '').toLowerCase()] || CARTOON_IA.cartoon;
+/* Look « en scène » : le décor est voulu (pas de fond uni), mais la tête reste de face, au même endroit et à la même taille, pour que le visage soit animé. */
+const KEEP_AVATAR_SCENE = ' The head must stay frontal, at exactly the same size and position as in the photo, with a calm neutral expression: mouth closed, eyes open, looking straight ahead, ears and hair visible, nothing covering the face, the scene and props only around and below the head, so the face can be animated afterwards.';
+const SCENE_LOOKS = { feutrescene: 1 };
+const KEEP_SUBJECT_SCENE = ' Keep the SAME person (same face shape, hair, glasses, beard, clothes colours) and the same head position; the background is replaced by the stage scene. No text, no watermark, no border, no extra characters.';
+/* 01.01.2027 — Kevin : « pouvoir choisir les décors etc, tout personnalisé avec max ressemblance ».
+   Listes FERMÉES (clé → fragment anglais) : une clé inconnue est ignorée, jamais recopiée dans le prompt. */
+const DECORS = {
+  scene: 'a cosy wooden concert stage in a warm dim bar with glowing neon signs and string lights',
+  tv: 'a colourful children-TV puppet studio set with painted cardboard scenery, a striped curtain and bright studio spotlights',
+  jardin: 'a sunny felt-and-paper garden with fuzzy green hedges, yarn flowers and a blue sky with cotton clouds',
+  plage: 'a sunny felt beach with a soft sand-coloured floor, a gentle turquoise yarn sea, a little parasol and cotton clouds',
+  rue: 'a lively little street at dusk built from felt and cardboard, cute shopfronts, warm street lamps and bunting',
+  neige: 'a snowy winter village made of white wool and felt, snow-covered pine trees and twinkling fairy lights',
+  chambre: 'a cosy felt bedroom with patchwork quilt, bookshelves, a glowing bedside lamp and framed pictures',
+  studio: 'a recording studio with acoustic foam panels, a mixing desk, a red on-air light and warm lamps',
+  cirque: 'a little circus tent with red and white stripes, garlands of flags and warm spotlights',
+  espace: 'a playful felt outer-space scene with yarn planets, glittering stars and a tiny rocket',
+  foret: 'an enchanted felt forest with fuzzy mushrooms, moss, fireflies made of beads and soft golden light'
+};
+const INSTRUMENTS = {
+  micro: 'a vintage microphone on a stand',
+  guitare: 'an acoustic guitar',
+  guitare_electrique: 'an electric guitar',
+  batterie: 'a small drum kit with drumsticks',
+  clavier: 'a keyboard piano',
+  basse: 'a bass guitar',
+  violon: 'a violin and bow',
+  trompette: 'a shiny trumpet',
+  accordeon: 'an accordion',
+  aucun: ''
+};
+const TENUES = {
+  tel_quel: '',
+  costume: 'a smart suit with a bow tie',
+  rockstar: 'a rock-star outfit: leather jacket and a sparkly scarf',
+  chef: 'a chef outfit with a tall white hat',
+  casual: 'a casual hoodie',
+  gala: 'an elegant evening gala outfit',
+  pyjama: 'cosy pyjamas and a nightcap',
+  casquette: 'a baseball cap and a t-shirt'
+};
+/* Texte libre (décor perso) : court, sans lien ni balise ni consigne détournée. */
+function nettoyerLibre(t) {
+  return String(t == null ? '' : t)
+    .replace(/https?:\/\/\S+/gi, ' ').replace(/[<>{}\[\]`\\]/g, ' ')
+    .replace(/\s+/g, ' ').trim().slice(0, 60);
+}
+const LIKENESS_MAX = ' MAXIMUM LIKENESS: the result must be instantly recognisable as this exact person — keep precisely the same face shape and proportions, skin tone, eye colour and eye shape, eyebrows, nose, mouth and smile lines, age, hair colour, length and parting, facial hair, glasses and every accessory, and the same clothes colours.';
+function optsScene(o) {
+  o = o || {};
+  const cle = (m, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(m, k)) ? k : '';
+  return {
+    decor: cle(DECORS, o.decor), instrument: cle(INSTRUMENTS, o.instrument), tenue: cle(TENUES, o.tenue),
+    libre: nettoyerLibre(o.decor_libre), max: o.ressemblance === true
+  };
+}
+function promptFeutreChoisi(c) {
+  let d = c.libre ? c.libre : (c.decor ? DECORS[c.decor] : DECORS.scene);
+  if (c.libre) d = 'a scene: ' + d;
+  const instr = c.instrument === 'aucun' ? 'empty felt hands resting naturally' : (c.instrument ? INSTRUMENTS[c.instrument] + ' in the felt hands' : 'a microphone or a small musical instrument in the felt hands');
+  const tenue = c.tenue && TENUES[c.tenue] ? ', wearing ' + TENUES[c.tenue] + ' rebuilt in felt and fabric' : ', the same clothes and accessories (glasses, hat, beard) rebuilt in felt and fabric';
+  return 'Remake this person as a hand-made felt Muppet-style puppet performing in ' + d + ': the head, neck, shoulders and hands made of soft fuzzy felt in a warm skin colour with visible fibres and stitched seams, big expressive eyes with white eyeballs and dark pupils under felt eyelids, a small felt nose, a stitched mouth, the same hair colour and hairstyle made of felt and yarn' + tenue + ', ' + instr + ', warm golden cinematic lighting, shallow depth of field, Henson and Pixar puppet-film look.';
+}
+function promptCartoon(style, extra, avatar, choix) {
+  const st = String(style || '').toLowerCase();
+  const c = st === 'feutrescene' ? optsScene(choix) : null;
+  const perso = !!(c && (c.decor || c.instrument || c.tenue || c.libre));
+  const base = perso ? promptFeutreChoisi(c) : (CARTOON_IA[st] || CARTOON_IA.cartoon);
   const e = extra ? ' ' + String(extra).slice(0, 200) + '.' : '';
-  return base + e + KEEP_SUBJECT + (avatar ? KEEP_AVATAR : '');
+  const scene = !!SCENE_LOOKS[st];
+  const fin = scene ? KEEP_SUBJECT_SCENE.replace('the stage scene', perso ? 'the chosen scene' : 'the stage scene') : KEEP_SUBJECT;
+  return base + e + fin + (c && c.max ? LIKENESS_MAX : '') + (avatar ? (scene ? KEEP_AVATAR_SCENE : KEEP_AVATAR) : '');
 }
 /* ---------------- ✨ MAGIE IA : transformations 1-clic (reverse-engineering des
    apps virales : AI Mirror, ToonApp, AI Catch, Donna IA Musique, AI Music) ------- */
@@ -905,7 +975,7 @@ async function editImageChain(env, kind, imgDataUrl, h, opts) {
   const errs = [];
   opts = opts || {};
   /* Le cartoon a une consigne PAR STYLE (galerie du client) ; les autres gardent leur consigne. */
-  const prompt = kind === 'cartoon' ? promptCartoon(opts.style, opts.extra, opts.avatar) : PROMPTS[kind];
+  const prompt = kind === 'cartoon' ? promptCartoon(opts.style, opts.extra, opts.avatar, opts.choix) : PROMPTS[kind];
   const entetes = (prov) => Object.assign({ 'x-crea-provider': prov }, kind === 'cartoon' ? { 'x-crea-style': (CARTOON_IA[String(opts.style || '').toLowerCase()] ? String(opts.style).toLowerCase() : 'cartoon') } : {}, h);
   /* 1. Gemini (gratuit) */
   try {
@@ -1420,6 +1490,13 @@ export default {
       style: (body && typeof body.style === 'string') ? body.style.slice(0, 24) : '',
       extra: (body && typeof body.prompt === 'string') ? body.prompt.slice(0, 200) : '',
       avatar: !!(body && body.avatar === true),
+      choix: body ? {
+        decor: typeof body.decor === 'string' ? body.decor.slice(0, 24) : '',
+        instrument: typeof body.instrument === 'string' ? body.instrument.slice(0, 24) : '',
+        tenue: typeof body.tenue === 'string' ? body.tenue.slice(0, 24) : '',
+        decor_libre: typeof body.decor_libre === 'string' ? body.decor_libre.slice(0, 120) : '',
+        ressemblance: body.ressemblance === true
+      } : null,
       petite: preparerPetite(body && body.image_petite, image)
     } : {};
     try { return await editImageChain(env, kind, image, h, optsEdit); }

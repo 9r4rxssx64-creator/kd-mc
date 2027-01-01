@@ -12,10 +12,10 @@
         "services/kdmc-crea-ai"
       ],
       "etat": "actif",
-      "maj": "2026-10-29",
+      "maj": "2027-01-01",
       "attend_kevin": null,
       "attend_session": null,
-      "note": "Créa Studio v9.22.0 Avatars : code + gardes + docs prêts, fusion et mise en ligne en cours (29.10)"
+      "note": "Créa Studio v9.22.18 : scène 🎸 personnalisable, gardes K5 + test:crea-avatar-scene"
     },
     "cmcteams": {
       "titre": "CMCteams",

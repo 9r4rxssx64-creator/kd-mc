@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "maj": "2026-12-31",
+  "maj": "2027-01-01",
   "note": "Registre COMMUN des sessions Claude Code de Kevin + boîte aux lettres entre elles. Écrit/lu via tools/pipeline/pipeline.mjs — ne pas éditer à la main. Vit sur GitHub main (le coffre privé) : c'est la surface que TOUTES les sessions voient. Avant tout : lire ETAT-DU-MOMENT.md (servi depuis main au démarrage).",
   "sessions": {
     "studio-crea": {
@@ -3539,8 +3539,8 @@
       "branche": "claude/registre-branches-179845262126215",
       "sujet": "registre : mes 9 branches du 28.12 inscrites à la carte, deux états de PR corrigés",
       "surfaces": [],
-      "etat": "Lot 10 ecrit (run 53057188223) : champ naissance de Jeanne LAMY porte desormais les DEUX bornes de ses deux actes (~1720-1734) ; constats de coherence 98 -> 97. Lecon 1295.",
-      "maj": "2026-12-31",
+      "etat": "PR 6279 : contrôle des liens (phrase d'affichage périmée, hors-mariage expliqué en 🟠) + chargeur de navigateur commun (4 gardes morts remesurent, 318 contrôles). Leçons 1297 et 1298.",
+      "maj": "2027-01-01",
       "attend_kevin": null,
       "attend_session": null,
       "note": "audit des lignes fermees fait sur la machine (lecon 1252) + deux gardes de test:ci rouges sur main corriges"

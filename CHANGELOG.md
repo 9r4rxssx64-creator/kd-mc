@@ -1,5 +1,23 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.318 : une source sans adresse se lit, elle ne se touche pas — 1.01.2027
+
+- Mesuré sur les 1274 fiches de l'arbre : **572 des 3487 sources du tableau n'ont aucune adresse**. C'est
+  normal — une copie intégrale demandée à une mairie, un document de famille, un dépouillement négatif d'un
+  registre n'ont pas de page à ouvrir. Le défaut était dans **l'affichage** : la fiche les dessinait quand
+  même en bouton « ↗ » avec `href=""` (`esc(undefined)` rend la chaîne vide), si bien qu'un toucher
+  **rechargeait la page sans rien ouvrir**. La famille touchait un bouton qui promet un acte et ne recevait
+  rien, sur 572 sources.
+- Désormais une source sans adresse s'affiche **en texte**, à la même place, sans la flèche qui promet une
+  page, avec un contour en pointillés et une infobulle qui dit pourquoi (« elle se lit sur place, à sa
+  cote »). Les deux endroits qui dessinaient des sources sont traités : la liste de la fiche et le panneau
+  « 📜 Déjà dans la fiche », qui posait un `href="#"`.
+- **Trouvé en mesurant les DONNÉES, pas l'écran** : le compte des sources sans adresse a été fait en
+  préparant le rattachement des bibliographies écrites en prose (leçon 1306) ; aucun contrôle d'affichage
+  ne regardait ce cas, parce que la famille d'essai commune n'a aucune source.
+- Garde : `node tools/arbre/verify-source-sans-adresse.mjs` (**8 contrôles verts**, **3 rouges** sur
+  v3.317, dont le `href=""` mot pour mot), dans `verif:arbre-navigateur` (111 → **112 gardes**).
+
 ## Arbre v3.317 : le lieu d'un mariage au pluriel suit enfin dans la note de l'enfant — 1.01.2027
 
 - Quand un autre compte corrigeait le **lieu** du mariage des parents, la note de l'**enfant** gardait

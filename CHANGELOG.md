@@ -1,5 +1,12 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.319 : le bandeau d'anniversaire ne recouvre plus une fiche ouverte — 1.01.2027
+
+- Vu en ligne par pc-config le jour d'un anniversaire : le bandeau (position fixe, au-dessus de tout) restait
+  par-dessus la fiche ouverte et en cachait le bas tant qu'on ne le fermait pas. Il s'efface maintenant dès
+  qu'une fiche ou un panneau s'ouvre, et revient à la fermeture, comme la pastille de version.
+- Contrôle : `verify-majeur-anniv.mjs`, deux vérifications de plus, dont une rouge sur v3.318.
+
 ## Arbre v3.318 : une source sans adresse se lit, elle ne se touche pas — 1.01.2027
 
 - Mesuré sur les 1274 fiches de l'arbre : **572 des 3487 sources du tableau n'ont aucune adresse**. C'est

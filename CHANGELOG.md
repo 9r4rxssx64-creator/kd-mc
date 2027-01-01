@@ -1,5 +1,18 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.316 : le poster redevient un vrai fichier SVG — 1.01.2027
+
+- Le SVG du poster n'était plus du XML bien formé depuis le 27.11 : v3.237 a changé la nature de
+  `treeBgSVG()` (un `<svg>` devenu un `<img src="fond-gravure.svg">`, l'arbre gravé demandé par Kevin) et
+  le constructeur du poster faisait encore `.replace(/^<svg…/)` — un `<img>` NON FERMÉ partait donc dans le
+  document, sur **chaque famille × style × papier**. « Télécharger le SVG » rendait un fichier qu'un vrai
+  lecteur d'images refuse ; l'impression, elle, passait (le navigateur pardonne dans du HTML), ce qui
+  explique les cinq semaines sans que personne le voie.
+- `_posterFond()` traite les DEUX formes, comme le fait déjà la pose des blasons : un `<img>` devient un
+  `<image href=…/>` fermé, un `<svg>` garde sa réécriture. Toute nouvelle sorte de fond passe par là.
+- Mesure : `tools/arbre/verify-poster.mjs` passe de **129 ✅ · 24 ❌** à **153 ✅ · 0 ❌**, et il est
+  **rouge (24) sur v3.315** — il entre dans `npm run verif:arbre-navigateur`, d'où il était absent.
+
 ## Arbre v3.315 : le calendrier des anniversaires a un vrai bouton — 31.12.2026
 
 - **« Calendrier sans bouton »** (anomalie signalée par `pc-config` le 24.12, restée sans réponse) : le

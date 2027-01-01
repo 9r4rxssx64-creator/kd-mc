@@ -1,5 +1,47 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.317 : le lieu d'un mariage au pluriel suit enfin dans la note de l'enfant — 1.01.2027
+
+- Quand un autre compte corrigeait le **lieu** du mariage des parents, la note de l'**enfant** gardait
+  l'ancien lieu — « fils de Luc et d'Emma, mariés en 1951 à **Nice** » — pendant que la **date** suivait,
+  elle, parce qu'elle passe par un autre chemin. C'était le dernier rouge de `verify-suivi-ailleurs`,
+  compris et borné depuis le 1.01 au matin, repris ici « avec son propre garde, pas en passant ».
+- Cause **lue dans le code**, puis mesurée sur la vraie fonction avant d'y toucher : le garde de v3.220 de
+  `_remplacerLieu` refuse tout nom capitalisé entre le nom cité et le verbe, parce qu'un tel nom signale
+  d'ordinaire que le verbe parle de quelqu'un d'autre (« mère d'Antoine, né à … »). Il refusait donc
+  exactement le cas où ce nom est **l'autre moitié du couple**, devant un verbe au **pluriel**.
+- `_entreLesDeuxEpoux(verbe, entre)` permet **UNE seule forme** : un verbe de mariage au pluriel
+  (`mariés`, `mariées`) et, entre les deux, la conjonction et **un** nom, rien d'autre. « mère d'Antoine,
+  né à … » reste refusé (verbe au singulier), « et d'Emma, puis de Zoé, » aussi, et « Luc, Emma, mariés … »
+  également, faute de conjonction — les trois sont des contrôles du garde, pas une intention.
+- `verify-suivi-ailleurs` **rentre dans la chaîne** (`verif:arbre-navigateur` passe de 110 à **111** gardes)
+  et quitte les exceptions de `test:tests-dans-ci`, qui tombent de **2 à 1** : cette liste ne doit que
+  rétrécir. Mesures : **13 ✅ / 0 ❌** avec le correctif, **1 ❌** sans (`ARBRE_HTML=<index.html de main>`).
+- Garde statique neuf, dans `test:ci` : `npm run test:arbre-lieu-pluriel` (**9 contrôles verts**) et
+  `test:arbre-lieu-pluriel-sabotage` (**2 rouges** sous `SABOTAGE=1`, qui neutralise l'aide sur place —
+  aucun historique git requis, un clone superficiel suffit). Il lit les **vraies** fonctions de
+  `arbre/index.html` et replie la fonction absente au lieu de planter à l'import.
+- **Et deux rouges de `test:ci` que personne n'avait vus** : `npm run test:arbre-vue-a-mobile` rendait
+  **97/99 sur `main`** depuis v3.313, mesuré à l'identique sur la branche et sur `origin/main` avant d'y
+  toucher — donc un rouge **antérieur**, pas celui-ci. Ses « revue 4 » et « revue 5 » exigeaient la règle
+  du 22.12 (leçon 1246) : elles cherchaient une carte `.conjt` et le bouton « développer les conjoints »,
+  qui vivent dans la **vue par nom**, alors que v3.313 — demandée par Kevin le 31.12 (« Ma branche complète
+  sans les conjoints développés. Je clic et sa ajoute la branche ») — ouvre `br:<moi>` et fait AJOUTER la
+  branche du conjoint au lieu d'ouvrir sa fiche, **sur tous les écrans**. Mesuré à la sonde :
+  `FAMKEY` passe de `br:pont_1` à **`br:pont_1+br:pont_2`** et les cartes de **52 à 105** au premier appui,
+  sans fiche ouverte et sans la barre du téléphone. Les deux contrôles disent maintenant cette règle-là et
+  ce que ce banc possède en propre — que rien de la vue simple ne déborde sur l'ordinateur : **99/99**,
+  et **tous deux rouges** sur v3.310 (`ARBRE_DIR=<arbre d'avant v3.313>`).
+- **Les deux signalements de SonarCloud sur ce chantier, corrigés** : `javascript:S6397` — une classe
+  d'un seul élément, `(?![\p{L}])` devenu `(?!\p{L})`, même sens exactement ; et `javascript:S2187`
+  (BLOQUANT) — un fichier nommé `*.test.mjs` écrit en script nu compte pour Sonar comme **un fichier de
+  test sans test**. Le garde passe donc par `node:test` (`describe` / `it`, une assertion par cas,
+  **9 tests**), ce qui garde le nom `*.test.mjs` — et donc la protection du garde « un test défini est un
+  test lancé » — au lieu de le renommer pour faire taire l'outil. `SABOTAGE=1` en fait échouer **2**.
+  Puis `javascript:S8784` sur la conversion elle-même : une assertion au niveau du module n'est dans aucun
+  test. Elle est devenue un `it` de plus (**10 tests**), et les fonctions absentes sont désormais TOUTES
+  repliées — le garde rougit point par point, il ne plante jamais à l'import (leçon 1203).
+
 ## Arbre v3.316 : le poster redevient un vrai fichier SVG — 1.01.2027
 
 - Le SVG du poster n'était plus du XML bien formé depuis le 27.11 : v3.237 a changé la nature de

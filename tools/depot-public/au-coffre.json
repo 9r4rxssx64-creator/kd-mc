@@ -124,6 +124,7 @@
   "tests/arbre-legendes-photos.test.mjs",
   "tests/arbre-liens-casses.test.mjs",
   "tests/arbre-liens-par-nom.test.mjs",
+  "tests/arbre-lieu-pluriel.test.mjs",
   "tests/arbre-lignes-deja-faites.test.mjs",
   "tests/arbre-lignes-non-ecrites.test.mjs",
   "tests/arbre-lire-etag.test.mjs",

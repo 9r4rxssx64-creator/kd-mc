@@ -1,7 +1,7 @@
 /* GARDE — la ration des minutes Actions se lit avant de lancer un robot (Kevin 13.10.2026 : « Prévient toutes tes branches de privilégier le gratuit. Même pour les actions »)
    node tests/verify-ration-actions.mjs      (SABOTAGE=1 : un run refusé par le budget est compté comme du vrai temps → la garde doit rougir)
    La fonction est exécutée pour de vrai sur des runs fictifs (jamais l'API) : minutes bord à bord, jour UTC, refusés à 0, verdicts, top des gourmands. */
-import { ration, texte, peutDepenser, idsGratuits, RATION_MIN_PAR_JOUR, MORT_NE_COUTE_RIEN_S } from '../tools/ci/ration-actions.mjs';
+import { ration, texte, peutDepenser, idsGratuits, idsGratuitsParFacture, lireTimings, lireRuns, RATION_MIN_PAR_JOUR, MORT_NE_COUTE_RIEN_S } from '../tools/ci/ration-actions.mjs';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -77,5 +77,44 @@ ok(code === 3, '9. en ligne de commande, la ration mangée sort avec le code 3 (
   writeFileSync(fj, JSON.stringify([{ id: 301, labels: ['kdmc-lenovo'] }]));
   const code = (args) => { try { execFileSync(process.execPath, ['tools/ci/ration-actions.mjs', '--runs', fr, '--jour', J, ...args], { stdio: 'pipe' }); return 0; } catch (e) { return e.status; } };
   ok(code([]) === 3 && code(['--jobs', fj]) === 0, '22. un run de 61 min rougit la ration, mais passe au vert quand --jobs montre qu\'il a tourné sur le Lenovo', code([]) + ' / ' + code(['--jobs', fj]));
+
+  /* 1.01.2027 — LA FACTURE SE DEMANDE (`--timing`). Mesuré ce soir-là sur les 100 vrais runs du jour :
+     `--jobs` et `--timing` rendent le MÊME compte (10 min facturées, 77 runs gratuits), et la porte passait
+     de « refusé » à « il peut partir » rien qu'en lisant la facture au lieu de la déduire. */
+  const parFacture = idsGratuitsParFacture([{ id: 401, billable: [] }, { id: 402, billable: {} }]);
+  ok(parFacture.size === 2 && parFacture.has('401') && parFacture.has('402'),
+    '23. `billable` VIDE (tableau ou objet) = machine à nous : gratuit', JSON.stringify([...parFacture]));
+  /* LE CAS QUI PROTÈGE DE LA SOUS-ESTIMATION : une facture non encore écrite (run en cours, réponse perdue)
+     ne rend JAMAIS un run gratuit. Sans ce refus, un robot en cours ferait croire la ration intacte. */
+  const payants = idsGratuitsParFacture([{ id: 403, billable: ['UBUNTU'] }, { id: 404, billable: { UBUNTU: {} } }, { id: 405 }, { id: 406, billable: null }]);
+  ok(payants.size === (SAB ? 2 : 0),
+    '24. `billable` non vide OU ABSENT : facturé — une facture inconnue ne devient jamais gratuite', JSON.stringify([...payants]));
+  /* Le NDJSON d'`xargs` : une ligne par run, et une réponse illisible est sautée au lieu de tout perdre. */
+  const nd = lireTimings('{"id":7,"billable":[]}\nceci n\'est pas du JSON\n{"id":8,"billable":["UBUNTU"]}');
+  ok(nd.length === 2 && idsGratuitsParFacture(nd).size === 1,
+    '25. `lireTimings` lit le NDJSON ligne à ligne et saute une réponse illisible', JSON.stringify(nd));
+  /* UN NDJSON D'UNE SEULE LIGNE EST DU JSON VALIDE, et c'est ce garde qui l'a attrapé avant la livraison :
+     l'objet était alors lu comme une TABLE de timings, où la clé « billable » passait pour un identifiant de
+     run et son tableau vide pour une facture gratuite. Le cas reste ici tel quel, une seule ligne. */
+  const ft = join(dossier, 't.ndjson');
+  writeFileSync(ft, '{"id":301,"billable":[]}\n');
+  ok(code(['--timing', ft]) === 0, '26. en ligne de commande, --timing fait passer la ration au vert comme --jobs', code(['--timing', ft]));
+  const seul = lireTimings('{"id":301,"billable":[]}');
+  ok(Array.isArray(seul) && seul.length === 1 && idsGratuitsParFacture(seul).size === 1 && !idsGratuitsParFacture(seul).has('billable'),
+    '26b. un timing seul est une liste d\'un élément, jamais une table où « billable » serait un id', JSON.stringify([...idsGratuitsParFacture(seul)]));
+  /* 1.01.2027 — UNE PAGE PLAFONNE À 100 RUNS, ET IL Y EN AVAIT 106 : les six derniers n'étaient comptés
+     nulle part. `--paginate --jq '.workflow_runs[]'` rend un run par ligne, et `lireRuns` doit lire cette
+     forme comme les deux autres. Mesuré après correction : 11 min au lieu de 10, 106 runs lus au lieu de 100. */
+  const ndRuns = [L('A', '02:00:00', 120, 601), L('B', '03:00:00', 120, 602)].map((x) => JSON.stringify(x)).join('\n');
+  const lus = lireRuns(ndRuns);
+  ok(Array.isArray(lus) && lus.length === 2 && ration(lus, J).minutes === 4,
+    '28. `lireRuns` lit le NDJSON de --paginate : deux runs de 2 min font 4 min, aucun perdu', JSON.stringify(lus.length) + ' / ' + ration(lus, J).minutes);
+  ok(ration(lireRuns({ workflow_runs: [L('A', '02:00:00', 120, 601)] }), J).minutes === 2
+    && ration(lireRuns(JSON.stringify({ workflow_runs: [L('A', '02:00:00', 120, 601)] })), J).minutes === 2,
+    '29. les formes d\'avant restent lues : l\'objet d\'une page, et le même objet en texte');
+  /* les deux options ensemble : chacune n'AJOUTE que des ids prouvés, l'union ne peut donc rien fausser */
+  writeFileSync(ft, '{"id":999,"billable":[]}\n');
+  ok(code(['--jobs', fj, '--timing', ft]) === 0,
+    '27. --jobs et --timing se combinent : un id connu de l\'une suffit à sortir le run de la ration', code(['--jobs', fj, '--timing', ft]));
 }
 console.log(`\n${fail ? '❌' : '✅'} ration-actions : ${pass}/${pass + fail}`); process.exit(fail ? 1 : 0);

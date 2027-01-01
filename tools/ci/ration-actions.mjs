@@ -17,6 +17,19 @@
  *
  * Sans --jobs, tout est compté comme facturé : prudent, mais cela peut faire renoncer à du travail gratuit.
  *
+ * PLUS DIRECT ET PLUS RAPIDE : --timing (1.01.2027). `/actions/runs/<id>/timing` rend `billable` — VIDE pour
+ * une machine à nous, `{"UBUNTU": …}` pour une machine GitHub. C'est la facture elle-même, pas une déduction
+ * depuis une étiquette, et les appels se font en parallèle :
+ *
+ *   jq -r '.workflow_runs[]|select(.status=="completed").id' /tmp/runs.json \
+ *     | xargs -P 8 -I{} gh api repos/<o>/<r>/actions/runs/{}/timing --jq '{id:{}, billable:(.billable|keys)}' \
+ *     > /tmp/timing.ndjson
+ *   node tools/ci/ration-actions.mjs --runs /tmp/runs.json --timing /tmp/timing.ndjson
+ *
+ * Mesuré le 1.01 sur les 100 runs du jour : 3,9 s en parallèle (contre 40 s pour --jobs en série), et les
+ * DEUX voies rendent le même compte — 77 runs gratuits. --timing accepte le NDJSON (une ligne par run) aussi
+ * bien qu'un tableau JSON ; les deux options se combinent, leurs ids s'ajoutent.
+ *
  * Sortie : minutes consommées aujourd'hui (bord à bord = un peu au-dessus de la facture réelle, donc prudent), la ration restante, les
  * robots qui ont le plus coûté, et un verdict : « 🟢 il reste de la ration », « 🟠 plus de la moitié mangée : regroupe », « 🔴 ration
  * mangée : n'en lance AUCUN, teste en local ». Un run mort en < 15 s sans étape (budget refusé) ne coûte rien et n'est pas compté.
@@ -48,6 +61,58 @@ export function idsGratuits(jobs) {
     if (Array.isArray(jobs.jobs)) for (const j of jobs.jobs) ajoute(j?.run_id ?? j?.id, j?.labels);
     else for (const [id, labels] of Object.entries(jobs)) ajoute(id, labels);
   }
+  return out;
+}
+
+/* 1.01.2027 — LA FACTURE SE DEMANDE, ELLE NE SE DÉDUIT PAS : `billable` VIDE = machine à nous.
+   `/actions/runs/<id>/timing` rend `{"billable":{}}` pour un run passé sur le runner de Kevin et
+   `{"billable":{"UBUNTU":…}}` pour une machine GitHub (mesuré le 1.01 sur deux runs connus). C'est plus sûr
+   qu'une étiquette — un nom d'étiquette peut changer — et surtout plus rapide, les appels se parallélisant.
+   ON N'ACCEPTE QUE `billable` PRÉSENT ET VIDE : une clé absente (run en cours dont GitHub n'a pas encore
+   rempli la facture, réponse tronquée, erreur réseau muette) ne rend JAMAIS un run gratuit, sinon on
+   SOUS-estimerait — et la leçon 1213 dit que les deux sens coûtent aussi cher l'un que l'autre. C'est pour
+   la même raison que l'appelant ne demande le timing que des runs TERMINÉS. */
+export function idsGratuitsParFacture(timings) {
+  const out = new Set();
+  const vide = (b) => (Array.isArray(b) ? b.length === 0 : (b && typeof b === 'object' && Object.keys(b).length === 0));
+  const ajoute = (id, b) => { if (id !== undefined && id !== null && b !== undefined && b !== null && vide(b)) out.add(String(id)); };
+  if (Array.isArray(timings)) for (const t of timings) ajoute(t?.id ?? t?.run_id, t?.billable);
+  else if (timings && typeof timings === 'object') for (const [id, t] of Object.entries(timings)) ajoute(id, t?.billable ?? t);
+  return out;
+}
+
+/* Le NDJSON d'`xargs` (une ligne par run) autant qu'un tableau JSON : une ligne illisible est SAUTÉE, jamais
+   comptée gratuite — le pire qu'une réponse perdue puisse faire est de laisser un run dans la ration. */
+export function lireTimings(brut) {
+  const t = String(brut || '').trim();
+  if (!t) return [];
+  /* PIÈGE ATTRAPÉ PAR LE GARDE AVANT LA LIVRAISON : un NDJSON D'UNE SEULE LIGNE est du JSON valide, donc
+     `JSON.parse` rendait l'objet `{id, billable}` LUI-MÊME au lieu d'une liste d'un élément — et la lecture
+     par couples clé→valeur y voyait alors une entrée nommée « billable » dont la valeur, un tableau vide,
+     passait pour une facture gratuite. Un objet qui porte un `id` est donc UN timing, pas une table de
+     timings ; la forme `{ "<id>": {...} }` reste lue comme une table. */
+  try {
+    const d = JSON.parse(t);
+    if (d && typeof d === 'object' && !Array.isArray(d) && (d.id !== undefined || d.run_id !== undefined)) return [d];
+    return d;
+  } catch { /* alors c'est du NDJSON de plusieurs lignes */ }
+  const out = [];
+  for (const l of t.split('\n')) { try { if (l.trim()) out.push(JSON.parse(l)); } catch { /* ligne sautée */ } }
+  return out;
+}
+
+/* 1.01.2027 — UNE SEULE PAGE NE SUFFIT PLUS : 106 RUNS CE JOUR-LÀ, LA RATION N'EN LISAIT QUE 100.
+   Trouvé en relisant mon propre correctif : `per_page=100` est le maximum d'une page, et `total_count`
+   annonçait 106. Les 6 manquants étaient comptés… nulle part — une SOUS-estimation, le sens dangereux, celui
+   qui fait dépasser le budget. On pagine donc, et comme `gh api --paginate --jq '.workflow_runs[]'` rend un
+   run par ligne (NDJSON), la lecture accepte les trois formes : l'objet d'une page, un tableau, ou ce NDJSON. */
+export function lireRuns(brut) {
+  if (brut && typeof brut === 'object') return brut;
+  const t = String(brut || '').trim();
+  if (!t) return [];
+  try { return JSON.parse(t); } catch { /* alors c'est le NDJSON de --paginate --jq */ }
+  const out = [];
+  for (const l of t.split('\n')) { try { if (l.trim()) out.push(JSON.parse(l)); } catch { /* ligne sautée */ } }
   return out;
 }
 
@@ -101,11 +166,19 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
      (gratuits). Sans ce fichier, TOUT est compté comme facturé : c'est prudent, mais cela peut faire renoncer
      à du travail gratuit — la commande pour le fabriquer est dans l'en-tête. */
   const ji = process.argv.indexOf('--jobs');
+  /* --timing <fichier> : la FACTURE elle-même (`billable` vide = machine à nous). Les deux options se
+     combinent, parce qu'aucune des deux ne peut rendre un run gratuit à tort : chacune n'AJOUTE que des
+     ids dont elle a la preuve, et l'union ne peut donc qu'affiner un compte volontairement prudent. */
+  const ti = process.argv.indexOf('--timing');
   let gratuits;
   if (ji > 0 && process.argv[ji + 1]) gratuits = idsGratuits(JSON.parse(readFileSync(process.argv[ji + 1], 'utf8')));
-  const r = ration(JSON.parse(readFileSync(process.argv[i + 1], 'utf8')), jour, RATION_MIN_PAR_JOUR, gratuits);
+  if (ti > 0 && process.argv[ti + 1]) {
+    const parFacture = idsGratuitsParFacture(lireTimings(readFileSync(process.argv[ti + 1], 'utf8')));
+    gratuits = new Set([...(gratuits ?? []), ...parFacture]);
+  }
+  const r = ration(lireRuns(readFileSync(process.argv[i + 1], 'utf8')), jour, RATION_MIN_PAR_JOUR, gratuits);
   console.log(texte(r));
-  if (!gratuits) console.log('ℹ️  sans --jobs, un run passé sur le Lenovo est compté comme facturé : la ration annoncée est un plafond, pas la facture.');
+  if (!gratuits) console.log('ℹ️  sans --jobs ni --timing, un run passé sur le Lenovo est compté comme facturé : la ration annoncée est un plafond, pas la facture.');
   /* --besoin N : « ce robot coûtera N minutes » → code 3 s'il n'en reste pas assez (la porte des gros robots) */
   const bi = process.argv.indexOf('--besoin');
   if (bi > 0) {

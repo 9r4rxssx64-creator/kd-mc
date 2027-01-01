@@ -24,6 +24,33 @@ faux(5);
 ok(porte(30) === 0, '3. 5 min mangées : la chaîne de 30 min part');
 ok(porte(30, { GH_MODE: 'muet' }) === 0, '4. FAIL-OUVERT : si la ration ne peut pas être lue, la porte laisse partir (elle ne bloque jamais à tort)');
 
+/* 1.01.2027 — LA PORTE COMPTAIT LES RUNS DU LENOVO COMME FACTURÉS, ET REFUSAIT TOUT.
+   Mesuré ce soir-là : elle appelait l'outil SANS la machine de chaque run, donc les 77 runs passés sur le
+   runner de Kevin entraient dans la ration — « 115 min sur 60, MANGÉE » quand la facture du jour était de
+   10 min — et le robot de lecture de l'arbre a été refusé (run 53193421410, sortie 3). La leçon 1213 avait
+   corrigé l'OUTIL le 26.12 et laissé son appelant principal avec l'ancienne mesure : une surestimation fait
+   renoncer au travail gratuit, exactement les jours où l'on n'a rien dépensé.
+   Ce faux `gh` répond aux DEUX appels : la liste des runs, puis la facture de chacun (`billable` vide). */
+const fauxAvecFacture = (min, gratuit) => {
+  writeFileSync(join(dir, 'bin/gh'), `#!/bin/bash\n`
+    + `for a in "$@"; do case "$a" in *"/timing"*) echo '{"id":501,"billable":${gratuit ? '[]' : '["UBUNTU"]'}}'; exit 0;; esac; done\n`
+    + `cat <<'J'\n${JSON.stringify({ workflow_runs: [{ ...run(min), id: 501 }] })}\nJ\n`);
+  chmodSync(join(dir, 'bin/gh'), 0o755);
+};
+fauxAvecFacture(61, true);
+ok(porte(10) === 0, '5. un run de 61 min passé sur une machine à NOUS ne mange pas la ration : le robot suivant part', porte(10));
+fauxAvecFacture(61, false);
+ok(porte(10) === 3, '6. le même run de 61 min sur une machine GITHUB mange bien la ration : le robot suivant est refusé', porte(10));
+/* SABOTAGE DU SCRIPT LUI-MÊME : on lui retire la lecture de la facture et il doit refuser à tort. */
+{
+  const sabote = join(dir, 'porte-sabotee.sh');
+  writeFileSync(sabote, readFileSync('tools/ci/porte-ration.sh', 'utf8').replace(/--timing "\$tim" /g, ''));
+  fauxAvecFacture(61, true);
+  let code = 0;
+  try { execFileSync('bash', [sabote, '10'], { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, PATH: join(dir, 'bin') + ':' + process.env.PATH, GITHUB_REPOSITORY: 'x/y', RATION_JSON: join(dir, 'r.json'), RATION_TIMING: join(dir, 't.ndjson') } }); } catch (e) { code = e.status; }
+  ok(code === (SAB ? 0 : 3), '7. sans la lecture de la facture, la porte refuse un robot alors que la ration est intacte (le défaut du 1.01)', code);
+}
+
 /* les 6 gros robots portent la porte, l'entrée « forcer », le droit de lire les runs, et la porte passe AVANT l'installation des paquets */
 /* 25.12.2026 : `arbre-nuage` ne réserve plus un chiffre unique. Mesuré ce jour-là : une écriture ou une lecture
    dure 34 à 66 s, quand la réserve en retenait 4 — à 60 minutes par jour, c'était 15 passages possibles au lieu

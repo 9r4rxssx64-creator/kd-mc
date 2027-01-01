@@ -1,5 +1,15 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## Arbre v3.320 : l'anniversaire tient dans une petite pastille de fête — 1.01.2027
+
+- Demande de Kevin : « Pourquoi un si grand panneau inutile et quelque chose de beaucoup plus sympa, gaie ».
+  Le bandeau jaune sur toute la largeur devient une pastille d'une ligne : photo qui danse, nom, âge, contour
+  de couleurs qui défile. Les boutons (message, contact, fiche, calendrier) ne se montrent qu'au toucher.
+  Rien ne bouge si l'appareil demande « moins d'animations ».
+- Corrigé au passage : le même numéro écrit de deux façons (« 0033 6… » et « 06… ») donnait deux « Appeler »
+  et deux « SMS », et un numéro en « 00 » ne proposait pas WhatsApp. Vu sur une vraie fiche par pc-config.
+- Contrôle : `verify-anniv-contact.mjs`, numéro en double et taille de la pastille.
+
 ## Arbre v3.319 : le bandeau d'anniversaire ne recouvre plus une fiche ouverte — 1.01.2027
 
 - Vu en ligne par pc-config le jour d'un anniversaire : le bandeau (position fixe, au-dessus de tout) restait

@@ -44,9 +44,14 @@ export function versionLue(fichier) {
   try {
     const v = JSON.parse(readFileSync(fichier, 'utf8')).version;
     return typeof v === 'string' && v ? v : null;
-  } catch (_) {
-    /* Ignorée à dessein : un package.json absent, tronqué ou illisible est une installation ABÎMÉE,
-       et l'appelant doit la traiter comme « pas de version », pas comme une panne à remonter. */
+  } catch (e) {
+    /* Un package.json absent, tronqué ou illisible est une installation ABÎMÉE : l'appelant doit la
+       traiter comme « pas de version », pas comme une panne à remonter. L'exception n'est donc pas
+       propagée — mais elle n'est pas jetée pour autant (SonarCloud javascript:S2486) : PREPARER_MACHINE_TRACE=1
+       la fait dire, ce qui est la seule façon de distinguer un fichier absent d'un fichier corrompu.
+       Le paramètre s'appelle « e » comme partout ailleurs dans le dépôt (765 occurrences, dont la ligne 82
+       de ce fichier) : « erreur » a été refusé par javascript:S7718, qui attend un nom de la convention. */
+    if (process.env.PREPARER_MACHINE_TRACE) { console.log('   · version illisible dans ' + fichier + ' : ' + e.message); }
     return null;
   }
 }

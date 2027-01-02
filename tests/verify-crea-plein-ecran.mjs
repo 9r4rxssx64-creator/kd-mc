@@ -175,7 +175,7 @@ await page.evaluate(async () => {
   const b = await new Promise((r) => c.toBlob(r, 'image/png'));
   await window.Mine.save(b, 'Résultat de test');
 });
-await page.click('#bnav button[data-go="mine"]'); await page.waitForTimeout(600);
+await page.click('#bplus'); await page.click('#bmore button[data-go="mine"]'); await page.waitForTimeout(600);
 await page.click('#mineGrid .mine-it'); await page.waitForTimeout(400);
 const aBouton = await page.locator('#mineFull').count();
 chk(aBouton === 1, 'dans « Mes créas », l\'aperçu propose « ⛶ Voir en plein écran »');

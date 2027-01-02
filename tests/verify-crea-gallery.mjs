@@ -51,7 +51,7 @@ await page.waitForTimeout(400);
 await seConnecter(page, 'Test Galerie', '123456');
 
 // 1) l'écran existe et dit clairement qu'il est vide
-await page.click('#bnav button[data-go="mine"]');
+await page.click('#bplus'); await page.click('#bmore button[data-go="mine"]');
 await page.waitForTimeout(400);
 const empty = await page.textContent('#mineGrid');
 chk(/Rien pour l'instant/.test(empty || ''), 'écran « Mes créas » présent et vide au départ (message clair)');
@@ -64,7 +64,7 @@ await page.evaluate(async () => {
   await window.Mine.save(blob, 'Photo de test');
 });
 await page.click('#bnav button[data-go="photo"]');            // on change d'écran, comme Kevin
-await page.click('#bnav button[data-go="mine"]');
+await page.click('#bplus'); await page.click('#bmore button[data-go="mine"]');
 await page.waitForTimeout(500);
 let n = await page.locator('#mineGrid .mine-it').count();
 chk(n === 1, `création gardée sans aucun tap « enregistrer » (${n} dans la galerie)`);
@@ -75,7 +75,7 @@ chk(hasThumb === 1, 'vignette générée (galerie lisible d\'un coup d\'œil)');
 await page.reload({ waitUntil: 'load' });
 await page.waitForTimeout(400);
 await seConnecter(page, 'Test Galerie', '123456');
-await page.click('#bnav button[data-go="mine"]');
+await page.click('#bplus'); await page.click('#bmore button[data-go="mine"]');
 await page.waitForTimeout(600);
 n = await page.locator('#mineGrid .mine-it').count();
 chk(n === 1, 'la création survit au rechargement de l\'app (gardée dans le téléphone)');
@@ -130,6 +130,7 @@ for (const w of [320, 375, 390, 430]) {
   const p2 = await c2.newPage();
   await p2.goto(URL_APP, { waitUntil: 'load' }); await p2.waitForTimeout(250);
   await seConnecter(p2, 'Test Galerie', '123456');
+  await p2.click('#bplus'); await p2.waitForTimeout(150); // le panneau « Plus » s'ouvre : ses boutons se mesurent aussi
   const m = await p2.evaluate(() => {
     const nav = document.getElementById('bnav');
     const bs = [...nav.querySelectorAll('button')].map((b) => b.getBoundingClientRect());

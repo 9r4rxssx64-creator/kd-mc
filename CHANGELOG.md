@@ -1,5 +1,14 @@
 # CHANGELOG — CMCteams + Apex AI
 
+## CMCteams v10.054 : une personne dans plusieurs encadrés du mois garde tous ses jours — 01.01.2027
+
+- Mai 2026 V1 : 5 noms (ARDISSON S, SEGGIARO J, GRAUSS A, RICHARDIN T, NOBBIO G) n'ont pas de ligne dans la grille du PDF,
+  leur horaire est dans un encadré (« 7 M », « 4 M », « 8 CP », « 10 CP » puis « 13 FORMATION »).
+- Correctif : quand la même personne figure dans plusieurs encadrés, le suivant COMPLÈTE les jours manquants au lieu de
+  remettre la ligne à zéro (GRAUSS A : CP 1-4 + FORMATION 5-31, 31 cases au lieu de 27).
+- Gardes : `test:encadres` (34 contrôles, ajouté à `test:ci`) et `test:everyone-has-planning` (286 ✓), chacun rouge sans le correctif.
+- Light : pas de changement (pas de lecteur d'encadrés, pas de mai dans son seed).
+
 ## Arbre v3.320 : l'anniversaire tient dans une petite pastille de fête — 1.01.2027
 
 - Demande de Kevin : « Pourquoi un si grand panneau inutile et quelque chose de beaucoup plus sympa, gaie ».
@@ -864,6 +873,11 @@ Demande de Kevin (18.11) : « Sur la fiche de Davy il y a beaucoup d'incohérenc
 - Kevin (capture iPhone, branche de Denise FILIPOZZI) : « Lire ici ne fonctionne pas correctement » : son mari Jacques était coupé au bord de l'écran, une demi-page vide au-dessus. Mesuré sur une famille inventée : couple décentré de 67 à 144 px, un enfant sous le bandeau au niveau le plus grand.
 - Maintenant : on centre le COUPLE (la personne et son conjoint dessiné à côté) ; les niveaux ×0,6 · ×0,85 · ×1,2 ne dépassent jamais ce que le couple occupe en largeur (sur iPhone : ×0,6 et ×0,85) ; la personne se pose en haut de la zone libre, au-dessus du bandeau, pour qu'on voie aussi ses enfants.
 - Garde `tools/arbre/verify-lire-ici.mjs` étendue (couple sur iPhone 390 et iPad ; rouge sur v3.215 : 8 échecs).
+
+## Créa Studio v9.22.19 — la barre du bas se simplifie : 4 studios + « ⋯ Plus », boutons d'action sur leur propre rangée (2027-01-01)
+- **Pourquoi** : Kevin (1.01.2027) : « les commandes générales sont trop brouillonnes, simple d'utilisation toujours ». La barre du bas alignait 10 studios sur plusieurs lignes et les outils de la photo se mêlaient à ses actions.
+- **Fait** : barre du bas = Photo · Vidéo · Avatars · Magie + « ⋯ Plus » (panneau de 6 studios : Caméra, Animation, Vidéo IA, Mini, Famille, Mes créations), une seule ligne, boutons ≥ 56 px ; le panneau se ferme au choix, au clic ailleurs ou à Échap, et « Plus » s'allume quand le studio ouvert est dedans. Dans Photo, les outils restent sur leur rangée et « Plein écran · Enregistrer · Retirer » passent sur une rangée à part.
+- **Garde** : `test:crea-barre-simple` (42 contrôles à 320, 375 et 390 px, rouge sur l'ancienne page : `SABOTAGE=1`), câblé dans `test:ci` ; les 9 gardes Créa qui changeaient de studio ouvrent « Plus » d'abord.
 
 ## Créa Studio v9.22.18 — « 🎸 Marionnette en scène » se choisit : décor, instrument, tenue, décor libre, ressemblance maximale (2027-01-01)
 - **Pourquoi** : Kevin (1.01.2027) : « pouvoir choisir les décors etc, tout personnalisé avec max ressemblance » puis « Améliore et enrichis au max toujours tout ». Le look de la v9.22.17 posait toujours la même scène de bar.

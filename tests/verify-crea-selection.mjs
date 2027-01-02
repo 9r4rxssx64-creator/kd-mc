@@ -215,7 +215,7 @@ const photoVide = await page.evaluate(() => ({
 chk(photoVide.empty && photoVide.canvas && photoVide.panel,
   'retirer la photo ramène à l\'écran de départ (« Choisir une photo »)');
 
-await page.click('#bnav button[data-go="anim"]'); await page.waitForTimeout(250);
+await page.click('#bplus'); await page.click('#bmore button[data-go="anim"]'); await page.waitForTimeout(250);
 await page.evaluate(() => window.Anim.start()); await page.waitForTimeout(350);
 const avantCreas = await page.evaluate(async () => (await window.Mine.list()).length);
 await page.click('#animSave'); await page.waitForTimeout(900);

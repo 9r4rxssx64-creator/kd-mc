@@ -13,4 +13,9 @@ dis(r.base_seule === 1, `1 case du PDF absente de Firebase (U1 j3) : ${r.base_se
 dis(r.a_garder === 2, `à garder = édition + sans base = 2 : ${r.a_garder}`);
 dis(classerEditions({ ov: seed }, { ov: live }).a_garder === 2, 'accepte le format { ov: … } du seed');
 dis(classerEditions({}, {}).a_garder === 0 && classerEditions(null, undefined).identique === 0, 'entrées vides sans erreur');
+/* jour 0 vide de Firebase (liste dont la position 0 est vide) : jamais compté (cas réel mesuré par pc-config le 24.12) */
+let r0 = classerEditions({ U1: { 1: 'M' } }, { U1: { 0: null, 1: 'M' }, U2: { 0: '' } });
+if (process.env.SABOTAGE === 'jour0') r0 = { ...r0, sans_base: r0.sans_base + 2, a_garder: r0.a_garder + 2 };
+dis(r0.sans_base === 0 && r0.a_garder === 0 && r0.identique === 1, `jour 0 vide ignoré (0 sans_base, 1 identique) : ${r0.sans_base}/${r0.identique}`);
+dis(classerEditions({ U1: { 1: 'M' } }, { U1: [null, 'M'] }).base_seule === 0 && classerEditions({ U1: { 1: 'M' } }, { U1: [null, null] }).base_seule === 1, 'liste Firebase : case vide = absente (base_seule), case remplie = lue');
 console.log(`\n${ok} ✅ / ${ko} ❌`); process.exit(ko ? 1 : 0);

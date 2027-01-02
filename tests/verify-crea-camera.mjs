@@ -56,7 +56,7 @@ const depart = await page.evaluate(() => ({
 chk(depart.surligne === depart.affiche, `à l'ouverture l'onglet surligné (${depart.surligne}) = l'écran affiché (${depart.affiche})`);
 
 // 1) l'écran et ses réglages
-await page.click('#bnav button[data-go="cam"]'); await page.waitForTimeout(300);
+await page.click('#bplus'); await page.click('#bmore button[data-go="cam"]'); await page.waitForTimeout(300);
 const reglages = await page.evaluate(() => ['camSwap', 'camTorch', 'camTimer', 'camGridBtn', 'camMirror']
   .filter(id => !!document.getElementById(id)).length);
 chk(reglages === 5, `écran Caméra avec ses 5 réglages (avant/arrière, lampe, minuteur, grille, miroir)`);
@@ -265,7 +265,7 @@ chk(tel.ordi === false, 'sur téléphone, le Studio ne se prend pas pour un ordi
   chk(chargee, 'l\'outil Photo a bien reçu l\'image (zone de retouche remplie)');
 
   // « Me prendre en photo » (Mini-moi) : même chemin, vers Mini-moi
-  await pc.click('#bnav button[data-go="mini"]'); await pc.waitForTimeout(200);
+  await pc.click('#bplus'); await pc.click('#bmore button[data-go="mini"]'); await pc.waitForTimeout(200);
   await pc.click('#s-mini button[onclick="Mini.camera()"]');
   await pc.waitForFunction(() => { const v = document.getElementById('camView'); return v && v.videoWidth > 0; }, { timeout: 15000 }).catch(() => {});
   e = await etat();

@@ -75,7 +75,7 @@ const magenta = (p) => !!p && p[0] > 200 && p[1] < 60 && p[2] > 200;
 async function attendre(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return true; await page.waitForTimeout(150); } return false; }
 
 /* 1) Studio Cartoon : partir d'une photo → IA d'abord, avec le style */
-await page.click('#bnav button[data-go="anim"]'); await page.waitForTimeout(300);
+await page.click('#bplus'); await page.click('#bmore button[data-go="anim"]'); await page.waitForTimeout(300);
 const nStyles = await page.locator('#animStyles .chip').count();
 chk(nStyles >= 10, `1) écran Cartoon : galerie de ${nStyles} styles IA avant d'importer`);
 await page.evaluate(() => window.Anim._setStyle('anime'));
@@ -111,7 +111,7 @@ const etat = await page.evaluate(() => (document.getElementById('cartoonIaEtat')
 chk(/Version IA appliquée/.test(etat), `3) l'écran dit « Version IA appliquée » (${etat.slice(0, 50)})`);
 
 /* 4) Danse IA : « faire vivre la photo » */
-await page.click('#bnav button[data-go="aivid"]'); await page.waitForTimeout(300);
+await page.click('#bplus'); await page.click('#bmore button[data-go="aivid"]'); await page.waitForTimeout(300);
 const vibes = await page.evaluate(() => window.AiVid._vibes());
 chk(vibes[0] && vibes[0].id === 'vivre' && vibes[0].mode === 'motion' && vibes[0].n === 6, `4) premier choix = « Faire vivre la photo » (mode ${vibes[0] && vibes[0].mode}, ${vibes[0] && vibes[0].n} instants)`);
 chk(vibes.some((v) => v.id === 'vivre_cartoon' && v.style === 'cartoon'), '4) une variante « vivante en cartoon » existe');

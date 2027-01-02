@@ -17,6 +17,8 @@ export function classerEditions(seedMois, liveMois) {
   const r = { identique: 0, edition: 0, sans_base: 0, base_seule: 0, editions: [], sansBase: [] };
   for (const id of Object.keys(L)) {
     for (const j of Object.keys(L[id] || {})) {
+      /* Firebase rend les jours 1..31 comme une liste : la position 0 est vide (null) et n'est PAS une case (mesure pc-config 24.12 : 1 « sans_base » par personne, toujours au jour 0). */
+      if (j === '0' || L[id][j] === null || L[id][j] === undefined) continue;
       const live = code(L[id][j]);
       const base = S[id] && Object.prototype.hasOwnProperty.call(S[id], j) ? code(S[id][j]) : undefined;
       if (base === undefined) { r.sans_base++; r.sansBase.push({ id, jour: j, live }); }
@@ -24,7 +26,7 @@ export function classerEditions(seedMois, liveMois) {
       else { r.edition++; r.editions.push({ id, jour: j, pdf: base, live }); }
     }
   }
-  for (const id of Object.keys(S)) for (const j of Object.keys(S[id] || {})) if (!(L[id] && Object.prototype.hasOwnProperty.call(L[id], j))) r.base_seule++;
+  for (const id of Object.keys(S)) for (const j of Object.keys(S[id] || {})) if (!(L[id] && L[id][j] !== null && L[id][j] !== undefined && Object.prototype.hasOwnProperty.call(L[id], j))) r.base_seule++;
   /* la règle de fond : une édition ou un ajout est TOUJOURS à garder ; seule une case identique est sans danger à retirer */
   r.a_garder = r.edition + r.sans_base;
   return r;

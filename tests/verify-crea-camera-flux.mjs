@@ -39,7 +39,7 @@ async function ouvrir(initScript) {
   await page.waitForTimeout(400);
   await page.fill('#gateName', 'Test Camera'); await page.fill('#gateCode', '123456');
   await page.click('#gateGo'); await page.waitForTimeout(400);
-  await page.click('#bnav button[data-go="cam"]'); await page.waitForTimeout(300);
+  await page.click('#bplus'); await page.click('#bmore button[data-go="cam"]'); await page.waitForTimeout(300);
   return { ctx, page, errs };
 }
 const etat = page => page.evaluate(() => {

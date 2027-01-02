@@ -100,7 +100,7 @@ async function telephone(nom, code, domaineAdmin) {   // un téléphone = un nav
     await page.fill('#gateName', nom); await page.fill('#gateCode', code || '123456');   // 6 chiffres : le même code sert au domaine (compte unique, 27.09)
     await page.click('#gateGo'); await page.waitForTimeout(600);
   }
-  await page.click('#bnav button[data-go="fam"]'); await page.waitForTimeout(200);
+  await page.click('#bplus'); await page.click('#bmore button[data-go="fam"]'); await page.waitForTimeout(200);
   return { ctx, page };
 }
 const rejoindre = async (page, famille, code) => {

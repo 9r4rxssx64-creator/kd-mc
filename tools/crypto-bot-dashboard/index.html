@@ -260,6 +260,13 @@
       <div class="logs" id="logs"><div class="lg">Chargement…</div></div>
     </div>
 
+    <!-- Marchés (Kevin 2.01.2027, « Dans Bot Crypto ») : simple lien vers Terminal Zero, rien n'est envoyé. Code relu par apex-cloud (pont 7111). -->
+    <div class="card" id="marchesCard">
+      <h2>📈 Marchés (Terminal Zero)</h2>
+      <div class="sub" style="margin:-4px 0 8px">Tableau de marchés gratuit : indices, devises, crypto, SEC. Page d'un tiers (MIT, sans compte ni clé) : ce lien ne lui envoie rien de toi.</div>
+      <a class="btn-ghost" id="marchesLien" href="https://ritonchain.github.io/terminal-zero/" target="_blank" rel="noopener noreferrer" style="display:inline-block;min-height:44px;line-height:44px;padding:0 16px;text-decoration:none">↗ Ouvrir Terminal Zero</a>
+    </div>
+
     <!-- Commandes -->
     <div class="card">
       <h2>🎛 Commandes</h2>
@@ -285,7 +292,7 @@
   try{ navigator.serviceWorker.register('sw.js').then(function(r){ try{ var u=r.update();if(u&&u.catch)u.catch(function(){}); }catch(e){} }).catch(function(){}); }catch(e){}
 })();
 </script>
-<script src="/CMCteams/tools/shared/version-badge-pwa.js" data-project="crypto-bot" data-version="v1.5.5" data-color="#e8b830" defer></script>
+<script src="/CMCteams/tools/shared/version-badge-pwa.js" data-project="crypto-bot" data-version="v1.5.6" data-color="#e8b830" defer></script>
 <script>
 (function(){
   var API = location.origin, SSO_KEY = 'kdmc_sso_pass', lastStatus = '';

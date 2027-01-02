@@ -874,6 +874,11 @@ Demande de Kevin (18.11) : « Sur la fiche de Davy il y a beaucoup d'incohérenc
 - Maintenant : on centre le COUPLE (la personne et son conjoint dessiné à côté) ; les niveaux ×0,6 · ×0,85 · ×1,2 ne dépassent jamais ce que le couple occupe en largeur (sur iPhone : ×0,6 et ×0,85) ; la personne se pose en haut de la zone libre, au-dessus du bandeau, pour qu'on voie aussi ses enfants.
 - Garde `tools/arbre/verify-lire-ici.mjs` étendue (couple sur iPhone 390 et iPad ; rouge sur v3.215 : 8 échecs).
 
+## Créa Studio v9.22.20 — images plus nettes et vidéos mieux encodées, mesuré (2027-01-02)
+- **Pourquoi** : Kevin (2.01.2027) : « améliore tout le studio en performance, qualité, rendu, tout sous-simplifié au maximum ». Mesure avant : ouverture 368–417 ms à chaud (iPhone 390×664, processeur ×4), 0 erreur — la vitesse n'était pas le défaut ; le rendu, si : 102 appels de dessin sans aucun réglage de lissage (défaut « low ») et enregistrements à 6 Mb/s.
+- **Fait** : un seul patch de `drawImage` (lissage « high » pour photos et calques, « medium » pour la vidéo, qui reste fluide) ; une constante `VIDEO_BPS` = 8 Mb/s pour les 7 enregistreurs de la page et les 2 de `avatar-studio.js`. Ouverture remesurée : 422 ms (même ordre), 0 erreur.
+- **Garde** : `test:crea-rendu-qualite` (10 contrôles, 5 rouges sur l'ancienne page : `SABOTAGE=1`), câblé en dernier dans `test:ci`.
+
 ## Créa Studio v9.22.19 — la barre du bas se simplifie : 4 studios + « ⋯ Plus », boutons d'action sur leur propre rangée (2027-01-01)
 - **Pourquoi** : Kevin (1.01.2027) : « les commandes générales sont trop brouillonnes, simple d'utilisation toujours ». La barre du bas alignait 10 studios sur plusieurs lignes et les outils de la photo se mêlaient à ses actions.
 - **Fait** : barre du bas = Photo · Vidéo · Avatars · Magie + « ⋯ Plus » (panneau de 6 studios : Caméra, Animation, Vidéo IA, Mini, Famille, Mes créations), une seule ligne, boutons ≥ 56 px ; le panneau se ferme au choix, au clic ailleurs ou à Échap, et « Plus » s'allume quand le studio ouvert est dedans. Dans Photo, les outils restent sur leur rangée et « Plein écran · Enregistrer · Retirer » passent sur une rangée à part.

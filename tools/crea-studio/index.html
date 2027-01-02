@@ -1261,8 +1261,16 @@
    100% client-side, hors-ligne, aucune dépendance externe.
    ============================================================ */
 'use strict';
-var APP_VER='v9.22.19';
+var APP_VER='v9.22.20';
 document.getElementById('vbadge').textContent=APP_VER;
+/* QUALITÉ DU RENDU (v9.22.20) : chaque image dessinée sur un canvas est lissée en « haute qualité » (photo, montage,
+   export) ; une vidéo en direct reste en « moyenne » pour que la caméra et l'aperçu restent fluides. Un seul endroit. */
+(function(){var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(!P||P.__qualiteRendu)return;
+  var dessiner=P.drawImage;
+  P.drawImage=function(src){var q=(src&&src.tagName==='VIDEO')?'medium':'high';if(this.imageSmoothingQuality!==q)this.imageSmoothingQuality=q;return dessiner.apply(this,arguments);};
+  P.__qualiteRendu=1;})();
+/* débit vidéo unique de tous les enregistrements (8 Mb/s : net sur un écran d'iPhone, sans fichier énorme) */
+var VIDEO_BPS=8000000;
 /* la pastille se pose juste au-dessus de la barre du bas, quelle que soit sa hauteur (1 ou 2 rangées) */
 function majNavH(){var b=document.getElementById('bnav');if(b&&b.offsetHeight)document.documentElement.style.setProperty('--navh',b.offsetHeight+'px');}
 majNavH();window.addEventListener('resize',majNavH);setTimeout(majNavH,300);
@@ -4762,7 +4770,7 @@ var VidExport=(function(){
       }
       destNode.stream.getAudioTracks().forEach(function(t){stream.addTrack(t);});
     }catch(e){}
-    var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+    var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VIDEO_BPS}:undefined);
     var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
     rec.onstop=function(){
       if(VidExport._aud){try{VidExport._aud.pause();}catch(e){}VidExport._aud=null;}
@@ -5232,7 +5240,7 @@ var Auto=(function(){
         dest.stream.getAudioTracks().forEach(function(t){flux.addTrack(t);});
       }catch(e){}
       var rec;
-      try{ rec=new MediaRecorder(flux,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined); }
+      try{ rec=new MediaRecorder(flux,mime?{mimeType:mime,videoBitsPerSecond:VIDEO_BPS}:undefined); }
       catch(e){ return rej(new Error('enregistreur indisponible ('+(e&&e.message||e)+')')); }
       var bouts=[];rec.ondataavailable=function(e){if(e.data.size)bouts.push(e.data);};
       var i=0,base=0,transit=true,gelOK=false,debutSeg=0,fini=false;
@@ -5718,7 +5726,7 @@ var Anim=(function(){
     var R=Anim._refs();var out=document.createElement('canvas');out.width=W;out.height=H;var ox=out.getContext('2d');
     var mime='';['video/mp4;codecs=h264','video/mp4','video/webm;codecs=vp9','video/webm'].forEach(function(m){if(!mime&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))mime=m;});
     var stream=out.captureStream(R.fps);
-    var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:undefined);
+    var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VIDEO_BPS}:undefined);
     var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
     rec.onstop=function(){var blob=new Blob(chunks,{type:mime||'video/webm'});var ext=mime.indexOf('mp4')>=0?'mp4':'webm';
       openExport('Animation prête','Vidéo '+R.frames.length+' images.',[
@@ -5827,7 +5835,7 @@ var AiVid=(function(){
         var HOLD=smooth?380:130;                    /* ms par image : 380 (fondu) ou 130 (danse, ~7,7 im/s) */
         var CYCLE=order.length*HOLD, TOTAL=Math.max(4800,Math.min(smooth?12000:9000,CYCLE*(smooth?2:3)));
         var mime=pickVideoMime();
-        var rec;try{rec=new MediaRecorder(cv.captureStream(30),mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);}
+        var rec;try{rec=new MediaRecorder(cv.captureStream(30),mime?{mimeType:mime,videoBitsPerSecond:VIDEO_BPS}:undefined);}
         catch(e){reject(new Error('recorder_unavailable'));return;}
         var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
         rec.onstop=function(){var b=new Blob(chunks,{type:mime||'video/webm'});
@@ -5889,7 +5897,7 @@ var AiVid=(function(){
       var w=v.videoWidth||720,hh=v.videoHeight||1280;var cv=document.createElement('canvas');cv.width=w;cv.height=hh;var cx=cv.getContext('2d');
       var mime=pickVideoMime();var stream=cv.captureStream(30);var ended=false;
       var ac,aud;try{ac=new(window.AudioContext||window.webkitAudioContext)();var dest=ac.createMediaStreamDestination();aud=new Audio(URL.createObjectURL(audioFile));aud.loop=true;var sn=ac.createMediaElementSource(aud);var g=ac.createGain();g.gain.value=0.9;sn.connect(g);g.connect(dest);dest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t);});}catch(e){}
-      var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+      var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VIDEO_BPS}:undefined);var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
       rec.onstop=function(){try{if(ac)ac.close();}catch(e){}try{if(aud)aud.pause();}catch(e){}aiHide();var ext=(mime&&mime.indexOf('mp4')>=0)?'mp4':'webm';var blob=new Blob(chunks,{type:mime||'video/webm'});if(blob.size)shareOrSave(blob,'danse-ia-musique.'+ext,'Ma vidéo IA');else toast('Rendu vide, réessaie');};
       function finish(){if(ended)return;ended=true;if(rec.state!=='inactive')rec.stop();}
       aiShow('Ajout de la musique… 🎵');
@@ -6322,7 +6330,7 @@ var Magic=(function(){
           var stream=cv.captureStream(30);
           try{dest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t);});}catch(e){}
           var mime=pickVideoMime(),rec;
-          try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);}
+          try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VIDEO_BPS}:undefined);}
           catch(e){reject(new Error('recorder_unavailable'));return;}
           var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
           rec.onstop=function(){try{actx.close();}catch(e){}try{aud.pause();}catch(e){}
@@ -7020,7 +7028,7 @@ var Mini=(function(){
         var stream=cv.captureStream(30);
         try{dest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t);});}catch(e){}
         var mime=pickVideoMime(),rec;
-        try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);}
+        try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VIDEO_BPS}:undefined);}
         catch(e){reject(new Error('Enregistreur vidéo indisponible'));return;}
         var chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
         rec.onstop=function(){try{actx.close();}catch(e){}try{aud.pause();}catch(e){}
@@ -7589,6 +7597,6 @@ catch(e){ try{ toast('Comptes indisponibles : '+String(e.message||e).slice(0,60)
 <script src="avatar-persos.js" defer></script>
 <script src="avatar-studio.js" defer></script>
 <!-- 06.10 (Kevin « mise à jour automatique forcée ET manuelle partout ») : badge version touchable + mise à jour forcée -->
-<script src="/CMCteams/tools/shared/version-badge-pwa.js" data-project="crea-studio" data-version="v9.22.19" data-version-global="APP_VER" data-own-badge="#vbadge" data-color="#c9a227" defer></script>
+<script src="/CMCteams/tools/shared/version-badge-pwa.js" data-project="crea-studio" data-version="v9.22.20" data-version-global="APP_VER" data-own-badge="#vbadge" data-color="#c9a227" defer></script>
 </body>
 </html>

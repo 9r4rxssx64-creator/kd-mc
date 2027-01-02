@@ -536,7 +536,7 @@
     /* réveiller le son ; sans geste certains navigateurs ne répondent jamais : on n'attend pas plus de 1,5 s */
     try { if (c.state === 'suspended') await Promise.race([c.resume(), new Promise(function (ok) { setTimeout(ok, 1500); })]); } catch (e) { /* le toucher du bouton donnera le geste */ }
     dest.stream.getAudioTracks().forEach(function (t) { flux.addTrack(t); });
-    var mime = mimeEnreg(), rec = new MediaRecorder(flux, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined), parts = [];
+    var mime = mimeEnreg(), rec = new MediaRecorder(flux, mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : undefined), parts = [];
     rec.ondataavailable = function (e) { if (e.data && e.data.size) parts.push(e.data); };
     var fini = new Promise(function (ok) { rec.onstop = ok; });
     S.enregistrement = rec; rec.start(250);
@@ -613,7 +613,7 @@
     if (!S.camera) { dire('Allume d\'abord la caméra 📷'); return; }
     if (S.enregistrement) { try { S.enregistrement.stop(); } catch (e) { /* ok */ } return; }
     var flux = out.captureStream(30); S.camera.stream.getAudioTracks().forEach(function (t) { flux.addTrack(t); });
-    var mime = mimeEnreg(), rec = new MediaRecorder(flux, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined), parts = [];
+    var mime = mimeEnreg(), rec = new MediaRecorder(flux, mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : undefined), parts = [];
     rec.ondataavailable = function (e) { if (e.data && e.data.size) parts.push(e.data); };
     rec.onstop = function () { S.enregistrement = null; var b = new Blob(parts, { type: (rec.mimeType || mime || 'video/webm').split(';')[0] }); if (b.size) montrerSortie(b); majSections(); };
     S.enregistrement = rec; rec.start(250); majSections(); aide('⏺ J\'enregistre… touche ⏹ pour arrêter.');
